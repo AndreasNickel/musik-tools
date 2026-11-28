@@ -42,4 +42,4 @@ python -m http.server 8000
 Dann `http://localhost:8000/pentatonik/` öffnen. Auf `localhost` gilt „Netz zuerst“,
 Änderungen sind also sofort sichtbar.
 
-Getestet: Chromium-Browser (Windows). iPad-Safari: noch zu bestätigen.
+Getestet: Chromium-Browser (Windows) und iPad-Safari.
