@@ -10,7 +10,7 @@ keine Aufgabe sind, stehen in `IDEEN.md`, Theoriefragen in `docs/theorie.md`.
 
 | Tool | Status | Nächster Schritt | Wo |
 |---|---|---|---|
-| Skalen & Akkorde – Griffbrett | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz; Akkordname und Griffliste gemergt (PR #1), iPad getestet; Erklär-Knöpfe gebaut, PR #2 offen (07.12.2026) | siehe Block | `pentatonik/` |
+| Skalen & Akkorde – Griffbrett | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz; Akkordname und Griffliste gemergt (PR #1), iPad getestet; Erklär-Knöpfe gemergt (PR #2, 07.12.2026), iPad-Test offen | siehe Block | `pentatonik/` |
 
 ## Unterbrochen
 
@@ -247,26 +247,23 @@ keine Aufgabe sind, stehen in `IDEEN.md`, Theoriefragen in `docs/theorie.md`.
   - [ ] s) Funktionstexte nach `docs/akkordtypen.md` verlegen (Claude Code, nach dem iPad-Test)
   - [ ] Funktionstexte ausführlicher schreiben (Chat, danach); anschließend die übrigen Texte in
         `docs/akkordtypen.md` nach r) durchsehen (Chat)
-  - [ ] PR #2 mergen (Andreas)
+  - [x] PR #2 gemergt (07.12.2026, auf Wunsch von Andreas über den Auftrag, Merge-Commit `dd645c1`);
+        GitHub Pages neu gebaut, veröffentlichte `pentatonik/index.html` gleich `main`
   - [x] PR #1 gemergt (07.12.2026, auf Wunsch von Andreas, Merge-Commit `5795a15`)
-- **Nächster Handgriff:** Andreas: geänderte Punkte 1, 4, 8, 9, 14 und neu 18–20 der Testanleitung
-  in PR #2 prüfen (`pentatonik/index.html` per Doppelklick, solange `akkord-erklaert` ausgecheckt
-  ist), mergen, auf dem iPad prüfen
+- **Nächster Handgriff:** Andreas: iPad-Test (Punkt 13 der Testanleitung in PR #2): App mit
+  Internet starten, ganz schließen, neu starten, dann Knöpfe und Links antippen; danach Claude Code:
+  s) umsetzen (siehe Auftrag)
 - **Ungeprüft / unsicher:** iPad-Safari (Touch, Breite der Griffliste); welche Griffe „die
   besten“ und welche „ungewohnt“ sind, ist eine Bewertung (Formel in `findGrips`); Daumen-Griffe
   nur grob begrenzt (Daumen höchstens 2 Bünde vom Zeigefinger entfernt); per Doppelklick
   (`file://`) nur geprüft, dass die App lädt und zeichnet (Tests liefen über einen lokalen Server)
-- **Wartet auf Andreas:** Ergebnis ansehen (PR #2), `docs/akkordtypen.md` lesen
-- **Wo:** Branch `akkord-erklaert` (gepusht, PR #2); `pentatonik/index.html`, `pentatonik/README.md`,
+- **Wartet auf Andreas:** iPad-Test (Punkt 13), `docs/akkordtypen.md` lesen
+- **Wo:** `main` (PR #2 gemergt, Branch `akkord-erklaert` besteht noch); `pentatonik/index.html`, `pentatonik/README.md`,
   `README.md`, `docs/akkordtypen.md`, `werkzeuge/akkordtypen_einbauen.py`. PR #1 gemergt, Branch
   `akkordname-griffe` besteht noch
 - **Nicht gesichert:** –
 - **Chats:** https://claude.ai/chat/f6239a54-6cce-4100-a2ce-972dac427489
-- **Auftrag:** (Chat, 07.12.2026, auf Wunsch von Andreas) PR #2 nach `main` mergen (Desktop-Test
-  bestanden, siehe Punkte; die Fragen an den Chat sind mit r) bis t) beantwortet). Danach prüfen, dass GitHub Pages neu gebaut hat und die veröffentlichte
-  `pentatonik/index.html` dem Stand von `main` entspricht; Punkt „PR #2 mergen“ abhaken, Tabelle
-  oben aktualisieren. Andreas testet anschließend auf dem iPad (Punkt 13): App mit Internet
-  starten, ganz schließen, neu starten.
+- **Auftrag:** (Chat, 07.12.2026; Merge-Teil am 07.12.2026 erledigt, siehe Punkte)
   **Erst nach dem iPad-Test** (Punkt 13 abgehakt): Entscheidung s) umsetzen, d. h. die Texte aus
   `FUNKTION` als eigenen Abschnitt in `docs/akkordtypen.md` verlegen (Format wie die übrigen
   Abschnitte, je Stufe in Dur und Moll ein Eintrag), Einbau über das Skript, Anzeige unverändert.
@@ -310,7 +307,7 @@ keine Aufgabe sind, stehen in `IDEEN.md`, Theoriefragen in `docs/theorie.md`.
         sind Ideen (`IDEEN.md`), „nicht zu viel auf einmal“
   - [ ] Umsetzen (Claude Code)
   - [ ] Test iPad (Andreas)
-- **Nächster Handgriff:** erst nach dem Merge von PR #2 beginnen, neuer Branch von `main`
+- **Nächster Handgriff:** PR #2 ist gemergt (07.12.2026): neuer Branch von `main`, Auftrag umsetzen
 - **Wartet auf Andreas:** –
 - **Wo:** `pentatonik/index.html`
 - **Nicht gesichert:** –
