@@ -97,9 +97,38 @@ keine Aufgabe sind, stehen in `IDEEN.md`, Theoriefragen in `docs/theorie.md`.
         nicht im Reiter „Skalen“ und nicht bei „Griff eingeben“; Zuklappen mit gewähltem
         ungewohntem Griff springt auf „alle Töne“; Auf/Zu wird gespeichert; ◀ ▶ 44 × 44 px,
         Listenknöpfe 36 px hoch; bisherige Tests weiter grün
+  - [x] Test durch Andreas (07.12.2026): Auswahl der Griffe verbesserungswürdig, manche schwer zu
+        greifen, gute fehlen. Beispiel C13: `8 5 8 5 5 5` erscheint, `6 5 5 5 5 5` nicht (Grund:
+        B im Bass, also Umkehrung C13/B). Eine echte Spielbarkeitsprüfung ist zu aufwendig und
+        wird nicht gebaut
+  - [x] Entscheidungen im Chat (07.12.2026), drei Ergänzungen:
+        e) **Schalter „Umkehrungen“** (Standard aus): an = jeder Akkordton darf im Bass liegen.
+           Solche Griffe heißen mit Bass, z. B. „C13/B“, und tragen bei Terz, Quinte, Septime im
+           Bass den Zusatz „1. / 2. / 3. Umkehrung“ (bei 9, 11, 13 im Bass nur der Slash-Name).
+           Slash-Akkorde aus dem Akkordnamen (`C/E`) gelten weiter fest
+        f) **Eigene Bewertung:** An jedem Griff „★“ (gut) und „✕“ (ausblenden). Gute Griffe stehen
+           vorn, ausgeblendete verschwinden; eine Möglichkeit, Ausgeblendete wieder zu zeigen und
+           zurückzuholen, gehört dazu. Gilt für genau diesen Akkord und Griff, gespeichert im
+           Browser (je Gerät getrennt, kein Abgleich)
+        g) **CAGED-Formen benennen:** In Standardstimmung werden Dur- und Moll-Griffe, die einer
+           der fünf CAGED-Formen entsprechen, mit der Form bezeichnet, z. B. „2. Bund · D-Form“.
+           Eine CAGED-Form ist **keine Umkehrung** (der Grundton liegt im Bass), sondern eine
+           andere Griffform desselben Akkords. Vorlagen sind die offenen Griffe, verschoben, der
+           Sattel wird zum Barré bzw. Zeigefinger:
+           Dur: C `x 3 2 0 1 0`, A `x 0 2 2 2 0`, G `3 2 0 0 0 3`, E `0 2 2 1 0 0`, D `x x 0 2 3 2`;
+           Moll: C `x 3 1 0 1 x`, A `x 0 2 2 1 0`, G `3 1 0 0 3 3`, E `0 2 2 0 0 0`,
+           D `x x 0 2 3 1`.
+           Ein Griff gilt als Form, wenn jede klingende Saite dem verschobenen Vorbild entspricht
+           (Teilgriffe mit mindestens 4 Saiten zählen) und der tiefste Ton der Grundton ist.
+           Fehlt eine Form in der Liste, wird sie ergänzt, sofern sie die Griffregeln erfüllt
+           (die volle C- und G-Form sind oft schwer; dann reicht ein Teilgriff). CAGED-Formen
+           gelten als gebräuchlich. Andere Stimmungen und Septakkorde: keine Formnamen
+        h) **Blättern:** ▶ klappt die ungewohnten Griffe nicht automatisch auf; sie kommen erst
+           nach „weitere Griffe“ dazu (bleibt wie gebaut)
+  - [ ] e) bis g) umsetzen und testen
   - [ ] iPad-Safari: Andreas (Testanleitung im PR); Offline-Betrieb erst nach dem Merge prüfbar
   - [ ] PR prüfen und mergen (Andreas)
-- **Nächster Handgriff:** Andreas: PR #1 ansehen
+- **Nächster Handgriff:** Claude Code: Auftrag ausführen; danach Andreas: PR #1 ansehen
   (`pentatonik/index.html` per Doppelklick in Edge, solange der Branch ausgecheckt ist;
   Testanleitung im PR), mergen, auf dem iPad prüfen
 - **Ungeprüft / unsicher:** iPad-Safari (Touch, Breite der Griffliste); welche Griffe „die
@@ -112,7 +141,16 @@ keine Aufgabe sind, stehen in `IDEEN.md`, Theoriefragen in `docs/theorie.md`.
 - **Nicht gesichert:** –
 - **Chats:** https://claude.ai/chat/f6239a54-6cce-4100-a2ce-972dac427489
 - **Auftrag:**
+  Auf dem Branch `akkordname-griffe` die Punkte e) bis g) umsetzen. Testfälle:
+  E-Dur zeigt alle fünf Formen: `0 2 2 1 0 0` offen · E-Form, `x x 2 4 5 4` 2. Bund · D-Form,
+  `x 7 6 4 5 4` 4. Bund · C-Form, `x 7 9 9 9 7` 7. Bund · A-Form, `12 11 9 9 9 12` 9. Bund ·
+  G-Form (oder ein Teilgriff davon); C-Dur: `x 3 2 0 1 0` C-Form, `x 3 5 5 5 3` A-Form,
+  `8 10 10 9 8 8` E-Form, `x x 10 12 13 12` D-Form, G-Form im 5. Bund ganz oder als Teilgriff;
+  A-Moll `x 0 2 2 1 0` A-Form, `5 7 7 5 5 5` E-Form; in Drop D keine Formnamen.
+  Umkehrungen: C13 mit Schalter an zeigt `6 5 5 5 5 5` als „C13/B · 3. Umkehrung“, mit Schalter
+  aus nicht; C-Dur mit Schalter an zeigt z. B. `0 3 2 0 1 0` als „C/E · 1. Umkehrung“.
+  Bewertung: ★ setzt den Griff nach vorn, ✕ blendet ihn aus, beides übersteht ein Neuladen,
+  Ausgeblendete lassen sich wieder zeigen. Blättern (◀ ▶) berücksichtigt die neue Reihenfolge.
+  PR und Testanleitung aktualisieren. Eine neue Frage zum Was oder Warum in „Fragen an den
+  Chat“ schreiben.
 - **Fragen an den Chat:**
-  1. Blättern beginnt bei „alle Töne“ (◀ vom ersten Griff führt dorthin zurück). Soll ▶ nach
-     dem letzten gebräuchlichen Griff die ungewohnten automatisch aufklappen, oder bleibt es dabei,
-     dass man sie erst mit „weitere Griffe“ aufklappt?
