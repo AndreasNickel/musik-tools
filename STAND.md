@@ -232,7 +232,21 @@ keine Aufgabe sind, stehen in `IDEEN.md`, Theoriefragen in `docs/theorie.md`.
         Bassangabe: C+ = E+ = As+); Akkordlehre nur passende Abschnitte mit „alle Abschnitte
         zeigen“; Schrift in „Regeln“ und „Positionen“ 15 px wie der übrige Text. Testanleitung in
         PR #2 angepasst, alle Tests in Edge grün
+  - [x] Test durch Andreas (07.12.2026, Edge): Testanleitung PR #2, Punkte 1–12 und 14–20 passen
+  - [x] Entscheidungen im Chat (07.12.2026) zu den Fragen nach dem zweiten Test:
+        r) **Zielgruppe erweitert:** Das Tool ist zuerst für Andreas, soll aber auch an andere
+           weitergegeben werden, die weniger Grundwissen haben. Erklärtexte deshalb ausführlicher
+           und ohne Fachwissen verständlich (Fachbegriffe erklären statt voraussetzen)
+        s) **Funktionstexte nach `docs/akkordtypen.md`:** Die Kurzerklärungen der Funktionen
+           (Konstante `FUNKTION`) wandern als eigener Abschnitt in die Datei und werden dort vom
+           Chat nach r) ausführlicher geschrieben; die App bekommt sie über
+           `werkzeuge/akkordtypen_einbauen.py`
+        t) **D°7 zeigt „Septakkorde“ und „Symmetrische Akkorde“:** bleibt so, beides trifft zu
+        Reihenfolge (Andreas): erst Merge und iPad-Test, dann s)
   - [ ] iPad-Safari: Erklär-Knöpfe (Andreas, Testanleitung in PR #2, Punkt 13)
+  - [ ] s) Funktionstexte nach `docs/akkordtypen.md` verlegen (Claude Code, nach dem iPad-Test)
+  - [ ] Funktionstexte ausführlicher schreiben (Chat, danach); anschließend die übrigen Texte in
+        `docs/akkordtypen.md` nach r) durchsehen (Chat)
   - [ ] PR #2 mergen (Andreas)
   - [x] PR #1 gemergt (07.12.2026, auf Wunsch von Andreas, Merge-Commit `5795a15`)
 - **Nächster Handgriff:** Andreas: geänderte Punkte 1, 4, 8, 9, 14 und neu 18–20 der Testanleitung
@@ -248,15 +262,16 @@ keine Aufgabe sind, stehen in `IDEEN.md`, Theoriefragen in `docs/theorie.md`.
   `akkordname-griffe` besteht noch
 - **Nicht gesichert:** –
 - **Chats:** https://claude.ai/chat/f6239a54-6cce-4100-a2ce-972dac427489
-- **Auftrag:**
+- **Auftrag:** (Chat, 07.12.2026, auf Wunsch von Andreas) PR #2 nach `main` mergen (Desktop-Test
+  bestanden, siehe Punkte; die Fragen an den Chat sind mit r) bis t) beantwortet). Danach prüfen, dass GitHub Pages neu gebaut hat und die veröffentlichte
+  `pentatonik/index.html` dem Stand von `main` entspricht; Punkt „PR #2 mergen“ abhaken, Tabelle
+  oben aktualisieren. Andreas testet anschließend auf dem iPad (Punkt 13): App mit Internet
+  starten, ganz schließen, neu starten.
+  **Erst nach dem iPad-Test** (Punkt 13 abgehakt): Entscheidung s) umsetzen, d. h. die Texte aus
+  `FUNKTION` als eigenen Abschnitt in `docs/akkordtypen.md` verlegen (Format wie die übrigen
+  Abschnitte, je Stufe in Dur und Moll ein Eintrag), Einbau über das Skript, Anzeige unverändert.
+  Die Texte selbst nicht umschreiben, das macht danach der Chat
 - **Fragen an den Chat:**
-  1. Die Kurzerklärungen der Funktionen hat Claude Code formuliert (Konstante `FUNKTION` in
-     `index.html`), z. B. Dur VII „verkürzte Dominante (wie ein Dominantseptakkord ohne Grundton,
-     drängt zum C)“, Moll II „verminderter Akkord mit Subdominantfunktion“, Moll V „Moll-Dominante
-     (im natürlichen Moll: zieht schwächer zurück …)“. Passen die Texte? Sollen sie nach
-     `docs/akkordtypen.md` (dann im Chat änderbar)?
-  2. D°7 zeigt in der Akkordlehre „Septakkorde“ und „Symmetrische Akkorde“ (beide Bedingungen
-     treffen zu). So lassen oder bei °7 nur „Symmetrische Akkorde“?
 
 ### Skalen & Akkorde – Skala über Akkord nach Position
 - **Zustand:** geplant
