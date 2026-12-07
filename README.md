@@ -23,7 +23,12 @@ Eingabe auf vier Arten: **Baukasten**, **Akkordname**, **Töne eingeben**, **Gri
   deren Schreibweise (z. B. `C-7` → Cm7). Was nicht verstanden wird, gibt eine Meldung.
 - **Griffe:** Unter dem Akkord (außer bei „Griff eingeben“) stehen spielbare Griffe, nach Lage
   sortiert („offen“, „1. Bund“ …). Ein Klick zeigt nur diesen Griff, die übrigen Akkordtöne
-  bleiben blass sichtbar; „alle Töne“ oder ein zweiter Klick zeigt wieder alle.
+  bleiben blass sichtbar; „alle Töne“ oder ein zweiter Klick zeigt wieder alle. Die ungewohnten
+  Griffe (siehe unten) sind eingeklappt hinter „weitere Griffe (n)“; der Zustand wird gespeichert.
+  **Blättern:** ◀ ▶ neben dem Akkordnamen, am Laptop auch die Pfeiltasten ← → (nicht, solange ein
+  Eingabe- oder Auswahlfeld aktiv ist). Reihenfolge: „alle Töne“, dann die sichtbaren Griffe der
+  Liste; kein Umlauf, am Anfang bzw. Ende ist der Knopf ausgegraut. Wird beim Zuklappen ein
+  ungewohnter Griff unsichtbar, springt die Anzeige auf „alle Töne“.
   Regeln:
   - ein Ton pro Saite, gedämpfte Saiten nur am Rand, höchstens 4 Bünde Spannweite (Leersaiten
     zählen nicht), mindestens 4 klingende Saiten, der tiefste Ton ist der Basston
@@ -31,7 +36,7 @@ Eingabe auf vier Arten: **Baukasten**, **Akkordname**, **Töne eingeben**, **Gri
     Leersaite); gleicher Bund mit einem höheren Bund dazwischen geht nur so
   - Pflicht sind Grundton, Terz (bzw. 2/4 bei sus), Septime und der Ton aus dem Namen (add9 → 9);
     weglassen darf man die reine Quinte, bei 13er-Akkorden auch 9 und 11, bei 11er-Akkorden die 9
-  - **ungewohnte Griffe** stehen hinten, gestrichelt, hinter „ungewohnt:“: Griffe, die nur mit dem
+  - **ungewohnte Griffe** stehen hinten, gestrichelt, hinter „weitere Griffe (n)“: Griffe, die nur mit dem
     **Daumen** auf der tiefen E-Saite gehen (Zusatz „Daumen“, zählt nicht als Finger), nur mit einem
     **flachen Finger** über benachbarte Saiten im selben Bund (z. B. `2 2 4 4 5 5`), oder mit zwei
     und mehr gedämpften hohen Saiten

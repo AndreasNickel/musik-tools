@@ -76,6 +76,13 @@
   .grips button b { font-weight: 650; }
   .grips button.odd { border-style: dashed; background: transparent; }
   .grips button.odd:not(.on) { color: var(--muted); }
+  .grips button.more { border-style: dashed; color: var(--muted); }
+  .grips button { min-height: 36px; }
+  .nav { display: inline-flex; gap: 6px; align-self: center; }
+  .nav button { font: inherit; font-size: 18px; min-width: 44px; min-height: 44px; border-radius: 10px;
+                border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer;
+                touch-action: manipulation; }
+  .nav button:disabled { opacity: .35; cursor: default; }
   .board { background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
            padding: 10px 6px; overflow-x: auto; }
   svg { display: block; }
@@ -191,6 +198,9 @@
 
     <div class="info">
       <div class="bigname" id="cName"></div>
+      <div class="nav" id="cNav" title="Griffe durchblättern (am Laptop auch mit den Pfeiltasten ← →)">
+        <button id="cPrev" aria-label="vorheriger Griff">◀</button><button id="cNext" aria-label="nächster Griff">▶</button>
+      </div>
       <div class="notes" id="cNotes"></div>
     </div>
     <div class="cands" id="cCands"></div>
@@ -221,7 +231,7 @@
     keine Leersaite). Pflicht sind Grundton, Terz (bzw. 2/4 bei sus), Septime und der Ton aus dem Namen; weglassen darf man die
     reine Quinte, bei 13er-Akkorden auch 9 und 11, bei 11er-Akkorden die 9. Der tiefste Ton ist der Basston.
     „offen“ = Griff mit Leersaiten in den ersten Bünden, sonst die Lage = tiefster gegriffener Bund. Je Lage die zwei besten Griffe.
-    Hinten, gestrichelt: ungewohnte Griffe – mit Daumen auf der tiefen E-Saite (zählt nicht als Finger), mit einem flachen Finger
+    Blättern mit ◀ ▶ oder den Pfeiltasten ← →. Eingeklappt unter „weitere Griffe“: ungewohnte Griffe – mit Daumen auf der tiefen E-Saite (zählt nicht als Finger), mit einem flachen Finger
     über benachbarte Saiten im selben Bund oder mit zwei und mehr gedämpften hohen Saiten.
   </p>
 </main>
@@ -288,7 +298,8 @@ const state = {
   root: 9, scale: 'pent-minor', box: 0, blue: false, char: true,
   cmode: 'build', cRoot: 0, cBase: 'maj', cFifth: 'std', cSeventh: '7', cExt: [], cBass: -1, cOverlay: false,
   cText: 'E G C', grip: [null, 3, 2, 0, 1, 0], cPick: 0,
-  cName: 'F2', cVoice: ''          // cVoice: gewählter Griff aus der Griffliste (z. B. "x 3 2 0 1 0"), leer = alle Töne
+  cName: 'F2', cVoice: '',         // cVoice: gewählter Griff aus der Griffliste (z. B. "x 3 2 0 1 0"), leer = alle Töne
+  cMore: false                     // ungewohnte Griffe aufgeklappt
 };
 try {
   const old = JSON.parse(localStorage.getItem('skalen-v2') || '{}');
@@ -872,6 +883,7 @@ function chordMarkKind(t) {
   return EXT_LABELS.includes(t.label) ? 'char' : 'note';
 }
 
+let sichtbareGriffe = [];          // Schlüssel der sichtbaren Griffe, für ◀ ▶ und die Pfeiltasten
 function renderChords() {
   const open = TUNING[state.tuning].open;
   let cands = [], marks = [], error = '', muted = [], clickable = null, fixedRoot = null;
@@ -949,7 +961,15 @@ function renderChords() {
     if (!gripTones.some(t => t.pc === bassPc))     // Fremdbass, z. B. C/D
       gripTones.push({ iv: mod12(bassPc - pick.root), pc: bassPc, label: bassName, name: bassName });
     grips = findGrips(gripTones, bassPc);
-    voice = grips.find(g => g.key === state.cVoice) || null;
+    // sichtbar: gebräuchliche immer, ungewohnte nur aufgeklappt; nur sichtbare Griffe sind wählbar
+    voice = grips.find(g => g.key === state.cVoice && (state.cMore || !g.ungewohnt)) || null;
+  }
+  sichtbareGriffe = grips.filter(g => state.cMore || !g.ungewohnt).map(g => g.key);
+  {
+    const keys = [''].concat(sichtbareGriffe), i = Math.max(0, keys.indexOf(voice ? voice.key : ''));
+    $('cNav').classList.toggle('hidden', !grips.length);
+    $('cPrev').disabled = i === 0;
+    $('cNext').disabled = i === keys.length - 1;
   }
 
   // Markierungen
@@ -1016,11 +1036,21 @@ function renderChords() {
       all.onclick = () => { state.cVoice = ''; render(); };
       gl.appendChild(all);
     }
+    const weitere = grips.filter(g => g.ungewohnt).length;
     grips.forEach((g, i) => {
       if (g.ungewohnt && !(grips[i - 1] || {}).ungewohnt) {
-        const t = document.createElement('span'); t.className = 'muted';
-        t.textContent = 'ungewohnt:'; gl.appendChild(t);
+        // Schalter für die ungewohnten Griffe (eingeklappt: nur die Anzahl)
+        const t = document.createElement('button'); t.className = 'more';
+        t.textContent = `weitere Griffe (${weitere}) ${state.cMore ? '▴' : '▾'}`;
+        t.setAttribute('aria-expanded', state.cMore);
+        t.onclick = () => {
+          state.cMore = !state.cMore;
+          if (!state.cMore && voice && voice.ungewohnt) state.cVoice = '';   // gewählter Griff wird unsichtbar
+          render();
+        };
+        gl.appendChild(t);
       }
+      if (g.ungewohnt && !state.cMore) return;
       const b = document.createElement('button');
       b.innerHTML = `<b>${g.label}</b><span class="tab">${g.key}</span>`;
       b.className = (g === voice ? 'on' : '') + (g.ungewohnt ? ' odd' : '');
@@ -1131,6 +1161,29 @@ on('cOverlay', 'change', e => state.cOverlay = e.target.checked);
 on('cTextIn', 'input', e => { state.cText = e.target.value; state.cPick = 0; });
 on('cNameIn', 'input', e => { state.cName = e.target.value; state.cPick = 0; });
 on('gripClear', 'click', () => { state.grip = [null, null, null, null, null, null]; state.cPick = 0; });
+
+// Blättern durch die sichtbaren Griffe: „alle Töne“, dann die Griffe der Liste. Kein Umlauf: am Anfang
+// bzw. Ende ist der Knopf ausgegraut und die Pfeiltaste tut nichts.
+function blaettern(d) {
+  const keys = [''].concat(sichtbareGriffe);
+  const i = Math.max(0, keys.indexOf(state.cVoice)), j = i + d;
+  if (j < 0 || j >= keys.length) return;
+  state.cVoice = keys[j];
+  render();
+}
+$('cPrev').addEventListener('click', () => blaettern(-1));
+$('cNext').addEventListener('click', () => blaettern(1));
+// Pfeiltasten ← →: nur im Reiter „Akkorde“ mit Griffliste und nur, wenn kein Eingabe- oder Auswahlfeld
+// den Fokus hat (dort bewegen sie weiter den Cursor bzw. wählen den Eintrag)
+document.addEventListener('keydown', e => {
+  if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+  if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  const a = document.activeElement;
+  if (a && (/^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName) || a.isContentEditable)) return;
+  if (state.tab !== 'chords' || state.cmode === 'grip' || !sichtbareGriffe.length) return;
+  e.preventDefault();
+  blaettern(e.key === 'ArrowLeft' ? -1 : 1);
+});
 [['tabs', 'tab'], ['label', 'label'], ['cmode', 'cmode']].forEach(([id, key]) =>
   document.querySelectorAll(`#${id} button`).forEach(b => b.onclick = () => { state[key] = b.dataset.v; state.cPick = 0; render(); }));
 render();

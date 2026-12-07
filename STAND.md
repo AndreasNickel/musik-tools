@@ -89,28 +89,30 @@ keine Aufgabe sind, stehen in `IDEEN.md`, Theoriefragen in `docs/theorie.md`.
         ◀ ▶ neben dem Akkordnamen für vorigen/nächsten Griff, am Laptop zusätzlich Pfeiltasten
         links/rechts; geblättert wird durch die sichtbaren Griffe (ungewohnte nur, wenn
         aufgeklappt). Klick auf einen Listeneintrag bleibt wie gebaut
-  - [ ] Eingeklappte Liste und Blättern umsetzen und testen
+  - [x] Eingeklappte Liste und Blättern umgesetzt und in Edge getestet (07.12.2026, Claude Code):
+        G zeigt 18 gebräuchliche Griffe, „weitere Griffe (10)“ klappt auf (28) und zu; ◀ ▶ und
+        Pfeiltasten wechseln den Griff und markieren den Eintrag; Reihenfolge „alle Töne“, dann
+        die sichtbaren Griffe, kein Umlauf (am Anfang/Ende Knopf ausgegraut, Pfeiltaste ohne
+        Wirkung); Pfeiltasten wirken nicht in Eingabe- und Auswahlfeldern, nicht mit Umschalt/Strg,
+        nicht im Reiter „Skalen“ und nicht bei „Griff eingeben“; Zuklappen mit gewähltem
+        ungewohntem Griff springt auf „alle Töne“; Auf/Zu wird gespeichert; ◀ ▶ 44 × 44 px,
+        Listenknöpfe 36 px hoch; bisherige Tests weiter grün
   - [ ] iPad-Safari: Andreas (Testanleitung im PR); Offline-Betrieb erst nach dem Merge prüfbar
   - [ ] PR prüfen und mergen (Andreas)
-- **Nächster Handgriff:** Claude Code: Auftrag ausführen; danach Andreas: PR #1 ansehen
+- **Nächster Handgriff:** Andreas: PR #1 ansehen
   (`pentatonik/index.html` per Doppelklick in Edge, solange der Branch ausgecheckt ist;
   Testanleitung im PR), mergen, auf dem iPad prüfen
 - **Ungeprüft / unsicher:** iPad-Safari (Touch, Breite der Griffliste); welche Griffe „die
   besten“ und welche „ungewohnt“ sind, ist eine Bewertung (Formel in `findGrips`); Daumen-Griffe
   nur grob begrenzt (Daumen höchstens 2 Bünde vom Zeigefinger entfernt); per Doppelklick
   (`file://`) nur geprüft, dass die App lädt und zeichnet (Tests liefen über einen lokalen Server)
-- **Wartet auf Andreas:** PR ansehen, Test auf dem iPad (nach dem Auftrag)
+- **Wartet auf Andreas:** PR ansehen, Test auf dem iPad, Frage an den Chat
 - **Wo:** Branch `akkordname-griffe` (gepusht, PR #1); `pentatonik/index.html`,
   `pentatonik/README.md`, `README.md`
 - **Nicht gesichert:** –
 - **Chats:** https://claude.ai/chat/f6239a54-6cce-4100-a2ce-972dac427489
 - **Auftrag:**
-  Auf dem Branch `akkordname-griffe` die Entscheidungen vom 07.12.2026 zur Griffliste umsetzen
-  (eingeklappte ungewohnte Griffe, Blättern mit ◀ ▶ und Pfeiltasten, siehe Punkte). Testfälle:
-  G zeigt nur die gebräuchlichen Griffe, „weitere Griffe (n)“ nennt die richtige Anzahl und
-  klappt auf und zu; ◀ ▶ und Pfeiltasten wechseln den Griff und markieren den Listeneintrag;
-  am Listenende bzw. -anfang kein Fehler (Verhalten dort ist Umsetzung, im Ergebnis nennen);
-  Pfeiltasten stören keine Eingabefelder (z. B. im Feld „Akkordname“ bewegen sie weiter den
-  Cursor); Knöpfe auf dem iPad gut antippbar. PR und Testanleitung aktualisieren. Eine neue
-  Frage zum Was oder Warum in „Fragen an den Chat“ schreiben.
 - **Fragen an den Chat:**
+  1. Blättern beginnt bei „alle Töne“ (◀ vom ersten Griff führt dorthin zurück). Soll ▶ nach
+     dem letzten gebräuchlichen Griff die ungewohnten automatisch aufklappen, oder bleibt es dabei,
+     dass man sie erst mit „weitere Griffe“ aufklappt?
