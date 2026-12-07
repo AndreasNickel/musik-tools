@@ -56,26 +56,46 @@ keine Aufgabe sind, stehen in `IDEEN.md`, Theoriefragen in `docs/theorie.md`.
         Regeln ergänzt (Umsetzung): höchstens 4 Finger, Barré nur über den tiefsten Bund und ohne
         Leersaite darunter, gleicher Bund mit höherem dazwischen nur als Teilbarré; je Lage
         höchstens zwei Griffe, der zweite nicht bloß der erste mit weniger Saiten
+  - [x] Entscheidungen im Chat zu den Griffregeln (07.12.2026, Antworten auf die Fragen an den
+        Chat und zwei Ergänzungen von Andreas):
+        a) **Daumen:** Ein Ton auf der tiefen E-Saite darf mit dem Daumen gegriffen werden und
+           zählt nicht als Finger. Solche Griffe tragen in der Liste den Zusatz „Daumen“; ob sie
+           spielbar sind, entscheidet Andreas selbst
+        b) **Flacher Finger auf Nachbarsaiten:** Direkt benachbarte Saiten im selben Bund dürfen
+           in jedem Bund mit einem flachen Finger gegriffen werden und zählen als ein Finger.
+           Testfall: `2 2 4 4 5 5` (drei Finger) muss erscheinen. Liegt eine Saite mit anderem
+           Bund dazwischen, gilt weiter die bestehende Teilbarré-Regel
+        c) **Optionstöne:** Pflicht ist immer der Ton, der im Namen steht (add9 → 9, 11 → 11,
+           13 → 13), dazu Grundton, Terz (bzw. 2/4 bei sus) und Septime. Bei 13er-Akkorden
+           dürfen 9, 11 und Quinte fehlen (die 11 ist dort üblicherweise weggelassen), bei
+           11er-Akkorden die 9 und die Quinte
+        d) **Sortierung:** Ungewohnte Griffe nicht löschen, sondern nach hinten: zuerst die
+           gebräuchlichen Griffe nach Lage, dahinter die ungewohnten (z. B. F `1 0 3 2 x x`,
+           Daumen-Griffe, Exoten aus b)), optisch abgesetzt. Was als ungewohnt gilt, ergibt sich
+           aus der Bewertung (Umsetzung); der Barré-Griff für F muss vor `1 0 3 2 x x` stehen
+  - [ ] Regeln a) bis d) umsetzen und testen
   - [ ] iPad-Safari: Andreas (Testanleitung im PR); Offline-Betrieb erst nach dem Merge prüfbar
   - [ ] PR prüfen und mergen (Andreas)
-- **Nächster Handgriff:** Andreas: PR „Akkordname und Griffe nach Lage“ ansehen, im Browser
-  ausprobieren (Testanleitung im PR), dann mergen und auf dem iPad prüfen
+- **Nächster Handgriff:** Claude Code: Auftrag ausführen (Regeln a) bis d)); danach Andreas:
+  PR ansehen (`pentatonik/index.html` per Doppelklick in Edge reicht, solange der Branch
+  ausgecheckt ist), mergen, auf dem iPad prüfen
 - **Ungeprüft / unsicher:** iPad-Safari (Touch, Breite der Griffliste); welche Griffe „die
   besten“ sind, ist eine Bewertung (Formel in `findGrips`), Einzelfälle wirken ungewohnt, z. B.
   F-Dur „offen“ `1 0 3 2 x x`; Akkorde mit vielen Tönen (z. B. C13) haben nur wenige Griffe,
   weil alle Töne außer der Quinte verlangt sind
-- **Wartet auf Andreas:** PR ansehen, Test auf dem iPad, Antworten auf die Fragen an den Chat
+- **Wartet auf Andreas:** PR ansehen, Test auf dem iPad (nach dem Auftrag)
 - **Wo:** Branch `akkordname-griffe` (gepusht, PR #1); `pentatonik/index.html`,
   `pentatonik/README.md`, `README.md`
 - **Nicht gesichert:** –
 - **Chats:** https://claude.ai/chat/f6239a54-6cce-4100-a2ce-972dac427489
 - **Auftrag:**
+  Zuerst `docs/theorie.md` auf `main` sichern (siehe „Nicht gesichert“; Arbeitsbaum-Fassung
+  übernehmen, sie ist eine Obermenge), `STAND.md` mitnehmen. Dann auf dem Branch
+  `akkordname-griffe` die Griffregeln a) bis d) aus den Punkten umsetzen. Testfälle zusätzlich
+  zu „Fertig, wenn“: `2 2 4 4 5 5` erscheint für den passenden Akkord (unter „Griff eingeben“
+  benennen lassen und den Namen dann unter „Akkordname“ eingeben); F `1 0 3 2 1 x` erscheint
+  mit Zusatz „Daumen“; F-Barré steht vor `1 0 3 2 x x`; C13 und Cmaj9 haben mehrere Griffe,
+  Fadd9 enthält immer das G. Den PR aktualisieren und die Testanleitung darin anpassen
+  (Prüfen per Doppelklick auf `pentatonik/index.html` erwähnen). Eine neue Frage zum Was oder
+  Warum in „Fragen an den Chat“ schreiben.
 - **Fragen an den Chat:**
-  1. Optionstöne: Die Regel nennt Grundton, Terz und ggf. Septime als Pflicht und erlaubt das
-     Weglassen der Quinte. Umgesetzt ist: **alle** Akkordtöne außer der reinen Quinte müssen
-     erklingen, also auch 6, 9, 11, 13 (sonst wäre ein Griff für Fadd9 einfach F-Dur). Folge:
-     Bei vielstimmigen Akkorden (C13, Cmaj9) gibt es nur wenige Griffe. Sollen bei 11 bzw. 13
-     die 9 und die 11 weggelassen werden dürfen, wie es Gitarristen üblicherweise tun?
-  2. Ungewohnte, aber regelkonforme Griffe (z. B. F-Dur „offen“ `1 0 3 2 x x` mit leerer
-     A-Saite) erscheinen vor dem Barré-Griff, weil „offen“ zuerst sortiert wird. Ausschließen,
-     nach hinten sortieren oder so lassen?
