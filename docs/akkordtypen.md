@@ -378,3 +378,69 @@ Griffen C, A, G, E und D. Verschiebt man eine Form den Hals hinauf, wird der Sat
 In der Reihenfolge C – A – G – E – D schließen die Formen lückenlos aneinander an und decken den
 ganzen Hals ab. Eine Form ist keine Umkehrung: Der Grundton bleibt im Bass, nur die Griffform
 ändert sich.
+
+---
+
+## Funktionen
+
+Kurztexte für „Akkord erklärt“, Zeile „Tonarten“: je Stufe in Dur und natürlichem Moll der Name
+der Funktion und eine kurze Erklärung. Die App zeigt „Funktion (Erklärung)“, z. B. „F-Dur: V ·
+Dominante (führt zurück zum F)“. **T** steht für den Grundton der Tonart, die App setzt ihn ein.
+Überschrift immer „Dur, Stufe …“ bzw. „Moll, Stufe …“ mit römischer Zahl (Entscheidung s),
+07.12.2026; Texte vorerst unverändert aus der App übernommen).
+
+### Dur, Stufe I
+- **Funktion:** Tonika
+- **Erklärung:** Grundakkord, Zuhause
+
+### Dur, Stufe II
+- **Funktion:** Subdominantparallele
+- **Erklärung:** vertritt die Subdominante, oft vor der Dominante
+
+### Dur, Stufe III
+- **Funktion:** Dominantparallele
+- **Erklärung:** vertritt die Dominante, eher selten
+
+### Dur, Stufe IV
+- **Funktion:** Subdominante
+- **Erklärung:** entfernt sich vom T
+
+### Dur, Stufe V
+- **Funktion:** Dominante
+- **Erklärung:** führt zurück zum T
+
+### Dur, Stufe VI
+- **Funktion:** Tonikaparallele
+- **Erklärung:** vertritt die Tonika, weicher
+
+### Dur, Stufe VII
+- **Funktion:** verkürzte Dominante
+- **Erklärung:** wie ein Dominantseptakkord ohne Grundton, drängt zum T
+
+### Moll, Stufe I
+- **Funktion:** Tonika
+- **Erklärung:** Grundakkord, Zuhause
+
+### Moll, Stufe II
+- **Funktion:** verminderter Akkord mit Subdominantfunktion
+- **Erklärung:** oft vor der Dominante
+
+### Moll, Stufe III
+- **Funktion:** Durparallele
+- **Erklärung:** Dur-Tonart mit denselben Tönen
+
+### Moll, Stufe IV
+- **Funktion:** Subdominante
+- **Erklärung:** entfernt sich vom T
+
+### Moll, Stufe V
+- **Funktion:** Moll-Dominante
+- **Erklärung:** im natürlichen Moll: zieht schwächer zurück zum T als eine Dur-Dominante
+
+### Moll, Stufe VI
+- **Funktion:** Subdominantparallele
+- **Erklärung:** vertritt die Subdominante
+
+### Moll, Stufe VII
+- **Funktion:** Dominantparallele
+- **Erklärung:** Durakkord einen Ganzton unter der Tonika
