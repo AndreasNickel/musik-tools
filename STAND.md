@@ -10,13 +10,13 @@ keine Aufgabe sind, stehen in `IDEEN.md`, Theoriefragen in `docs/theorie.md`.
 
 | Tool | Status | Nächster Schritt | Wo |
 |---|---|---|---|
-| Skalen & Akkorde | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz | siehe Block | `pentatonik/` |
+| Skalen & Akkorde – Griffbrett | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz; Akkordname und Griffliste gebaut, PR offen (07.12.2026) | siehe Block | `pentatonik/` |
 
 ## Unterbrochen
 
 ### Skalen & Akkorde – Griffe nach Lage und Eingabe per Akkordname
 - **Zustand:** unterbrochen
-- **Tool:** Skalen & Akkorde
+- **Tool:** Skalen & Akkorde – Griffbrett
 - **Seit:** 07.12.2026 · **Zuletzt:** 07.12.2026
 - **Schlagworte:** Akkorde, Griffe, Lagen, Voicings, Akkordsymbol
 - **Ziel:** Im Reiter „Akkorde“ sieht man spielbare Griffe eines Akkords nach Lage statt aller
@@ -46,23 +46,132 @@ keine Aufgabe sind, stehen in `IDEEN.md`, Theoriefragen in `docs/theorie.md`.
         Slash-Akkorde unterstützt; deutsche Namen folgen dem vorhandenen Schalter
   - [x] Entscheidung im Chat (07.12.2026): Lagen als **konkrete Griffe** (Variante B), nicht
         als bloßes Bundfenster; übrige Akkordtöne blass im Hintergrund
-  - [ ] Akkordname-Eingabe bauen
-  - [ ] Griffberechnung und Griffliste bauen
-  - [ ] Testen (Testfälle oben), README und `sw.js` nachziehen
-- **Nächster Handgriff:** Auftrag ausführen
-- **Wo:** `pentatonik/index.html`, `pentatonik/sw.js`, `pentatonik/README.md`, `README.md`
+  - [x] Gebaut und in Edge (Windows) getestet (07.12.2026, Claude Code), Branch
+        `akkordname-griffe`: Modus „Akkordname“, Griffliste nach Lage, Klick zeigt den Griff,
+        übrige Akkordtöne blass; alle Testfälle aus „Fertig, wenn“ bestanden (automatisch über
+        eine Testseite); 471 Griffe aus 18 Akkorden in Standard und Drop D ohne Regelverstoß;
+        Reiter „Skalen“ und die alten Eingabemodi zeichnen genau wie auf `main`; gespeicherte
+        Einstellungen bleiben. `sw.js` unverändert: Die Update-Prüfung vergleicht den Inhalt aller
+        Dateien, die geänderte `index.html` wird also erkannt; neue Dateien gibt es nicht.
+        Regeln ergänzt (Umsetzung): höchstens 4 Finger, Barré nur über den tiefsten Bund und ohne
+        Leersaite darunter, gleicher Bund mit höherem dazwischen nur als Teilbarré; je Lage
+        höchstens zwei Griffe, der zweite nicht bloß der erste mit weniger Saiten
+  - [x] Entscheidungen im Chat zu den Griffregeln (07.12.2026, Antworten auf die Fragen an den
+        Chat und zwei Ergänzungen von Andreas):
+        a) **Daumen:** Ein Ton auf der tiefen E-Saite darf mit dem Daumen gegriffen werden und
+           zählt nicht als Finger. Solche Griffe tragen in der Liste den Zusatz „Daumen“; ob sie
+           spielbar sind, entscheidet Andreas selbst
+        b) **Flacher Finger auf Nachbarsaiten:** Direkt benachbarte Saiten im selben Bund dürfen
+           in jedem Bund mit einem flachen Finger gegriffen werden und zählen als ein Finger.
+           Testfall: `2 2 4 4 5 5` (drei Finger) muss erscheinen. Liegt eine Saite mit anderem
+           Bund dazwischen, gilt weiter die bestehende Teilbarré-Regel
+        c) **Optionstöne:** Pflicht ist immer der Ton, der im Namen steht (add9 → 9, 11 → 11,
+           13 → 13), dazu Grundton, Terz (bzw. 2/4 bei sus) und Septime. Bei 13er-Akkorden
+           dürfen 9, 11 und Quinte fehlen (die 11 ist dort üblicherweise weggelassen), bei
+           11er-Akkorden die 9 und die Quinte
+        d) **Sortierung:** Ungewohnte Griffe nicht löschen, sondern nach hinten: zuerst die
+           gebräuchlichen Griffe nach Lage, dahinter die ungewohnten (z. B. F `1 0 3 2 x x`,
+           Daumen-Griffe, Exoten aus b)), optisch abgesetzt. Was als ungewohnt gilt, ergibt sich
+           aus der Bewertung (Umsetzung); der Barré-Griff für F muss vor `1 0 3 2 x x` stehen
+  - [x] Regeln a) bis d) umgesetzt und in Edge getestet (07.12.2026, Claude Code): `2 2 4 4 5 5`
+        erscheint bei F♯m11 (so benennt „Griff eingeben“ ihn) unter „ungewohnt“; F-Barré vorn,
+        Daumen-Griff hinten; C13 (20 Griffe) und Cmaj9 (20) haben mehrere; Fadd9 enthält in jedem
+        Griff das G; 754 Griffe ohne Regelverstoß; alte Modi und Reiter „Skalen“ wie auf `main`.
+        Abweichung: F `1 0 3 2 1 x` erscheint als `1 0 3 2 1 1 · Daumen` (gleiche Handform mit
+        hoher e-Saite; die Variante mit einer Saite weniger entfällt nach der Regel gegen bloße
+        Teilmengen); `1 0 3 2 x x` entfällt aus demselben Grund. Umsetzung: ungewohnt = nur mit
+        Daumen oder flachem Finger spielbar oder ≥ 2 gedämpfte hohe Saiten; je Lage 2 gebräuchliche
+        und 3 ungewohnte; in der Bewertung zählt der Daumen wie ein Finger, zwei Nachbarsaiten im
+        tiefsten Bund gelten nicht als Barré, bei 11er/13er-Akkorden kein Bonus für die Quinte
+  - [x] Entscheidungen im Chat (07.12.2026): Abweichung `1 0 3 2 1 1 · Daumen` statt
+        `1 0 3 2 x x` akzeptiert. Griffliste: gebräuchliche Griffe immer sichtbar, ungewohnte
+        eingeklappt hinter einer Zeile „weitere Griffe (n)“, keine Bundgrenze. Blättern: Knöpfe
+        ◀ ▶ neben dem Akkordnamen für vorigen/nächsten Griff, am Laptop zusätzlich Pfeiltasten
+        links/rechts; geblättert wird durch die sichtbaren Griffe (ungewohnte nur, wenn
+        aufgeklappt). Klick auf einen Listeneintrag bleibt wie gebaut
+  - [x] Eingeklappte Liste und Blättern umgesetzt und in Edge getestet (07.12.2026, Claude Code):
+        G zeigt 18 gebräuchliche Griffe, „weitere Griffe (10)“ klappt auf (28) und zu; ◀ ▶ und
+        Pfeiltasten wechseln den Griff und markieren den Eintrag; Reihenfolge „alle Töne“, dann
+        die sichtbaren Griffe, kein Umlauf (am Anfang/Ende Knopf ausgegraut, Pfeiltaste ohne
+        Wirkung); Pfeiltasten wirken nicht in Eingabe- und Auswahlfeldern, nicht mit Umschalt/Strg,
+        nicht im Reiter „Skalen“ und nicht bei „Griff eingeben“; Zuklappen mit gewähltem
+        ungewohntem Griff springt auf „alle Töne“; Auf/Zu wird gespeichert; ◀ ▶ 44 × 44 px,
+        Listenknöpfe 36 px hoch; bisherige Tests weiter grün
+  - [x] Test durch Andreas (07.12.2026): Auswahl der Griffe verbesserungswürdig, manche schwer zu
+        greifen, gute fehlen. Beispiel C13: `8 5 8 5 5 5` erscheint, `6 5 5 5 5 5` nicht (Grund:
+        B im Bass, also Umkehrung C13/B). Eine echte Spielbarkeitsprüfung ist zu aufwendig und
+        wird nicht gebaut
+  - [x] Entscheidungen im Chat (07.12.2026), drei Ergänzungen:
+        e) **Schalter „Umkehrungen“** (Standard aus): an = jeder Akkordton darf im Bass liegen.
+           Solche Griffe heißen mit Bass, z. B. „C13/B“, und tragen bei Terz, Quinte, Septime im
+           Bass den Zusatz „1. / 2. / 3. Umkehrung“ (bei 9, 11, 13 im Bass nur der Slash-Name).
+           Slash-Akkorde aus dem Akkordnamen (`C/E`) gelten weiter fest
+        f) **Eigene Bewertung:** An jedem Griff „★“ (gut) und „✕“ (ausblenden). Gute Griffe stehen
+           vorn, ausgeblendete verschwinden; eine Möglichkeit, Ausgeblendete wieder zu zeigen und
+           zurückzuholen, gehört dazu. Gilt für genau diesen Akkord und Griff, gespeichert im
+           Browser (je Gerät getrennt, kein Abgleich)
+        g) **CAGED-Formen benennen:** In Standardstimmung werden Dur- und Moll-Griffe, die einer
+           der fünf CAGED-Formen entsprechen, mit der Form bezeichnet, z. B. „2. Bund · D-Form“.
+           Eine CAGED-Form ist **keine Umkehrung** (der Grundton liegt im Bass), sondern eine
+           andere Griffform desselben Akkords. Vorlagen sind die offenen Griffe, verschoben, der
+           Sattel wird zum Barré bzw. Zeigefinger:
+           Dur: C `x 3 2 0 1 0`, A `x 0 2 2 2 0`, G `3 2 0 0 0 3`, E `0 2 2 1 0 0`, D `x x 0 2 3 2`;
+           Moll: C `x 3 1 0 1 x`, A `x 0 2 2 1 0`, G `3 1 0 0 3 3`, E `0 2 2 0 0 0`,
+           D `x x 0 2 3 1`.
+           Ein Griff gilt als Form, wenn jede klingende Saite dem verschobenen Vorbild entspricht
+           (Teilgriffe mit mindestens 4 Saiten zählen) und der tiefste Ton der Grundton ist.
+           Fehlt eine Form in der Liste, wird sie ergänzt, sofern sie die Griffregeln erfüllt
+           (die volle C- und G-Form sind oft schwer; dann reicht ein Teilgriff). CAGED-Formen
+           gelten als gebräuchlich. Andere Stimmungen und Septakkorde: keine Formnamen
+        h) **Blättern:** ▶ klappt die ungewohnten Griffe nicht automatisch auf; sie kommen erst
+           nach „weitere Griffe“ dazu (bleibt wie gebaut)
+  - [x] e) bis g) umgesetzt und in Edge getestet (07.12.2026, Claude Code): E, C, Am zeigen alle
+        fünf CAGED-Formen (G-Form voll), in Drop D und bei C7/Cmaj7/C/E keine Formnamen; C13 mit
+        Umkehrungen zeigt `6 5 5 5 5 5` als „C13/B · 3. Umkehrung“ (ohne Schalter nicht), C zeigt
+        `0 3 2 0 1 0` als „C/E · 1. Umkehrung“; ★ und ✕ (44 px, neben ◀ ▶, wie entschieden statt an
+        jedem Griff) überstehen ein Neuladen, „ausgeblendet (n)“ zeigt und ✕ holt zurück, ◀ ▶ folgt
+        der Reihenfolge. **Abweichung:** Die D-Form (`x x 2 4 5 4`) verstieß gegen die Fingerregel
+        „gleicher Bund mit höherem dazwischen nur als Barré“; für CAGED-Formen gilt sie deshalb nicht.
+        Umkehrungen: Auswahl je Lage und Basston (sonst verdrängen sie sich gegenseitig). Bisherige
+        Tests weiter grün
+  - [x] Erste Tests durch Andreas (07.12.2026): (1) D°7 listet „Cesbb7“: Fehler in der
+        Benennung, richtig wäre H°7 (dim7 ist symmetrisch: D°7 = F°7 = As°7 = H°7; Ces → H, nie
+        „bb7“ im Namen); (2) Einklang-Dopplungen wie `0 3 2 0 5 0` bei C/E (E auf H5 und leerer
+        e-Saite) sollen grundsätzlich herausfallen; (3) mit Umkehrungen wird die Liste
+        unüberschaubar (H7: über 70 Griffe), es braucht Filter
+  - [x] **Entscheidung (07.12.2026, Andreas: „erst einmal so machen“, Ergebnis wird geprüft):**
+        (1) als Fehlerbehebung; (2) Filter „keine Einklang-Dopplung“, immer aktiv, ohne Schalter
+        (Oktaven bleiben erlaubt); (3a) Basston-Auswahl statt Schalter „Umkehrungen“: Knöpfe
+        Grundton, Terz, Quinte, Septime (bei Optionsakkorden auch 9, 11, 13), mehrfach wählbar,
+        Standard nur Grundton; (3b) Lage-Filter mit Knöpfen alle, offen–4., 5.–8., 9.–12.,
+        ab 12. Bund, mehrfach wählbar. Damit ist auch die Frage an den Chat beantwortet
+  - [x] (1) bis (3b) umgesetzt und in Edge getestet (07.12.2026, Claude Code): (1) „Cesbb7“ war
+        die Tonliste (Ces mit Intervall ♭♭7); jetzt D°7 | F°7 | As°7 | H°7 ohne Schrägstrich (en:
+        A♭°7, B°7), Töne D F As H, Intervall „°7“ statt „♭♭7“ (auch auf dem Griffbrett bei
+        „Intervalle“); (2) Einklang-Filter wirkt stark: G 21 → 11 gebräuchliche Griffe, vor allem
+        fallen Griffe mit Leersaite und gleichem gegriffenem Ton weg (z. B. `3 2 5 0 0 x`); (3a)
+        Basston-Knöpfe nur für vorhandene Töne, sus „Vorhalt“, Optionstöne mit Intervall, letzter
+        wirksamer Knopf bleibt an, bei C/E keine Knöpfe; H7: Grundton 12 (15 mit weiteren), Terz 9
+        (nur H7/Dis), beide 21; (3b) „5.–8.“ zeigt nur Lagen 5–8, kombinierbar, gilt auch für ★;
+        Auswahl übersteht Neuladen; ◀ ▶ nur durch gefilterte Griffe. Standardfilter: H7 12 Griffe
+        (15 mit „weitere Griffe“), C13 7 (19). Alter Schalter „Umkehrungen“ wird verworfen,
+        Bewertungen bleiben. Bisherige Tests weiter grün
+  - [ ] iPad-Safari: Andreas (Testanleitung im PR); Offline-Betrieb erst nach dem Merge prüfbar
+  - [ ] PR prüfen und mergen (Andreas)
+- **Nächster Handgriff:** Andreas: PR #1 ansehen
+  (`pentatonik/index.html` per Doppelklick in Edge, solange der Branch ausgecheckt ist;
+  Testanleitung im PR), mergen, auf dem iPad prüfen
+- **Ungeprüft / unsicher:** iPad-Safari (Touch, Breite der Griffliste); welche Griffe „die
+  besten“ und welche „ungewohnt“ sind, ist eine Bewertung (Formel in `findGrips`); Daumen-Griffe
+  nur grob begrenzt (Daumen höchstens 2 Bünde vom Zeigefinger entfernt); per Doppelklick
+  (`file://`) nur geprüft, dass die App lädt und zeichnet (Tests liefen über einen lokalen Server)
+- **Wartet auf Andreas:** Ergebnis von (1) bis (3b) ansehen, danach PR mergen und iPad testen
+- **Wo:** Branch `akkordname-griffe` (gepusht, PR #1); `pentatonik/index.html`,
+  `pentatonik/README.md`, `README.md`
 - **Nicht gesichert:** –
 - **Chats:** https://claude.ai/chat/f6239a54-6cce-4100-a2ce-972dac427489
 - **Auftrag:**
-  Zuerst die Dateien unter „Nicht gesichert“ committen (Kleinigkeit, direkt auf `main`).
-  Dann die Aufgabe nach Ziel, „Fertig, wenn“ und Grenzen umsetzen. Regeln für Griffe als
-  Ausgangspunkt (Feinheiten sind Umsetzung, auffällige Abweichungen nennen): ein Ton pro
-  Saite oder gedämpft; gedämpfte Saiten nur am Rand des Griffs (Bass- oder Diskantseite),
-  nicht in der Mitte; Spannweite höchstens 4 Bünde ohne Leersaiten; Leersaiten erlaubt;
-  mindestens 4 klingende Saiten; Grundton und Terz (bei sus die 2 bzw. 4) und ggf. Septime
-  müssen enthalten sein, die Quinte darf fehlen; tiefster Ton ist der Basston des Akkords
-  (bei Slash-Akkord der angegebene Bass). Pro Lage nur die besten Griffe zeigen, damit die
-  Liste übersichtlich bleibt. Akkordnamen über die vorhandene Erkennung (`analyzeChord`,
-  `recognize`) gegenprüfen, statt eine zweite Namenslogik aufzubauen. Eine neue Frage zum
-  Was oder Warum in „Fragen an den Chat“ schreiben.
 - **Fragen an den Chat:**
+  1. Lage-Bereiche „9.–12.“ und „ab 12.“ überschneiden sich im 12. Bund (umgesetzt wie beschlossen,
+     ein Griff im 12. Bund gehört zu beiden). Soll „ab 12.“ besser „ab 13.“ heißen, damit jeder Griff
+     genau einem Bereich angehört?
