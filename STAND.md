@@ -83,21 +83,34 @@ keine Aufgabe sind, stehen in `IDEEN.md`, Theoriefragen in `docs/theorie.md`.
         Daumen oder flachem Finger spielbar oder ≥ 2 gedämpfte hohe Saiten; je Lage 2 gebräuchliche
         und 3 ungewohnte; in der Bewertung zählt der Daumen wie ein Finger, zwei Nachbarsaiten im
         tiefsten Bund gelten nicht als Barré, bei 11er/13er-Akkorden kein Bonus für die Quinte
+  - [x] Entscheidungen im Chat (07.12.2026): Abweichung `1 0 3 2 1 1 · Daumen` statt
+        `1 0 3 2 x x` akzeptiert. Griffliste: gebräuchliche Griffe immer sichtbar, ungewohnte
+        eingeklappt hinter einer Zeile „weitere Griffe (n)“, keine Bundgrenze. Blättern: Knöpfe
+        ◀ ▶ neben dem Akkordnamen für vorigen/nächsten Griff, am Laptop zusätzlich Pfeiltasten
+        links/rechts; geblättert wird durch die sichtbaren Griffe (ungewohnte nur, wenn
+        aufgeklappt). Klick auf einen Listeneintrag bleibt wie gebaut
+  - [ ] Eingeklappte Liste und Blättern umsetzen und testen
   - [ ] iPad-Safari: Andreas (Testanleitung im PR); Offline-Betrieb erst nach dem Merge prüfbar
   - [ ] PR prüfen und mergen (Andreas)
-- **Nächster Handgriff:** Andreas: PR #1 ansehen (`pentatonik/index.html` per Doppelklick in Edge,
-  solange der Branch ausgecheckt ist; Testanleitung im PR), mergen, auf dem iPad prüfen
+- **Nächster Handgriff:** Claude Code: Auftrag ausführen; danach Andreas: PR #1 ansehen
+  (`pentatonik/index.html` per Doppelklick in Edge, solange der Branch ausgecheckt ist;
+  Testanleitung im PR), mergen, auf dem iPad prüfen
 - **Ungeprüft / unsicher:** iPad-Safari (Touch, Breite der Griffliste); welche Griffe „die
   besten“ und welche „ungewohnt“ sind, ist eine Bewertung (Formel in `findGrips`); Daumen-Griffe
   nur grob begrenzt (Daumen höchstens 2 Bünde vom Zeigefinger entfernt); per Doppelklick
   (`file://`) nur geprüft, dass die App lädt und zeichnet (Tests liefen über einen lokalen Server)
-- **Wartet auf Andreas:** PR ansehen, Test auf dem iPad, Fragen an den Chat
+- **Wartet auf Andreas:** PR ansehen, Test auf dem iPad (nach dem Auftrag)
 - **Wo:** Branch `akkordname-griffe` (gepusht, PR #1); `pentatonik/index.html`,
   `pentatonik/README.md`, `README.md`
 - **Nicht gesichert:** –
 - **Chats:** https://claude.ai/chat/f6239a54-6cce-4100-a2ce-972dac427489
 - **Auftrag:**
+  Auf dem Branch `akkordname-griffe` die Entscheidungen vom 07.12.2026 zur Griffliste umsetzen
+  (eingeklappte ungewohnte Griffe, Blättern mit ◀ ▶ und Pfeiltasten, siehe Punkte). Testfälle:
+  G zeigt nur die gebräuchlichen Griffe, „weitere Griffe (n)“ nennt die richtige Anzahl und
+  klappt auf und zu; ◀ ▶ und Pfeiltasten wechseln den Griff und markieren den Listeneintrag;
+  am Listenende bzw. -anfang kein Fehler (Verhalten dort ist Umsetzung, im Ergebnis nennen);
+  Pfeiltasten stören keine Eingabefelder (z. B. im Feld „Akkordname“ bewegen sie weiter den
+  Cursor); Knöpfe auf dem iPad gut antippbar. PR und Testanleitung aktualisieren. Eine neue
+  Frage zum Was oder Warum in „Fragen an den Chat“ schreiben.
 - **Fragen an den Chat:**
-  1. Länge der Griffliste: Mit den ungewohnten Griffen hat ein Akkord meist 15–30 Griffe (C 19,
-     G 28, C11 29), davon etwa zwei Drittel gebräuchliche. Ist das noch übersichtlich, oder soll
-     die Liste z. B. nur bis zum 12. Bund gehen oder die ungewohnten erst auf Klick zeigen?
