@@ -87,7 +87,8 @@
   .nav button.on { border-color: var(--root); box-shadow: inset 0 0 0 1px var(--root); color: var(--root); }
   .grips button .stern { color: var(--root); margin-right: 4px; }
   .grips button.aus { border-style: dashed; background: transparent; color: var(--muted); text-decoration: line-through; }
-  #cUmkWrap { margin: -8px 0 6px; font-size: 14px; }
+  .gfilter { display: flex; flex-wrap: wrap; gap: 10px 24px; margin: -4px 0 12px; }
+  .gfilter .seg button { min-height: 36px; }
   .board { background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
            padding: 10px 6px; overflow-x: auto; }
   svg { display: block; }
@@ -210,7 +211,12 @@
       <div class="notes" id="cNotes"></div>
     </div>
     <div class="cands" id="cCands"></div>
-    <label class="chk" id="cUmkWrap"><input type="checkbox" id="cUmk"> Umkehrungen (jeder Akkordton darf im Bass liegen)</label>
+    <div class="gfilter" id="cFilter">
+      <div class="ctl" id="cBassWrap"><span>Basston</span><div class="seg" id="cBassSel"></div></div>
+      <div class="ctl"><span>Lage</span><div class="seg" id="cLageSel">
+        <button data-v="">alle</button><button data-v="o">offen–4.</button><button data-v="m">5.–8.</button><button data-v="h">9.–12.</button><button data-v="x">ab 12.</button>
+      </div></div>
+    </div>
     <div class="cands grips" id="cGrips"></div>
   </section>
 
@@ -241,7 +247,8 @@
     Blättern mit ◀ ▶ oder den Pfeiltasten ← →. Eingeklappt unter „weitere Griffe“: ungewohnte Griffe – mit Daumen auf der tiefen E-Saite (zählt nicht als Finger), mit einem flachen Finger
     über benachbarte Saiten im selben Bund oder mit zwei und mehr gedämpften hohen Saiten.
     Dur und Moll in Standardstimmung: Griffe nach den CAGED-Formen (verschobene offene Griffe C, A, G, E, D) tragen den Formnamen.
-    „Umkehrungen“: jeder Akkordton darf im Bass liegen (z. B. C/E · 1. Umkehrung).
+    Kein Ton doppelt im Einklang (Oktaven ja). „Basston“: welche Akkordtöne im Bass liegen dürfen (z. B. Terz → C/E · 1. Umkehrung),
+    mehrere wählbar. „Lage“: nur Griffe aus den gewählten Bereichen; beides wird gespeichert.
     Eigene Bewertung für den gewählten Griff: ★ = gut (steht vorn), ✕ = ausblenden; nochmal tippen hebt sie auf.
     Gilt für diesen Akkord in dieser Stimmung und wird nur auf diesem Gerät gespeichert.
   </p>
@@ -311,7 +318,8 @@ const state = {
   cText: 'E G C', grip: [null, 3, 2, 0, 1, 0], cPick: 0,
   cName: 'F2', cVoice: '',         // cVoice: gewählter Griff aus der Griffliste (z. B. "x 3 2 0 1 0"), leer = alle Töne
   cMore: false,                    // ungewohnte Griffe aufgeklappt
-  cUmk: false,                     // Umkehrungen: jeder Akkordton darf im Bass liegen
+  cBassWahl: ['g'],                // Basstöne der Griffliste: g Grundton, t Terz/Vorhalt, q Quinte, s Septime, sonst Intervall (9, 11 …)
+  cLage: [],                       // Lage-Filter: leer = alle; o = offen–4., m = 5.–8., h = 9.–12., x = ab 12.
   cRate: {}                        // eigene Bewertung: { Akkordschlüssel: { Griff: 1 (★) | -1 (✕) } }
 };
 try {
@@ -322,6 +330,9 @@ if (!SCALE[state.scale]) state.scale = 'pent-minor';
 if (!TUNING[state.tuning]) state.tuning = 'std';
 if (!Array.isArray(state.grip) || state.grip.length !== 6) state.grip = [null, null, null, null, null, null];
 if (!state.cRate || typeof state.cRate !== 'object' || Array.isArray(state.cRate)) state.cRate = {};
+if (!Array.isArray(state.cBassWahl) || !state.cBassWahl.length) state.cBassWahl = ['g'];
+if (!Array.isArray(state.cLage)) state.cLage = [];
+delete state.cUmk;                 // früherer Schalter „Umkehrungen“, ersetzt durch die Basston-Auswahl
 
 // ================= Notennamen / Schreibweise =================
 const LETTERS = ['C', 'D', 'E', 'F', 'G', 'A', 'B'];
@@ -367,6 +378,20 @@ function spellRoot(pc, scale, preferNatural = false) {
 }
 // Einzelton ohne Zusammenhang (z. B. Bass außerhalb des Akkords)
 const plainName = pc => { const r = spellRoot(pc, SCALE.major); return fmt(r.letter, r.acc); };
+// Ungewohnte Schreibweise glätten (beim verminderten Septakkord): Doppel-♭/♯ sowie Ces, Fes, Eis, His
+// werden zum Stammton (Ces → H, Eses → D), sonst bleibt die Schreibweise
+function glatt(letter, acc) {
+  const pc = mod12(LETTER_PC[letter] + acc);
+  const schief = Math.abs(acc) >= 2 || (acc === -1 && (letter === 0 || letter === 3)) || (acc === 1 && (letter === 2 || letter === 6));
+  if (!schief) return { letter, acc };
+  const n = LETTER_PC.indexOf(pc);
+  if (n >= 0) return { letter: n, acc: 0 };
+  const l = (LETTER_PC.indexOf(mod12(pc - Math.sign(acc))) + 7) % 7;   // z. B. Ceses → B (B♭)
+  return { letter: l, acc: Math.sign(acc) };
+}
+const glattName = (letter, acc) => { const g = glatt(letter, acc); return fmt(g.letter, g.acc); };
+// verminderter Septakkord: Tonmenge aus kleinen Terzen, symmetrisch (D°7 = F°7 = As°7 = H°7)
+const istDim7 = pcs => pcs.size === 4 && [...pcs].every(p => pcs.has(mod12(p + 3)));
 
 // Texteingabe -> Tonhöhenklassen
 function parseNoteToken(tok) {
@@ -497,9 +522,10 @@ function parseChordName(text) {
 // Deutung aus recognize() in der Schreibweise des eingegebenen Grundtons (Gb statt F♯)
 function respell(c, root, bass) {
   const sp = spellTones(root.letter, c.root, c.tones.map(t => t.iv), c.tones.map(t => t.label));
-  const tones = c.tones.map((t, k) => ({ ...t, name: fmt(sp[k].letter, sp[k].acc) }));
+  const dim7 = c.tones.some(t => t.label === '°7');
+  const tones = c.tones.map((t, k) => ({ ...t, name: (dim7 && t.iv !== 0 ? glattName : fmt)(sp[k].letter, sp[k].acc) }));
   let core = c.name.slice(c.tones.find(t => t.iv === 0).name.length);
-  if (bass !== null && bass !== c.root) core = core.slice(0, core.lastIndexOf('/'));
+  if (bass !== null && bass !== c.root && core.includes('/')) core = core.slice(0, core.lastIndexOf('/'));
   let name = fmt(root.letter, root.acc) + core;
   if (bass !== null && bass !== c.root) name += '/' + tones.find(t => t.pc === bass).name;
   return { ...c, name, tones };
@@ -529,7 +555,7 @@ function analyzeChord(I) {
   else noFifth = true;
 
   // Septime
-  if (q === 'dim' && has(9) && !has(10) && !has(11)) { seventh = 'd7'; take(9); lab[9] = '♭♭7'; }
+  if (q === 'dim' && has(9) && !has(10) && !has(11)) { seventh = 'd7'; take(9); lab[9] = '°7'; }   // verminderte Septime
   else if (has(10)) { seventh = '7'; take(10); lab[10] = '♭7'; }
   else if (has(11)) { seventh = 'M7'; take(11); lab[11] = '7'; }
 
@@ -599,7 +625,8 @@ function recognize(pcs, bass) {
     const labels = ints.map(i => a.lab[i]);
     const rs = spellRoot(r, { ints, labels }, true);
     const spelled = spellTones(rs.letter, r, ints, labels);
-    const tones = ints.map((iv, k) => ({ iv, pc: mod12(r + iv), label: labels[k], name: fmt(spelled[k].letter, spelled[k].acc) }));
+    const g = a.lab[9] === '°7' ? glattName : fmt;        // °7: Ces → H, Eses → D
+    const tones = ints.map((iv, k) => ({ iv, pc: mod12(r + iv), label: labels[k], name: (iv ? g : fmt)(spelled[k].letter, spelled[k].acc) }));
     let name = fmt(rs.letter, rs.acc) + a.name, score = a.score;
     if (bass !== null && bass !== r) {
       name += '/' + tones.find(t => t.pc === bass).name;
@@ -608,6 +635,15 @@ function recognize(pcs, bass) {
     res.push({ root: r, name, score, tones });
   }
   res.sort((x, y) => x.score - y.score);
+  if (istDim7(pcs)) {
+    // Verminderter Septakkord: jede Umkehrung ist wieder ein °7-Akkord. Alle vier Deutungen ohne
+    // Schrägstrich, Namen aus der Schreibweise der ersten Deutung, geglättet (D°7: D F As H)
+    const erst = res[0], nameOf = {};
+    erst.tones.forEach(t => { nameOf[t.pc] = t.name; });
+    const neu = res.map((c, k) => ({ ...c, name: nameOf[c.root] + '°7', score: erst.score + k * 0.01,
+      tones: c.tones.map(t => ({ ...t, name: nameOf[t.pc] })) }));
+    return neu;
+  }
   // nur naheliegende Alternativen behalten
   return res.filter(c => c.score - res[0].score <= 3.2).slice(0, 6);
 }
@@ -680,6 +716,7 @@ function findGrips(tones, bass, opt = {}) {
     const snd = [];
     for (let s = 0; s < 6; s++) if (g[s] !== null) snd.push([s, g[s]]);
     if (snd.length < 4) return;                                          // mindestens 4 klingende Saiten
+    if (new Set(snd.map(([s, f]) => open[s] + f)).size < snd.length) return;   // kein Ton doppelt im Einklang (Oktaven erlaubt)
     const have = new Set(snd.map(([s, f]) => mod12(open[s] + f)));
     if (!required.every(p => have.has(p))) return;
     if (mod12(Math.min(...snd.map(([s, f]) => open[s] + f))) !== bass) return;   // tiefster Ton = Bass
@@ -940,6 +977,21 @@ function chordMarkKind(t) {
 let sichtbareGriffe = [];          // Schlüssel der sichtbaren Griffe, für ◀ ▶ und die Pfeiltasten
 let aktuell = null;                // gewählter Griff für ★ / ✕: { ck: Akkordschlüssel, key, wert }
 let zeigeAusgeblendete = false;    // ausgeblendete Griffe zeigen (nicht gespeichert)
+let bassKnoepfe = [];              // Basston-Knöpfe des aktuellen Akkords: [{ art, text }]
+let gefiltert = 0;                 // Griffe, die der Lage-Filter gerade ausblendet
+// Lage-Bereiche des Filters (Lage 0 = offen)
+const LAGEN = { o: l => l <= 4, m: l => l >= 5 && l <= 8, h: l => l >= 9 && l <= 12, x: l => l >= 12 };
+// Art eines Akkordtons für die Basston-Auswahl
+function bassArt(t) {
+  if (t.iv === 0) return 'g';
+  if (['3', '♭3', '2', '4'].includes(t.label)) return 't';
+  if (['5', '♭5', '♯5'].includes(t.label)) return 'q';
+  if (['7', '♭7', '°7'].includes(t.label)) return 's';
+  return t.label;                   // Optionstöne: 9, ♭9, 11, 13, 6 …
+}
+function bassText(t, art) {
+  return { g: 'Grundton', t: ['2', '4'].includes(t.label) ? 'Vorhalt' : 'Terz', q: 'Quinte', s: 'Septime' }[art] || t.label;
+}
 function renderChords() {
   const open = TUNING[state.tuning].open;
   let cands = [], marks = [], error = '', muted = [], clickable = null, fixedRoot = null;
@@ -1013,7 +1065,7 @@ function renderChords() {
   // Griffliste (nicht im Modus „Griff eingeben“)
   let grips = [], voice = null, gripTones = null, umkMoeglich = false;
   let stern = [], normal = [], ungew = [], aus = [], anzeige = [], rate = {};
-  aktuell = null;
+  aktuell = null; gefiltert = 0;
   if (pick && state.cmode !== 'grip' && bassPc !== null) {
     gripTones = pick.tones.slice();
     if (!gripTones.some(t => t.pc === bassPc))     // Fremdbass, z. B. C/D
@@ -1022,18 +1074,33 @@ function renderChords() {
     umkMoeglich = bassPc === pick.root;
     const labs = gripTones.map(t => t.label).sort().join(',');
     const art = state.tuning === 'std' && umkMoeglich ? (labs === '1,3,5' ? 'maj' : labs === '1,5,♭3' ? 'min' : null) : null;
-    grips = findGrips(gripTones, bassPc, {
-      root: pick.root, caged: art,
-      basses: umkMoeglich && state.cUmk ? [bassPc].concat(gripTones.map(t => t.pc).filter(p => p !== bassPc)) : null
-    });
+    // Basston-Auswahl: nur Knöpfe für Töne, die der Akkord hat; gewählte, aber hier fehlende Arten
+    // bleiben ohne Wirkung; gilt gar keine, ist es der Grundton
+    let basses = null;
+    if (umkMoeglich) {
+      bassKnoepfe = [];
+      for (const t of pick.tones) {
+        const art = bassArt(t);
+        if (!bassKnoepfe.some(k => k.art === art)) bassKnoepfe.push({ art, text: bassText(t, art), iv: t.iv });
+      }
+      const rang = k => ['g', 't', 'q', 's'].indexOf(k.art) + 1 || 5;   // Grundton, Terz, Quinte, Septime, dann Optionstöne
+      bassKnoepfe.sort((x, y) => rang(x) - rang(y) || x.iv - y.iv);
+      basses = pick.tones.filter(t => state.cBassWahl.includes(bassArt(t))).map(t => t.pc);
+      if (!basses.length) basses = [bassPc];
+    } else bassKnoepfe = [];
+    grips = findGrips(gripTones, bassPc, { root: pick.root, caged: art, basses });
     // eigene Bewertung je Akkord (Stimmung, Grundton, Töne, Bass), nicht je Schreibweise
     const ck = [state.tuning, pick.root, [...new Set(gripTones.map(t => t.pc))].sort((a, b) => a - b).join(','), bassPc].join('|');
     rate = state.cRate[ck] || {};
     // Reihenfolge: ★ vorn (immer sichtbar), gebräuchliche, ungewohnte (aufgeklappt), ausgeblendete (auf Wunsch)
-    stern = grips.filter(g => rate[g.key] === 1);
-    aus = grips.filter(g => rate[g.key] === -1);
-    normal = grips.filter(g => !rate[g.key] && !g.ungewohnt);
-    ungew = grips.filter(g => !rate[g.key] && g.ungewohnt);
+    // Lage-Filter gilt für alle Gruppen, auch für ★
+    const imBereich = g => !state.cLage.length || state.cLage.some(b => LAGEN[b](g.lage));
+    gefiltert = grips.length - grips.filter(imBereich).length;
+    const gf = grips.filter(imBereich);
+    stern = gf.filter(g => rate[g.key] === 1);
+    aus = gf.filter(g => rate[g.key] === -1);
+    normal = gf.filter(g => !rate[g.key] && !g.ungewohnt);
+    ungew = gf.filter(g => !rate[g.key] && g.ungewohnt);
     anzeige = stern.concat(normal, state.cMore ? ungew : [], zeigeAusgeblendete ? aus : []);
     voice = anzeige.find(g => g.key === state.cVoice) || null;    // nur sichtbare Griffe sind wählbar
     aktuell = { ck, key: voice ? voice.key : '', wert: voice ? rate[voice.key] || 0 : 0 };
@@ -1048,8 +1115,25 @@ function renderChords() {
     $('cStar').classList.toggle('on', !!voice && aktuell.wert === 1);
     $('cHide').classList.toggle('on', !!voice && aktuell.wert === -1);
     $('cHide').setAttribute('aria-label', voice && aktuell.wert === -1 ? 'Griff wieder zeigen' : 'Griff ausblenden');
-    $('cUmkWrap').classList.toggle('hidden', !umkMoeglich);
-    $('cUmk').checked = state.cUmk;
+    // Filterknöpfe
+    $('cFilter').classList.toggle('hidden', !gripTones);
+    $('cBassWrap').classList.toggle('hidden', !umkMoeglich);
+    const bs = $('cBassSel'); bs.innerHTML = '';
+    bassKnoepfe.forEach(k => {
+      const b = document.createElement('button'); b.textContent = k.text;
+      b.className = state.cBassWahl.includes(k.art) ? 'on' : '';
+      b.onclick = () => {
+        const an = state.cBassWahl.includes(k.art);
+        // die letzte wirksame Auswahl bleibt an, damit nie nichts gewählt ist
+        const wirksam = bassKnoepfe.filter(x => state.cBassWahl.includes(x.art));
+        if (an && wirksam.length === 1 && wirksam[0] === k) return;
+        state.cBassWahl = an ? state.cBassWahl.filter(a => a !== k.art) : state.cBassWahl.concat(k.art);
+        render();
+      };
+      bs.appendChild(b);
+    });
+    document.querySelectorAll('#cLageSel button').forEach(b =>
+      b.classList.toggle('on', b.dataset.v ? state.cLage.includes(b.dataset.v) : !state.cLage.length));
   }
 
   // Markierungen
@@ -1108,16 +1192,17 @@ function renderChords() {
   const gl = $('cGrips'); gl.innerHTML = '';
   if (gripTones) {
     const lbl = document.createElement('span'); lbl.className = 'muted';
-    lbl.textContent = grips.length ? 'Griffe:' : 'Griffe: keine spielbaren Griffe nach den Regeln unten gefunden';
+    lbl.textContent = !grips.length ? 'Griffe: keine spielbaren Griffe nach den Regeln unten gefunden'
+      : gefiltert === grips.length ? 'Griffe: keine im gewählten Lagebereich' : 'Griffe:';
     gl.appendChild(lbl);
-    if (grips.length) {
+    if (grips.length > gefiltert) {
       const all = document.createElement('button'); all.textContent = 'alle Töne';
       all.className = voice ? '' : 'on';
       all.onclick = () => { state.cVoice = ''; render(); };
       gl.appendChild(all);
     }
     // Umkehrung: Name mit Bass, bei Terz, Quinte, Septime im Bass dazu die Nummer
-    const UMK = { '3': 1, '♭3': 1, '5': 2, '♭5': 2, '♯5': 2, '7': 3, '♭7': 3, '♭♭7': 3 };
+    const UMK = { '3': 1, '♭3': 1, '5': 2, '♭5': 2, '♯5': 2, '7': 3, '♭7': 3, '°7': 3 };
     const zusatz = g => {
       if (g.bass === bassPc) return '';
       const t = gripTones.find(t => t.pc === g.bass);
@@ -1271,7 +1356,12 @@ function blaettern(d) {
 }
 $('cPrev').addEventListener('click', () => blaettern(-1));
 $('cNext').addEventListener('click', () => blaettern(1));
-on('cUmk', 'change', e => state.cUmk = e.target.checked);
+// Lage-Filter: „alle“ schließt die Bereiche aus; ist kein Bereich mehr gewählt, gilt wieder „alle“
+document.querySelectorAll('#cLageSel button').forEach(b => b.onclick = () => {
+  const v = b.dataset.v;
+  state.cLage = !v ? [] : state.cLage.includes(v) ? state.cLage.filter(x => x !== v) : state.cLage.concat(v);
+  render();
+});
 // ★ / ✕ für den gewählten Griff; nochmal tippen hebt die Bewertung auf. Wird der gewählte Griff
 // ausgeblendet, geht die Auswahl zum nächsten sichtbaren Griff.
 function bewerteGriff(wert) {

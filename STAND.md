@@ -145,7 +145,17 @@ keine Aufgabe sind, stehen in `IDEEN.md`, Theoriefragen in `docs/theorie.md`.
         Grundton, Terz, Quinte, Septime (bei Optionsakkorden auch 9, 11, 13), mehrfach wählbar,
         Standard nur Grundton; (3b) Lage-Filter mit Knöpfen alle, offen–4., 5.–8., 9.–12.,
         ab 12. Bund, mehrfach wählbar. Damit ist auch die Frage an den Chat beantwortet
-  - [ ] (1) bis (3b) umsetzen und testen
+  - [x] (1) bis (3b) umgesetzt und in Edge getestet (07.12.2026, Claude Code): (1) „Cesbb7“ war
+        die Tonliste (Ces mit Intervall ♭♭7); jetzt D°7 | F°7 | As°7 | H°7 ohne Schrägstrich (en:
+        A♭°7, B°7), Töne D F As H, Intervall „°7“ statt „♭♭7“ (auch auf dem Griffbrett bei
+        „Intervalle“); (2) Einklang-Filter wirkt stark: G 21 → 11 gebräuchliche Griffe, vor allem
+        fallen Griffe mit Leersaite und gleichem gegriffenem Ton weg (z. B. `3 2 5 0 0 x`); (3a)
+        Basston-Knöpfe nur für vorhandene Töne, sus „Vorhalt“, Optionstöne mit Intervall, letzter
+        wirksamer Knopf bleibt an, bei C/E keine Knöpfe; H7: Grundton 12 (15 mit weiteren), Terz 9
+        (nur H7/Dis), beide 21; (3b) „5.–8.“ zeigt nur Lagen 5–8, kombinierbar, gilt auch für ★;
+        Auswahl übersteht Neuladen; ◀ ▶ nur durch gefilterte Griffe. Standardfilter: H7 12 Griffe
+        (15 mit „weitere Griffe“), C13 7 (19). Alter Schalter „Umkehrungen“ wird verworfen,
+        Bewertungen bleiben. Bisherige Tests weiter grün
   - [ ] iPad-Safari: Andreas (Testanleitung im PR); Offline-Betrieb erst nach dem Merge prüfbar
   - [ ] PR prüfen und mergen (Andreas)
 - **Nächster Handgriff:** Andreas: PR #1 ansehen
@@ -161,15 +171,7 @@ keine Aufgabe sind, stehen in `IDEEN.md`, Theoriefragen in `docs/theorie.md`.
 - **Nicht gesichert:** –
 - **Chats:** https://claude.ai/chat/f6239a54-6cce-4100-a2ce-972dac427489
 - **Auftrag:**
-  Auf dem Branch `akkordname-griffe` die Entscheidung (1) bis (3b) vom 07.12.2026 umsetzen.
-  Der Schalter „Umkehrungen“ entfällt zugunsten der Basston-Auswahl; Bewertungen (★/✕) und
-  gespeicherte Einstellungen bleiben erhalten. Testfälle: D°7 zeigt keine „bb7“-Namen, die
-  Deutungen heißen D°7, F°7, As°7, H°7 (mit Schalter „Deutsch“; international entsprechend);
-  `0 3 2 0 5 0` erscheint bei C/E nicht mehr, Oktavdopplungen (z. B. offenes C `x 3 2 0 1 0`)
-  bleiben; H7 mit Basston „Grundton“ zeigt keine Umkehrungen, mit „Terz“ nur H7/Dis, mit
-  Grundton und Terz beides; Lage-Filter „5.–8.“ zeigt nur Griffe aus diesem Bereich, Filter
-  kombinierbar, Auswahl übersteht ein Neuladen; ◀ ▶ blättert nur durch die gefilterten Griffe;
-  bisherige Tests weiter grün. Die Anzahl der Griffe für H7 und C13 mit Standardfiltern im
-  Ergebnis nennen. PR und Testanleitung aktualisieren. Eine neue Frage zum Was oder Warum in
-  „Fragen an den Chat“ schreiben.
 - **Fragen an den Chat:**
+  1. Lage-Bereiche „9.–12.“ und „ab 12.“ überschneiden sich im 12. Bund (umgesetzt wie beschlossen,
+     ein Griff im 12. Bund gehört zu beiden). Soll „ab 12.“ besser „ab 13.“ heißen, damit jeder Griff
+     genau einem Bereich angehört?

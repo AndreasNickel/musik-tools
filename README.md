@@ -17,7 +17,8 @@ Eingabe auf vier Arten: **Baukasten**, **Akkordname**, **Töne eingeben**, **Gri
 
 - **Akkordname:** z. B. `F2`, `Csus4`, `D°`, `D°7`, `Am7`, `Cmaj7`, `G7`, `C/E`, `C6/9`, `Cm7b5`, `C7(♭9)`.
   `F2` gilt als Fsus2, Fadd9 steht als zweite Deutung daneben. `°` = verminderter Dreiklang,
-  `°7` = verminderter Septakkord, `13` = 7, 9 und 13 (ohne 11), `Cmaj`/`CM` = Dur, `CΔ` = Cmaj7.
+  `°7` = verminderter Septakkord (symmetrisch: D°7 zeigt die Deutungen D°7, F°7, As°7, H°7, ohne
+  Schrägstrich; Töne ohne Ces/Eses, die verminderte Septime heißt „°7“), `13` = 7, 9 und 13 (ohne 11), `Cmaj`/`CM` = Dur, `CΔ` = Cmaj7.
   Mit dem Schalter „Deutsch“ gilt `H` = h und `B` = b (B♭); `Fis`, `Es`, `As` gehen immer.
   Der Name wird über dieselbe Akkorderkennung wie die anderen Eingaben gedeutet; angezeigt wird
   deren Schreibweise (z. B. `C-7` → Cm7). Was nicht verstanden wird, gibt eine Meldung.
@@ -29,9 +30,15 @@ Eingabe auf vier Arten: **Baukasten**, **Akkordname**, **Töne eingeben**, **Gri
   Eingabe- oder Auswahlfeld aktiv ist). Reihenfolge: „alle Töne“, dann die sichtbaren Griffe der
   Liste; kein Umlauf, am Anfang bzw. Ende ist der Knopf ausgegraut. Wird beim Zuklappen ein
   ungewohnter Griff unsichtbar, springt die Anzeige auf „alle Töne“.
-  **Umkehrungen** (Schalter, Standard aus): jeder Akkordton darf im Bass liegen; solche Griffe heißen
-  mit Bass, z. B. „C/E · 1. Umkehrung“ (Terz 1., Quinte 2., Septime 3.; bei 9, 11, 13 im Bass nur
-  der Slash-Name). Bei einem Slash-Akkord aus dem Namen (`C/E`) gibt es den Schalter nicht.
+  **Filter** (beide gespeichert, gelten auch für ★-Griffe und für ◀ ▶):
+  - **Basston:** Knöpfe Grundton, Terz (bei sus „Vorhalt“), Quinte, Septime und die Optionstöne
+    des Akkords, mehrfach wählbar, Standard nur Grundton. Die Auswahl gilt für alle Akkorde; fehlt
+    ein gewählter Ton im Akkord, bleibt er ohne Wirkung; der letzte wirksame Knopf lässt sich nicht
+    abwählen. Griffe mit anderem Bass heißen mit Bass, z. B. „C/E · 1. Umkehrung“ (Terz 1.,
+    Quinte 2., Septime 3.; bei 9, 11, 13 im Bass nur der Slash-Name). Bei einem vorgegebenen Bass
+    (`C/E`, Fremdbass im Baukasten) gibt es die Knöpfe nicht.
+  - **Lage:** alle, offen–4., 5.–8., 9.–12., ab 12. Bund, mehrfach wählbar; „alle“ hebt die
+    Bereiche auf, ohne Bereich gilt „alle“. Ein Griff im 12. Bund gehört zu „9.–12.“ und „ab 12.“.
   **Eigene Bewertung:** Für den gewählten Griff ★ (gut, steht vorn und ist immer sichtbar) oder ✕
   (ausblenden; „ausgeblendet (n)“ zeigt sie wieder, ✕ holt einen zurück). Nochmal tippen hebt die
   Bewertung auf. Sie gilt je Akkord (Stimmung, Grundton, Töne, Bass, nicht die Schreibweise) und
@@ -44,7 +51,7 @@ Eingabe auf vier Arten: **Baukasten**, **Akkordname**, **Töne eingeben**, **Gri
   die Fingerregel „gleicher Bund mit höherem dazwischen nur als Barré“ nicht (sonst fiele die
   D-Form `x x 2 4 5 4` heraus).
   Regeln:
-  - ein Ton pro Saite, gedämpfte Saiten nur am Rand, höchstens 4 Bünde Spannweite (Leersaiten
+  - ein Ton pro Saite, kein Ton doppelt im Einklang (Oktaven erlaubt), gedämpfte Saiten nur am Rand, höchstens 4 Bünde Spannweite (Leersaiten
     zählen nicht), mindestens 4 klingende Saiten, der tiefste Ton ist der Basston
   - höchstens 4 Finger: ein Barré über den tiefsten Bund zählt als einer (darunter keine
     Leersaite); gleicher Bund mit einem höheren Bund dazwischen geht nur so
