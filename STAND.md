@@ -10,7 +10,7 @@ keine Aufgabe sind, stehen in `IDEEN.md`, Theoriefragen in `docs/theorie.md`.
 
 | Tool | Status | Nächster Schritt | Wo |
 |---|---|---|---|
-| Skalen & Akkorde – Griffbrett | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz; Akkordname und Griffliste gemergt (PR #1, 07.12.2026), iPad-Test offen | siehe Block | `pentatonik/` |
+| Skalen & Akkorde – Griffbrett | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz; Akkordname und Griffliste gemergt (PR #1), iPad getestet; Erklär-Knöpfe gebaut, PR #2 offen (07.12.2026) | siehe Block | `pentatonik/` |
 
 ## Unterbrochen
 
@@ -177,34 +177,40 @@ keine Aufgabe sind, stehen in `IDEEN.md`, Theoriefragen in `docs/theorie.md`.
            entsprechend ein Knopf „Positionen“ mit dem bisherigen Text
         Die Inhalte je Akkordtyp hat der Chat geschrieben (`docs/akkordtypen.md`); Andreas liest
         mit, Korrekturen laufen über den Chat
-  - [ ] Lage-Bereich „9.–11.“/„ab 12.“ ändern
-  - [ ] Knöpfe i) bis k) umsetzen und testen
+  - [x] Lage-Bereich „9.–11.“/„ab 12.“ geändert (07.12.2026, PR #2)
+  - [x] Knöpfe i) bis k) umgesetzt (07.12.2026, Branch `akkord-erklaert`, PR #2). Texte aus
+        `docs/akkordtypen.md` unverändert als Block in `index.html`, eingebaut mit
+        `werkzeuge/akkordtypen_einbauen.py` (nach Korrekturen erneut ausführen). Zuordnung über
+        Intervalle (Varianten, Umkehrungen, Slash treffen denselben Eintrag; C9sus4 = C11 ohne
+        Terz). Alle Testfälle aus dem Auftrag in Edge bestanden, bisherige Tests weiter grün.
+        Abweichung: Die bisherigen Hinweistexte sind jetzt eingeklappt (Knöpfe „Regeln“ bzw.
+        „Positionen“) statt immer sichtbar
+  - [ ] iPad-Safari: Erklär-Knöpfe (Andreas, Testanleitung in PR #2)
+  - [ ] PR #2 mergen (Andreas)
   - [x] PR #1 gemergt (07.12.2026, auf Wunsch von Andreas, Merge-Commit `5795a15`)
-- **Nächster Handgriff:** Andreas: auf dem iPad prüfen (Testanleitung in PR #1); die Home-Bildschirm-App
-  übernimmt den neuen Stand erst beim übernächsten Start (einmal mit Internet starten, schließen, neu starten)
+- **Nächster Handgriff:** Andreas: PR #2 ansehen (`pentatonik/index.html` per Doppelklick, solange
+  `akkord-erklaert` ausgecheckt ist; Testanleitung im PR), mergen, auf dem iPad prüfen
 - **Ungeprüft / unsicher:** iPad-Safari (Touch, Breite der Griffliste); welche Griffe „die
   besten“ und welche „ungewohnt“ sind, ist eine Bewertung (Formel in `findGrips`); Daumen-Griffe
   nur grob begrenzt (Daumen höchstens 2 Bünde vom Zeigefinger entfernt); per Doppelklick
   (`file://`) nur geprüft, dass die App lädt und zeichnet (Tests liefen über einen lokalen Server)
-- **Wartet auf Andreas:** nach dem Auftrag: Ergebnis ansehen, `docs/akkordtypen.md` lesen
-- **Wo:** `main` (PR #1 gemergt, Branch `akkordname-griffe` besteht noch); `pentatonik/index.html`,
-  `pentatonik/README.md`, `README.md`
+- **Wartet auf Andreas:** Ergebnis ansehen (PR #2), `docs/akkordtypen.md` lesen; Chat: Fragen 1–4
+- **Wo:** Branch `akkord-erklaert` (gepusht, PR #2); `pentatonik/index.html`, `pentatonik/README.md`,
+  `README.md`, `docs/akkordtypen.md`, `werkzeuge/akkordtypen_einbauen.py`. PR #1 gemergt, Branch
+  `akkordname-griffe` besteht noch
 - **Nicht gesichert:** –
 - **Chats:** https://claude.ai/chat/f6239a54-6cce-4100-a2ce-972dac427489
 - **Auftrag:**
-  Zuerst die Dateien unter „Nicht gesichert“ auf `main` committen. Dann auf einem neuen Branch
-  den Lage-Bereich ändern und die Knöpfe i) bis k) umsetzen. Die Texte je Akkordtyp und die
-  Akkordlehre aus `docs/akkordtypen.md` übernehmen (die App bleibt eine einzelne Datei ohne
-  Nachladen; die Texte also einbauen, nicht zur Laufzeit lesen). Inhaltlich nichts umformulieren;
-  fällt ein fachlicher Fehler oder ein Widerspruch zur Namensfindung auf, in „Fragen an den Chat“.
-  Die Zuordnung Akkordname → Eintrag soll auch Varianten treffen (z. B. `C9` mit ausgelassener
-  Quinte, Umkehrungen, Slash); seltene Mischformen ohne Eintrag zeigen nur die berechneten
-  Angaben und den Hinweis aus der Datei. Testfälle: E7♯9 `x 7 6 7 8 x` zeigt „Hendrix-Akkord“,
-  Stilmittel, Links Moll-Pentatonik und Moll-Blues auf E, Klick stellt den Reiter „Skalen“ auf
-  E-Moll-Pentatonik; C zeigt die Tonarten mit Stufe (u. a. I in C-Dur, IV in G-Dur, V in F-Dur);
-  H7 zeigt „löst sich nach E auf“; C/E zeigt „1. Umkehrung“; E-Dur `x x 2 4 5 4` zeigt „D-Form“;
-  D°7 zeigt die vier gleichwertigen Namen und hebt in der Akkordlehre „Symmetrische Akkorde“
-  hervor; A5 `x x 7 9 10 x` zeigt Powerchord; Lage-Filter hat „9.–11.“ und „ab 12.“; iPad-tauglich
-  (Knöpfe antippbar, Bereiche lesbar). PR mit Testanleitung. Eine neue Frage zum Was oder Warum
-  in „Fragen an den Chat“ schreiben.
 - **Fragen an den Chat:**
+  1. Akkordlehre: Die Abschnitte „Terzschichtung (immer)“ und „Stufen und Funktion (immer)“ sind
+     bei jedem Akkord hervorgehoben (so umgesetzt). Damit hebt sich das wirklich Passende weniger ab.
+     Ist „immer“ so gemeint, oder sollen diese Abschnitte nur immer angezeigt, aber nie
+     hervorgehoben werden?
+  2. Fachlich, C7♯11: „Lydisch auf R mit kleiner Septime“ gibt es in der App nicht (und es ist
+     dieselbe Tonleiter wie der erste Eintrag, Melodisch Moll auf der Quinte). In der App steht es
+     als Text ohne Link. Streichen oder als Hinweis umformulieren?
+  3. Widerspruch zur Namensfindung: `Cj7` (bei maj7) und `C7+` (bei C7♯5) stehen als
+     gleichwertige Schreibweisen in `docs/akkordtypen.md`, die Namenseingabe versteht beide nicht
+     (alle anderen genannten Schreibweisen gehen). Eingabe ergänzen oder aus der Datei streichen?
+  4. Die Namensfindung schreibt die ♯9 als übermäßige None, bei E7♯9 also „Fisis“ (theoretisch
+     richtig, Gitarristen sagen meist G). Soll das so bleiben?
