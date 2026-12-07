@@ -42,3 +42,38 @@ Ohne Terz ist der Akkord weder Dur noch Moll, er klingt offen bzw. „schwebend�
 
 Abgrenzung: Bei **add** bleibt die Terz erhalten und der Ton kommt dazu (Cadd9 = C – E – G – D).
 Nebenbei: Csus2 (C – D – G) hat dieselben Töne wie Gsus4 (G – C – D).
+
+### C9 oder Cadd9 – ist die Septime dabei? (07.12.2026)
+
+Ja, bei C9 ist die Septime dabei, bei Cadd9 nicht:
+
+- **C9** = C – E – G – B – D (Dur-Dreiklang, **kleine** Septime, None)
+- **Cadd9** = C – E – G – D (ohne Septime)
+- **Cmaj9** = C – E – G – H – D (**große** Septime)
+- **Cm9** = C – Es – G – B – D
+
+Logik: Akkorde werden in Terzen geschichtet (1, 3, 5, 7, 9, 11, 13). Steht eine Zahl ab 9 allein,
+sind die Töne darunter mitgemeint (C13 enthält auch Septime und meist None). „add“ heißt: nur
+dieser eine Ton kommt dazu. Auf der Gitarre fällt bei C9 oft die Quinte weg, Terz und Septime
+bleiben.
+
+### Wenn „maj“ Dur ist, was ist dann die große Septime? (07.12.2026)
+
+„maj“ heißt im Akkordsymbol **nicht** „Dur“. Dur ist der Buchstabe allein: **C** = C-Dur.
+„maj“ (auch `Δ`, `M`) bezieht sich immer auf die **Septime**: maj7 = große Septime.
+
+Grund für die Verwirrung: Englisch *major* heißt beides, „Dur“ und „groß“ (*major third* = große
+Terz, *major seventh* = große Septime). Der Dur-Dreiklang heißt *major*, weil er die große Terz hat.
+
+| Symbol | Dreiklang | Septime | Töne |
+|---|---|---|---|
+| C7 | Dur | klein | C – E – G – B |
+| Cmaj7 (CΔ7, CM7) | Dur | **groß** | C – E – G – H |
+| Cm7 (Cmin7, C-7) | Moll | klein | C – Es – G – B |
+| Cm(maj7) | Moll | **groß** | C – Es – G – H |
+
+Merkregel: Steht nichts dabei, ist die Septime **klein**. „maj“ macht sie groß, „m“ (klein
+geschrieben) macht den Dreiklang zu Moll. Achtung: `CM7` (großes M) = Cmaj7, `Cm7` (kleines m) =
+C-Moll mit kleiner Septime.
+
+Deutsch/Englisch: Englisch B♭ = deutsch **B**, englisch B = deutsch **H**.
