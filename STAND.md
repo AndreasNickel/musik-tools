@@ -10,13 +10,13 @@ keine Aufgabe sind, stehen in `IDEEN.md`, Theoriefragen in `docs/theorie.md`.
 
 | Tool | Status | Nächster Schritt | Wo |
 |---|---|---|---|
-| Skalen & Akkorde | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz | siehe Block | `pentatonik/` |
+| Skalen & Akkorde – Griffbrett | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz; Akkordname und Griffliste gebaut, PR offen (07.12.2026) | siehe Block | `pentatonik/` |
 
 ## Unterbrochen
 
 ### Skalen & Akkorde – Griffe nach Lage und Eingabe per Akkordname
 - **Zustand:** unterbrochen
-- **Tool:** Skalen & Akkorde
+- **Tool:** Skalen & Akkorde – Griffbrett
 - **Seit:** 07.12.2026 · **Zuletzt:** 07.12.2026
 - **Schlagworte:** Akkorde, Griffe, Lagen, Voicings, Akkordsymbol
 - **Ziel:** Im Reiter „Akkorde“ sieht man spielbare Griffe eines Akkords nach Lage statt aller
@@ -46,23 +46,36 @@ keine Aufgabe sind, stehen in `IDEEN.md`, Theoriefragen in `docs/theorie.md`.
         Slash-Akkorde unterstützt; deutsche Namen folgen dem vorhandenen Schalter
   - [x] Entscheidung im Chat (07.12.2026): Lagen als **konkrete Griffe** (Variante B), nicht
         als bloßes Bundfenster; übrige Akkordtöne blass im Hintergrund
-  - [ ] Akkordname-Eingabe bauen
-  - [ ] Griffberechnung und Griffliste bauen
-  - [ ] Testen (Testfälle oben), README und `sw.js` nachziehen
-- **Nächster Handgriff:** Auftrag ausführen
-- **Wo:** `pentatonik/index.html`, `pentatonik/sw.js`, `pentatonik/README.md`, `README.md`
+  - [x] Gebaut und in Edge (Windows) getestet (07.12.2026, Claude Code), Branch
+        `akkordname-griffe`: Modus „Akkordname“, Griffliste nach Lage, Klick zeigt den Griff,
+        übrige Akkordtöne blass; alle Testfälle aus „Fertig, wenn“ bestanden (automatisch über
+        eine Testseite); 471 Griffe aus 18 Akkorden in Standard und Drop D ohne Regelverstoß;
+        Reiter „Skalen“ und die alten Eingabemodi zeichnen genau wie auf `main`; gespeicherte
+        Einstellungen bleiben. `sw.js` unverändert: Die Update-Prüfung vergleicht den Inhalt aller
+        Dateien, die geänderte `index.html` wird also erkannt; neue Dateien gibt es nicht.
+        Regeln ergänzt (Umsetzung): höchstens 4 Finger, Barré nur über den tiefsten Bund und ohne
+        Leersaite darunter, gleicher Bund mit höherem dazwischen nur als Teilbarré; je Lage
+        höchstens zwei Griffe, der zweite nicht bloß der erste mit weniger Saiten
+  - [ ] iPad-Safari: Andreas (Testanleitung im PR); Offline-Betrieb erst nach dem Merge prüfbar
+  - [ ] PR prüfen und mergen (Andreas)
+- **Nächster Handgriff:** Andreas: PR „Akkordname und Griffe nach Lage“ ansehen, im Browser
+  ausprobieren (Testanleitung im PR), dann mergen und auf dem iPad prüfen
+- **Ungeprüft / unsicher:** iPad-Safari (Touch, Breite der Griffliste); welche Griffe „die
+  besten“ sind, ist eine Bewertung (Formel in `findGrips`), Einzelfälle wirken ungewohnt, z. B.
+  F-Dur „offen“ `1 0 3 2 x x`; Akkorde mit vielen Tönen (z. B. C13) haben nur wenige Griffe,
+  weil alle Töne außer der Quinte verlangt sind
+- **Wartet auf Andreas:** PR ansehen, Test auf dem iPad, Antworten auf die Fragen an den Chat
+- **Wo:** Branch `akkordname-griffe` (gepusht, PR offen); `pentatonik/index.html`,
+  `pentatonik/README.md`, `README.md`
 - **Nicht gesichert:** –
 - **Chats:** https://claude.ai/chat/f6239a54-6cce-4100-a2ce-972dac427489
 - **Auftrag:**
-  Zuerst die Dateien unter „Nicht gesichert“ committen (Kleinigkeit, direkt auf `main`).
-  Dann die Aufgabe nach Ziel, „Fertig, wenn“ und Grenzen umsetzen. Regeln für Griffe als
-  Ausgangspunkt (Feinheiten sind Umsetzung, auffällige Abweichungen nennen): ein Ton pro
-  Saite oder gedämpft; gedämpfte Saiten nur am Rand des Griffs (Bass- oder Diskantseite),
-  nicht in der Mitte; Spannweite höchstens 4 Bünde ohne Leersaiten; Leersaiten erlaubt;
-  mindestens 4 klingende Saiten; Grundton und Terz (bei sus die 2 bzw. 4) und ggf. Septime
-  müssen enthalten sein, die Quinte darf fehlen; tiefster Ton ist der Basston des Akkords
-  (bei Slash-Akkord der angegebene Bass). Pro Lage nur die besten Griffe zeigen, damit die
-  Liste übersichtlich bleibt. Akkordnamen über die vorhandene Erkennung (`analyzeChord`,
-  `recognize`) gegenprüfen, statt eine zweite Namenslogik aufzubauen. Eine neue Frage zum
-  Was oder Warum in „Fragen an den Chat“ schreiben.
 - **Fragen an den Chat:**
+  1. Optionstöne: Die Regel nennt Grundton, Terz und ggf. Septime als Pflicht und erlaubt das
+     Weglassen der Quinte. Umgesetzt ist: **alle** Akkordtöne außer der reinen Quinte müssen
+     erklingen, also auch 6, 9, 11, 13 (sonst wäre ein Griff für Fadd9 einfach F-Dur). Folge:
+     Bei vielstimmigen Akkorden (C13, Cmaj9) gibt es nur wenige Griffe. Sollen bei 11 bzw. 13
+     die 9 und die 11 weggelassen werden dürfen, wie es Gitarristen üblicherweise tun?
+  2. Ungewohnte, aber regelkonforme Griffe (z. B. F-Dur „offen“ `1 0 3 2 x x` mit leerer
+     A-Saite) erscheinen vor dem Barré-Griff, weil „offen“ zuerst sortiert wird. Ausschließen,
+     nach hinten sortieren oder so lassen?

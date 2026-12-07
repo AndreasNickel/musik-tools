@@ -71,6 +71,9 @@
   .cands button { font: inherit; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line);
                   background: var(--panel); color: var(--ink); cursor: pointer; }
   .cands button.on { border-color: var(--root); box-shadow: inset 0 0 0 1px var(--root); font-weight: 650; }
+  .grips button { border-radius: 8px; }
+  .grips button .tab { font-family: ui-monospace, Menlo, Consolas, monospace; margin-left: 6px; }
+  .grips button b { font-weight: 650; }
   .board { background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
            padding: 10px 6px; overflow-x: auto; }
   svg { display: block; }
@@ -132,9 +135,16 @@
     <div class="controls">
       <div class="ctl"><span>Eingabe</span>
         <div class="seg" id="cmode">
-          <button data-v="build">Baukasten</button><button data-v="text">Töne eingeben</button><button data-v="grip">Griff eingeben</button>
+          <button data-v="build">Baukasten</button><button data-v="name">Akkordname</button><button data-v="text">Töne eingeben</button><button data-v="grip">Griff eingeben</button>
         </div>
       </div>
+    </div>
+
+    <div class="controls" id="cChord">
+      <div class="ctl"><span>Akkordname</span>
+        <input type="text" id="cNameIn" placeholder="z. B. F2  D°7  C/E  Am7  Cmaj7" autocomplete="off" spellcheck="false" autocapitalize="off">
+      </div>
+      <div class="muted" style="font-size:13px; padding-bottom:8px;">Schreibweisen: m, maj7 bzw. Δ, 7, 9, 11, 13, 6, 6/9, sus2, sus4, add9, ° bzw. dim, °7, ø, + bzw. aug, ♭5, ♯9 …, Bass mit Schrägstrich (C/E). „Deutsch“ an: H = h, B = b (B♭), Fis, Es …</div>
     </div>
 
     <div class="controls" id="cBuild">
@@ -182,6 +192,7 @@
       <div class="notes" id="cNotes"></div>
     </div>
     <div class="cands" id="cCands"></div>
+    <div class="cands grips" id="cGrips"></div>
   </section>
 
   <div class="board"><svg id="svg"></svg></div>
@@ -199,6 +210,14 @@
     Namensfindung: Jeder Ton der Eingabe wird als möglicher Grundton geprüft. Bevorzugt werden Deutungen mit dem Grundton im Bass,
     mit Terz und möglichst wenigen Alterationen; die übrigen erscheinen als Alternativen (z. B. C6 = Am7/C) und lassen sich anklicken.
     Fehlt die Quinte, wird das wie auf der Gitarre üblich toleriert. Ein „13“ setzt 9 und 11 nicht voraus.
+    Akkordname: „F2“ gilt als Fsus2, Fadd9 steht als zweite Deutung daneben; „°“ ist der verminderte Dreiklang, „°7“ der verminderte Septakkord;
+    „13“ bedeutet 7, 9 und 13 (ohne 11).
+  </p>
+  <p class="hint" id="hintGrips">
+    Griffe: Ein Ton pro Saite, gedämpfte Saiten nur am Rand, höchstens 4 Bünde Spannweite (Leersaiten zählen nicht mit),
+    mindestens 4 klingende Saiten, höchstens 4 Finger (ein Barré über den tiefsten Bund zählt als ein Finger, unter dem Barré
+    keine Leersaite). Alle Akkordtöne müssen erklingen, nur die reine Quinte darf fehlen. Der tiefste Ton ist der Basston.
+    „offen“ = Griff mit Leersaiten in den ersten Bünden, sonst die Lage = tiefster gegriffener Bund. Je Lage die zwei besten Griffe.
   </p>
 </main>
 
@@ -263,7 +282,8 @@ const state = {
   tab: 'scales', tuning: 'std', frets: 15, label: 'note', german: true,
   root: 9, scale: 'pent-minor', box: 0, blue: false, char: true,
   cmode: 'build', cRoot: 0, cBase: 'maj', cFifth: 'std', cSeventh: '7', cExt: [], cBass: -1, cOverlay: false,
-  cText: 'E G C', grip: [null, 3, 2, 0, 1, 0], cPick: 0
+  cText: 'E G C', grip: [null, 3, 2, 0, 1, 0], cPick: 0,
+  cName: 'F2', cVoice: ''          // cVoice: gewählter Griff aus der Griffliste (z. B. "x 3 2 0 1 0"), leer = alle Töne
 };
 try {
   const old = JSON.parse(localStorage.getItem('skalen-v2') || '{}');
@@ -320,6 +340,11 @@ const plainName = pc => { const r = spellRoot(pc, SCALE.major); return fmt(r.let
 
 // Texteingabe -> Tonhöhenklassen
 function parseNoteToken(tok) {
+  const n = parseNoteSpelled(tok);
+  return n ? n.pc : null;
+}
+// Wie parseNoteToken, liefert aber auch die Schreibweise: { letter, acc, pc } oder null
+function parseNoteSpelled(tok) {
   const m = tok.match(/^([A-Ha-h])(.*)$/);
   if (!m) return null;
   let L = m[1].toUpperCase(), rest = m[2].toLowerCase();
@@ -338,7 +363,116 @@ function parseNoteToken(tok) {
     else if (r[0] === 's' && (L === 'E' || L === 'A')) { acc--; r = r.slice(1); }
     else return null;
   }
-  return mod12(LETTER_PC[letter] + acc);
+  return { letter, acc, pc: mod12(LETTER_PC[letter] + acc) };
+}
+
+// ================= Akkordname -> Töne =================
+// Zerlegt den Teil nach dem Grundton (z. B. "m7", "sus4", "°7", "maj9", "7(♭9)").
+// Liefert eine Liste von Intervallmengen (erste = Hauptdeutung) oder null, wenn etwas nicht verstanden wird.
+function parseChordSuffix(s) {
+  let r = s.replace(/\s+/g, '');
+  const take = re => { const m = r.match(re); if (m) r = r.slice(m[0].length); return m; };
+  const FLAT = /[b♭\-]/, SHARP = /[#♯+]/;
+  let q = 'maj', sev = null, num = 0, sus = null, six = false, two = false, power = false, fifthAlt = null;
+  const add = [], omit = [];
+
+  // Tongeschlecht am Anfang (nicht "maj"; "-5", "+5" usw. sind Alterationen)
+  if (take(/^(min|mi(?!d)|m(?!aj|a\d))/) || take(/^-(?!5|9|11|13)/)) q = 'min';
+  else if (take(/^(dim|°|º|o(?!mit))/)) q = 'dim';
+  else if (take(/^[øØ]/)) q = 'hdim';
+  else if (take(/^(aug|\+(?!5|9|11|13))/)) q = 'aug';
+
+  while (r.length) {
+    let m;
+    if (take(/^[(),\/]/)) continue;
+    if ((m = take(/^(maj|Maj|MAJ|ma|Ma|Δ|M)(13|11|9|7)?/))) {
+      if (sev !== null && sev !== 11) return null;          // z. B. "C7maj7": kleine und große Septime zugleich
+      if (!m[2] && m[1] !== 'Δ') continue;                  // "Cmaj", "CM" = Dur-Dreiklang; "CΔ" = Cmaj7
+      sev = 11; num = Math.max(num, +(m[2] || 7)); continue;
+    }
+    if ((m = take(/^sus(2|4)?/))) { sus = m[1] === '2' ? 2 : 5; continue; }
+    if ((m = take(/^add([b♭#♯]?)(2|4|6|9|11|13)/))) {
+      const base = { 2: 2, 4: 5, 6: 9, 9: 2, 11: 5, 13: 9 }[m[2]];
+      add.push(mod12(base + (m[1] ? (FLAT.test(m[1]) ? -1 : 1) : 0)));
+      continue;
+    }
+    if ((m = take(/^(no|omit)(3|5)/))) { omit.push(m[2]); continue; }
+    if ((m = take(/^([b♭#♯+\-])(5|9|11|13)/))) {
+      const up = SHARP.test(m[1]) ? 1 : -1;
+      if (m[2] === '5') fifthAlt = 7 + up;
+      else add.push(mod12({ 9: 2, 11: 5, 13: 9 }[m[2]] + up));
+      continue;
+    }
+    if (take(/^6\/?9/)) { six = true; add.push(2); continue; }
+    if ((m = take(/^(13|11|9|7|6|5|4|2)/))) {
+      const n = +m[1];
+      if (n === 7) { if (sev === null) sev = q === 'dim' ? 9 : 10; num = Math.max(num, 7); }
+      else if (n >= 9) { if (sev === null) sev = 10; num = Math.max(num, n); }
+      else if (n === 6) six = true;
+      else if (n === 5) power = true;
+      else if (n === 4) sus = 5;
+      else if (q === 'maj' && sev === null && sus === null) two = true;   // "F2": sus2, add9 als zweite Deutung
+      else add.push(2);
+      continue;
+    }
+    return null;
+  }
+  if (power && (q !== 'maj' || sev !== null || six || sus !== null || add.length)) return null;
+
+  const build = sus2 => {
+    const I = new Set([0]);
+    let third = { maj: 4, min: 3, dim: 3, hdim: 3, aug: 4 }[q];
+    if (sus !== null) third = sus;
+    if (two && sus2) third = 2;
+    if (power) third = null;
+    if (third !== null && !omit.includes('3')) I.add(third);
+    const fifth = fifthAlt !== null ? fifthAlt : { dim: 6, hdim: 6, aug: 8 }[q] ?? 7;
+    if (!omit.includes('5')) I.add(fifth);
+    const s7 = sev !== null ? sev : q === 'hdim' ? 10 : null;
+    if (s7 !== null) I.add(s7);
+    if (num >= 9) I.add(2);
+    if (num === 11) I.add(5);
+    if (num >= 13) I.add(9);            // 13 = 7, 9, 13 (die 11 wird üblicherweise weggelassen)
+    if (six) I.add(9);
+    if (two && !sus2) I.add(2);
+    add.forEach(iv => I.add(iv));
+    return I;
+  };
+  return two ? [build(true), build(false)] : [build(false)];
+}
+
+// Ganzer Akkordname, z. B. "F#m7/E". Liefert { root, bass, sets } bzw. { error }.
+function parseChordName(text) {
+  const s = text.trim();
+  if (!s) return { error: '' };
+  let body = s, bass = null;
+  const k = s.lastIndexOf('/');
+  if (k > 0) {
+    const b = parseNoteSpelled(s.slice(k + 1).trim());
+    if (b) { bass = b; body = s.slice(0, k).trim(); }
+  }
+  let rootSeen = false;
+  // Längsten passenden Tonnamen zuerst versuchen ("Es7" = E♭7), sonst kürzer ("Esus4" = E sus4)
+  for (let len = Math.min(body.length, 6); len >= 1; len--) {
+    const root = parseNoteSpelled(body.slice(0, len));
+    if (!root) continue;
+    rootSeen = true;
+    const sets = parseChordSuffix(body.slice(len));
+    if (sets) return { root, bass, sets };
+  }
+  if (!rootSeen) return { error: `„${s}“: Ein Akkordname beginnt mit einem Tonnamen (C, D, E, F, G, A, H bzw. B).` };
+  return { error: `„${s}“: Den Zusatz nach dem Grundton verstehe ich nicht. Beispiele: m7, maj7, sus4, add9, °7, 7♭9.` };
+}
+
+// Deutung aus recognize() in der Schreibweise des eingegebenen Grundtons (Gb statt F♯)
+function respell(c, root, bass) {
+  const sp = spellTones(root.letter, c.root, c.tones.map(t => t.iv), c.tones.map(t => t.label));
+  const tones = c.tones.map((t, k) => ({ ...t, name: fmt(sp[k].letter, sp[k].acc) }));
+  let core = c.name.slice(c.tones.find(t => t.iv === 0).name.length);
+  if (bass !== null && bass !== c.root) core = core.slice(0, core.lastIndexOf('/'));
+  let name = fmt(root.letter, root.acc) + core;
+  if (bass !== null && bass !== c.root) name += '/' + tones.find(t => t.pc === bass).name;
+  return { ...c, name, tones };
 }
 
 // ================= Akkord-Namensfindung =================
@@ -461,6 +595,86 @@ function builderIntervals() {
   if (sev !== null) I.add(sev);
   EXTS.forEach(([n, iv]) => { if (state.cExt.includes(n)) I.add(iv); });
   return I;
+}
+
+// ================= Griffe eines Akkords =================
+// tones: Akkordtöne [{iv, pc}], bass: Tonhöhenklasse des tiefsten Tons.
+// Liefert spielbare Griffe nach Lage sortiert, je Lage die zwei besten:
+// [{ frets: [Bund oder null je Saite, tiefste zuerst], key, lage, label }]
+function findGrips(tones, bass) {
+  const open = TUNING[state.tuning].open, N = state.frets;
+  const pcs = new Set(tones.map(t => t.pc));
+  // Nur die reine Quinte darf fehlen (nicht beim Powerchord, nicht wenn sie der Bass ist)
+  const optional = new Set(tones.length >= 3 ? tones.filter(t => t.iv === 7 && t.pc !== bass).map(t => t.pc) : []);
+  const required = [...pcs].filter(p => !optional.has(p));
+  if (required.length > 6) return [];
+  const choices = open.map(o => { const a = []; for (let f = 0; f <= N; f++) if (pcs.has(mod12(o + f))) a.push(f); return a; });
+  const g = [null, null, null, null, null, null], found = [];
+
+  function bewerte() {
+    const snd = [];
+    for (let s = 0; s < 6; s++) if (g[s] !== null) snd.push([s, g[s]]);
+    if (snd.length < 4) return;                                          // mindestens 4 klingende Saiten
+    const have = new Set(snd.map(([s, f]) => mod12(open[s] + f)));
+    if (!required.every(p => have.has(p))) return;
+    if (mod12(Math.min(...snd.map(([s, f]) => open[s] + f))) !== bass) return;   // tiefster Ton = Bass
+    const fr = snd.filter(([, f]) => f > 0);
+    const minF = fr.length ? Math.min(...fr.map(x => x[1])) : 0, maxF = fr.length ? Math.max(...fr.map(x => x[1])) : 0;
+    let fingers = fr.length, barre = false;
+    if (fingers > 4) {                                                   // nur mit Barré über den tiefsten Bund
+      const at = fr.filter(x => x[1] === minF).map(x => x[0]);
+      const a = Math.min(...at), b = Math.max(...at);
+      if (at.length < 2 || snd.some(([s, f]) => s > a && s < b && f === 0)) return;
+      fingers = 1 + fr.filter(x => x[1] > minF).length;
+      if (fingers > 4) return;
+      barre = true;
+    }
+    // Gleicher Bund auf zwei Saiten mit einem höheren Bund dazwischen geht nur als (Teil-)Barré über den
+    // tiefsten Bund ohne Leersaite darunter (xx0131 ja, 1 0 3 2 1 x nein)
+    for (const v of new Set(fr.map(x => x[1]))) {
+      if (barre && v === minF) continue;
+      const on = fr.filter(x => x[1] === v).map(x => x[0]);
+      const a = Math.min(...on), b = Math.max(...on);
+      if (on.length < 2 || !fr.some(([s, f]) => s > a && s < b && f > v)) continue;
+      const teilbarre = v === minF && !snd.some(([s, f]) => s > a && s < b && f === 0)
+                        && 1 + fr.filter(x => x[1] > minF).length <= 4;
+      if (!teilbarre) return;
+    }
+    const hasOpen = snd.some(([, f]) => f === 0);
+    const lage = !fr.length || (hasOpen && maxF <= 4) ? 0 : minF;
+    const trebleMuted = 5 - snd[snd.length - 1][0];
+    const fifth = optional.size === 0 || [...optional].some(p => have.has(p));
+    const score = 3 * snd.length + (fifth ? 1.5 : 0) - (maxF - minF) - 0.7 * fingers - trebleMuted - (barre ? 0.5 : 0);
+    const frets = g.slice();
+    found.push({ frets, key: frets.map(f => f === null ? 'x' : f).join(' '), lage, score,
+                 label: lage === 0 ? 'offen' : lage + '. Bund' });
+  }
+  // Saite für Saite: gedämpft nur am Rand (vor dem ersten oder nach dem letzten klingenden Ton),
+  // Spannweite der gegriffenen Bünde höchstens 4 Bünde, erster klingender Ton = Bass
+  function rec(s, started, ended, lo, hi) {
+    if (s === 6) { if (started) bewerte(); return; }
+    g[s] = null; rec(s + 1, started, started, lo, hi);
+    if (ended) return;
+    for (const f of choices[s]) {
+      if (!started && mod12(open[s] + f) !== bass) continue;
+      let l = lo, h = hi;
+      if (f > 0) { l = Math.min(lo, f); h = Math.max(hi, f); if (h - l > 3) continue; }
+      g[s] = f; rec(s + 1, true, false, l, h);
+    }
+    g[s] = null;
+  }
+  rec(0, false, false, Infinity, -Infinity);
+
+  const byLage = new Map();
+  found.sort((a, b) => a.lage - b.lage || b.score - a.score);
+  // je Lage höchstens zwei; der zweite nur, wenn er nicht bloß der erste mit weniger Saiten ist
+  const teilVon = (a, b) => a.frets.every((f, s) => f === null || f === b.frets[s]);
+  found.forEach(x => {
+    const l = byLage.get(x.lage) || [];
+    if (l.length < 2 && !l.some(y => teilVon(x, y))) l.push(x);
+    byLage.set(x.lage, l);
+  });
+  return [...byLage.values()].flat();
 }
 
 // ================= Positionen (Skalen) =================
@@ -619,12 +833,14 @@ function chordMarkKind(t) {
 function renderChords() {
   const open = TUNING[state.tuning].open;
   let cands = [], marks = [], error = '', muted = [], clickable = null, fixedRoot = null;
+  let bassPc = null, bassName = '';            // tiefster Ton für die Griffliste
 
   if (state.cmode === 'build') {
     const I = builderIntervals();
     const pcs = new Set([...I].map(i => mod12(state.cRoot + i)));
     const bass = state.cBass >= 0 ? state.cBass : state.cRoot;
     const bassInChord = pcs.has(bass);
+    bassPc = bass; bassName = plainName(bass);
     const all = recognize(pcs, bassInChord ? bass : state.cRoot);
     // Hauptname = Deutung mit dem gewählten Grundton
     let main = all.find(c => c.root === state.cRoot);
@@ -642,6 +858,30 @@ function renderChords() {
     toks.forEach(t => { const p = parseNoteToken(t); p === null ? bad.push(t) : pcsList.push(p); });
     if (bad.length) error = 'Nicht erkannt: ' + bad.join(', ');
     if (pcsList.length) cands = recognize(new Set(pcsList), pcsList[0]);
+    if (pcsList.length) bassPc = pcsList[0];
+  } else if (state.cmode === 'name') {
+    const p = parseChordName(state.cName);
+    if (p.error !== undefined) error = p.error;
+    else {
+      const root = p.root.pc;
+      bassPc = p.bass ? p.bass.pc : root;
+      bassName = p.bass ? fmt(p.bass.letter, p.bass.acc) : '';
+      const mains = [];
+      let others = [];
+      p.sets.forEach((I, k) => {
+        const pcs = new Set([...I].map(i => mod12(root + i)));
+        const bassIn = pcs.has(bassPc);
+        const all = recognize(pcs, bassIn ? bassPc : root);
+        const main = all.find(c => c.root === root);
+        if (!main) return;
+        let m = respell(main, p.root, bassIn ? bassPc : null);
+        if (!bassIn) m = { ...m, name: m.name + '/' + bassName };
+        mains.push(m);
+        if (k === 0 && bassIn) others = all.filter(c => c.root !== root);   // Fremdbass: Alternativen wären irreführend
+      });
+      if (!mains.length) error = `„${state.cName.trim()}“ lässt sich nicht sinnvoll als Akkord deuten.`;
+      cands = mains.concat(others);
+    }
   } else {
     const pcsList = [];
     let bass = null;
@@ -660,8 +900,32 @@ function renderChords() {
   if (state.cPick >= cands.length) state.cPick = 0;
   const pick = cands[state.cPick];
 
+  // Griffliste (nicht im Modus „Griff eingeben“)
+  let grips = [], voice = null, gripTones = null;
+  if (pick && state.cmode !== 'grip' && bassPc !== null) {
+    gripTones = pick.tones.slice();
+    if (!gripTones.some(t => t.pc === bassPc))     // Fremdbass, z. B. C/D
+      gripTones.push({ iv: mod12(bassPc - pick.root), pc: bassPc, label: bassName, name: bassName });
+    grips = findGrips(gripTones, bassPc);
+    voice = grips.find(g => g.key === state.cVoice) || null;
+  }
+
   // Markierungen
-  if (pick) {
+  if (pick && voice) {
+    // gewählter Griff kräftig, die übrigen Akkordtöne blass
+    const toneOf = pc => gripTones.find(t => t.pc === pc);
+    const text = t => state.label === 'note' ? t.name : t.label;
+    for (let s = 0; s < 6; s++) for (let f = 0; f <= state.frets; f++) {
+      const t = pick.tones.find(t => t.pc === mod12(open[s] + f));
+      if (t && voice.frets[s] !== f) marks.push({ s, f, kind: 'dim', text: text(t) });
+    }
+    for (let s = 0; s < 6; s++) {
+      const f = voice.frets[s];
+      if (f === null) { muted.push(s); continue; }
+      const t = toneOf(mod12(open[s] + f));
+      marks.push({ s, f, kind: chordMarkKind(t), text: text(t) });
+    }
+  } else if (pick) {
     const toneOf = pc => pick.tones.find(t => t.pc === pc);
     if (state.cmode === 'grip') {
       for (let s = 0; s < 6; s++) {
@@ -699,9 +963,29 @@ function renderChords() {
       cc.appendChild(b);
     });
   }
+  const gl = $('cGrips'); gl.innerHTML = '';
+  if (gripTones) {
+    const lbl = document.createElement('span'); lbl.className = 'muted';
+    lbl.textContent = grips.length ? 'Griffe:' : 'Griffe: keine spielbaren Griffe nach den Regeln unten gefunden';
+    gl.appendChild(lbl);
+    if (grips.length) {
+      const all = document.createElement('button'); all.textContent = 'alle Töne';
+      all.className = voice ? '' : 'on';
+      all.onclick = () => { state.cVoice = ''; render(); };
+      gl.appendChild(all);
+    }
+    grips.forEach(g => {
+      const b = document.createElement('button');
+      b.innerHTML = `<b>${g.label}</b><span class="tab">${g.key}</span>`;
+      b.className = g === voice ? 'on' : '';
+      b.onclick = () => { state.cVoice = g === voice ? '' : g.key; render(); };
+      gl.appendChild(b);
+    });
+  }
   setLegend([
     ['root', 'Grundton'], ['note', 'Terz, Quinte, Septime'], ['char', 'Optionstöne (6, 9, 11, 13 …)'],
-    state.cmode === 'build' && state.cOverlay && ['ghost', 'Skala ' + $('title').textContent]
+    voice && ['dim', 'übrige Akkordtöne (nicht im gewählten Griff)'],
+    state.cmode === 'build' && state.cOverlay && !voice && ['ghost', 'Skala ' + $('title').textContent]
   ]);
 }
 
@@ -766,6 +1050,7 @@ function render() {
   $('cBase').value = state.cBase; $('cFifth').value = state.cFifth; $('cSeventh').value = state.cSeventh;
   $('cOverlay').checked = state.cOverlay;
   if (document.activeElement !== $('cTextIn')) $('cTextIn').value = state.cText;
+  if (document.activeElement !== $('cNameIn')) $('cNameIn').value = state.cName;
   // °7 nur bei vermindert sinnvoll
   $('cSeventh').querySelector('[value=dim7]').disabled = state.cBase !== 'dim';
   if (state.cSeventh === 'dim7' && state.cBase !== 'dim') state.cSeventh = '7', $('cSeventh').value = '7';
@@ -773,7 +1058,9 @@ function render() {
   const sc = state.tab === 'scales';
   $('pScales').classList.toggle('hidden', !sc); $('hintScales').classList.toggle('hidden', !sc);
   $('pChords').classList.toggle('hidden', sc);  $('hintChords').classList.toggle('hidden', sc);
-  ['build', 'text', 'grip'].forEach(m => $('c' + m[0].toUpperCase() + m.slice(1)).classList.toggle('hidden', sc || state.cmode !== m));
+  $('hintGrips').classList.toggle('hidden', sc || state.cmode === 'grip');
+  Object.entries({ build: 'cBuild', name: 'cChord', text: 'cText', grip: 'cGrip' })
+    .forEach(([m, id]) => $(id).classList.toggle('hidden', sc || state.cmode !== m));
 
   renderScales();                 // setzt auch den Skalentitel für die Überlagerungs-Legende
   if (!sc) renderChords();
@@ -796,6 +1083,7 @@ on('cSeventh', 'change', e => { state.cSeventh = e.target.value; state.cPick = 0
 on('cBass', 'change', e => { state.cBass = +e.target.value; state.cPick = 0; });
 on('cOverlay', 'change', e => state.cOverlay = e.target.checked);
 on('cTextIn', 'input', e => { state.cText = e.target.value; state.cPick = 0; });
+on('cNameIn', 'input', e => { state.cName = e.target.value; state.cPick = 0; });
 on('gripClear', 'click', () => { state.grip = [null, null, null, null, null, null]; state.cPick = 0; });
 [['tabs', 'tab'], ['label', 'label'], ['cmode', 'cmode']].forEach(([id, key]) =>
   document.querySelectorAll(`#${id} button`).forEach(b => b.onclick = () => { state[key] = b.dataset.v; state.cPick = 0; render(); }));
