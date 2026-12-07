@@ -10,7 +10,7 @@ keine Aufgabe sind, stehen in `IDEEN.md`, Theoriefragen in `docs/theorie.md`.
 
 | Tool | Status | Nächster Schritt | Wo |
 |---|---|---|---|
-| Skalen & Akkorde – Griffbrett | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz; Akkordname und Griffliste gebaut, PR offen (07.12.2026) | siehe Block | `pentatonik/` |
+| Skalen & Akkorde – Griffbrett | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz; Akkordname und Griffliste gemergt (PR #1, 07.12.2026), iPad-Test offen | siehe Block | `pentatonik/` |
 
 ## Unterbrochen
 
@@ -157,16 +157,15 @@ keine Aufgabe sind, stehen in `IDEEN.md`, Theoriefragen in `docs/theorie.md`.
         (15 mit „weitere Griffe“), C13 7 (19). Alter Schalter „Umkehrungen“ wird verworfen,
         Bewertungen bleiben. Bisherige Tests weiter grün
   - [ ] iPad-Safari: Andreas (Testanleitung im PR); Offline-Betrieb erst nach dem Merge prüfbar
-  - [ ] PR prüfen und mergen (Andreas)
-- **Nächster Handgriff:** Andreas: PR #1 ansehen
-  (`pentatonik/index.html` per Doppelklick in Edge, solange der Branch ausgecheckt ist;
-  Testanleitung im PR), mergen, auf dem iPad prüfen
+  - [x] PR #1 gemergt (07.12.2026, auf Wunsch von Andreas, Merge-Commit `5795a15`)
+- **Nächster Handgriff:** Andreas: auf dem iPad prüfen (Testanleitung in PR #1); die Home-Bildschirm-App
+  übernimmt den neuen Stand erst beim übernächsten Start (einmal mit Internet starten, schließen, neu starten)
 - **Ungeprüft / unsicher:** iPad-Safari (Touch, Breite der Griffliste); welche Griffe „die
   besten“ und welche „ungewohnt“ sind, ist eine Bewertung (Formel in `findGrips`); Daumen-Griffe
   nur grob begrenzt (Daumen höchstens 2 Bünde vom Zeigefinger entfernt); per Doppelklick
   (`file://`) nur geprüft, dass die App lädt und zeichnet (Tests liefen über einen lokalen Server)
-- **Wartet auf Andreas:** Ergebnis von (1) bis (3b) ansehen, danach PR mergen und iPad testen
-- **Wo:** Branch `akkordname-griffe` (gepusht, PR #1); `pentatonik/index.html`,
+- **Wartet auf Andreas:** iPad-Test, dabei prüfen, ob nach dem Einklang-Filter gute Griffe fehlen
+- **Wo:** `main` (PR #1 gemergt, Branch `akkordname-griffe` besteht noch); `pentatonik/index.html`,
   `pentatonik/README.md`, `README.md`
 - **Nicht gesichert:** –
 - **Chats:** https://claude.ai/chat/f6239a54-6cce-4100-a2ce-972dac427489
