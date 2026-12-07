@@ -74,6 +74,8 @@
   .grips button { border-radius: 8px; }
   .grips button .tab { font-family: ui-monospace, Menlo, Consolas, monospace; margin-left: 6px; }
   .grips button b { font-weight: 650; }
+  .grips button.odd { border-style: dashed; background: transparent; }
+  .grips button.odd:not(.on) { color: var(--muted); }
   .board { background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
            padding: 10px 6px; overflow-x: auto; }
   svg { display: block; }
@@ -216,8 +218,11 @@
   <p class="hint" id="hintGrips">
     Griffe: Ein Ton pro Saite, gedämpfte Saiten nur am Rand, höchstens 4 Bünde Spannweite (Leersaiten zählen nicht mit),
     mindestens 4 klingende Saiten, höchstens 4 Finger (ein Barré über den tiefsten Bund zählt als ein Finger, unter dem Barré
-    keine Leersaite). Alle Akkordtöne müssen erklingen, nur die reine Quinte darf fehlen. Der tiefste Ton ist der Basston.
+    keine Leersaite). Pflicht sind Grundton, Terz (bzw. 2/4 bei sus), Septime und der Ton aus dem Namen; weglassen darf man die
+    reine Quinte, bei 13er-Akkorden auch 9 und 11, bei 11er-Akkorden die 9. Der tiefste Ton ist der Basston.
     „offen“ = Griff mit Leersaiten in den ersten Bünden, sonst die Lage = tiefster gegriffener Bund. Je Lage die zwei besten Griffe.
+    Hinten, gestrichelt: ungewohnte Griffe – mit Daumen auf der tiefen E-Saite (zählt nicht als Finger), mit einem flachen Finger
+    über benachbarte Saiten im selben Bund oder mit zwei und mehr gedämpften hohen Saiten.
   </p>
 </main>
 
@@ -604,9 +609,17 @@ function builderIntervals() {
 function findGrips(tones, bass) {
   const open = TUNING[state.tuning].open, N = state.frets;
   const pcs = new Set(tones.map(t => t.pc));
-  // Nur die reine Quinte darf fehlen (nicht beim Powerchord, nicht wenn sie der Bass ist)
-  const optional = new Set(tones.length >= 3 ? tones.filter(t => t.iv === 7 && t.pc !== bass).map(t => t.pc) : []);
+  // Weglassen dürfen: die reine Quinte; bei 13er-Akkorden (mit Septime) auch 9 und 11, bei 11er-Akkorden
+  // die 9. Alles andere ist Pflicht, auch der Ton aus dem Namen (add9 → 9). Nicht beim Powerchord und
+  // nicht, wenn der Ton der Bass ist.
+  const labs = new Set(tones.map(t => t.label));
+  const septime = labs.has('♭7') || labs.has('7');
+  const weglassbar = new Set(['5']);
+  if (septime && labs.has('13')) { weglassbar.add('9'); weglassbar.add('11'); }
+  else if (septime && labs.has('11')) weglassbar.add('9');
+  const optional = new Set(tones.length >= 3 ? tones.filter(t => weglassbar.has(t.label) && t.pc !== bass).map(t => t.pc) : []);
   const required = [...pcs].filter(p => !optional.has(p));
+  const quinte = tones.filter(t => t.label === '5').map(t => t.pc);
   if (required.length > 6) return [];
   const choices = open.map(o => { const a = []; for (let f = 0; f <= N; f++) if (pcs.has(mod12(o + f))) a.push(f); return a; });
   const g = [null, null, null, null, null, null], found = [];
@@ -620,34 +633,32 @@ function findGrips(tones, bass) {
     if (mod12(Math.min(...snd.map(([s, f]) => open[s] + f))) !== bass) return;   // tiefster Ton = Bass
     const fr = snd.filter(([, f]) => f > 0);
     const minF = fr.length ? Math.min(...fr.map(x => x[1])) : 0, maxF = fr.length ? Math.max(...fr.map(x => x[1])) : 0;
-    let fingers = fr.length, barre = false;
-    if (fingers > 4) {                                                   // nur mit Barré über den tiefsten Bund
-      const at = fr.filter(x => x[1] === minF).map(x => x[0]);
-      const a = Math.min(...at), b = Math.max(...at);
-      if (at.length < 2 || snd.some(([s, f]) => s > a && s < b && f === 0)) return;
-      fingers = 1 + fr.filter(x => x[1] > minF).length;
-      if (fingers > 4) return;
-      barre = true;
+    // Finger zählen, der Reihe nach: normal, mit flachem Finger (b), mit Daumen (a), mit beidem
+    let hand = null;
+    for (const [daumen, flach] of [[false, false], [false, true], [true, false], [true, true]]) {
+      let frF = fr;
+      if (daumen) {
+        // Daumen nur für den tiefsten Ton auf der tiefen E-Saite, nah am Zeigefinger
+        if (snd[0][0] !== 0 || snd[0][1] === 0) continue;
+        frF = fr.filter(([s]) => s !== 0);
+        if (frF.length && Math.abs(snd[0][1] - Math.min(...frF.map(x => x[1]))) > 2) continue;
+      }
+      const r = fingerZahl(frF, snd, flach);
+      if (r && r.n <= 4) { hand = { ...r, daumen, flach }; break; }
     }
-    // Gleicher Bund auf zwei Saiten mit einem höheren Bund dazwischen geht nur als (Teil-)Barré über den
-    // tiefsten Bund ohne Leersaite darunter (xx0131 ja, 1 0 3 2 1 x nein)
-    for (const v of new Set(fr.map(x => x[1]))) {
-      if (barre && v === minF) continue;
-      const on = fr.filter(x => x[1] === v).map(x => x[0]);
-      const a = Math.min(...on), b = Math.max(...on);
-      if (on.length < 2 || !fr.some(([s, f]) => s > a && s < b && f > v)) continue;
-      const teilbarre = v === minF && !snd.some(([s, f]) => s > a && s < b && f === 0)
-                        && 1 + fr.filter(x => x[1] > minF).length <= 4;
-      if (!teilbarre) return;
-    }
+    if (!hand) return;
     const hasOpen = snd.some(([, f]) => f === 0);
     const lage = !fr.length || (hasOpen && maxF <= 4) ? 0 : minF;
     const trebleMuted = 5 - snd[snd.length - 1][0];
-    const fifth = optional.size === 0 || [...optional].some(p => have.has(p));
-    const score = 3 * snd.length + (fifth ? 1.5 : 0) - (maxF - minF) - 0.7 * fingers - trebleMuted - (barre ? 0.5 : 0);
+    // Bonus für die Quinte nur bei Akkorden ohne 11/13 (dort fällt sie üblicherweise als Erstes weg)
+    const fifth = weglassbar.size === 1 && (quinte.length === 0 || quinte.some(p => have.has(p)));
+    // Der Daumen zählt für die Spielbarkeit nicht als Finger, für die Bewertung schon (er macht es nicht leichter)
+    const score = 3 * snd.length + (fifth ? 1.5 : 0) - (maxF - minF) - 0.7 * (hand.n + (hand.daumen ? 1 : 0))
+                  - trebleMuted - (hand.barre ? 0.5 : 0);
     const frets = g.slice();
     found.push({ frets, key: frets.map(f => f === null ? 'x' : f).join(' '), lage, score,
-                 label: lage === 0 ? 'offen' : lage + '. Bund' });
+                 ungewohnt: hand.daumen || hand.flach || trebleMuted >= 2,
+                 label: (lage === 0 ? 'offen' : lage + '. Bund') + (hand.daumen ? ' · Daumen' : '') });
   }
   // Saite für Saite: gedämpft nur am Rand (vor dem ersten oder nach dem letzten klingenden Ton),
   // Spannweite der gegriffenen Bünde höchstens 4 Bünde, erster klingender Ton = Bass
@@ -665,16 +676,47 @@ function findGrips(tones, bass) {
   }
   rec(0, false, false, Infinity, -Infinity);
 
-  const byLage = new Map();
+  // Zuerst die gebräuchlichen Griffe nach Lage, dahinter die ungewohnten (Daumen, flacher Finger,
+  // zwei oder mehr gedämpfte Diskantsaiten). Je Lage höchstens zwei gebräuchliche und drei ungewohnte; ein Griff, der bloß
+  // ein schon gezeigter mit weniger Saiten ist, entfällt.
   found.sort((a, b) => a.lage - b.lage || b.score - a.score);
-  // je Lage höchstens zwei; der zweite nur, wenn er nicht bloß der erste mit weniger Saiten ist
   const teilVon = (a, b) => a.frets.every((f, s) => f === null || f === b.frets[s]);
-  found.forEach(x => {
-    const l = byLage.get(x.lage) || [];
-    if (l.length < 2 && !l.some(y => teilVon(x, y))) l.push(x);
-    byLage.set(x.lage, l);
-  });
-  return [...byLage.values()].flat();
+  const gezeigt = [];
+  for (const ungewohnt of [false, true]) {
+    const byLage = new Map();
+    found.filter(x => x.ungewohnt === ungewohnt).forEach(x => {
+      const l = byLage.get(x.lage) || [];
+      if (l.length < (ungewohnt ? 3 : 2) && !gezeigt.concat(l).some(y => y.lage === x.lage && teilVon(x, y))) l.push(x);
+      byLage.set(x.lage, l);
+    });
+    gezeigt.push(...[...byLage.values()].flat());
+  }
+  return gezeigt;
+}
+
+// Finger für die gegriffenen Töne fr ([Saite, Bund], ohne Leersaiten) eines Griffs snd.
+// Je Bund: über den tiefsten Bund geht ein (Teil-)Barré als ein Finger, wenn keine Leersaite darunter liegt.
+// In anderen Bünden braucht jeder Ton einen Finger, mit flach = true zählen direkt benachbarte Saiten als
+// einer (flacher Finger). Gleicher Bund mit einem höheren Bund dazwischen geht nur als Barré (sonst null).
+function fingerZahl(fr, snd, flach) {
+  if (!fr.length) return { n: 0, barre: false };
+  const minF = Math.min(...fr.map(x => x[1]));
+  let n = 0, barre = false;
+  for (const v of new Set(fr.map(x => x[1]))) {
+    const on = fr.filter(x => x[1] === v).map(x => x[0]).sort((x, y) => x - y);
+    const a = on[0], b = on[on.length - 1];
+    const offenDazwischen = snd.some(([s, f]) => s > a && s < b && f === 0);
+    if (on.length > 1 && v === minF && !offenDazwischen) {
+      n += 1;
+      if (on.length > 2 || b - a > 1) barre = true;     // zwei Nachbarsaiten = flacher Finger, kein echter Barré
+      continue;
+    }
+    if (fr.some(([s, f]) => s > a && s < b && f > v)) return null;
+    let laeufe = 1;
+    for (let i = 1; i < on.length; i++) if (on[i] !== on[i - 1] + 1) laeufe++;
+    n += flach ? laeufe : on.length;
+  }
+  return { n, barre };
 }
 
 // ================= Positionen (Skalen) =================
@@ -974,10 +1016,14 @@ function renderChords() {
       all.onclick = () => { state.cVoice = ''; render(); };
       gl.appendChild(all);
     }
-    grips.forEach(g => {
+    grips.forEach((g, i) => {
+      if (g.ungewohnt && !(grips[i - 1] || {}).ungewohnt) {
+        const t = document.createElement('span'); t.className = 'muted';
+        t.textContent = 'ungewohnt:'; gl.appendChild(t);
+      }
       const b = document.createElement('button');
       b.innerHTML = `<b>${g.label}</b><span class="tab">${g.key}</span>`;
-      b.className = g === voice ? 'on' : '';
+      b.className = (g === voice ? 'on' : '') + (g.ungewohnt ? ' odd' : '');
       b.onclick = () => { state.cVoice = g === voice ? '' : g.key; render(); };
       gl.appendChild(b);
     });

@@ -22,14 +22,25 @@ Eingabe auf vier Arten: **Baukasten**, **Akkordname**, **Töne eingeben**, **Gri
   Der Name wird über dieselbe Akkorderkennung wie die anderen Eingaben gedeutet; angezeigt wird
   deren Schreibweise (z. B. `C-7` → Cm7). Was nicht verstanden wird, gibt eine Meldung.
 - **Griffe:** Unter dem Akkord (außer bei „Griff eingeben“) stehen spielbare Griffe, nach Lage
-  sortiert („offen“, „1. Bund“ …), je Lage höchstens zwei. Ein Klick zeigt nur diesen Griff, die
-  übrigen Akkordtöne bleiben blass sichtbar; „alle Töne“ oder ein zweiter Klick zeigt wieder alle.
-  Regeln: ein Ton pro Saite, gedämpfte Saiten nur am Rand, höchstens 4 Bünde Spannweite
-  (Leersaiten zählen nicht), mindestens 4 klingende Saiten, höchstens 4 Finger (Barré über den
-  tiefsten Bund zählt als einer, darunter keine Leersaite), alle Akkordtöne außer der reinen
-  Quinte müssen erklingen, der tiefste Ton ist der Basston. „offen“ = mit Leersaiten, gegriffen
-  höchstens bis zum 4. Bund; sonst ist die Lage der tiefste gegriffene Bund. Die Griffe richten
-  sich nach der gewählten Stimmung und Bundzahl.
+  sortiert („offen“, „1. Bund“ …). Ein Klick zeigt nur diesen Griff, die übrigen Akkordtöne
+  bleiben blass sichtbar; „alle Töne“ oder ein zweiter Klick zeigt wieder alle.
+  Regeln:
+  - ein Ton pro Saite, gedämpfte Saiten nur am Rand, höchstens 4 Bünde Spannweite (Leersaiten
+    zählen nicht), mindestens 4 klingende Saiten, der tiefste Ton ist der Basston
+  - höchstens 4 Finger: ein Barré über den tiefsten Bund zählt als einer (darunter keine
+    Leersaite); gleicher Bund mit einem höheren Bund dazwischen geht nur so
+  - Pflicht sind Grundton, Terz (bzw. 2/4 bei sus), Septime und der Ton aus dem Namen (add9 → 9);
+    weglassen darf man die reine Quinte, bei 13er-Akkorden auch 9 und 11, bei 11er-Akkorden die 9
+  - **ungewohnte Griffe** stehen hinten, gestrichelt, hinter „ungewohnt:“: Griffe, die nur mit dem
+    **Daumen** auf der tiefen E-Saite gehen (Zusatz „Daumen“, zählt nicht als Finger), nur mit einem
+    **flachen Finger** über benachbarte Saiten im selben Bund (z. B. `2 2 4 4 5 5`), oder mit zwei
+    und mehr gedämpften hohen Saiten
+  - je Lage höchstens zwei gebräuchliche und drei ungewohnte Griffe; ein Griff, der nur ein
+    gezeigter mit weniger Saiten ist, entfällt (deshalb erscheint F `1 0 3 2 1 x` als
+    `1 0 3 2 1 1 · Daumen`)
+
+  „offen“ = mit Leersaiten, gegriffen höchstens bis zum 4. Bund; sonst ist die Lage der tiefste
+  gegriffene Bund. Die Griffe richten sich nach der gewählten Stimmung und Bundzahl.
 
 ### iPad einrichten
 

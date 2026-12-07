@@ -73,29 +73,31 @@ keine Aufgabe sind, stehen in `IDEEN.md`, Theoriefragen in `docs/theorie.md`.
            gebräuchlichen Griffe nach Lage, dahinter die ungewohnten (z. B. F `1 0 3 2 x x`,
            Daumen-Griffe, Exoten aus b)), optisch abgesetzt. Was als ungewohnt gilt, ergibt sich
            aus der Bewertung (Umsetzung); der Barré-Griff für F muss vor `1 0 3 2 x x` stehen
-  - [ ] Regeln a) bis d) umsetzen und testen
+  - [x] Regeln a) bis d) umgesetzt und in Edge getestet (07.12.2026, Claude Code): `2 2 4 4 5 5`
+        erscheint bei F♯m11 (so benennt „Griff eingeben“ ihn) unter „ungewohnt“; F-Barré vorn,
+        Daumen-Griff hinten; C13 (20 Griffe) und Cmaj9 (20) haben mehrere; Fadd9 enthält in jedem
+        Griff das G; 754 Griffe ohne Regelverstoß; alte Modi und Reiter „Skalen“ wie auf `main`.
+        Abweichung: F `1 0 3 2 1 x` erscheint als `1 0 3 2 1 1 · Daumen` (gleiche Handform mit
+        hoher e-Saite; die Variante mit einer Saite weniger entfällt nach der Regel gegen bloße
+        Teilmengen); `1 0 3 2 x x` entfällt aus demselben Grund. Umsetzung: ungewohnt = nur mit
+        Daumen oder flachem Finger spielbar oder ≥ 2 gedämpfte hohe Saiten; je Lage 2 gebräuchliche
+        und 3 ungewohnte; in der Bewertung zählt der Daumen wie ein Finger, zwei Nachbarsaiten im
+        tiefsten Bund gelten nicht als Barré, bei 11er/13er-Akkorden kein Bonus für die Quinte
   - [ ] iPad-Safari: Andreas (Testanleitung im PR); Offline-Betrieb erst nach dem Merge prüfbar
   - [ ] PR prüfen und mergen (Andreas)
-- **Nächster Handgriff:** Claude Code: Auftrag ausführen (Regeln a) bis d)); danach Andreas:
-  PR ansehen (`pentatonik/index.html` per Doppelklick in Edge reicht, solange der Branch
-  ausgecheckt ist), mergen, auf dem iPad prüfen
+- **Nächster Handgriff:** Andreas: PR #1 ansehen (`pentatonik/index.html` per Doppelklick in Edge,
+  solange der Branch ausgecheckt ist; Testanleitung im PR), mergen, auf dem iPad prüfen
 - **Ungeprüft / unsicher:** iPad-Safari (Touch, Breite der Griffliste); welche Griffe „die
-  besten“ sind, ist eine Bewertung (Formel in `findGrips`), Einzelfälle wirken ungewohnt, z. B.
-  F-Dur „offen“ `1 0 3 2 x x`; Akkorde mit vielen Tönen (z. B. C13) haben nur wenige Griffe,
-  weil alle Töne außer der Quinte verlangt sind
-- **Wartet auf Andreas:** PR ansehen, Test auf dem iPad (nach dem Auftrag)
+  besten“ und welche „ungewohnt“ sind, ist eine Bewertung (Formel in `findGrips`); Daumen-Griffe
+  nur grob begrenzt (Daumen höchstens 2 Bünde vom Zeigefinger entfernt); per Doppelklick
+  (`file://`) nur geprüft, dass die App lädt und zeichnet (Tests liefen über einen lokalen Server)
+- **Wartet auf Andreas:** PR ansehen, Test auf dem iPad, Fragen an den Chat
 - **Wo:** Branch `akkordname-griffe` (gepusht, PR #1); `pentatonik/index.html`,
   `pentatonik/README.md`, `README.md`
 - **Nicht gesichert:** –
 - **Chats:** https://claude.ai/chat/f6239a54-6cce-4100-a2ce-972dac427489
 - **Auftrag:**
-  Zuerst `docs/theorie.md` auf `main` sichern (siehe „Nicht gesichert“; Arbeitsbaum-Fassung
-  übernehmen, sie ist eine Obermenge), `STAND.md` mitnehmen. Dann auf dem Branch
-  `akkordname-griffe` die Griffregeln a) bis d) aus den Punkten umsetzen. Testfälle zusätzlich
-  zu „Fertig, wenn“: `2 2 4 4 5 5` erscheint für den passenden Akkord (unter „Griff eingeben“
-  benennen lassen und den Namen dann unter „Akkordname“ eingeben); F `1 0 3 2 1 x` erscheint
-  mit Zusatz „Daumen“; F-Barré steht vor `1 0 3 2 x x`; C13 und Cmaj9 haben mehrere Griffe,
-  Fadd9 enthält immer das G. Den PR aktualisieren und die Testanleitung darin anpassen
-  (Prüfen per Doppelklick auf `pentatonik/index.html` erwähnen). Eine neue Frage zum Was oder
-  Warum in „Fragen an den Chat“ schreiben.
 - **Fragen an den Chat:**
+  1. Länge der Griffliste: Mit den ungewohnten Griffen hat ein Akkord meist 15–30 Griffe (C 19,
+     G 28, C11 29), davon etwa zwei Drittel gebräuchliche. Ist das noch übersichtlich, oder soll
+     die Liste z. B. nur bis zum 12. Bund gehen oder die ungewohnten erst auf Klick zeigen?
