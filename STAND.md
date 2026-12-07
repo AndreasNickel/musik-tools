@@ -196,7 +196,11 @@ keine Aufgabe sind, stehen in `IDEEN.md`, Theoriefragen in `docs/theorie.md`.
            lateinamerikanische Notation Cmaj7); in `docs/akkordtypen.md` ersetzt durch `C+7`
         4) ♯9 bleibt als übermäßige None geschrieben (Fisis bei E7♯9: große Terz und ♯9 klingen
            gleichzeitig, das ist der Witz des Akkords), mit klingendem Ton daneben: „Fisis (klingend G)“
-  - [ ] Entscheidungen 1–4 umsetzen (Claude Code, siehe Auftrag)
+  - [x] Entscheidungen 1–4 umgesetzt (07.12.2026, PR #2): „(Grundlage)“ nie hervorgehoben (C: nur
+        „Die vier Dreiklänge“ und „CAGED“); Texte neu eingebaut; `Cj7`/`Cj9`/`Cj13` = maj, `C+7` =
+        C7♯5 ging schon, `C7+` bleibt unverstanden; „Fisis (klingend G)“ in Tonliste und „Akkord
+        erklärt“, auf dem Griffbrett nur „Fisis“. Gilt für alle ungewohnten Namen (Doppelvorzeichen,
+        Ces, Fes, Eis, His), z. B. As-Moll: „Ces (klingend H)“. Alle Tests in Edge grün
   - [ ] iPad-Safari: Erklär-Knöpfe (Andreas, Testanleitung in PR #2)
   - [ ] PR #2 mergen (Andreas)
   - [x] PR #1 gemergt (07.12.2026, auf Wunsch von Andreas, Merge-Commit `5795a15`)
@@ -212,23 +216,11 @@ keine Aufgabe sind, stehen in `IDEEN.md`, Theoriefragen in `docs/theorie.md`.
   `akkordname-griffe` besteht noch
 - **Nicht gesichert:** –
 - **Chats:** https://claude.ai/chat/f6239a54-6cce-4100-a2ce-972dac427489
-- **Auftrag:** (Chat, 07.12.2026) Entscheidungen 1–4 umsetzen, auf Branch `akkord-erklaert`
-  (gehört zu PR #2):
-  1. Akkordlehre: Abschnitte mit „(Grundlage)“ in der Überschrift immer anzeigen, nie hervorheben.
-     Die Überschriften in `docs/akkordtypen.md` sind geändert („(immer)“ → „(Grundlage)“); die
-     Zuordnung in der App entsprechend anpassen
-  2. `python werkzeuge/akkordtypen_einbauen.py` ausführen (Texte zu 1–3 sind in der Datei geändert)
-  3. Namenseingabe: `Cj7` = Cmaj7 (auch `Cj7` mit Optionstönen wie `Cj9`, falls die Erkennung das
-     ohne Sonderfall hergibt). `C7+` nicht aufnehmen. Prüfen, ob `C+7` verstanden wird; wenn nicht,
-     ergänzen
-  4. ♯9: Wo der Tonname ein Doppelkreuz bzw. ein ungewohnter Name ist (Fisis), in Tonliste und
-     „Akkord erklärt“ den klingenden Ton in Klammern dazu: „Fisis (klingend G)“. Gilt sinngemäß für
-     andere Doppelvorzeichen, falls die Namensfindung solche bildet. Auf dem Griffbrett genügt
-     einer der beiden Namen (Entscheidung bei der Umsetzung)
-  Fertig, wenn: Testfälle `Cj7`, `C+7`, `E7♯9` (Tonliste zeigt „Fisis (klingend G)“), C7♯11 („Akkord
-  erklärt“ ohne zweiten Skalen-Eintrag), Akkordlehre bei C (nur „Die vier Dreiklänge“ und ggf.
-  „CAGED“ hervorgehoben) in Edge grün; bisherige Tests weiter grün; Testanleitung in PR #2 ergänzt
+- **Auftrag:**
 - **Fragen an den Chat:**
+  1. „klingend“ steht jetzt auch bei Ces, Fes, Eis, His (z. B. As-Moll: „Ces (klingend H)“), nicht nur
+     bei Doppelvorzeichen. In Tonarten mit vielen ♭ (As-Moll, Es-Moll) ist Ces aber die übliche
+     Schreibweise. Soll der Zusatz dort bleiben oder nur bei Doppelvorzeichen stehen?
 
 ### Skalen & Akkorde – Skala über Akkord nach Position
 - **Zustand:** geplant

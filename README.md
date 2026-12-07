@@ -15,7 +15,8 @@ Akkorderkennung aus Griff oder Name. Einstellungen werden im Browser gespeichert
 
 Eingabe auf vier Arten: **Baukasten**, **Akkordname**, **Töne eingeben**, **Griff eingeben**.
 
-- **Akkordname:** z. B. `F2`, `Csus4`, `D°`, `D°7`, `Am7`, `Cmaj7`, `G7`, `C/E`, `C6/9`, `Cm7b5`, `C7(♭9)`.
+- **Akkordname:** z. B. `F2`, `Csus4`, `D°`, `D°7`, `Am7`, `Cmaj7` (auch `Cj7`, `CΔ7`, `CM7`), `G7`, `C/E`,
+  `C6/9`, `Cm7b5`, `C7(♭9)`, `C+7` (= C7♯5; `C7+` wird bewusst nicht verstanden, weil mehrdeutig).
   `F2` gilt als Fsus2, Fadd9 steht als zweite Deutung daneben. `°` = verminderter Dreiklang,
   `°7` = verminderter Septakkord (symmetrisch: D°7 zeigt die Deutungen D°7, F°7, As°7, H°7, ohne
   Schrägstrich; Töne ohne Ces/Eses, die verminderte Septime heißt „°7“), `13` = 7, 9 und 13 (ohne 11), `Cmaj`/`CM` = Dur, `CΔ` = Cmaj7.
@@ -79,12 +80,15 @@ Eingabe auf vier Arten: **Baukasten**, **Akkordname**, **Töne eingeben**, **Gri
     Skala, die es in der App nicht gibt, bleibt Text. Zum gewählten Griff (bzw. bei „Griff eingeben“
     zum eingegebenen): Basston, CAGED-Form, fehlende Töne, Dopplungen, Leersaiten, Barré, Daumen.
   - **Akkordlehre:** die Kurztexte aus `docs/akkordtypen.md`; hervorgehoben ist, was zum Akkord
-    passt (Bedingung in der Klammer der Überschrift, z. B. „Symmetrische Akkorde (°7, +)“).
+    passt (Bedingung in der Klammer der Überschrift, z. B. „Symmetrische Akkorde (°7, +)“);
+    Abschnitte mit „(Grundlage)“ stehen immer da und werden nie hervorgehoben.
   - **Regeln:** die Texte zu Namensfindung und Griffen; im Reiter „Skalen“ entsprechend **Positionen**.
   Zuordnung Akkord → Eintrag über die Intervalle, nicht über die Schreibweise: Varianten treffen
   denselben Eintrag (C9 ohne Quinte, C9/E, C/D, Cø = Cm7♭5, C9sus4 = C11 ohne Terz). Akkorde ohne
   Eintrag (z. B. C7(♭9,♯11), Cadd11) zeigen nur die berechneten Angaben und den Hinweis aus der Datei.
-  `R` in den Texten wird durch den Grundton ersetzt.
+  `R` in den Texten wird durch den Grundton ersetzt. Ungewohnte Tonnamen (Doppelvorzeichen, Ces, Fes,
+  Eis, His) stehen in der Tonliste und in „Akkord erklärt“ mit dem klingenden Ton, z. B. bei E7♯9
+  „Fisis (klingend G)“; auf dem Griffbrett nur der Name (zu wenig Platz im Kreis).
 
 ### iPad einrichten
 

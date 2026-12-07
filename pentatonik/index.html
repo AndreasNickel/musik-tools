@@ -495,7 +495,7 @@ Mischform – keine Beschreibung hinterlegt“.
 - **Verwendung:** Als Dominante mit Aufschub: erst schweben, dann auflösen; im Funk und modalen Jazz auch als eigene Farbe über lange Strecken
 - **Skalen:** Mixolydisch auf R; Moll-Pentatonik auf der Quinte über R (C7sus4 → G-Moll-Pentatonik)
 
-### übermäßiger Septakkord – `C7♯5` (auch `C7+`, `Caug7`)
+### übermäßiger Septakkord – `C7♯5` (auch `C+7`, `Caug7`)
 - **Ausgeschrieben:** R-Septakkord mit übermäßiger Quinte
 - **Formel:** 1 – 3 – ♯5 – ♭7
 - **Klang:** drängend und unruhig zugleich
@@ -594,7 +594,7 @@ Mischform – keine Beschreibung hinterlegt“.
 - **Stil:** Jazz, Fusion, Bossa Nova, Filmmusik
 - **Gebräuchlichkeit:** Exot
 - **Verwendung:** Als Dominante, die nicht drängt, sondern schwebt; oft als Tritonus-Ersatz (D♭7♯11 → C)
-- **Skalen:** Melodisch Moll (Jazz-Moll) auf der Quinte über R (C7♯11 → G melodisch Moll); Lydisch auf R mit kleiner Septime
+- **Skalen:** Melodisch Moll (Jazz-Moll) auf der Quinte über R (C7♯11 → G melodisch Moll); von R aus gespielt heißt dieselbe Tonleiter Lydisch-Dominant (Lydisch mit kleiner Septime)
 
 ### Dominante mit kleiner Tredezime – `C7♭13`
 - **Ausgeschrieben:** R-Septakkord mit kleiner Tredezime
@@ -610,9 +610,10 @@ Mischform – keine Beschreibung hinterlegt“.
 ## Akkordlehre
 
 Feste Kurztexte für den Knopf „Akkordlehre“. Die App hebt den Abschnitt hervor, der zum
-angezeigten Akkord passt (in Klammern: wann).
+angezeigten Akkord passt (in Klammern: wann). Abschnitte mit „Grundlage“ werden immer angezeigt,
+aber nie hervorgehoben (Entscheidung 07.12.2026).
 
-### Terzschichtung (immer)
+### Terzschichtung (Grundlage)
 Akkorde entstehen, indem man auf einen Grundton Terzen stapelt: 1 – 3 – 5 – 7 – 9 – 11 – 13. Drei
 Töne ergeben einen Dreiklang, vier einen Septakkord, alles darüber sind Optionstöne. Ob eine
 Terz groß (4 Halbtöne) oder klein (3 Halbtöne) ist, bestimmt den Akkordtyp.
@@ -650,7 +651,7 @@ sondern eine eigene Farbe. Umkehrungen machen Basslinien flüssig (C – G/H –
 Nur Grundton und Quinte, oft mit Oktave. Ohne Terz weder Dur noch Moll, deshalb klar und
 druckvoll auch mit Verzerrung. Standard in Rock und Metal.
 
-### Stufen und Funktion (immer)
+### Stufen und Funktion (Grundlage)
 In einer Tonart hat jeder Akkord eine Stufe (römische Zahl). In Dur: I Dur, II Moll, III Moll,
 IV Dur, V Dur, VI Moll, VII vermindert (C-Dur: C, Dm, Em, F, G, Am, H°). Die I ist das Zuhause,
 die V (meist als Septakkord) führt zurück dorthin, die IV entfernt sich. Die stärkste Bewegung
@@ -807,6 +808,14 @@ function glatt(letter, acc) {
   return { letter: l, acc: Math.sign(acc) };
 }
 const glattName = (letter, acc) => { const g = glatt(letter, acc); return fmt(g.letter, g.acc); };
+// Ungewohnter Tonname (Doppelvorzeichen, Ces, Fes, Eis, His): in Tonlisten den klingenden Ton dazu,
+// z. B. „Fisis (klingend G)“ bei E7♯9. Auf dem Griffbrett steht nur der Name (zu wenig Platz)
+function mitKlingend(t) {
+  const n = parseNoteSpelled(t.name.replace(/♯/g, '#'));
+  if (!n) return t.name;
+  const g = glatt(n.letter, n.acc);
+  return g.letter === n.letter && g.acc === n.acc ? t.name : `${t.name} <span class="muted">(klingend ${plainName(t.pc)})</span>`;
+}
 // verminderter Septakkord: Tonmenge aus kleinen Terzen, symmetrisch (D°7 = F°7 = As°7 = H°7)
 const istDim7 = pcs => pcs.size === 4 && [...pcs].every(p => pcs.has(mod12(p + 3)));
 
@@ -857,7 +866,7 @@ function parseChordSuffix(s) {
   while (r.length) {
     let m;
     if (take(/^[(),\/]/)) continue;
-    if ((m = take(/^(maj|Maj|MAJ|ma|Ma|Δ|M)(13|11|9|7)?/))) {
+    if ((m = take(/^(maj|Maj|MAJ|ma|Ma|Δ|M|j(?=13|11|9|7))(13|11|9|7)?/))) {   // j7 = deutsche Jazz-Schreibweise für maj7
       if (sev !== null && sev !== 11) return null;          // z. B. "C7maj7": kleine und große Septime zugleich
       if (!m[2] && m[1] !== 'Δ') continue;                  // "Cmaj", "CM" = Dur-Dreiklang; "CΔ" = Cmaj7
       sev = 11; num = Math.max(num, +(m[2] || 7)); continue;
@@ -1597,7 +1606,7 @@ function renderChords() {
   // Texte
   $('cName').textContent = pick ? pick.name : (state.cmode === 'grip' ? 'Griff eingeben' : '–');
   $('cNotes').innerHTML = (error ? `<span class="err">${error}</span> &nbsp; ` : '') + (pick ? pick.tones.map(t =>
-    `<span class="${t.iv === 0 ? 'r' : chordMarkKind(t) === 'char' ? 'c' : ''}">${t.name}</span><small>${t.label}</small>`).join(' &nbsp; ') : '');
+    `<span class="${t.iv === 0 ? 'r' : chordMarkKind(t) === 'char' ? 'c' : ''}">${mitKlingend(t)}</span><small>${t.label}</small>`).join(' &nbsp; ') : '');
   const cc = $('cCands'); cc.innerHTML = '';
   if (cands.length > 1) {
     const lbl = document.createElement('span'); lbl.className = 'muted';
@@ -1853,7 +1862,7 @@ function renderErklaert() {
   if (f.Ausgeschrieben) html += `<p>${inline(mitR(f.Ausgeschrieben, rName))}</p>`;
   else html += `<p class="muted">${esc(AKKORDTEXTE.hinweis)}</p>`;
   html += '<dl>';
-  html += zeile('Töne', pick.tones.map(t => `<b>${esc(t.name)}</b> ${ROLLE[t.label] || t.label}`).join(' · '));
+  html += zeile('Töne', pick.tones.map(t => `<b>${mitKlingend(t)}</b> ${ROLLE[t.label] || t.label}`).join(' · '));
   // Aufbau in Terzschichtung: Optionstöne (9, 11, 13) eine Oktave höher
   const hoch = t => t.iv + (degreeOf(t.label) >= 9 ? 12 : 0);
   const reihe = pick.tones.slice().sort((a, b) => hoch(a) - hoch(b));
@@ -1902,13 +1911,13 @@ function renderErklaert() {
   } else html += '<p class="muted teil">Einen Griff aus der Liste wählen, dann stehen hier Basston, Form, fehlende Töne und Spielweise.</p>';
   box.innerHTML = html;
 }
-// Akkordlehre: alle Abschnitte, der zum Akkord passende hervorgehoben (Bedingung aus der Klammer der Überschrift)
+// Akkordlehre: alle Abschnitte, der zum Akkord passende hervorgehoben (Bedingung aus der Klammer der Überschrift;
+// „Grundlage“ steht immer da und wird nie hervorgehoben)
 function renderLehre() {
   const d = erklDaten, pick = d && d.pick;
   const L = new Set(pick ? pick.tones.map(t => t.label) : []);
   const typ = pick ? akkordTyp(pick.tones) : null, sym = typ ? typ.symbol : '';
   const passt = {
-    'immer': () => true,
     'Dreiklang': () => ['C', 'Cm', 'C°', 'C+'].includes(sym),
     'Septakkord': () => ['7', '♭7', '°7'].some(l => L.has(l)),
     '9, 11, 13': () => ['♭9', '9', '♯9', '11', '♯11', '♭13', '13'].some(l => L.has(l)),
