@@ -243,31 +243,72 @@ keine Aufgabe sind, stehen in `IDEEN.md`, Theoriefragen in `docs/theorie.md`.
            `werkzeuge/akkordtypen_einbauen.py`
         t) **D°7 zeigt „Septakkorde“ und „Symmetrische Akkorde“:** bleibt so, beides trifft zu
         Reihenfolge (Andreas): erst Merge und iPad-Test, dann s)
-  - [ ] iPad-Safari: Erklär-Knöpfe (Andreas, Testanleitung in PR #2, Punkt 13)
+  - [x] iPad-Safari (07.12.2026, Andreas): nur flüchtig getestet, sah gut aus; gründlich wurde am
+        Laptop getestet. Andreas belässt es dabei (Punkt 13 gilt als erledigt)
+  - [x] Beobachtung auf dem iPad und Entscheidung im Chat (07.12.2026):
+        u) **„Positionen“ (Reiter „Skalen“) zeigt nur den Text zur gewählten Skala:** bei
+           Pentatonik und Blues die 5 Boxen (2 Töne pro Saite, Blue Note), bei 7-Ton-Skalen die
+           7 Positionen (3 Töne pro Saite). Bisher stand bei Dur auch der Pentatonik-/Blues-Text da.
+           Hinweis zu offenen und Drop-Stimmungen bleibt bei beiden
+        Eine Erklärung je Skala („Skala erklärt“) ist eine eigene Aufgabe, siehe Block „Skala erklärt“
+  - [ ] u) umsetzen (Claude Code, siehe Auftrag)
   - [ ] s) Funktionstexte nach `docs/akkordtypen.md` verlegen (Claude Code, nach dem iPad-Test)
   - [ ] Funktionstexte ausführlicher schreiben (Chat, danach); anschließend die übrigen Texte in
         `docs/akkordtypen.md` nach r) durchsehen (Chat)
   - [x] PR #2 gemergt (07.12.2026, auf Wunsch von Andreas über den Auftrag, Merge-Commit `dd645c1`);
         GitHub Pages neu gebaut, veröffentlichte `pentatonik/index.html` gleich `main`
   - [x] PR #1 gemergt (07.12.2026, auf Wunsch von Andreas, Merge-Commit `5795a15`)
-- **Nächster Handgriff:** Andreas: iPad-Test (Punkt 13 der Testanleitung in PR #2): App mit
-  Internet starten, ganz schließen, neu starten, dann Knöpfe und Links antippen; danach Claude Code:
-  s) umsetzen (siehe Auftrag)
+- **Nächster Handgriff:** Claude Code: u) und s) umsetzen (siehe Auftrag)
 - **Ungeprüft / unsicher:** iPad-Safari (Touch, Breite der Griffliste); welche Griffe „die
   besten“ und welche „ungewohnt“ sind, ist eine Bewertung (Formel in `findGrips`); Daumen-Griffe
   nur grob begrenzt (Daumen höchstens 2 Bünde vom Zeigefinger entfernt); per Doppelklick
   (`file://`) nur geprüft, dass die App lädt und zeichnet (Tests liefen über einen lokalen Server)
-- **Wartet auf Andreas:** iPad-Test (Punkt 13), `docs/akkordtypen.md` lesen
+- **Wartet auf Andreas:** `docs/akkordtypen.md` lesen
 - **Wo:** `main` (PR #2 gemergt, Branch `akkord-erklaert` besteht noch); `pentatonik/index.html`, `pentatonik/README.md`,
   `README.md`, `docs/akkordtypen.md`, `werkzeuge/akkordtypen_einbauen.py`. PR #1 gemergt, Branch
   `akkordname-griffe` besteht noch
 - **Nicht gesichert:** –
 - **Chats:** https://claude.ai/chat/f6239a54-6cce-4100-a2ce-972dac427489
-- **Auftrag:** (Chat, 07.12.2026; Merge-Teil am 07.12.2026 erledigt, siehe Punkte)
-  **Erst nach dem iPad-Test** (Punkt 13 abgehakt): Entscheidung s) umsetzen, d. h. die Texte aus
+- **Auftrag:** (Chat, 07.12.2026; Merge-Teil erledigt, iPad-Test abgehakt) Neuer Branch von `main`:
+  1. Entscheidung u) umsetzen. Fertig, wenn: Dur, Dorisch, Harmonisch Moll zeigen unter
+     „Positionen“ nur den Text zu den 7 Positionen; Moll-Pentatonik und Dur-Blues nur den Text zu
+     den 5 Boxen; Wechsel der Skala bei offenem Bereich tauscht den Text
+  2. Entscheidung s) umsetzen, d. h. die Texte aus
   `FUNKTION` als eigenen Abschnitt in `docs/akkordtypen.md` verlegen (Format wie die übrigen
   Abschnitte, je Stufe in Dur und Moll ein Eintrag), Einbau über das Skript, Anzeige unverändert.
   Die Texte selbst nicht umschreiben, das macht danach der Chat
+  Beides als ein PR mit kurzer Testanleitung
+- **Fragen an den Chat:**
+
+### Skalen & Akkorde – Skala erklärt
+- **Zustand:** geplant
+- **Tool:** Skalen & Akkorde – Griffbrett
+- **Seit:** 07.12.2026 · **Zuletzt:** 07.12.2026
+- **Schlagworte:** Skalen, Erklärung, Tonleitern, Kirchentonarten, Einsteiger
+- **Ziel:** Im Reiter „Skalen“ erklärt ein Knopf „Skala erklärt“ die gewählte Skala so, dass auch
+  jemand ohne Vorwissen versteht, was sie ist, woher sie kommt, wie sie klingt und wofür man sie
+  nimmt (Gegenstück zu „Akkord erklärt“, Zielgruppe nach Entscheidung r))
+- **Fertig, wenn:**
+  - Knopf „Skala erklärt“ neben „Positionen“, exklusiv wie die Knöpfe im Reiter „Akkorde“ (l))
+  - Inhalt je Skala aus `docs/skalen.md` (vom Chat geschrieben, je Skala ein Eintrag): Name und
+    Herkunft des Namens, Aufbau (Ganz-/Halbtonschritte, Vergleich mit Dur bzw. Moll,
+    Charakterton), Klang, Verwendung (Stile, typische Beispiele), passende Akkorde als Link in den
+    Reiter „Akkorde“, verwandte Skalen als Link; dazu aus der Rechnung die Töne der Skala auf dem
+    gewählten Grundton
+  - Einbau per Skript wie bei `docs/akkordtypen.md` (App bleibt eine Datei)
+  - Anzeigename **„Dur“** statt „Dur (Ionisch)“ in der Auswahl, „Ionisch“ als Zweitname in der
+    Erklärung (entsprechend prüfen: „Natürlich Moll (Äolisch)“)
+  - Funktioniert in Edge und iPad-Safari, offline
+- **Punkte:**
+  - [x] Entscheidung im Chat (07.12.2026), Anlass: Andreas kannte „Ionisch“ nicht, „Akkord erklärt“
+        bei C bietet die Skala an, im Reiter „Skalen“ fehlte jede Erklärung
+  - [ ] Texte `docs/skalen.md` schreiben (Chat), Andreas liest gegen
+  - [ ] Umsetzen (Claude Code)
+- **Nächster Handgriff:** Chat: `docs/skalen.md` schreiben; erst danach Claude Code
+- **Wartet auf Andreas:** –
+- **Wo:** `pentatonik/index.html`, `docs/skalen.md` (neu)
+- **Nicht gesichert:** –
+- **Auftrag:**
 - **Fragen an den Chat:**
 
 ### Skalen & Akkorde – Skala über Akkord nach Position

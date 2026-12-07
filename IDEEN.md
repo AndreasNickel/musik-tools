@@ -24,3 +24,21 @@ Die beiden Ideen vom 06.12.2026 sind seit 07.12.2026 eine Aufgabe in `STAND.md`
   3NPS-Pentatonik: drei Pentatoniktöne pro Saite, lange diagonale Formen für schnelle Läufe; (b)
   CAGED-Positionen (5 Boxen) auch für 7-Ton-Skalen, ergänzend zu den vorhandenen 7
   3NPS-Positionen. Bewusst später: „nicht zu viel auf einmal“.
+- **07.12.2026 – Töne abspielen.** Anlass: einen gewählten Akkord hören. Die App erzeugt die Töne
+  selbst (Web Audio API, gezupfte Saite nach Karplus-Strong, keine Bibliothek, offline). Gespielt
+  wird genau der gewählte Griff (jede Saite mit ihrer Tonhöhe aus Stimmung und Bund), als Anschlag
+  (leicht versetzt, ab-/aufwärts) oder Arpeggio; Tipp auf einen Ton spielt ihn; im Reiter
+  „Skalen“ die Tonleiter auf- und abwärts. Auf dem iPad prüfen, ob Stummschalter bzw.
+  Stumm-Modus den Ton unterdrückt.
+
+## Nachschlagewerk Musiktheorie
+
+- **07.12.2026 – Offline-Nachschlagewerk.** Anlass: Theorie (Akkorde, Harmonielehre, weitere
+  Themen) an einer Stelle finden statt online suchen; für Andreas und für andere mit weniger
+  Grundwissen. Skizze aus dem Chat: Quelle `docs/wissen/`, eine Markdown-Datei je Thema
+  (Intervalle, Tonleitern, Akkordaufbau, Stufen und Funktionen, Kadenzen, Modi, Rhythmus …),
+  im Chat geschrieben, von Andreas gegengelesen; eigene Seite `wissen/` im Repo, offline, mit
+  Inhaltsverzeichnis und Volltextsuche; Verknüpfung in beide Richtungen (Akkord- und Skalennamen
+  öffnen die Griffbrett-App, „Akkord erklärt“ verweist mit „mehr dazu“ ins Nachschlagewerk);
+  nach Themen geordnet, jeder Artikel nennt oben die Voraussetzungen mit Link; `docs/theorie.md`
+  bleibt Eingang für Fragen, Bewährtes wandert in die Artikel.
