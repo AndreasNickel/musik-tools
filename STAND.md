@@ -226,12 +226,18 @@ keine Aufgabe sind, stehen in `IDEEN.md`, Theoriefragen in `docs/theorie.md`.
         q) **„klingend“ bleibt bei allen ungewohnten Namen** (Doppelvorzeichen, Ces, Fes, Eis, His),
            wie gebaut: Die App ist für einen Gitarristen, dort sind diese Namen ungewohnt. Damit ist
            die Frage an den Chat beantwortet
-  - [ ] l) bis p) umsetzen (Claude Code, siehe Auftrag)
+  - [x] l) bis p) umgesetzt (07.12.2026): Knöpfe im Reiter „Akkorde“ exklusiv; Tonarten mit
+        Einleitungssatz, Stufe und Funktion (Tonika zuerst, Tonartname passend zur Schreibweise:
+        Fis ist IV in Cis-Dur); andere und gleichwertige Namen als Links (bei °7 und + ohne
+        Bassangabe: C+ = E+ = As+); Akkordlehre nur passende Abschnitte mit „alle Abschnitte
+        zeigen“; Schrift in „Regeln“ und „Positionen“ 15 px wie der übrige Text. Testanleitung in
+        PR #2 angepasst, alle Tests in Edge grün
   - [ ] iPad-Safari: Erklär-Knöpfe (Andreas, Testanleitung in PR #2, Punkt 13)
   - [ ] PR #2 mergen (Andreas)
   - [x] PR #1 gemergt (07.12.2026, auf Wunsch von Andreas, Merge-Commit `5795a15`)
-- **Nächster Handgriff:** Andreas: PR #2 ansehen (`pentatonik/index.html` per Doppelklick, solange
-  `akkord-erklaert` ausgecheckt ist; Testanleitung im PR), mergen, auf dem iPad prüfen
+- **Nächster Handgriff:** Andreas: geänderte Punkte 1, 4, 8, 9, 14 und neu 18–20 der Testanleitung
+  in PR #2 prüfen (`pentatonik/index.html` per Doppelklick, solange `akkord-erklaert` ausgecheckt
+  ist), mergen, auf dem iPad prüfen
 - **Ungeprüft / unsicher:** iPad-Safari (Touch, Breite der Griffliste); welche Griffe „die
   besten“ und welche „ungewohnt“ sind, ist eine Bewertung (Formel in `findGrips`); Daumen-Griffe
   nur grob begrenzt (Daumen höchstens 2 Bünde vom Zeigefinger entfernt); per Doppelklick
@@ -242,21 +248,15 @@ keine Aufgabe sind, stehen in `IDEEN.md`, Theoriefragen in `docs/theorie.md`.
   `akkordname-griffe` besteht noch
 - **Nicht gesichert:** –
 - **Chats:** https://claude.ai/chat/f6239a54-6cce-4100-a2ce-972dac427489
-- **Auftrag:** (Chat, 07.12.2026) Entscheidungen l) bis p) umsetzen, auf Branch `akkord-erklaert`
-  (PR #2). Fertig, wenn:
-  - l) Öffnen von „Akkordlehre“ schließt „Akkord erklärt“ und umgekehrt; Tipp auf den aktiven Knopf
-    schließt; nach Neuladen ist derselbe Bereich offen (bzw. keiner); im Reiter „Skalen“ unverändert
-  - m) C zeigt Einleitungssatz, C-Dur zuerst als „I · Tonika (…)“, F-Dur „V · Dominante (…)“,
-    G-Dur „IV · Subdominante (…)“, Moll-Tonarten mit Funktionsnamen; Am analog (a-Moll zuerst)
-  - n) D°7: F°7, As°7, H°7 sind Links und öffnen den Akkord im Modus „Akkordname“; C+: E+ und As+
-    ebenso; F2: Fadd9 ebenso
-  - o) C: Akkordlehre zeigt nur „Die vier Dreiklänge“ und „CAGED“, darunter „alle Abschnitte
-    zeigen“; dort alle Abschnitte ohne Hervorhebung, Zuklappen möglich; D°7 nur „Symmetrische
-    Akkorde“ (und ggf. weitere passende); A5 nur „Powerchords“
-  - p) Schrift in „Regeln“ und „Positionen“ wie im übrigen Erklärtext
-  - Testanleitung in PR #2 für die geänderten Punkte (1, 4, 8, 9, 14) angepasst; bisherige Tests
-    weiter grün
+- **Auftrag:**
 - **Fragen an den Chat:**
+  1. Die Kurzerklärungen der Funktionen hat Claude Code formuliert (Konstante `FUNKTION` in
+     `index.html`), z. B. Dur VII „verkürzte Dominante (wie ein Dominantseptakkord ohne Grundton,
+     drängt zum C)“, Moll II „verminderter Akkord mit Subdominantfunktion“, Moll V „Moll-Dominante
+     (im natürlichen Moll: zieht schwächer zurück …)“. Passen die Texte? Sollen sie nach
+     `docs/akkordtypen.md` (dann im Chat änderbar)?
+  2. D°7 zeigt in der Akkordlehre „Septakkorde“ und „Symmetrische Akkorde“ (beide Bedingungen
+     treffen zu). So lassen oder bei °7 nur „Symmetrische Akkorde“?
 
 ### Skalen & Akkorde – Skala über Akkord nach Position
 - **Zustand:** geplant

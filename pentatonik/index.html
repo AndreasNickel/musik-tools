@@ -105,7 +105,7 @@
   .erklbar button.on { border-color: var(--root); box-shadow: inset 0 0 0 1px var(--root); font-weight: 650; }
   .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px;
            margin-top: 10px; max-width: 900px; }
-  .panel .hint { margin: 6px 0; }
+  .panel .hint { margin: 6px 0; font-size: inherit; color: var(--ink); }   /* Regeln, Positionen: wie der übrige Erklärtext */
   .panel h3 { margin: 0 0 4px; font-size: 18px; }
   .panel h4 { margin: 0 0 4px; font-size: 15px; }
   .panel p { margin: 4px 0; }
@@ -115,7 +115,9 @@
   .panel dt { color: var(--muted); font-size: 13px; padding-top: 2px; }
   .panel dd { margin: 0; }
   .panel .teil { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--line); }
-  .panel a.skala { color: var(--blue); cursor: pointer; text-decoration: underline; padding: 2px 0; }
+  .panel a.skala, .panel a.akkord { color: var(--blue); cursor: pointer; text-decoration: underline; padding: 2px 0; }
+  .panel ul.tonarten { margin: 4px 0 0; }
+  .lehre-alle { min-height: 44px; margin: 8px 0; touch-action: manipulation; }
   .lehre { border-left: 3px solid transparent; padding: 4px 0 4px 12px; margin: 8px 0; }
   .lehre.hl { border-left-color: var(--root); background: var(--hover); border-radius: 0 8px 8px 0; }
   @media (max-width: 600px) { .panel dl { grid-template-columns: 1fr; gap: 2px 0; } .panel dt { padding-top: 8px; } }
@@ -750,6 +752,8 @@ if (!state.cRate || typeof state.cRate !== 'object' || Array.isArray(state.cRate
 if (!Array.isArray(state.cBassWahl) || !state.cBassWahl.length) state.cBassWahl = ['g'];
 if (!Array.isArray(state.cLage)) state.cLage = [];
 if (!Array.isArray(state.offen)) state.offen = [];
+const AKK_BEREICHE = ['erkl', 'lehre', 'regeln'];   // im Reiter „Akkorde“ ist höchstens einer davon offen
+state.offen = state.offen.filter((x, i, a) => !AKK_BEREICHE.includes(x) || a.findIndex(y => AKK_BEREICHE.includes(y)) === i);
 delete state.cUmk;                 // früherer Schalter „Umkehrungen“, ersetzt durch die Basston-Auswahl
 
 // ================= Notennamen / Schreibweise =================
@@ -1851,6 +1855,29 @@ function griffZeilen(frets, pick, gripTones, g) {
   return z;
 }
 let erklDaten = null;              // von renderChords: { pick, cands, voice, gripTones, tiefster }
+// Funktion je Stufe (Funktionstheorie, deutsche Namen); § = Grundton der Tonart
+const FUNKTION = {
+  Dur: ['Tonika (Grundakkord, Zuhause)',
+        'Subdominantparallele (vertritt die Subdominante, oft vor der Dominante)',
+        'Dominantparallele (vertritt die Dominante, eher selten)',
+        'Subdominante (entfernt sich vom §)',
+        'Dominante (führt zurück zum §)',
+        'Tonikaparallele (vertritt die Tonika, weicher)',
+        'verkürzte Dominante (wie ein Dominantseptakkord ohne Grundton, drängt zum §)'],
+  Moll: ['Tonika (Grundakkord, Zuhause)',
+         'verminderter Akkord mit Subdominantfunktion (oft vor der Dominante)',
+         'Durparallele (Dur-Tonart mit denselben Tönen)',
+         'Subdominante (entfernt sich vom §)',
+         'Moll-Dominante (im natürlichen Moll: zieht schwächer zurück zum § als eine Dur-Dominante)',
+         'Subdominantparallele (vertritt die Subdominante)',
+         'Dominantparallele (Durakkord einen Ganzton unter der Tonika)']
+};
+const istUebermaessig = pcs => pcs.size === 3 && [...pcs].every(p => pcs.has(mod12(p + 4)));
+// Akkordname als Link, wenn die App ihn als Akkordname versteht
+function akkordLink(n) {
+  return parseChordName(n).error === undefined
+    ? `<a class="akkord" data-akkord="${esc(n).replace(/"/g, '&quot;')}" title="${esc(n)} als Akkordname öffnen">${esc(n)}</a>` : esc(n);
+}
 function renderErklaert() {
   const box = $('pn-erkl'), d = erklDaten;
   if (!d || !d.pick) { box.innerHTML = '<p class="muted">Kein Akkord – oben einen Akkord eingeben.</p>'; return; }
@@ -1872,22 +1899,35 @@ function renderErklaert() {
   if (tiefster !== null && tiefster !== undefined && tiefster !== pick.root)
     html += zeile('Bass', bassText2(pick.tones.find(t => t.pc === tiefster), (gripTones.find(t => t.pc === tiefster) || {}).name || plainName(tiefster)));
   // andere Namen: Deutungen der Namensfindung; beim verminderten Septakkord gleichwertig
-  const andere = cands.filter(c => c !== pick).map(c => c.name);
-  if (istDim7(new Set(pick.tones.map(t => t.pc)))) html += zeile('Gleichwertige Namen', esc([pick.name].concat(andere).join(' = ')) + ' (symmetrisch: dieselben Töne)');
-  else if (andere.length) html += zeile('Andere Namen', esc(andere.join(', ')));
+  // (Links öffnen den Namen im Modus „Akkordname“: gleiche Töne, anderer Griff)
+  // Symmetrische Akkorde (°7, +): gleichwertige Namen ohne Bassangabe (E+ statt E+/His)
+  const tonSet = new Set(pick.tones.map(t => t.pc)), symm = istDim7(tonSet) || istUebermaessig(tonSet);
+  const andere = cands.filter(c => c !== pick).map(c => akkordLink(symm ? c.name.replace(/\/.*$/, '') : c.name));
+  if (symm) html += zeile('Gleichwertige Namen', [esc(pick.name)].concat(andere).join(' = ') + ' (symmetrisch: dieselben Töne)');
+  else if (andere.length) html += zeile('Andere Namen', andere.join(', '));
   // Tonarten, in denen der Akkord leitereigen ist (Dur und natürliches Moll), mit Stufe
+  // Tonartname passend zur Schreibweise des Grundtons (Fis ist IV in Cis-Dur, nicht in Des-Dur)
+  const rS = parseNoteSpelled(rName.replace(/♯/g, '#').replace(/♭/g, 'b'));
+  const tonartName = (k, st, skala) => {
+    if (rS) { const l = ((rS.letter - st) % 7 + 7) % 7, acc = normAcc(k - LETTER_PC[l]); if (Math.abs(acc) <= 1) return fmt(l, acc); }
+    const r = spellRoot(k, skala); return fmt(r.letter, r.acc);
+  };
   const pcs = [...new Set(pick.tones.map(t => t.pc))], ton = [];
   for (const [id, art] of [['major', 'Dur'], ['minor', 'Moll']]) {
-    const l = [];
     for (let k = 0; k < 12; k++) {
       const leiter = SCALE[id].ints.map(i => mod12(k + i));
       if (!pcs.every(p => leiter.includes(p))) continue;
-      const r = spellRoot(k, SCALE[id]);
-      l.push([leiter.indexOf(pick.root), `${ROEM[leiter.indexOf(pick.root)]} in ${fmt(r.letter, r.acc)}-${art}`]);
+      const st = leiter.indexOf(pick.root);
+      const tn = tonartName(k, st, SCALE[id]), name = art === 'Moll' && state.german ? tn[0].toLowerCase() + tn.slice(1) : tn;
+      ton.push({ st, art, html: `<b>${esc(name)}-${art}:</b> ${ROEM[st]} · ${esc(FUNKTION[art][st].replace('§', tn))}` });
     }
-    ton.push(...l.sort((a, b) => a[0] - b[0]).map(x => x[1]));
   }
-  html += zeile('Tonarten', ton.length ? esc(ton.join(', ')) : 'in keiner Dur- oder natürlichen Moll-Tonart leitereigen');
+  // Reihenfolge: Tonika zuerst, dann Dur vor Moll, innerhalb nach Gewicht der Funktion (I, V, IV, VI, II, III, VII)
+  const RANG = [0, 4, 3, 5, 1, 2, 6];
+  ton.sort((a, b) => (a.st ? 1 : 0) - (b.st ? 1 : 0) || (a.art === b.art ? 0 : a.art === 'Dur' ? -1 : 1) || RANG.indexOf(a.st) - RANG.indexOf(b.st));
+  html += zeile('Tonarten', ton.length
+    ? `${esc(pick.name)} kommt in diesen Tonarten als leitereigener Akkord vor (Dur und natürliches Moll):<ul class="tonarten">${ton.map(x => `<li>${x.html}</li>`).join('')}</ul>`
+    : 'in keiner Dur- oder natürlichen Moll-Tonart leitereigen');
   // Auflösung: Dominantseptakkord (große Terz und kleine Septime) → Quintfall
   const L = new Set(pick.tones.map(t => t.label));
   if (L.has('3') && L.has('♭7')) {
@@ -1911,8 +1951,9 @@ function renderErklaert() {
   } else html += '<p class="muted teil">Einen Griff aus der Liste wählen, dann stehen hier Basston, Form, fehlende Töne und Spielweise.</p>';
   box.innerHTML = html;
 }
-// Akkordlehre: alle Abschnitte, der zum Akkord passende hervorgehoben (Bedingung aus der Klammer der Überschrift;
-// „Grundlage“ steht immer da und wird nie hervorgehoben)
+// Akkordlehre: nur die Abschnitte, die zum Akkord passen (Bedingung aus der Klammer der Überschrift), darunter
+// der Knopf „alle Abschnitte zeigen“ (dann alle ohne Hervorhebung). „Grundlage“ passt nie, steht also nur unter „alle“.
+let lehreAlle = false;
 function renderLehre() {
   const d = erklDaten, pick = d && d.pick;
   const L = new Set(pick ? pick.tones.map(t => t.label) : []);
@@ -1927,11 +1968,14 @@ function renderLehre() {
     '°7, +': () => ['C°7', 'C+'].includes(sym),
     'Dur, Moll in Standardstimmung': () => state.tuning === 'std' && ['C', 'Cm'].includes(sym)
   };
-  $('pn-lehre').innerHTML = (pick ? `<p class="muted">Hervorgehoben: was zu ${esc(pick.name)} passt.</p>` : '')
-    + AKKORDTEXTE.lehre.map(a => {
-      const hl = pick && passt[a.wann] && passt[a.wann]();
-      return `<section class="lehre${hl ? ' hl' : ''}" data-titel="${esc(a.titel)}"><h4>${inline(a.titel)}</h4>${mdBlock(a.zeilen)}</section>`;
-    }).join('');
+  const alle = lehreAlle || !pick;
+  const liste = AKKORDTEXTE.lehre.filter(a => alle || passt[a.wann] && passt[a.wann]());
+  const knopf = pick ? `<button class="btn lehre-alle">${lehreAlle ? 'nur passende Abschnitte zeigen' : 'alle Abschnitte zeigen'}</button>` : '';
+  const kopf = !pick ? 'Kein Akkord – alle Abschnitte:' : alle ? 'Alle Abschnitte:'
+    : liste.length ? `Was zu ${esc(pick.name)} passt:` : `Kein Abschnitt passt eigens zu ${esc(pick.name)}.`;
+  $('pn-lehre').innerHTML = `<p class="muted">${kopf}</p>` + (lehreAlle ? knopf : '')
+    + liste.map(a => `<section class="lehre" data-titel="${esc(a.titel)}"><h4>${inline(a.titel)}</h4>${mdBlock(a.zeilen)}</section>`).join('')
+    + knopf;
 }
 
 // ================= Bedienung =================
@@ -2072,14 +2116,30 @@ function bewerteGriff(wert) {
   }
   render();
 }
-// Erklär-Knöpfe: jeder klappt seinen Bereich auf bzw. zu (gespeichert)
+// Erklär-Knöpfe: im Reiter „Akkorde“ ist höchstens ein Bereich offen; ein Knopf öffnet seinen Bereich und
+// schließt den anderen, ein zweiter Tipp auf den aktiven Knopf schließt ihn (gespeichert)
 document.querySelectorAll('#erklBar button').forEach(b => b.onclick = () => {
-  const p = b.dataset.p;
-  state.offen = state.offen.includes(p) ? state.offen.filter(x => x !== p) : state.offen.concat(p);
+  const p = b.dataset.p, war = state.offen.includes(p);
+  state.offen = state.offen.filter(x => x !== p && !(AKK_BEREICHE.includes(p) && AKK_BEREICHE.includes(x)));
+  if (!war) state.offen.push(p);
+  if (p === 'lehre') lehreAlle = false;
+  render();
+});
+// Akkordlehre: „alle Abschnitte zeigen“ bzw. „nur passende Abschnitte zeigen“
+$('pn-lehre').addEventListener('click', e => {
+  if (!e.target.closest('.lehre-alle')) return;
+  lehreAlle = !lehreAlle;
   render();
 });
 // Skalen-Link in „Akkord erklärt“: Reiter „Skalen“ mit dieser Skala und diesem Grundton
 $('pn-erkl').addEventListener('click', e => {
+  const k = e.target.closest('a.akkord');   // anderer Name: im Modus „Akkordname“ öffnen
+  if (k) {
+    e.preventDefault();
+    state.cmode = 'name'; state.cName = k.dataset.akkord; state.cPick = 0; state.cVoice = '';
+    render();
+    return;
+  }
   const a = e.target.closest('a.skala');
   if (!a) return;
   e.preventDefault();

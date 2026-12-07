@@ -70,19 +70,23 @@ Eingabe auf vier Arten: **Baukasten**, **Akkordname**, **Töne eingeben**, **Gri
   „offen“ = mit Leersaiten, gegriffen höchstens bis zum 4. Bund; sonst ist die Lage der tiefste
   gegriffene Bund. Die Griffe richten sich nach der gewählten Stimmung und Bundzahl.
 - **Erklär-Knöpfe** unter dem Griffbrett; jeder klappt einen eigenen Bereich auf (das Griffbrett
-  bleibt sichtbar, der Zustand wird gespeichert):
+  bleibt sichtbar, der Zustand wird gespeichert). Im Reiter „Akkorde“ ist höchstens ein Bereich
+  offen: Ein Knopf schließt den anderen, ein zweiter Tipp auf den aktiven Knopf schließt ihn.
   - **Akkord erklärt:** zum angezeigten Akkord berechnet: Töne mit Rolle, Aufbau (Halbtonschritte
-    in Terzschichtung), Bass/Umkehrung, andere Namen (Deutungen der Namensfindung; °7: gleichwertige
-    Namen), Tonarten, in denen er leitereigen ist, mit Stufe (Dur und natürliches Moll), bei
+    in Terzschichtung), Bass/Umkehrung, andere Namen (Deutungen der Namensfindung; °7 und +: gleichwertige
+    Namen; jeder Name ist ein Link und öffnet den Akkord im Modus „Akkordname“), Tonarten, in denen
+    er leitereigen ist, mit Stufe und Funktion (z. B. „F-Dur: V · Dominante“; Dur und natürliches
+    Moll; die Tonart, in der er Tonika ist, zuerst), bei
     Dominantseptakkorden die Auflösung (Quintfall). Aus `docs/akkordtypen.md` je Akkordtyp:
     Ausgeschrieben, Klang, Stil, Gebräuchlichkeit, Verwendung, Skalen. Die Skalen sind Links: ein
     Tipp stellt den Reiter „Skalen“ auf Skala und Grundton (z. B. E7♯9 → E-Moll-Pentatonik); eine
     Skala, die es in der App nicht gibt, bleibt Text. Zum gewählten Griff (bzw. bei „Griff eingeben“
     zum eingegebenen): Basston, CAGED-Form, fehlende Töne, Dopplungen, Leersaiten, Barré, Daumen.
-  - **Akkordlehre:** die Kurztexte aus `docs/akkordtypen.md`; hervorgehoben ist, was zum Akkord
-    passt (Bedingung in der Klammer der Überschrift, z. B. „Symmetrische Akkorde (°7, +)“);
-    Abschnitte mit „(Grundlage)“ stehen immer da und werden nie hervorgehoben.
-  - **Regeln:** die Texte zu Namensfindung und Griffen; im Reiter „Skalen“ entsprechend **Positionen**.
+  - **Akkordlehre:** die Kurztexte aus `docs/akkordtypen.md`; angezeigt wird nur, was zum Akkord
+    passt (Bedingung in der Klammer der Überschrift, z. B. „Symmetrische Akkorde (°7, +)“), darunter
+    der Knopf „alle Abschnitte zeigen“. Abschnitte mit „(Grundlage)“ erscheinen nur dort.
+  - **Regeln:** die Texte zu Namensfindung und Griffen; im Reiter „Skalen“ entsprechend **Positionen**
+    (Schrift wie im übrigen Erklärtext).
   Zuordnung Akkord → Eintrag über die Intervalle, nicht über die Schreibweise: Varianten treffen
   denselben Eintrag (C9 ohne Quinte, C9/E, C/D, Cø = Cm7♭5, C9sus4 = C11 ohne Terz). Akkorde ohne
   Eintrag (z. B. C7(♭9,♯11), Cadd11) zeigen nur die berechneten Angaben und den Hinweis aus der Datei.
