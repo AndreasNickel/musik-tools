@@ -65,7 +65,7 @@ keine Aufgabe sind, stehen in `IDEEN.md`, Theoriefragen in `docs/theorie.md`.
   F-Dur „offen“ `1 0 3 2 x x`; Akkorde mit vielen Tönen (z. B. C13) haben nur wenige Griffe,
   weil alle Töne außer der Quinte verlangt sind
 - **Wartet auf Andreas:** PR ansehen, Test auf dem iPad, Antworten auf die Fragen an den Chat
-- **Wo:** Branch `akkordname-griffe` (gepusht, PR offen); `pentatonik/index.html`,
+- **Wo:** Branch `akkordname-griffe` (gepusht, PR #1); `pentatonik/index.html`,
   `pentatonik/README.md`, `README.md`
 - **Nicht gesichert:** –
 - **Chats:** https://claude.ai/chat/f6239a54-6cce-4100-a2ce-972dac427489
