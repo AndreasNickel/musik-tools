@@ -134,6 +134,18 @@ keine Aufgabe sind, stehen in `IDEEN.md`, Theoriefragen in `docs/theorie.md`.
         „gleicher Bund mit höherem dazwischen nur als Barré“; für CAGED-Formen gilt sie deshalb nicht.
         Umkehrungen: Auswahl je Lage und Basston (sonst verdrängen sie sich gegenseitig). Bisherige
         Tests weiter grün
+  - [x] Erste Tests durch Andreas (07.12.2026): (1) D°7 listet „Cesbb7“: Fehler in der
+        Benennung, richtig wäre H°7 (dim7 ist symmetrisch: D°7 = F°7 = As°7 = H°7; Ces → H, nie
+        „bb7“ im Namen); (2) Einklang-Dopplungen wie `0 3 2 0 5 0` bei C/E (E auf H5 und leerer
+        e-Saite) sollen grundsätzlich herausfallen; (3) mit Umkehrungen wird die Liste
+        unüberschaubar (H7: über 70 Griffe), es braucht Filter
+  - [x] **Entscheidung (07.12.2026, Andreas: „erst einmal so machen“, Ergebnis wird geprüft):**
+        (1) als Fehlerbehebung; (2) Filter „keine Einklang-Dopplung“, immer aktiv, ohne Schalter
+        (Oktaven bleiben erlaubt); (3a) Basston-Auswahl statt Schalter „Umkehrungen“: Knöpfe
+        Grundton, Terz, Quinte, Septime (bei Optionsakkorden auch 9, 11, 13), mehrfach wählbar,
+        Standard nur Grundton; (3b) Lage-Filter mit Knöpfen alle, offen–4., 5.–8., 9.–12.,
+        ab 12. Bund, mehrfach wählbar. Damit ist auch die Frage an den Chat beantwortet
+  - [ ] (1) bis (3b) umsetzen und testen
   - [ ] iPad-Safari: Andreas (Testanleitung im PR); Offline-Betrieb erst nach dem Merge prüfbar
   - [ ] PR prüfen und mergen (Andreas)
 - **Nächster Handgriff:** Andreas: PR #1 ansehen
@@ -143,13 +155,21 @@ keine Aufgabe sind, stehen in `IDEEN.md`, Theoriefragen in `docs/theorie.md`.
   besten“ und welche „ungewohnt“ sind, ist eine Bewertung (Formel in `findGrips`); Daumen-Griffe
   nur grob begrenzt (Daumen höchstens 2 Bünde vom Zeigefinger entfernt); per Doppelklick
   (`file://`) nur geprüft, dass die App lädt und zeichnet (Tests liefen über einen lokalen Server)
-- **Wartet auf Andreas:** PR ansehen, Test auf dem iPad, Frage an den Chat
+- **Wartet auf Andreas:** Ergebnis von (1) bis (3b) ansehen, danach PR mergen und iPad testen
 - **Wo:** Branch `akkordname-griffe` (gepusht, PR #1); `pentatonik/index.html`,
   `pentatonik/README.md`, `README.md`
 - **Nicht gesichert:** –
 - **Chats:** https://claude.ai/chat/f6239a54-6cce-4100-a2ce-972dac427489
 - **Auftrag:**
+  Auf dem Branch `akkordname-griffe` die Entscheidung (1) bis (3b) vom 07.12.2026 umsetzen.
+  Der Schalter „Umkehrungen“ entfällt zugunsten der Basston-Auswahl; Bewertungen (★/✕) und
+  gespeicherte Einstellungen bleiben erhalten. Testfälle: D°7 zeigt keine „bb7“-Namen, die
+  Deutungen heißen D°7, F°7, As°7, H°7 (mit Schalter „Deutsch“; international entsprechend);
+  `0 3 2 0 5 0` erscheint bei C/E nicht mehr, Oktavdopplungen (z. B. offenes C `x 3 2 0 1 0`)
+  bleiben; H7 mit Basston „Grundton“ zeigt keine Umkehrungen, mit „Terz“ nur H7/Dis, mit
+  Grundton und Terz beides; Lage-Filter „5.–8.“ zeigt nur Griffe aus diesem Bereich, Filter
+  kombinierbar, Auswahl übersteht ein Neuladen; ◀ ▶ blättert nur durch die gefilterten Griffe;
+  bisherige Tests weiter grün. Die Anzahl der Griffe für H7 und C13 mit Standardfiltern im
+  Ergebnis nennen. PR und Testanleitung aktualisieren. Eine neue Frage zum Was oder Warum in
+  „Fragen an den Chat“ schreiben.
 - **Fragen an den Chat:**
-  1. Mit „Umkehrungen“ wird die Liste sehr lang (C13: 8 → 64 Griffe), weil je
-     Lage und Basston zwei Griffe erscheinen. Soll es je Lage insgesamt nur wenige geben, oder sollen
-     die Umkehrungen wie die ungewohnten Griffe eingeklappt hinter „Umkehrungen (n)“ stehen?
