@@ -98,6 +98,29 @@
   .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; vertical-align: -1px; margin-right: 6px; }
   .legend i.ring { background: transparent !important; border: 2px solid var(--muted); }
   .hint { color: var(--muted); font-size: 13px; margin-top: 16px; max-width: 860px; }
+  /* Erklär-Knöpfe unter dem Griffbrett, je Knopf ein aufklappbarer Bereich */
+  .erklbar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .erklbar button { font: inherit; min-height: 44px; padding: 6px 14px; border-radius: 10px; border: 1px solid var(--line);
+                    background: var(--panel); color: var(--ink); cursor: pointer; touch-action: manipulation; }
+  .erklbar button.on { border-color: var(--root); box-shadow: inset 0 0 0 1px var(--root); font-weight: 650; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px;
+           margin-top: 10px; max-width: 900px; }
+  .panel .hint { margin: 6px 0; font-size: inherit; color: var(--ink); }   /* Regeln, Positionen: wie der übrige Erklärtext */
+  .panel h3 { margin: 0 0 4px; font-size: 18px; }
+  .panel h4 { margin: 0 0 4px; font-size: 15px; }
+  .panel p { margin: 4px 0; }
+  .panel ul { margin: 4px 0; padding-left: 20px; }
+  .panel code { font-family: ui-monospace, Menlo, Consolas, monospace; }
+  .panel dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 10px 0 0; }
+  .panel dt { color: var(--muted); font-size: 13px; padding-top: 2px; }
+  .panel dd { margin: 0; }
+  .panel .teil { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--line); }
+  .panel a.skala, .panel a.akkord { color: var(--blue); cursor: pointer; text-decoration: underline; padding: 2px 0; }
+  .panel ul.tonarten { margin: 4px 0 0; }
+  .lehre-alle { min-height: 44px; margin: 8px 0; touch-action: manipulation; }
+  .lehre { border-left: 3px solid transparent; padding: 4px 0 4px 12px; margin: 8px 0; }
+  .lehre.hl { border-left-color: var(--root); background: var(--hover); border-radius: 0 8px 8px 0; }
+  @media (max-width: 600px) { .panel dl { grid-template-columns: 1fr; gap: 2px 0; } .panel dt { padding-top: 8px; } }
   .hidden { display: none !important; }
 </style>
 </head>
@@ -214,7 +237,7 @@
     <div class="gfilter" id="cFilter">
       <div class="ctl" id="cBassWrap"><span>Basston</span><div class="seg" id="cBassSel"></div></div>
       <div class="ctl"><span>Lage</span><div class="seg" id="cLageSel">
-        <button data-v="">alle</button><button data-v="o">offen–4.</button><button data-v="m">5.–8.</button><button data-v="h">9.–12.</button><button data-v="x">ab 12.</button>
+        <button data-v="">alle</button><button data-v="o">offen–4.</button><button data-v="m">5.–8.</button><button data-v="h">9.–11.</button><button data-v="x">ab 12.</button>
       </div></div>
     </div>
     <div class="cands grips" id="cGrips"></div>
@@ -224,13 +247,13 @@
 
   <div class="legend" id="legend"></div>
 
-  <p class="hint" id="hintScales">
-    Positionen: Bei Pentatonik und Blues gibt es 5 Boxen mit zwei Tönen pro Saite (Box 1 beginnt mit dem Grundton auf der
-    tiefsten Saite; die Blue Note liegt jeweils im Bundbereich der Box). Bei 7-Ton-Skalen gibt es 7 Positionen mit drei Tönen
-    pro Saite, Position 1 beginnt ebenfalls mit dem Grundton auf der tiefsten Saite. In offenen und Drop-Stimmungen
-    werden die Positionen nach demselben Prinzip berechnet, dort entstehen andere Griffbilder als in Standardstimmung.
-    Der Charakterton ist der Ton, der einen Modus von Dur bzw. natürlichem Moll unterscheidet.
-  </p>
+  <!-- Erklär-Knöpfe: jeder öffnet einen eigenen Bereich unter dem Griffbrett -->
+  <div class="erklbar" id="erklBar">
+    <button data-p="erkl" class="akk">Akkord erklärt</button><button data-p="lehre" class="akk">Akkordlehre</button><button data-p="regeln" class="akk">Regeln</button><button data-p="pos" class="skl">Positionen</button>
+  </div>
+  <div class="panel" id="pn-erkl"></div>
+  <div class="panel" id="pn-lehre"></div>
+  <div class="panel" id="pn-regeln">
   <p class="hint" id="hintChords">
     Namensfindung: Jeder Ton der Eingabe wird als möglicher Grundton geprüft. Bevorzugt werden Deutungen mit dem Grundton im Bass,
     mit Terz und möglichst wenigen Alterationen; die übrigen erscheinen als Alternativen (z. B. C6 = Am7/C) und lassen sich anklicken.
@@ -248,11 +271,406 @@
     über benachbarte Saiten im selben Bund oder mit zwei und mehr gedämpften hohen Saiten.
     Dur und Moll in Standardstimmung: Griffe nach den CAGED-Formen (verschobene offene Griffe C, A, G, E, D) tragen den Formnamen.
     Kein Ton doppelt im Einklang (Oktaven ja). „Basston“: welche Akkordtöne im Bass liegen dürfen (z. B. Terz → C/E · 1. Umkehrung),
-    mehrere wählbar. „Lage“: nur Griffe aus den gewählten Bereichen; beides wird gespeichert.
+    mehrere wählbar. „Lage“: nur Griffe aus den gewählten Bereichen (jeder Griff gehört zu genau einem); beides wird gespeichert.
     Eigene Bewertung für den gewählten Griff: ★ = gut (steht vorn), ✕ = ausblenden; nochmal tippen hebt sie auf.
     Gilt für diesen Akkord in dieser Stimmung und wird nur auf diesem Gerät gespeichert.
   </p>
+  </div>
+  <div class="panel" id="pn-pos">
+  <p class="hint" id="hintScales">
+    Positionen: Bei Pentatonik und Blues gibt es 5 Boxen mit zwei Tönen pro Saite (Box 1 beginnt mit dem Grundton auf der
+    tiefsten Saite; die Blue Note liegt jeweils im Bundbereich der Box). Bei 7-Ton-Skalen gibt es 7 Positionen mit drei Tönen
+    pro Saite, Position 1 beginnt ebenfalls mit dem Grundton auf der tiefsten Saite. In offenen und Drop-Stimmungen
+    werden die Positionen nach demselben Prinzip berechnet, dort entstehen andere Griffbilder als in Standardstimmung.
+    Der Charakterton ist der Ton, der einen Modus von Dur bzw. natürlichem Moll unterscheidet.
+  </p>
+  </div>
 </main>
+
+<!-- Texte je Akkordtyp und Akkordlehre: unveränderte Kopie von docs/akkordtypen.md (nicht hier ändern,
+     sondern dort, dann: python werkzeuge/akkordtypen_einbauen.py) -->
+<script type="text/markdown" id="mdAkkordtypen">
+# Akkordtypen und Akkordlehre – Inhalte für „Akkord erklärt“ und „Akkordlehre“
+
+Quelle für die Texte im Reiter „Akkorde“ des Skalen-Programms (`pentatonik/index.html`).
+Geschrieben im Chat (07.12.2026), gepflegt im Chat; Claude Code übernimmt die Texte in die App.
+Die Einträge gelten je **Akkordtyp**, unabhängig vom Grundton: In den Texten steht **R** für den
+Grundton, die App setzt den echten Ton ein (Beispiele hier immer auf C bzw. wie angegeben).
+
+## Aufbau eines Eintrags
+
+| Feld | Bedeutung |
+|---|---|
+| **Symbol** | Schreibweise in der App, dahinter gleichwertige Schreibweisen |
+| **Ausgeschrieben** | Name in Worten (für „Akkord erklärt“, erste Zeile) |
+| **Formel** | Intervalle ab Grundton; Halbtonschritte zwischen den Tönen |
+| **Klang** | Charakter in wenigen Worten |
+| **Stil** | wo der Akkord typisch vorkommt |
+| **Gebräuchlichkeit** | **Alltag** (Grundwortschatz jeder Band) · **Stilmittel** (in bestimmten Stilen üblich, gezielt eingesetzt) · **Exot** (selten, besondere Farbe); dazu ein Satz, warum |
+| **Verwendung** | wann und wofür man ihn nimmt, wohin er sich auflöst |
+| **Skalen** | passende Skalen zum Solieren, als Link in den Reiter „Skalen“; Angabe „Skalenname auf X“ mit X relativ zum Grundton (R, Quinte, Halbton über R …); nur Skalen, die es in der App gibt |
+
+Skalennamen wie in der App: Moll-Pentatonik, Dur-Pentatonik, Moll-Blues, Dur-Blues,
+Dur (Ionisch), Natürlich Moll (Äolisch), Harmonisch Moll, Melodisch Moll (Jazz-Moll), Dorisch,
+Phrygisch, Lydisch, Mixolydisch, Lokrisch, Phrygisch-Dominant (Spanisch).
+
+Nicht aufgeführte Typen (seltene Mischformen, die die Namensfindung bilden kann) zeigen in
+„Akkord erklärt“ nur die berechneten Angaben (Töne, Formel, Griff) und den Hinweis „Seltene
+Mischform – keine Beschreibung hinterlegt“.
+
+---
+
+## Dreiklänge und Verwandte
+
+### Dur – `C`
+- **Ausgeschrieben:** R-Dur
+- **Formel:** 1 – 3 – 5; Halbtöne 4 – 3
+- **Klang:** hell, stabil, „fertig“
+- **Stil:** überall
+- **Gebräuchlichkeit:** Alltag – Grundbaustein fast jedes Songs
+- **Verwendung:** Ruhepunkt (Tonika) oder Stufe I, IV, V einer Dur-Tonart
+- **Skalen:** Dur (Ionisch) auf R; Dur-Pentatonik auf R; als IV-Akkord passt Lydisch auf R, als V-Akkord Mixolydisch auf R
+
+### Moll – `Cm` (auch `Cmin`, `C-`)
+- **Ausgeschrieben:** R-Moll
+- **Formel:** 1 – ♭3 – 5; Halbtöne 3 – 4
+- **Klang:** dunkel, ernst, weich
+- **Stil:** überall
+- **Gebräuchlichkeit:** Alltag – zweiter Grundbaustein neben Dur
+- **Verwendung:** Tonika in Moll; in Dur die Stufen II, III, VI (in C-Dur: Dm, Em, Am)
+- **Skalen:** Natürlich Moll (Äolisch) auf R; Moll-Pentatonik auf R; Dorisch auf R (heller, typisch für Funk und Rock)
+
+### Powerchord – `C5`
+- **Ausgeschrieben:** R5, Powerchord (Quintakkord)
+- **Formel:** 1 – 5 (oft mit Oktave 1 – 5 – 8); Halbtöne 7
+- **Klang:** neutral, druckvoll, weder Dur noch Moll
+- **Stil:** Rock, Punk, Metal, Grunge
+- **Gebräuchlichkeit:** Alltag – Standard bei verzerrter Gitarre
+- **Verwendung:** Ohne Terz bleibt der Klang auch mit starker Verzerrung sauber; passt über Dur- und Moll-Passagen. Typisch als Riff mit Abdämpfen (Palm Muting)
+- **Skalen:** Moll-Pentatonik auf R; Moll-Blues auf R; je nach Song auch Dur-Pentatonik auf R
+
+### sus4 – `Csus4`
+- **Ausgeschrieben:** R mit Quartvorhalt (suspended 4)
+- **Formel:** 1 – 4 – 5; Halbtöne 5 – 2
+- **Klang:** schwebend, offen, will sich auflösen
+- **Stil:** Pop, Rock, Folk, Kirchenmusik
+- **Gebräuchlichkeit:** Alltag – klassische Verzierung des Dur-Akkords
+- **Verwendung:** Meist kurz vor dem Dur-Akkord gleichen Grundtons (Csus4 → C), die Quarte fällt in die Terz. Auch als eigenständige, offene Farbe
+- **Skalen:** Mixolydisch auf R; Dur (Ionisch) auf R; Dur-Pentatonik auf R
+
+### sus2 – `Csus2` (auch `C2`)
+- **Ausgeschrieben:** R mit Sekundvorhalt (suspended 2)
+- **Formel:** 1 – 2 – 5; Halbtöne 2 – 5
+- **Klang:** offen, luftig, modern
+- **Stil:** Pop, Rock, Worship, Singer-Songwriter
+- **Gebräuchlichkeit:** Alltag – beliebt, weil auf der Gitarre oft mit Leersaiten bequem
+- **Verwendung:** Als offene Farbe statt Dur oder Moll; enthält dieselben Töne wie der sus4 auf der Quinte (Csus2 = Gsus4). „C2“ wird oft gleichbedeutend verwendet, manchmal ist aber Cadd9 gemeint
+- **Skalen:** Dur-Pentatonik auf R; Dur (Ionisch) auf R; in Moll-Umgebung Dorisch auf R
+
+### vermindert – `C°` (auch `Cdim`)
+- **Ausgeschrieben:** verminderter R-Dreiklang
+- **Formel:** 1 – ♭3 – ♭5; Halbtöne 3 – 3
+- **Klang:** gespannt, unstabil
+- **Stil:** Klassik, Jazz, ältere Popmusik
+- **Gebräuchlichkeit:** Stilmittel – eher als Durchgangsakkord
+- **Verwendung:** Stufe VII in Dur (in C-Dur: H°); als Durchgang zwischen zwei Akkorden einen Halbton auseinander (C – C♯° – Dm). Klingt wie ein Septakkord ohne Grundton (H° ≈ G7 ohne G)
+- **Skalen:** Lokrisch auf R; Harmonisch Moll einen Halbton über R
+
+### übermäßig – `C+` (auch `Caug`)
+- **Ausgeschrieben:** übermäßiger R-Dreiklang
+- **Formel:** 1 – 3 – ♯5; Halbtöne 4 – 4
+- **Klang:** unruhig, traumartig, „schwebend nach oben“
+- **Stil:** Jazz, Beatles-Pop, Filmmusik, Musical
+- **Gebräuchlichkeit:** Stilmittel – als Übergang
+- **Verwendung:** Symmetrisch: C+ = E+ = G♯+ (gleiche Töne). Typisch als Übergang C – C+ – C6 – C7 (die Quinte wandert schrittweise nach oben) oder als V+ vor der Tonika
+- **Skalen:** Melodisch Moll (Jazz-Moll) auf der großen Sexte über R (C+ → A melodisch Moll)
+
+## Sext- und add-Akkorde
+
+### Sextakkord – `C6`
+- **Ausgeschrieben:** R-Dur mit großer Sexte
+- **Formel:** 1 – 3 – 5 – 6; Halbtöne 4 – 3 – 2
+- **Klang:** warm, rund, etwas altmodisch-elegant
+- **Stil:** Swing, Rock 'n' Roll, Country, Bossa Nova
+- **Gebräuchlichkeit:** Stilmittel – im Swing und Rock 'n' Roll Alltag
+- **Verwendung:** Als Schlussakkord oder statt Dur; dieselben Töne wie der Moll-Septakkord auf der Sexte (C6 = Am7/C). Rock-'n'-Roll-Begleitung pendelt zwischen 5 und 6 (Boogie-Riff)
+- **Skalen:** Dur-Pentatonik auf R; Dur (Ionisch) auf R
+
+### Moll-Sextakkord – `Cm6`
+- **Ausgeschrieben:** R-Moll mit großer Sexte
+- **Formel:** 1 – ♭3 – 5 – 6; Halbtöne 3 – 4 – 2
+- **Klang:** dunkel, geheimnisvoll, „Gypsy“
+- **Stil:** Jazz, Gypsy Jazz, Bossa Nova, Filmmusik
+- **Gebräuchlichkeit:** Stilmittel
+- **Verwendung:** Als Moll-Tonika mit besonderer Farbe; die große Sexte gibt den dorischen Klang
+- **Skalen:** Dorisch auf R; Melodisch Moll (Jazz-Moll) auf R
+
+### 6/9 – `C6/9`
+- **Ausgeschrieben:** R-Dur mit Sexte und None
+- **Formel:** 1 – 3 – 5 – 6 – 9 (Quinte oft weggelassen)
+- **Klang:** offen, schimmernd, entspannt
+- **Stil:** Jazz, Bossa Nova, Soul, Funk
+- **Gebräuchlichkeit:** Stilmittel
+- **Verwendung:** Als Tonika und besonders als Schlussakkord; enthält die Dur-Pentatonik als Akkord
+- **Skalen:** Dur-Pentatonik auf R; Dur (Ionisch) auf R; Lydisch auf R
+
+### add9 – `Cadd9`
+- **Ausgeschrieben:** R-Dur mit hinzugefügter None
+- **Formel:** 1 – 3 – 5 – 9; ohne Septime
+- **Klang:** glänzend, offen, modern
+- **Stil:** Pop, Rock, Akustik-Gitarre, Worship
+- **Gebräuchlichkeit:** Alltag – auf der Gitarre sehr verbreitet (z. B. Cadd9 `x 3 2 0 3 3`)
+- **Verwendung:** Statt eines einfachen Dur-Akkords für mehr Glanz; die Terz bleibt (anders als bei sus2)
+- **Skalen:** Dur-Pentatonik auf R; Dur (Ionisch) auf R; Lydisch auf R
+
+### Moll-add9 – `Cmadd9`
+- **Ausgeschrieben:** R-Moll mit hinzugefügter None
+- **Formel:** 1 – ♭3 – 5 – 9
+- **Klang:** dunkel und zugleich weich-schwebend, melancholisch
+- **Stil:** Pop-Balladen, Filmmusik, Ambient
+- **Gebräuchlichkeit:** Stilmittel
+- **Verwendung:** Statt Moll für eine melancholische, weite Stimmung; die None reibt sich mit der Moll-Terz einen Halbton
+- **Skalen:** Natürlich Moll (Äolisch) auf R; Dorisch auf R
+
+## Septakkorde
+
+### Dominantseptakkord – `C7`
+- **Ausgeschrieben:** R-Dur mit kleiner Septime (Dominantseptakkord)
+- **Formel:** 1 – 3 – 5 – ♭7; Halbtöne 4 – 3 – 3
+- **Klang:** drängend, will weiter
+- **Stil:** überall; im Blues sogar Grundakkord
+- **Gebräuchlichkeit:** Alltag
+- **Verwendung:** Löst sich am stärksten in den Akkord eine Quinte tiefer auf (C7 → F bzw. Fm). Grund ist der Tritonus zwischen Terz und Septime. Im Blues sind alle drei Akkorde Septakkorde (C7, F7, G7) und lösen sich nicht auf, sondern sind „Heimat“
+- **Skalen:** Mixolydisch auf R; Dur-Pentatonik auf R; im Blues Moll-Pentatonik und Moll-Blues auf R (die Reibung ist gewollt); vor einem Moll-Akkord Phrygisch-Dominant (Spanisch) auf R
+
+### großer Septakkord – `Cmaj7` (auch `CΔ7`, `CM7`, `Cj7`)
+- **Ausgeschrieben:** R-Dur mit großer Septime
+- **Formel:** 1 – 3 – 5 – 7; Halbtöne 4 – 3 – 4
+- **Klang:** weich, verträumt, edel
+- **Stil:** Jazz, Bossa Nova, Soul, Westcoast-Pop, Balladen
+- **Gebräuchlichkeit:** Alltag – in Pop und Jazz häufig
+- **Verwendung:** Als Tonika (I) oder als IV in Dur; ruht, statt zu drängen. Achtung: „maj“ betrifft nur die Septime (große Septime), nicht „Dur“
+- **Skalen:** Dur (Ionisch) auf R; Lydisch auf R (besonders als IV-Akkord); Dur-Pentatonik auf R
+
+### Moll-Septakkord – `Cm7` (auch `Cmin7`, `C-7`)
+- **Ausgeschrieben:** R-Moll mit kleiner Septime
+- **Formel:** 1 – ♭3 – 5 – ♭7; Halbtöne 3 – 4 – 3
+- **Klang:** weich, entspannt, „cool“
+- **Stil:** Funk, Soul, Jazz, R&B, Pop
+- **Gebräuchlichkeit:** Alltag – im Funk der Standard-Groove-Akkord
+- **Verwendung:** Als Stufe II vor dem Dominantseptakkord (II–V–I: Dm7 – G7 – Cmaj7) oder als Moll-Tonika mit offenem Klang; lange Funk-Vamps auf einem einzigen m7
+- **Skalen:** Dorisch auf R (Funk, Soul); Natürlich Moll (Äolisch) auf R; Moll-Pentatonik auf R
+
+### Moll mit großer Septime – `Cm(maj7)` (auch `Cm/maj7`, `C-Δ7`)
+- **Ausgeschrieben:** R-Moll mit großer Septime
+- **Formel:** 1 – ♭3 – 5 – 7; Halbtöne 3 – 4 – 4
+- **Klang:** düster, spannungsvoll, Agentenfilm
+- **Stil:** Jazz, Filmmusik (berühmt als „James-Bond-Akkord“, meist mit None)
+- **Gebräuchlichkeit:** Exot – sehr eigene Farbe
+- **Verwendung:** Als Moll-Tonika mit Spannung, oder als Linie Cm – Cm(maj7) – Cm7 – Cm6 (eine Stimme sinkt chromatisch)
+- **Skalen:** Melodisch Moll (Jazz-Moll) auf R; Harmonisch Moll auf R
+
+### halbvermindert – `Cm7♭5` (auch `Cø`, `Cø7`)
+- **Ausgeschrieben:** halbverminderter R-Septakkord
+- **Formel:** 1 – ♭3 – ♭5 – ♭7; Halbtöne 3 – 3 – 4
+- **Klang:** dunkel, gespannt, sehnsüchtig
+- **Stil:** Jazz, Bossa Nova, Latin, Klassik
+- **Gebräuchlichkeit:** Stilmittel – im Jazz Alltag
+- **Verwendung:** Stufe II in Moll: Moll-II–V–I (Dm7♭5 – G7 – Cm); Stufe VII in Dur
+- **Skalen:** Lokrisch auf R
+
+### verminderter Septakkord – `C°7` (auch `Cdim7`)
+- **Ausgeschrieben:** verminderter R-Septakkord
+- **Formel:** 1 – ♭3 – ♭5 – °7 (verminderte Septime, klingt wie große Sexte); Halbtöne 3 – 3 – 3
+- **Klang:** dramatisch, gespannt, Stummfilm-Spannung
+- **Stil:** Klassik, Jazz, Gypsy Jazz, Ragtime, Filmmusik
+- **Gebräuchlichkeit:** Stilmittel
+- **Verwendung:** Symmetrisch: C°7 = E♭°7 = F♯°7 = A°7 (gleiche Töne), deshalb kann jeder Ton der Grundton sein, und ein Griff wiederholt sich alle drei Bünde. Als Durchgang (C – C♯°7 – Dm) oder als Ersatz für einen Dominantseptakkord mit ♭9 (H°7 ≈ G7♭9 ohne G)
+- **Skalen:** Harmonisch Moll einen Halbton über R (C°7 → D♭ harmonisch Moll)
+
+### Septakkord mit Quartvorhalt – `C7sus4`
+- **Ausgeschrieben:** R-Septakkord mit Quartvorhalt
+- **Formel:** 1 – 4 – 5 – ♭7
+- **Klang:** schwebend, offen, weniger drängend als C7
+- **Stil:** Pop, Rock, Soul, Funk, modaler Jazz
+- **Gebräuchlichkeit:** Alltag – oft vor dem C7 (C7sus4 → C7)
+- **Verwendung:** Als Dominante mit Aufschub: erst schweben, dann auflösen; im Funk und modalen Jazz auch als eigene Farbe über lange Strecken
+- **Skalen:** Mixolydisch auf R; Moll-Pentatonik auf der Quinte über R (C7sus4 → G-Moll-Pentatonik)
+
+### übermäßiger Septakkord – `C7♯5` (auch `C+7`, `Caug7`)
+- **Ausgeschrieben:** R-Septakkord mit übermäßiger Quinte
+- **Formel:** 1 – 3 – ♯5 – ♭7
+- **Klang:** drängend und unruhig zugleich
+- **Stil:** Jazz, Blues, Soul, älterer Pop
+- **Gebräuchlichkeit:** Stilmittel
+- **Verwendung:** Als Dominante mit zusätzlichem Zug zur Terz des Zielakkords (C7♯5 → F: das G♯ führt zum A)
+- **Skalen:** Melodisch Moll (Jazz-Moll) einen Halbton über R; Phrygisch-Dominant (Spanisch) auf R
+
+### Septakkord mit verminderter Quinte – `C7♭5`
+- **Ausgeschrieben:** R-Septakkord mit verminderter Quinte
+- **Formel:** 1 – 3 – ♭5 – ♭7
+- **Klang:** fremd, gespannt
+- **Stil:** Jazz, Bebop
+- **Gebräuchlichkeit:** Exot
+- **Verwendung:** Als Dominante, besonders als Tritonus-Ersatz (statt G7 → C wird D♭7♭5 → C gespielt; C7♭5 und G♭7♭5 haben dieselben Töne)
+- **Skalen:** Melodisch Moll (Jazz-Moll) auf der Quinte über R (Lydisch-Dominant) oder einen Halbton über R
+
+## Optionstöne
+
+### Dominantseptnonakkord – `C9`
+- **Ausgeschrieben:** R-Septakkord mit None
+- **Formel:** 1 – 3 – 5 – ♭7 – 9 (Quinte oft weggelassen)
+- **Klang:** satt, groovig, weicher als C7
+- **Stil:** Funk, Soul, Blues, Jazz
+- **Gebräuchlichkeit:** Stilmittel – im Funk Alltag (kurz angeschlagen, z. B. `x 3 2 3 3 x`)
+- **Verwendung:** Statt C7, wo es weniger kantig klingen soll; Blues-Schluss oft als 9er; Funk-Rhythmusgitarre auf einem einzigen 9er-Akkord. Die Septime ist mitgemeint (anders als bei add9)
+- **Skalen:** Mixolydisch auf R; Dorisch auf der Quinte über R
+
+### großer Septnonakkord – `Cmaj9`
+- **Ausgeschrieben:** R-Dur mit großer Septime und None
+- **Formel:** 1 – 3 – 5 – 7 – 9
+- **Klang:** schwebend, luxuriös, „Lounge“
+- **Stil:** Jazz, Neo-Soul, Bossa Nova, Pop-Balladen
+- **Gebräuchlichkeit:** Stilmittel
+- **Verwendung:** Als Tonika oder IV in Dur, wo es besonders weich klingen soll
+- **Skalen:** Dur (Ionisch) auf R; Lydisch auf R
+
+### Moll-Septnonakkord – `Cm9`
+- **Ausgeschrieben:** R-Moll mit kleiner Septime und None
+- **Formel:** 1 – ♭3 – 5 – ♭7 – 9
+- **Klang:** weich, warm, „smooth“
+- **Stil:** Neo-Soul, R&B, Funk, Jazz
+- **Gebräuchlichkeit:** Stilmittel
+- **Verwendung:** Statt Cm7 für mehr Wärme; im Neo-Soul ein Kennzeichen
+- **Skalen:** Dorisch auf R; Natürlich Moll (Äolisch) auf R
+
+### Undezimakkord – `C11`
+- **Ausgeschrieben:** R-Septakkord mit Undezime (meist mit None)
+- **Formel:** 1 – (3) – 5 – ♭7 – (9) – 11; die Terz fehlt in der Praxis oft, weil sie mit der 11 reibt
+- **Klang:** offen, schwebend, ähnlich C7sus4
+- **Stil:** Soul, Gospel, Funk, Fusion
+- **Gebräuchlichkeit:** Exot – meist wird stattdessen C9sus4 oder B♭/C geschrieben
+- **Verwendung:** Als Dominante mit Aufschub, ähnlich C7sus4. Klingt oft wie ein Dur-Akkord einen Ganzton unter R über R im Bass (B♭/C)
+- **Skalen:** Mixolydisch auf R
+
+### Moll-Undezimakkord – `Cm11`
+- **Ausgeschrieben:** R-Moll mit Septime und Undezime (meist mit None)
+- **Formel:** 1 – ♭3 – 5 – ♭7 – (9) – 11
+- **Klang:** weit, modern, offen
+- **Stil:** Jazz, Fusion, Neo-Soul, Funk
+- **Gebräuchlichkeit:** Stilmittel – auf der Gitarre beliebt, weil er gut in Quartengriffen liegt
+- **Verwendung:** Als Moll-Farbe in modalen Stücken und Funk-Vamps; bei Moll reibt die 11 nicht mit der Terz
+- **Skalen:** Dorisch auf R; Moll-Pentatonik auf R (sie enthält alle Akkordtöne außer der None)
+
+### Tredezimakkord – `C13`
+- **Ausgeschrieben:** R-Septakkord mit Tredezime
+- **Formel:** 1 – 3 – (5) – ♭7 – (9) – 13; die 11 wird weggelassen, oft auch Quinte und None
+- **Klang:** satt, elegant, „Big Band“
+- **Stil:** Jazz, Swing, Blues, Soul, Funk
+- **Gebräuchlichkeit:** Stilmittel – im Jazz und Swing-Blues Alltag
+- **Verwendung:** Als „edler“ Dominantseptakkord; im Swing-Blues häufig auf allen drei Stufen, im Funk kurz und perkussiv. Löst sich wie C7 nach F auf. Typischer Griff `x 3 2 3 5 5`; gern im Wechsel mit dem 9er (C9 → C13: eine Stimme steigt)
+- **Skalen:** Mixolydisch auf R; Dur-Pentatonik auf R (betont die 13)
+
+### Dominante mit kleiner None – `C7♭9`
+- **Ausgeschrieben:** R-Septakkord mit kleiner None
+- **Formel:** 1 – 3 – 5 – ♭7 – ♭9
+- **Klang:** dramatisch, dunkel, „spanisch“
+- **Stil:** Jazz, Latin, Flamenco, Klassik
+- **Gebräuchlichkeit:** Stilmittel
+- **Verwendung:** Als Dominante vor einem Moll-Akkord (C7♭9 → Fm). Ohne Grundton ist er ein verminderter Septakkord (C7♭9 ≈ E°7)
+- **Skalen:** Phrygisch-Dominant (Spanisch) auf R; Harmonisch Moll auf der Quarte über R (C7♭9 → F harmonisch Moll)
+
+### Hendrix-Akkord – `C7♯9`
+- **Ausgeschrieben:** R-Septakkord mit übermäßiger None
+- **Formel:** 1 – 3 – 5 – ♭7 – ♯9; die ♯9 klingt wie die Moll-Terz
+- **Klang:** dreckig, bissig, Dur und Moll zugleich
+- **Stil:** Blues, Rock, Funk; bekannt als „Hendrix-Akkord“ (Purple Haze)
+- **Gebräuchlichkeit:** Stilmittel – im Bluesrock und Funk beliebt
+- **Verwendung:** Als Tonika oder Dominante im Blues und Funk. Er bringt die Blue Note (kleine Terz) direkt in den Akkord; die Reibung zwischen großer und kleiner Terz ist der Reiz. Typischer Griff auf E: `x 7 6 7 8 x`, die leeren E-Saiten passen dazu
+- **Skalen:** Moll-Pentatonik auf R; Moll-Blues auf R; im Jazz Melodisch Moll (Jazz-Moll) einen Halbton über R
+
+### Lydisch-Dominant – `C7♯11`
+- **Ausgeschrieben:** R-Septakkord mit übermäßiger Undezime
+- **Formel:** 1 – 3 – 5 – ♭7 – (9) – ♯11
+- **Klang:** hell, schillernd, „Simpsons-Titel“-Farbe
+- **Stil:** Jazz, Fusion, Bossa Nova, Filmmusik
+- **Gebräuchlichkeit:** Exot
+- **Verwendung:** Als Dominante, die nicht drängt, sondern schwebt; oft als Tritonus-Ersatz (D♭7♯11 → C)
+- **Skalen:** Melodisch Moll (Jazz-Moll) auf der Quinte über R (C7♯11 → G melodisch Moll); von R aus gespielt heißt dieselbe Tonleiter Lydisch-Dominant (Lydisch mit kleiner Septime)
+
+### Dominante mit kleiner Tredezime – `C7♭13`
+- **Ausgeschrieben:** R-Septakkord mit kleiner Tredezime
+- **Formel:** 1 – 3 – (5) – ♭7 – ♭13
+- **Klang:** dunkel, wehmütig
+- **Stil:** Jazz, Bossa Nova, Latin
+- **Gebräuchlichkeit:** Exot
+- **Verwendung:** Als Dominante vor Moll (C7♭13 → Fm); die ♭13 führt zur Quinte des Zielakkords
+- **Skalen:** Phrygisch-Dominant (Spanisch) auf R; Harmonisch Moll auf der Quarte über R
+
+---
+
+## Akkordlehre
+
+Feste Kurztexte für den Knopf „Akkordlehre“. Die App hebt den Abschnitt hervor, der zum
+angezeigten Akkord passt (in Klammern: wann). Abschnitte mit „Grundlage“ werden immer angezeigt,
+aber nie hervorgehoben (Entscheidung 07.12.2026).
+
+### Terzschichtung (Grundlage)
+Akkorde entstehen, indem man auf einen Grundton Terzen stapelt: 1 – 3 – 5 – 7 – 9 – 11 – 13. Drei
+Töne ergeben einen Dreiklang, vier einen Septakkord, alles darüber sind Optionstöne. Ob eine
+Terz groß (4 Halbtöne) oder klein (3 Halbtöne) ist, bestimmt den Akkordtyp.
+
+### Die vier Dreiklänge (Dreiklang)
+- **Dur:** große + kleine Terz (4 – 3) – hell
+- **Moll:** kleine + große Terz (3 – 4) – dunkel
+- **vermindert:** kleine + kleine Terz (3 – 3) – gespannt
+- **übermäßig:** große + große Terz (4 – 4) – unruhig
+Die Quinte bestimmt wenig vom Charakter und wird auf der Gitarre oft weggelassen; die Terz
+entscheidet über Dur oder Moll.
+
+### Septakkorde (Septakkord)
+Zum Dreiklang kommt die Septime, klein (♭7, 10 Halbtöne) oder groß (7, 11 Halbtöne). Ohne Zusatz
+ist sie **klein**: C7. „maj“ macht sie **groß**: Cmaj7. Ein kleines „m“ macht den Dreiklang zu
+Moll: Cm7. Daraus ergeben sich die Typen 7, maj7, m7, m(maj7), m7♭5 und °7.
+
+### Optionstöne (9, 11, 13)
+Optionstöne liegen über der Oktave: 9 = 2, 11 = 4, 13 = 6, nur eine Oktave höher. Steht eine Zahl
+ab 9 allein (C9, C13), ist die Septime mitgemeint und die Töne darunter meist auch. „add“ fügt nur
+den einen Ton hinzu, ohne Septime (Cadd9). Auf der Gitarre lässt man bei großen Akkorden Töne
+weg: zuerst die Quinte, bei 13 die 11 und oft die 9.
+
+### sus und add (sus, add)
+**sus** ersetzt die Terz: sus2 durch die Sekunde, sus4 durch die Quarte. Ohne Terz ist der Akkord
+weder Dur noch Moll und klingt schwebend. **add** behält die Terz und fügt einen Ton hinzu.
+
+### Umkehrungen und Slash-Akkorde (Umkehrung, Slash)
+Liegt nicht der Grundton im Bass, spricht man von einer Umkehrung: Terz im Bass = 1. Umkehrung,
+Quinte = 2., Septime = 3. Geschrieben wird der Bass hinter einem Schrägstrich: C/E. Ein
+Slash-Akkord kann auch einen akkordfremden Basston haben (D/C); dann ist es keine Umkehrung,
+sondern eine eigene Farbe. Umkehrungen machen Basslinien flüssig (C – G/H – Am).
+
+### Powerchords (5)
+Nur Grundton und Quinte, oft mit Oktave. Ohne Terz weder Dur noch Moll, deshalb klar und
+druckvoll auch mit Verzerrung. Standard in Rock und Metal.
+
+### Stufen und Funktion (Grundlage)
+In einer Tonart hat jeder Akkord eine Stufe (römische Zahl). In Dur: I Dur, II Moll, III Moll,
+IV Dur, V Dur, VI Moll, VII vermindert (C-Dur: C, Dm, Em, F, G, Am, H°). Die I ist das Zuhause,
+die V (meist als Septakkord) führt zurück dorthin, die IV entfernt sich. Die stärkste Bewegung
+ist Quintfall: V → I (G7 → C).
+
+### Symmetrische Akkorde (°7, +)
+Der verminderte Septakkord besteht nur aus kleinen Terzen, der übermäßige Dreiklang nur aus
+großen. Deshalb hat jeder Ton dieselbe Rolle, und dieselben Töne tragen mehrere Namen (C°7 = E♭°7
+= F♯°7 = A°7). Auf der Gitarre wiederholt sich ein °7-Griff alle 3 Bünde, ein +-Griff alle 4.
+
+### CAGED (Dur, Moll in Standardstimmung)
+Jeder Dur- und Moll-Akkord lässt sich mit fünf Griffformen spielen, benannt nach den offenen
+Griffen C, A, G, E und D. Verschiebt man eine Form den Hals hinauf, wird der Sattel zum Barré.
+In der Reihenfolge C – A – G – E – D schließen die Formen lückenlos aneinander an und decken den
+ganzen Hals ab. Eine Form ist keine Umkehrung: Der Grundton bleibt im Bass, nur die Griffform
+ändert sich.
+</script>
 
 <script>
 // ================= Daten =================
@@ -319,8 +737,9 @@ const state = {
   cName: 'F2', cVoice: '',         // cVoice: gewählter Griff aus der Griffliste (z. B. "x 3 2 0 1 0"), leer = alle Töne
   cMore: false,                    // ungewohnte Griffe aufgeklappt
   cBassWahl: ['g'],                // Basstöne der Griffliste: g Grundton, t Terz/Vorhalt, q Quinte, s Septime, sonst Intervall (9, 11 …)
-  cLage: [],                       // Lage-Filter: leer = alle; o = offen–4., m = 5.–8., h = 9.–12., x = ab 12.
-  cRate: {}                        // eigene Bewertung: { Akkordschlüssel: { Griff: 1 (★) | -1 (✕) } }
+  cLage: [],                       // Lage-Filter: leer = alle; o = offen–4., m = 5.–8., h = 9.–11., x = ab 12.
+  cRate: {},                       // eigene Bewertung: { Akkordschlüssel: { Griff: 1 (★) | -1 (✕) } }
+  offen: []                        // aufgeklappte Bereiche unter dem Griffbrett: erkl, lehre, regeln, pos
 };
 try {
   const old = JSON.parse(localStorage.getItem('skalen-v2') || '{}');
@@ -332,6 +751,9 @@ if (!Array.isArray(state.grip) || state.grip.length !== 6) state.grip = [null, n
 if (!state.cRate || typeof state.cRate !== 'object' || Array.isArray(state.cRate)) state.cRate = {};
 if (!Array.isArray(state.cBassWahl) || !state.cBassWahl.length) state.cBassWahl = ['g'];
 if (!Array.isArray(state.cLage)) state.cLage = [];
+if (!Array.isArray(state.offen)) state.offen = [];
+const AKK_BEREICHE = ['erkl', 'lehre', 'regeln'];   // im Reiter „Akkorde“ ist höchstens einer davon offen
+state.offen = state.offen.filter((x, i, a) => !AKK_BEREICHE.includes(x) || a.findIndex(y => AKK_BEREICHE.includes(y)) === i);
 delete state.cUmk;                 // früherer Schalter „Umkehrungen“, ersetzt durch die Basston-Auswahl
 
 // ================= Notennamen / Schreibweise =================
@@ -390,6 +812,14 @@ function glatt(letter, acc) {
   return { letter: l, acc: Math.sign(acc) };
 }
 const glattName = (letter, acc) => { const g = glatt(letter, acc); return fmt(g.letter, g.acc); };
+// Ungewohnter Tonname (Doppelvorzeichen, Ces, Fes, Eis, His): in Tonlisten den klingenden Ton dazu,
+// z. B. „Fisis (klingend G)“ bei E7♯9. Auf dem Griffbrett steht nur der Name (zu wenig Platz)
+function mitKlingend(t) {
+  const n = parseNoteSpelled(t.name.replace(/♯/g, '#'));
+  if (!n) return t.name;
+  const g = glatt(n.letter, n.acc);
+  return g.letter === n.letter && g.acc === n.acc ? t.name : `${t.name} <span class="muted">(klingend ${plainName(t.pc)})</span>`;
+}
 // verminderter Septakkord: Tonmenge aus kleinen Terzen, symmetrisch (D°7 = F°7 = As°7 = H°7)
 const istDim7 = pcs => pcs.size === 4 && [...pcs].every(p => pcs.has(mod12(p + 3)));
 
@@ -440,7 +870,7 @@ function parseChordSuffix(s) {
   while (r.length) {
     let m;
     if (take(/^[(),\/]/)) continue;
-    if ((m = take(/^(maj|Maj|MAJ|ma|Ma|Δ|M)(13|11|9|7)?/))) {
+    if ((m = take(/^(maj|Maj|MAJ|ma|Ma|Δ|M|j(?=13|11|9|7))(13|11|9|7)?/))) {   // j7 = deutsche Jazz-Schreibweise für maj7
       if (sev !== null && sev !== 11) return null;          // z. B. "C7maj7": kleine und große Septime zugleich
       if (!m[2] && m[1] !== 'Δ') continue;                  // "Cmaj", "CM" = Dur-Dreiklang; "CΔ" = Cmaj7
       sev = 11; num = Math.max(num, +(m[2] || 7)); continue;
@@ -750,6 +1180,7 @@ function findGrips(tones, bass, opt = {}) {
                   - trebleMuted - (hand.barre ? 0.5 : 0);
     const frets = g.slice();
     found.push({ frets, key: frets.map(f => f === null ? 'x' : f).join(' '), lage, score, bass, form: caged,
+                 barre: hand.barre, daumen: hand.daumen, flach: hand.flach,
                  ungewohnt: !caged && (hand.daumen || hand.flach || trebleMuted >= 2),   // CAGED-Formen gelten als gebräuchlich
                  label: (lage === 0 ? 'offen' : lage + '. Bund') + (hand.daumen ? ' · Daumen' : '') + (caged ? ' · ' + caged.form : '') });
   }
@@ -979,8 +1410,8 @@ let aktuell = null;                // gewählter Griff für ★ / ✕: { ck: Akk
 let zeigeAusgeblendete = false;    // ausgeblendete Griffe zeigen (nicht gespeichert)
 let bassKnoepfe = [];              // Basston-Knöpfe des aktuellen Akkords: [{ art, text }]
 let gefiltert = 0;                 // Griffe, die der Lage-Filter gerade ausblendet
-// Lage-Bereiche des Filters (Lage 0 = offen)
-const LAGEN = { o: l => l <= 4, m: l => l >= 5 && l <= 8, h: l => l >= 9 && l <= 12, x: l => l >= 12 };
+// Lage-Bereiche des Filters (Lage 0 = offen); jeder Griff gehört zu genau einem Bereich
+const LAGEN = { o: l => l <= 4, m: l => l >= 5 && l <= 8, h: l => l >= 9 && l <= 11, x: l => l >= 12 };
 // Art eines Akkordtons für die Basston-Auswahl
 function bassArt(t) {
   if (t.iv === 0) return 'g';
@@ -996,6 +1427,7 @@ function renderChords() {
   const open = TUNING[state.tuning].open;
   let cands = [], marks = [], error = '', muted = [], clickable = null, fixedRoot = null;
   let bassPc = null, bassName = '';            // tiefster Ton für die Griffliste
+  let gripBass = null;                         // tiefster Ton im Modus „Griff eingeben“
 
   if (state.cmode === 'build') {
     const I = builderIntervals();
@@ -1055,7 +1487,8 @@ function renderChords() {
       pcsList.push(pc);
     }
     if (pcsList.length) cands = recognize(new Set(pcsList), bass);
-    clickable = (s, f) => { state.grip[s] = state.grip[s] === f ? null : f; state.cPick = 0; render(); };
+    gripBass = bass;
+    clickable =(s, f) => { state.grip[s] = state.grip[s] === f ? null : f; state.cPick = 0; render(); };
     $('gripTab').textContent = state.grip.map(f => f === null ? 'x' : f).join(' ');
   }
 
@@ -1177,7 +1610,7 @@ function renderChords() {
   // Texte
   $('cName').textContent = pick ? pick.name : (state.cmode === 'grip' ? 'Griff eingeben' : '–');
   $('cNotes').innerHTML = (error ? `<span class="err">${error}</span> &nbsp; ` : '') + (pick ? pick.tones.map(t =>
-    `<span class="${t.iv === 0 ? 'r' : chordMarkKind(t) === 'char' ? 'c' : ''}">${t.name}</span><small>${t.label}</small>`).join(' &nbsp; ') : '');
+    `<span class="${t.iv === 0 ? 'r' : chordMarkKind(t) === 'char' ? 'c' : ''}">${mitKlingend(t)}</span><small>${t.label}</small>`).join(' &nbsp; ') : '');
   const cc = $('cCands'); cc.innerHTML = '';
   if (cands.length > 1) {
     const lbl = document.createElement('span'); lbl.className = 'muted';
@@ -1202,7 +1635,6 @@ function renderChords() {
       gl.appendChild(all);
     }
     // Umkehrung: Name mit Bass, bei Terz, Quinte, Septime im Bass dazu die Nummer
-    const UMK = { '3': 1, '♭3': 1, '5': 2, '♭5': 2, '♯5': 2, '7': 3, '♭7': 3, '°7': 3 };
     const zusatz = g => {
       if (g.bass === bassPc) return '';
       const t = gripTones.find(t => t.pc === g.bass);
@@ -1241,11 +1673,309 @@ function renderChords() {
       if (zeigeAusgeblendete) aus.forEach(g => knopf(g, ' aus'));
     }
   }
+  erklDaten = { pick, cands, voice, gripTones: gripTones || (pick ? pick.tones : null),
+                tiefster: state.cmode === 'grip' ? gripBass : bassPc };
   setLegend([
     ['root', 'Grundton'], ['note', 'Terz, Quinte, Septime'], ['char', 'Optionstöne (6, 9, 11, 13 …)'],
     voice && ['dim', 'übrige Akkordtöne (nicht im gewählten Griff)'],
     state.cmode === 'build' && state.cOverlay && !voice && ['ghost', 'Skala ' + $('title').textContent]
   ]);
+}
+
+// ================= Akkord erklärt und Akkordlehre =================
+// Texte: Block #mdAkkordtypen (Kopie von docs/akkordtypen.md), beim Start zerlegt in
+// typen: [{ titel, symbol, felder: { Ausgeschrieben, Formel, Klang, … } }] und lehre: [{ titel, wann, zeilen }]
+const AKKORDTEXTE = (() => {
+  const md = document.getElementById('mdAkkordtypen').textContent.replace(/\r\n/g, '\n');
+  const typen = [], lehre = [];
+  let teil = 'typen', akt = null, m;
+  for (const zeile of md.split('\n')) {
+    if (/^## Akkordlehre/.test(zeile)) { teil = 'lehre'; akt = null; continue; }
+    if (teil === 'typen' && (m = zeile.match(/^### (.+?) – `([^`]+)`/))) { akt = { titel: m[1], symbol: m[2], felder: {} }; typen.push(akt); continue; }
+    if (teil === 'lehre' && (m = zeile.match(/^### (.+?)(?: \(([^)]*)\))?\s*$/))) { akt = { titel: m[1], wann: m[2] || '', zeilen: [] }; lehre.push(akt); continue; }
+    if (/^(#|---)/.test(zeile)) { if (teil === 'typen') akt = null; continue; }
+    if (!akt) continue;
+    if (teil === 'typen') { if ((m = zeile.match(/^- \*\*(.+?):\*\* (.*)$/))) akt.felder[m[1]] = m[2]; }
+    else akt.zeilen.push(zeile);
+  }
+  const h = md.match(/den Hinweis „([^“]+)“/);
+  return { typen, lehre, hinweis: h ? h[1].replace(/\s+/g, ' ') : '' };
+})();
+// Welche Intervalle ein Eintrag verlangt (p) und welche fehlen dürfen (o); die reine Quinte darf immer fehlen.
+// Mehrere Muster je Eintrag möglich (z. B. C11 ohne Terz: die Namensfindung nennt ihn C9sus4).
+const TYP_MUSTER = {
+  'C': [{ p: ['3'] }], 'Cm': [{ p: ['♭3'] }], 'C5': [{ p: ['5'] }], 'Csus4': [{ p: ['4'] }], 'Csus2': [{ p: ['2'] }],
+  'C°': [{ p: ['♭3', '♭5'] }], 'C+': [{ p: ['3', '♯5'] }],
+  'C6': [{ p: ['3', '6'] }], 'Cm6': [{ p: ['♭3', '6'] }], 'C6/9': [{ p: ['3', '6', '9'] }],
+  'Cadd9': [{ p: ['3', '9'] }], 'Cmadd9': [{ p: ['♭3', '9'] }],
+  'C7': [{ p: ['3', '♭7'] }], 'Cmaj7': [{ p: ['3', '7'] }], 'Cm7': [{ p: ['♭3', '♭7'] }], 'Cm(maj7)': [{ p: ['♭3', '7'] }],
+  'Cm7♭5': [{ p: ['♭3', '♭5', '♭7'] }], 'C°7': [{ p: ['♭3', '♭5', '°7'] }], 'C7sus4': [{ p: ['4', '♭7'] }],
+  'C7♯5': [{ p: ['3', '♯5', '♭7'] }], 'C7♭5': [{ p: ['3', '♭5', '♭7'] }],
+  'C9': [{ p: ['3', '♭7', '9'] }], 'Cmaj9': [{ p: ['3', '7', '9'] }], 'Cm9': [{ p: ['♭3', '♭7', '9'] }],
+  'C11': [{ p: ['♭7', '11'], o: ['3', '9'] }, { p: ['4', '♭7', '9'] }], 'Cm11': [{ p: ['♭3', '♭7', '11'], o: ['9'] }],
+  'C13': [{ p: ['3', '♭7', '13'], o: ['9'] }], 'C7♭9': [{ p: ['3', '♭7', '♭9'] }], 'C7♯9': [{ p: ['3', '♭7', '♯9'] }],
+  'C7♯11': [{ p: ['3', '♭7', '♯11'], o: ['9'] }], 'C7♭13': [{ p: ['3', '♭7', '♭13'] }]
+};
+function akkordTyp(tones) {
+  const L = new Set(tones.map(t => t.label).filter(l => l !== '1'));
+  return AKKORDTEXTE.typen.find(e => (TYP_MUSTER[e.symbol] || []).some(({ p, o = [] }) => {
+    const erlaubt = new Set(p.concat(o, '5'));
+    return p.every(l => L.has(l)) && [...L].every(l => erlaubt.has(l));
+  })) || null;
+}
+const ROLLE = { '1': 'Grundton', '2': 'große Sekunde (Vorhalt)', '4': 'Quarte (Vorhalt)', '♭3': 'kleine Terz', '3': 'große Terz',
+  '♭5': 'verminderte Quinte', '5': 'reine Quinte', '♯5': 'übermäßige Quinte', '♭6': 'kleine Sexte', '6': 'große Sexte',
+  '°7': 'verminderte Septime', '♭7': 'kleine Septime', '7': 'große Septime', '♭9': 'kleine None', '9': 'None',
+  '♯9': 'übermäßige None', '11': 'Undezime', '♯11': 'übermäßige Undezime', '♭13': 'kleine Tredezime', '13': 'Tredezime' };
+const SCHRITT = { 1: 'kleine Sekunde', 2: 'große Sekunde', 3: 'kleine Terz', 4: 'große Terz', 5: 'Quarte', 6: 'Tritonus', 7: 'Quinte' };
+const UMK = { '3': 1, '♭3': 1, '5': 2, '♭5': 2, '♯5': 2, '7': 3, '♭7': 3, '°7': 3 };
+const ROEM = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const inline = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/`([^`]+)`/g, '<code>$1</code>');
+// „R“ steht in den Texten für den Grundton (nicht in Wörtern wie „R&B“)
+const mitR = (s, r) => s.replace(/(^|[^A-Za-zÄÖÜäöüß])R(?![A-Za-zÄÖÜäöüß&])/g, (x, v) => v + r);
+// Markdown-Zeilen (Absätze, Listen mit „- “) als HTML
+function mdBlock(zeilen) {
+  let html = '', absatz = [], liste = [];
+  const fertig = () => {
+    if (absatz.length) html += `<p>${inline(absatz.join(' '))}</p>`;
+    if (liste.length) html += `<ul>${liste.map(x => `<li>${inline(x)}</li>`).join('')}</ul>`;
+    absatz = []; liste = [];
+  };
+  for (const z of zeilen) {
+    if (!z.trim()) { fertig(); continue; }
+    if (z.startsWith('- ')) { if (absatz.length) fertig(); liste.push(z.slice(2)); continue; }
+    if (liste.length) fertig();
+    absatz.push(z.trim());
+  }
+  fertig();
+  return html;
+}
+// Skalen-Angabe mit Links: Skalenname + folgende Lageangabe („auf R“, „auf der Quinte über R“ …) ergeben
+// Skala und Grundton. Eine zweite Lageangabe („… oder einen Halbton über R“) wird ein eigener Link zur selben Skala.
+// Skalen, die es in der App nicht gibt (z. B. „Lydisch … mit kleiner Septime“), bleiben ohne Link.
+const LAGE_ANGABE = [['auf der großen Sexte über R', 9], ['auf der Quinte über R', 7], ['auf der Quarte über R', 5],
+  ['einen Halbton über R', 1], ['auf R', 0]];
+function skalenHtml(roh, rootPc, rName) {
+  const namen = SCALES.map(s => [s.name, s.id]).sort((a, b) => b[0].length - a[0].length);
+  return roh.split('; ').map(teil => {
+    const tok = [];
+    const frei = (a, b) => !tok.some(t => a < t.b && b > t.a);
+    for (const [n, id] of namen) for (let i = teil.indexOf(n); i >= 0; i = teil.indexOf(n, i + 1)) {
+      const vor = teil[i - 1] || ' ', nach = teil[i + n.length] || ' ';
+      if (/[A-Za-zÄÖÜäöüß-]/.test(vor) || nach === '-' || !frei(i, i + n.length)) continue;
+      tok.push({ a: i, b: i + n.length, id });
+    }
+    for (const [n, off] of LAGE_ANGABE) for (let i = teil.indexOf(n); i >= 0; i = teil.indexOf(n, i + 1)) {
+      if (/[A-Za-z]/.test(teil[i + n.length] || ' ') || !frei(i, i + n.length)) continue;
+      tok.push({ a: i, b: i + n.length, off, ohne: teil.startsWith(' mit kleiner Septime', i + n.length) });
+    }
+    tok.sort((x, y) => x.a - y.a);
+    // Zuordnen: Skalennamen vor einer Lageangabe bekommen deren Abstand (ziel); eine Lageangabe ohne
+    // eigenen Skalennamen gehört zur zuletzt genannten Skala (extra)
+    let offen = [], letzte = null;
+    for (const t of tok) {
+      if (t.id) { offen.push(t); continue; }
+      if (offen.length) {
+        offen.forEach(s => { s.ziel = t.ohne ? null : t.off; });
+        t.skala = t.ohne ? null : offen[offen.length - 1].id;
+        letzte = t.skala; offen = [];
+      } else if (letzte) t.extra = letzte;
+    }
+    const link = (id, pc, text) => {
+      const r = spellRoot(pc, SCALE[id]);
+      return `<a class="skala" data-skala="${id}" data-pc="${pc}" title="${esc(fmt(r.letter, r.acc) + ' ' + SCALE[id].name)} im Reiter „Skalen“ zeigen">${text}</a>`;
+    };
+    const tonName = (id, pc) => { const r = spellRoot(pc, SCALE[id]); return esc(fmt(r.letter, r.acc)); };
+    let html = '', pos = 0;
+    for (const t of tok) {
+      html += inline(mitR(teil.slice(pos, t.a), rName));
+      const text = esc(mitR(teil.slice(t.a, t.b), rName));
+      if (t.id) html += typeof t.ziel === 'number' ? link(t.id, mod12(rootPc + t.ziel), text) : text;
+      else if (t.extra) {
+        const pc = mod12(rootPc + t.off);
+        html += link(t.extra, pc, text) + (t.off ? ` <span class="muted">(${tonName(t.extra, pc)})</span>` : '');
+      } else {
+        // Lageangabe mit Abstand: Zielgrundton nennen, außer es folgt ohnehin eine Klammer mit Erklärung
+        const klammer = teil.startsWith(' (', t.b);
+        html += text + (t.skala && t.off && !klammer ? ` <span class="muted">(${tonName(t.skala, mod12(rootPc + t.off))})</span>` : '');
+      }
+      pos = t.b;
+    }
+    return html + inline(mitR(teil.slice(pos), rName));
+  }).join('; ');
+}
+// Bass eines Akkords oder Griffs in Worten
+function bassText2(t, name) {
+  if (!t) return `${esc(name)} im Bass (akkordfremd, Slash-Akkord – keine Umkehrung)`;
+  if (t.iv === 0) return `Grundton ${esc(t.name)} im Bass (Grundstellung)`;
+  const rolle = ROLLE[t.label] || t.label;
+  return `${esc(t.name)} (${rolle}) im Bass` + (UMK[t.label] ? ` · ${UMK[t.label]}. Umkehrung` : '');
+}
+// Angaben zu einem Griff (Bünde je Saite, tiefste zuerst); g = Eintrag der Griffliste oder null
+function griffZeilen(frets, pick, gripTones, g) {
+  const tuning = TUNING[state.tuning], open = tuning.open;
+  const snd = []; frets.forEach((f, s) => { if (f !== null && f <= state.frets) snd.push([s, f]); });
+  if (!snd.length) return [];
+  const pcOf = ([s, f]) => mod12(open[s] + f), toneOf = pc => gripTones.find(t => t.pc === pc);
+  const saite = s => { const p = parseName(tuning.names[s]), n = fmt(p.letter, p.acc); return s === 5 ? n.toLowerCase() : n; };
+  const z = [];
+  const tief = snd.reduce((a, b) => open[a[0]] + a[1] <= open[b[0]] + b[1] ? a : b);
+  const bt = toneOf(pcOf(tief));
+  z.push(['Basston', bassText2(bt, plainName(pcOf(tief)))]);
+  // CAGED-Form (Standardstimmung, Dur und Moll, Grundton im Bass)
+  let form = g && g.form ? g.form.form : null;
+  if (!g && state.tuning === 'std' && bt && bt.iv === 0) {
+    const labs = pick.tones.map(t => t.label).sort().join(',');
+    const art = labs === '1,3,5' ? 'maj' : labs === '1,5,♭3' ? 'min' : null;
+    const c = art ? cagedForm(frets, pick.root, art) : null;
+    if (c) form = c.form;
+  }
+  if (form) z.push(['CAGED', `${form} (verschobener offener ${form[0]}-Griff)`]);
+  const da = new Set(snd.map(pcOf));
+  const fehlt = pick.tones.filter(t => !da.has(t.pc));
+  z.push(['Fehlende Töne', fehlt.length ? fehlt.map(t => `${esc(t.name)} (${ROLLE[t.label] || t.label})`).join(', ') : 'keine']);
+  const zahl = {}; snd.forEach(x => { const pc = pcOf(x); zahl[pc] = (zahl[pc] || 0) + 1; });
+  const doppelt = Object.keys(zahl).filter(pc => zahl[pc] > 1).map(pc => {
+    const t = toneOf(+pc); return `${esc(t ? t.name : plainName(+pc))} ${zahl[pc]}× (${t ? ROLLE[t.label] || t.label : 'Bass'})`;
+  });
+  z.push(['Dopplungen', doppelt.length ? doppelt.join(', ') + ' – in Oktaven' : 'keine']);
+  const leer = snd.filter(([, f]) => f === 0).map(([s]) => saite(s));
+  const stumm = frets.map((f, s) => f === null ? saite(s) : null).filter(Boolean);
+  const spiel = [];
+  spiel.push(leer.length ? 'Leersaiten ' + leer.join(', ') : 'keine Leersaiten');
+  if (stumm.length) spiel.push('gedämpft ' + stumm.join(', '));
+  const fr = snd.filter(([, f]) => f > 0);
+  let barre = g ? g.barre : false, daumen = g ? g.daumen : false, flach = g ? g.flach : false;
+  if (!g && fr.length) { const r = fingerZahl(fr, snd, false); barre = !!(r && r.barre); }
+  if (barre) spiel.push(`Barré im ${Math.min(...fr.map(x => x[1]))}. Bund`);
+  if (daumen) spiel.push('Daumen auf der tiefen E-Saite');
+  if (flach) spiel.push('flacher Finger über benachbarte Saiten');
+  z.push(['Spielweise', spiel.join(' · ')]);
+  return z;
+}
+let erklDaten = null;              // von renderChords: { pick, cands, voice, gripTones, tiefster }
+// Funktion je Stufe (Funktionstheorie, deutsche Namen); § = Grundton der Tonart
+const FUNKTION = {
+  Dur: ['Tonika (Grundakkord, Zuhause)',
+        'Subdominantparallele (vertritt die Subdominante, oft vor der Dominante)',
+        'Dominantparallele (vertritt die Dominante, eher selten)',
+        'Subdominante (entfernt sich vom §)',
+        'Dominante (führt zurück zum §)',
+        'Tonikaparallele (vertritt die Tonika, weicher)',
+        'verkürzte Dominante (wie ein Dominantseptakkord ohne Grundton, drängt zum §)'],
+  Moll: ['Tonika (Grundakkord, Zuhause)',
+         'verminderter Akkord mit Subdominantfunktion (oft vor der Dominante)',
+         'Durparallele (Dur-Tonart mit denselben Tönen)',
+         'Subdominante (entfernt sich vom §)',
+         'Moll-Dominante (im natürlichen Moll: zieht schwächer zurück zum § als eine Dur-Dominante)',
+         'Subdominantparallele (vertritt die Subdominante)',
+         'Dominantparallele (Durakkord einen Ganzton unter der Tonika)']
+};
+const istUebermaessig = pcs => pcs.size === 3 && [...pcs].every(p => pcs.has(mod12(p + 4)));
+// Akkordname als Link, wenn die App ihn als Akkordname versteht
+function akkordLink(n) {
+  return parseChordName(n).error === undefined
+    ? `<a class="akkord" data-akkord="${esc(n).replace(/"/g, '&quot;')}" title="${esc(n)} als Akkordname öffnen">${esc(n)}</a>` : esc(n);
+}
+function renderErklaert() {
+  const box = $('pn-erkl'), d = erklDaten;
+  if (!d || !d.pick) { box.innerHTML = '<p class="muted">Kein Akkord – oben einen Akkord eingeben.</p>'; return; }
+  const { pick, cands, voice, gripTones, tiefster } = d;
+  const rName = pick.tones.find(t => t.iv === 0).name;
+  const typ = akkordTyp(pick.tones), f = typ ? typ.felder : {};
+  const zeile = (dt, dd) => dd ? `<dt>${dt}</dt><dd>${dd}</dd>` : '';
+  let html = `<h3>${esc(pick.name)}${typ ? ' – ' + esc(typ.titel) : ''}</h3>`;
+  if (f.Ausgeschrieben) html += `<p>${inline(mitR(f.Ausgeschrieben, rName))}</p>`;
+  else html += `<p class="muted">${esc(AKKORDTEXTE.hinweis)}</p>`;
+  html += '<dl>';
+  html += zeile('Töne', pick.tones.map(t => `<b>${mitKlingend(t)}</b> ${ROLLE[t.label] || t.label}`).join(' · '));
+  // Aufbau in Terzschichtung: Optionstöne (9, 11, 13) eine Oktave höher
+  const hoch = t => t.iv + (degreeOf(t.label) >= 9 ? 12 : 0);
+  const reihe = pick.tones.slice().sort((a, b) => hoch(a) - hoch(b));
+  const schritte = reihe.slice(1).map((t, i) => hoch(t) - hoch(reihe[i]));
+  if (schritte.length) html += zeile('Aufbau', `${reihe.map(t => esc(t.name)).join(' – ')}; Halbtöne ${schritte.join(' – ')}`
+    + ` (${schritte.map(n => SCHRITT[n] || n + ' Halbtöne').join(', ')})`);
+  if (tiefster !== null && tiefster !== undefined && tiefster !== pick.root)
+    html += zeile('Bass', bassText2(pick.tones.find(t => t.pc === tiefster), (gripTones.find(t => t.pc === tiefster) || {}).name || plainName(tiefster)));
+  // andere Namen: Deutungen der Namensfindung; beim verminderten Septakkord gleichwertig
+  // (Links öffnen den Namen im Modus „Akkordname“: gleiche Töne, anderer Griff)
+  // Symmetrische Akkorde (°7, +): gleichwertige Namen ohne Bassangabe (E+ statt E+/His)
+  const tonSet = new Set(pick.tones.map(t => t.pc)), symm = istDim7(tonSet) || istUebermaessig(tonSet);
+  const andere = cands.filter(c => c !== pick).map(c => akkordLink(symm ? c.name.replace(/\/.*$/, '') : c.name));
+  if (symm) html += zeile('Gleichwertige Namen', [esc(pick.name)].concat(andere).join(' = ') + ' (symmetrisch: dieselben Töne)');
+  else if (andere.length) html += zeile('Andere Namen', andere.join(', '));
+  // Tonarten, in denen der Akkord leitereigen ist (Dur und natürliches Moll), mit Stufe
+  // Tonartname passend zur Schreibweise des Grundtons (Fis ist IV in Cis-Dur, nicht in Des-Dur)
+  const rS = parseNoteSpelled(rName.replace(/♯/g, '#').replace(/♭/g, 'b'));
+  const tonartName = (k, st, skala) => {
+    if (rS) { const l = ((rS.letter - st) % 7 + 7) % 7, acc = normAcc(k - LETTER_PC[l]); if (Math.abs(acc) <= 1) return fmt(l, acc); }
+    const r = spellRoot(k, skala); return fmt(r.letter, r.acc);
+  };
+  const pcs = [...new Set(pick.tones.map(t => t.pc))], ton = [];
+  for (const [id, art] of [['major', 'Dur'], ['minor', 'Moll']]) {
+    for (let k = 0; k < 12; k++) {
+      const leiter = SCALE[id].ints.map(i => mod12(k + i));
+      if (!pcs.every(p => leiter.includes(p))) continue;
+      const st = leiter.indexOf(pick.root);
+      const tn = tonartName(k, st, SCALE[id]), name = art === 'Moll' && state.german ? tn[0].toLowerCase() + tn.slice(1) : tn;
+      ton.push({ st, art, html: `<b>${esc(name)}-${art}:</b> ${ROEM[st]} · ${esc(FUNKTION[art][st].replace('§', tn))}` });
+    }
+  }
+  // Reihenfolge: Tonika zuerst, dann Dur vor Moll, innerhalb nach Gewicht der Funktion (I, V, IV, VI, II, III, VII)
+  const RANG = [0, 4, 3, 5, 1, 2, 6];
+  ton.sort((a, b) => (a.st ? 1 : 0) - (b.st ? 1 : 0) || (a.art === b.art ? 0 : a.art === 'Dur' ? -1 : 1) || RANG.indexOf(a.st) - RANG.indexOf(b.st));
+  html += zeile('Tonarten', ton.length
+    ? `${esc(pick.name)} kommt in diesen Tonarten als leitereigener Akkord vor (Dur und natürliches Moll):<ul class="tonarten">${ton.map(x => `<li>${x.html}</li>`).join('')}</ul>`
+    : 'in keiner Dur- oder natürlichen Moll-Tonart leitereigen');
+  // Auflösung: Dominantseptakkord (große Terz und kleine Septime) → Quintfall
+  const L = new Set(pick.tones.map(t => t.label));
+  if (L.has('3') && L.has('♭7')) {
+    const z = plainName(mod12(pick.root + 5));
+    html += zeile('Auflösung', `Dominante: löst sich nach ${esc(z)} auf (Quintfall, Ziel ${esc(z)}-Dur oder ${esc(z)}-Moll)`);
+  }
+  if (typ) {
+    html += zeile('Klang', inline(mitR(f.Klang || '', rName)));
+    html += zeile('Stil', inline(f.Stil || ''));
+    if (f['Gebräuchlichkeit']) html += zeile('Gebräuchlichkeit', inline(f['Gebräuchlichkeit']).replace(/^(Alltag|Stilmittel|Exot)/, '<b>$1</b>'));
+    html += zeile('Verwendung', inline(mitR(f.Verwendung || '', rName)));
+    if (f.Skalen) html += zeile('Skalen', skalenHtml(f.Skalen, pick.root, rName));
+  }
+  html += '</dl>';
+  // gewählter Griff (Griffliste) bzw. eingegebener Griff
+  const frets = voice ? voice.frets : state.cmode === 'grip' ? state.grip : null;
+  if (frets) {
+    const gz = griffZeilen(frets, pick, gripTones, voice);
+    if (gz.length) html += `<div class="teil"><h4>Griff <code>${esc(frets.map(x => x === null ? 'x' : x).join(' '))}</code>${voice ? ' · ' + esc(voice.label) : ''}</h4>`
+      + `<dl>${gz.map(([a, b]) => zeile(a, b)).join('')}</dl></div>`;
+  } else html += '<p class="muted teil">Einen Griff aus der Liste wählen, dann stehen hier Basston, Form, fehlende Töne und Spielweise.</p>';
+  box.innerHTML = html;
+}
+// Akkordlehre: nur die Abschnitte, die zum Akkord passen (Bedingung aus der Klammer der Überschrift), darunter
+// der Knopf „alle Abschnitte zeigen“ (dann alle ohne Hervorhebung). „Grundlage“ passt nie, steht also nur unter „alle“.
+let lehreAlle = false;
+function renderLehre() {
+  const d = erklDaten, pick = d && d.pick;
+  const L = new Set(pick ? pick.tones.map(t => t.label) : []);
+  const typ = pick ? akkordTyp(pick.tones) : null, sym = typ ? typ.symbol : '';
+  const passt = {
+    'Dreiklang': () => ['C', 'Cm', 'C°', 'C+'].includes(sym),
+    'Septakkord': () => ['7', '♭7', '°7'].some(l => L.has(l)),
+    '9, 11, 13': () => ['♭9', '9', '♯9', '11', '♯11', '♭13', '13'].some(l => L.has(l)),
+    'sus, add': () => /sus|add/.test(sym + ' ' + pick.name),
+    'Umkehrung, Slash': () => d.tiefster !== null && d.tiefster !== pick.root || !!(d.voice && d.voice.bass !== pick.root),
+    '5': () => sym === 'C5',
+    '°7, +': () => ['C°7', 'C+'].includes(sym),
+    'Dur, Moll in Standardstimmung': () => state.tuning === 'std' && ['C', 'Cm'].includes(sym)
+  };
+  const alle = lehreAlle || !pick;
+  const liste = AKKORDTEXTE.lehre.filter(a => alle || passt[a.wann] && passt[a.wann]());
+  const knopf = pick ? `<button class="btn lehre-alle">${lehreAlle ? 'nur passende Abschnitte zeigen' : 'alle Abschnitte zeigen'}</button>` : '';
+  const kopf = !pick ? 'Kein Akkord – alle Abschnitte:' : alle ? 'Alle Abschnitte:'
+    : liste.length ? `Was zu ${esc(pick.name)} passt:` : `Kein Abschnitt passt eigens zu ${esc(pick.name)}.`;
+  $('pn-lehre').innerHTML = `<p class="muted">${kopf}</p>` + (lehreAlle ? knopf : '')
+    + liste.map(a => `<section class="lehre" data-titel="${esc(a.titel)}"><h4>${inline(a.titel)}</h4>${mdBlock(a.zeilen)}</section>`).join('')
+    + knopf;
 }
 
 // ================= Bedienung =================
@@ -1315,14 +2045,24 @@ function render() {
   if (state.cSeventh === 'dim7' && state.cBase !== 'dim') state.cSeventh = '7', $('cSeventh').value = '7';
 
   const sc = state.tab === 'scales';
-  $('pScales').classList.toggle('hidden', !sc); $('hintScales').classList.toggle('hidden', !sc);
-  $('pChords').classList.toggle('hidden', sc);  $('hintChords').classList.toggle('hidden', sc);
-  $('hintGrips').classList.toggle('hidden', sc || state.cmode === 'grip');
+  $('pScales').classList.toggle('hidden', !sc);
+  $('pChords').classList.toggle('hidden', sc);
+  $('hintGrips').classList.toggle('hidden', state.cmode === 'grip');
+  // Erklär-Knöpfe: im Reiter „Akkorde“ erkl, lehre, regeln; im Reiter „Skalen“ pos
+  const offen = p => state.offen.includes(p) && (p === 'pos' ? sc : !sc);
+  document.querySelectorAll('#erklBar button').forEach(b => {
+    b.classList.toggle('hidden', b.classList.contains('skl') ? !sc : sc);
+    b.classList.toggle('on', offen(b.dataset.p));
+    b.setAttribute('aria-expanded', offen(b.dataset.p));
+  });
+  ['erkl', 'lehre', 'regeln', 'pos'].forEach(p => $('pn-' + p).classList.toggle('hidden', !offen(p)));
   Object.entries({ build: 'cBuild', name: 'cChord', text: 'cText', grip: 'cGrip' })
     .forEach(([m, id]) => $(id).classList.toggle('hidden', sc || state.cmode !== m));
 
   renderScales();                 // setzt auch den Skalentitel für die Überlagerungs-Legende
   if (!sc) renderChords();
+  if (offen('erkl')) renderErklaert();
+  if (offen('lehre')) renderLehre();
   try { localStorage.setItem('skalen-v3', JSON.stringify(state)); } catch (e) {}
 }
 
@@ -1376,6 +2116,36 @@ function bewerteGriff(wert) {
   }
   render();
 }
+// Erklär-Knöpfe: im Reiter „Akkorde“ ist höchstens ein Bereich offen; ein Knopf öffnet seinen Bereich und
+// schließt den anderen, ein zweiter Tipp auf den aktiven Knopf schließt ihn (gespeichert)
+document.querySelectorAll('#erklBar button').forEach(b => b.onclick = () => {
+  const p = b.dataset.p, war = state.offen.includes(p);
+  state.offen = state.offen.filter(x => x !== p && !(AKK_BEREICHE.includes(p) && AKK_BEREICHE.includes(x)));
+  if (!war) state.offen.push(p);
+  if (p === 'lehre') lehreAlle = false;
+  render();
+});
+// Akkordlehre: „alle Abschnitte zeigen“ bzw. „nur passende Abschnitte zeigen“
+$('pn-lehre').addEventListener('click', e => {
+  if (!e.target.closest('.lehre-alle')) return;
+  lehreAlle = !lehreAlle;
+  render();
+});
+// Skalen-Link in „Akkord erklärt“: Reiter „Skalen“ mit dieser Skala und diesem Grundton
+$('pn-erkl').addEventListener('click', e => {
+  const k = e.target.closest('a.akkord');   // anderer Name: im Modus „Akkordname“ öffnen
+  if (k) {
+    e.preventDefault();
+    state.cmode = 'name'; state.cName = k.dataset.akkord; state.cPick = 0; state.cVoice = '';
+    render();
+    return;
+  }
+  const a = e.target.closest('a.skala');
+  if (!a) return;
+  e.preventDefault();
+  state.tab = 'scales'; state.scale = a.dataset.skala; state.root = +a.dataset.pc;
+  render();
+});
 $('cStar').addEventListener('click', () => bewerteGriff(1));
 $('cHide').addEventListener('click', () => bewerteGriff(-1));
 // Pfeiltasten ← →: nur im Reiter „Akkorde“ mit Griffliste und nur, wenn kein Eingabe- oder Auswahlfeld

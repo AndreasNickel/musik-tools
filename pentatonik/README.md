@@ -2,7 +2,7 @@
 name: Skalen & Akkorde – Griffbrett
 bereich: Privat
 art: Browser-Tool
-zweck: Zeigt Skalen (u. a. Pentatonik-Positionen) und Akkorde auf dem Gitarrengriffbrett, erkennt Akkorde aus Griff oder Tönen, nimmt Akkordnamen an und schlägt spielbare Griffe nach Lage vor
+zweck: Zeigt Skalen (u. a. Pentatonik-Positionen) und Akkorde auf dem Gitarrengriffbrett, erkennt Akkorde aus Griff oder Tönen, nimmt Akkordnamen an und schlägt spielbare Griffe nach Lage vor und erklärt Akkorde (Aufbau, Tonarten, Klang, passende Skalen)
 status: fertig
 ausloeser: [von Hand]
 einsatz:
@@ -10,9 +10,10 @@ einsatz:
   - 'Laptop: python -m http.server 8000 im Repo, dann /pentatonik/ öffnen'
 getestet: ['Chromium (Windows)', iPad Safari]
 suchworte: [Pentatonik, Skalen, Akkorde, Griffbrett, Gitarre, Boxen, Akkorderkennung, Akkordname, Akkordsymbol,
-            Griffe, Lagen, Voicings]
+            Griffe, Lagen, Voicings, Akkordlehre, Stufen, Tonarten]
 stolperfallen:
   - Cache-Namen in sw.js müssen je App eindeutig sein (gemeinsamer Speicher unter andreasnickel.github.io)
+  - Texte für „Akkord erklärt“ und „Akkordlehre“ in docs/akkordtypen.md ändern, dann python werkzeuge/akkordtypen_einbauen.py
 ---
 # Skalen & Akkorde – Griffbrett
 

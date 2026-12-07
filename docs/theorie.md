@@ -77,3 +77,22 @@ geschrieben) macht den Dreiklang zu Moll. Achtung: `CM7` (großes M) = Cmaj7, `C
 C-Moll mit kleiner Septime.
 
 Deutsch/Englisch: Englisch B♭ = deutsch **B**, englisch B = deutsch **H**.
+
+### Sind in einem C13 alle Töne der C-Dur-Tonleiter enthalten? (07.12.2026)
+
+Theoretisch sind alle sieben Töne einer Tonleiter enthalten, aber **nicht die von C-Dur**:
+
+| Stufe | 1 | 3 | 5 | ♭7 | 9 | 11 | 13 |
+|---|---|---|---|---|---|---|---|
+| C13 | C | E | G | **B** | D | F | A |
+
+C13 hat die **kleine** Septime B (wie C7). Die sieben Töne sind damit **C-Mixolydisch** (= die
+Töne von F-Dur), nicht C-Dur. Alle Töne von C-Dur (mit H) hätte **Cmaj13**: C – E – G – H – D – F – A.
+
+Praxis: Die **11 (F) wird bei C13 weggelassen**, weil sie einen Halbton über der Terz E liegt
+und sich mit ihr reibt (kleine None). Auch Quinte und oft die None fallen auf der Gitarre weg.
+Wichtig sind Grundton, Terz, kleine Septime und die 13: C – E – B – A. Aus demselben Grund
+nimmt man bei Cmaj13 statt F lieber Fis (♯11, lydisch).
+
+Gegenprobe zur Terzschichtung: 1–3–5–7–9–11–13 ergibt alle sieben Buchstaben genau einmal,
+deshalb ist ein vollständiger 13er-Akkord immer eine komplette Tonleiter.

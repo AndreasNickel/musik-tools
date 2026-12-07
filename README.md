@@ -15,7 +15,8 @@ Akkorderkennung aus Griff oder Name. Einstellungen werden im Browser gespeichert
 
 Eingabe auf vier Arten: **Baukasten**, **Akkordname**, **Töne eingeben**, **Griff eingeben**.
 
-- **Akkordname:** z. B. `F2`, `Csus4`, `D°`, `D°7`, `Am7`, `Cmaj7`, `G7`, `C/E`, `C6/9`, `Cm7b5`, `C7(♭9)`.
+- **Akkordname:** z. B. `F2`, `Csus4`, `D°`, `D°7`, `Am7`, `Cmaj7` (auch `Cj7`, `CΔ7`, `CM7`), `G7`, `C/E`,
+  `C6/9`, `Cm7b5`, `C7(♭9)`, `C+7` (= C7♯5; `C7+` wird bewusst nicht verstanden, weil mehrdeutig).
   `F2` gilt als Fsus2, Fadd9 steht als zweite Deutung daneben. `°` = verminderter Dreiklang,
   `°7` = verminderter Septakkord (symmetrisch: D°7 zeigt die Deutungen D°7, F°7, As°7, H°7, ohne
   Schrägstrich; Töne ohne Ces/Eses, die verminderte Septime heißt „°7“), `13` = 7, 9 und 13 (ohne 11), `Cmaj`/`CM` = Dur, `CΔ` = Cmaj7.
@@ -37,8 +38,9 @@ Eingabe auf vier Arten: **Baukasten**, **Akkordname**, **Töne eingeben**, **Gri
     abwählen. Griffe mit anderem Bass heißen mit Bass, z. B. „C/E · 1. Umkehrung“ (Terz 1.,
     Quinte 2., Septime 3.; bei 9, 11, 13 im Bass nur der Slash-Name). Bei einem vorgegebenen Bass
     (`C/E`, Fremdbass im Baukasten) gibt es die Knöpfe nicht.
-  - **Lage:** alle, offen–4., 5.–8., 9.–12., ab 12. Bund, mehrfach wählbar; „alle“ hebt die
-    Bereiche auf, ohne Bereich gilt „alle“. Ein Griff im 12. Bund gehört zu „9.–12.“ und „ab 12.“.
+  - **Lage:** alle, offen–4., 5.–8., 9.–11., ab 12. Bund, mehrfach wählbar; „alle“ hebt die
+    Bereiche auf, ohne Bereich gilt „alle“. Jeder Griff gehört zu genau einem Bereich (ab dem
+    12. Bund wiederholen sich die offenen Griffe).
   **Eigene Bewertung:** Für den gewählten Griff ★ (gut, steht vorn und ist immer sichtbar) oder ✕
   (ausblenden; „ausgeblendet (n)“ zeigt sie wieder, ✕ holt einen zurück). Nochmal tippen hebt die
   Bewertung auf. Sie gilt je Akkord (Stimmung, Grundton, Töne, Bass, nicht die Schreibweise) und
@@ -67,6 +69,30 @@ Eingabe auf vier Arten: **Baukasten**, **Akkordname**, **Töne eingeben**, **Gri
 
   „offen“ = mit Leersaiten, gegriffen höchstens bis zum 4. Bund; sonst ist die Lage der tiefste
   gegriffene Bund. Die Griffe richten sich nach der gewählten Stimmung und Bundzahl.
+- **Erklär-Knöpfe** unter dem Griffbrett; jeder klappt einen eigenen Bereich auf (das Griffbrett
+  bleibt sichtbar, der Zustand wird gespeichert). Im Reiter „Akkorde“ ist höchstens ein Bereich
+  offen: Ein Knopf schließt den anderen, ein zweiter Tipp auf den aktiven Knopf schließt ihn.
+  - **Akkord erklärt:** zum angezeigten Akkord berechnet: Töne mit Rolle, Aufbau (Halbtonschritte
+    in Terzschichtung), Bass/Umkehrung, andere Namen (Deutungen der Namensfindung; °7 und +: gleichwertige
+    Namen; jeder Name ist ein Link und öffnet den Akkord im Modus „Akkordname“), Tonarten, in denen
+    er leitereigen ist, mit Stufe und Funktion (z. B. „F-Dur: V · Dominante“; Dur und natürliches
+    Moll; die Tonart, in der er Tonika ist, zuerst), bei
+    Dominantseptakkorden die Auflösung (Quintfall). Aus `docs/akkordtypen.md` je Akkordtyp:
+    Ausgeschrieben, Klang, Stil, Gebräuchlichkeit, Verwendung, Skalen. Die Skalen sind Links: ein
+    Tipp stellt den Reiter „Skalen“ auf Skala und Grundton (z. B. E7♯9 → E-Moll-Pentatonik); eine
+    Skala, die es in der App nicht gibt, bleibt Text. Zum gewählten Griff (bzw. bei „Griff eingeben“
+    zum eingegebenen): Basston, CAGED-Form, fehlende Töne, Dopplungen, Leersaiten, Barré, Daumen.
+  - **Akkordlehre:** die Kurztexte aus `docs/akkordtypen.md`; angezeigt wird nur, was zum Akkord
+    passt (Bedingung in der Klammer der Überschrift, z. B. „Symmetrische Akkorde (°7, +)“), darunter
+    der Knopf „alle Abschnitte zeigen“. Abschnitte mit „(Grundlage)“ erscheinen nur dort.
+  - **Regeln:** die Texte zu Namensfindung und Griffen; im Reiter „Skalen“ entsprechend **Positionen**
+    (Schrift wie im übrigen Erklärtext).
+  Zuordnung Akkord → Eintrag über die Intervalle, nicht über die Schreibweise: Varianten treffen
+  denselben Eintrag (C9 ohne Quinte, C9/E, C/D, Cø = Cm7♭5, C9sus4 = C11 ohne Terz). Akkorde ohne
+  Eintrag (z. B. C7(♭9,♯11), Cadd11) zeigen nur die berechneten Angaben und den Hinweis aus der Datei.
+  `R` in den Texten wird durch den Grundton ersetzt. Ungewohnte Tonnamen (Doppelvorzeichen, Ces, Fes,
+  Eis, His) stehen in der Tonliste und in „Akkord erklärt“ mit dem klingenden Ton, z. B. bei E7♯9
+  „Fisis (klingend G)“; auf dem Griffbrett nur der Name (zu wenig Platz im Kreis).
 
 ### iPad einrichten
 
@@ -85,8 +111,12 @@ Neue Versionen lädt die App bei Internetverbindung im Hintergrund und übernimm
 | `manifest.webmanifest` | Name, Icon, Vollbild-Start für den Home-Bildschirm |
 | `sw.js` | Service Worker: Offline-Betrieb, Updates beim nächsten Start (Aufbau wie Setlist-Tool) |
 | `icons/` | App-Icons (192, 512, maskable 512, apple-touch 180) |
+| `../docs/akkordtypen.md` | Texte für „Akkord erklärt“ und „Akkordlehre“ (im Chat gepflegt) |
+| `../werkzeuge/akkordtypen_einbauen.py` | kopiert `docs/akkordtypen.md` unverändert in `index.html` (Block `mdAkkordtypen`); `--pruefen` prüft nur |
 
-Neue Dateien der App müssen in `sw.js` (Liste `DATEIEN`) eingetragen werden.
+Neue Dateien der App müssen in `sw.js` (Liste `DATEIEN`) eingetragen werden. Die App lädt nichts
+nach: Texte aus `docs/` werden mit dem Skript eingebaut, nach jeder Änderung an
+`docs/akkordtypen.md` also `python werkzeuge/akkordtypen_einbauen.py` ausführen.
 Cache-Namen in `sw.js` müssen je App eindeutig sein, weil sich alle Apps unter
 `andreasnickel.github.io` einen Speicher teilen.
 
@@ -100,4 +130,5 @@ Dann `http://localhost:8000/pentatonik/` öffnen. Auf `localhost` gilt „Netz z
 Änderungen sind also sofort sichtbar.
 
 Getestet: Chromium-Browser (Windows) und iPad-Safari. Akkordname und Griffliste (07.12.2026):
-Edge (Windows), automatisch über eine Testseite; iPad-Safari noch nicht.
+Edge (Windows), automatisch über eine Testseite, und iPad-Safari (Andreas). Erklär-Knöpfe
+(07.12.2026): Edge, automatisch; iPad-Safari noch nicht.

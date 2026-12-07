@@ -205,7 +205,7 @@ Mischform – keine Beschreibung hinterlegt“.
 - **Verwendung:** Als Dominante mit Aufschub: erst schweben, dann auflösen; im Funk und modalen Jazz auch als eigene Farbe über lange Strecken
 - **Skalen:** Mixolydisch auf R; Moll-Pentatonik auf der Quinte über R (C7sus4 → G-Moll-Pentatonik)
 
-### übermäßiger Septakkord – `C7♯5` (auch `C7+`, `Caug7`)
+### übermäßiger Septakkord – `C7♯5` (auch `C+7`, `Caug7`)
 - **Ausgeschrieben:** R-Septakkord mit übermäßiger Quinte
 - **Formel:** 1 – 3 – ♯5 – ♭7
 - **Klang:** drängend und unruhig zugleich
@@ -304,7 +304,7 @@ Mischform – keine Beschreibung hinterlegt“.
 - **Stil:** Jazz, Fusion, Bossa Nova, Filmmusik
 - **Gebräuchlichkeit:** Exot
 - **Verwendung:** Als Dominante, die nicht drängt, sondern schwebt; oft als Tritonus-Ersatz (D♭7♯11 → C)
-- **Skalen:** Melodisch Moll (Jazz-Moll) auf der Quinte über R (C7♯11 → G melodisch Moll); Lydisch auf R mit kleiner Septime
+- **Skalen:** Melodisch Moll (Jazz-Moll) auf der Quinte über R (C7♯11 → G melodisch Moll); von R aus gespielt heißt dieselbe Tonleiter Lydisch-Dominant (Lydisch mit kleiner Septime)
 
 ### Dominante mit kleiner Tredezime – `C7♭13`
 - **Ausgeschrieben:** R-Septakkord mit kleiner Tredezime
@@ -320,9 +320,10 @@ Mischform – keine Beschreibung hinterlegt“.
 ## Akkordlehre
 
 Feste Kurztexte für den Knopf „Akkordlehre“. Die App hebt den Abschnitt hervor, der zum
-angezeigten Akkord passt (in Klammern: wann).
+angezeigten Akkord passt (in Klammern: wann). Abschnitte mit „Grundlage“ werden immer angezeigt,
+aber nie hervorgehoben (Entscheidung 07.12.2026).
 
-### Terzschichtung (immer)
+### Terzschichtung (Grundlage)
 Akkorde entstehen, indem man auf einen Grundton Terzen stapelt: 1 – 3 – 5 – 7 – 9 – 11 – 13. Drei
 Töne ergeben einen Dreiklang, vier einen Septakkord, alles darüber sind Optionstöne. Ob eine
 Terz groß (4 Halbtöne) oder klein (3 Halbtöne) ist, bestimmt den Akkordtyp.
@@ -360,7 +361,7 @@ sondern eine eigene Farbe. Umkehrungen machen Basslinien flüssig (C – G/H –
 Nur Grundton und Quinte, oft mit Oktave. Ohne Terz weder Dur noch Moll, deshalb klar und
 druckvoll auch mit Verzerrung. Standard in Rock und Metal.
 
-### Stufen und Funktion (immer)
+### Stufen und Funktion (Grundlage)
 In einer Tonart hat jeder Akkord eine Stufe (römische Zahl). In Dur: I Dur, II Moll, III Moll,
 IV Dur, V Dur, VI Moll, VII vermindert (C-Dur: C, Dm, Em, F, G, Am, H°). Die I ist das Zuhause,
 die V (meist als Septakkord) führt zurück dorthin, die IV entfernt sich. Die stärkste Bewegung

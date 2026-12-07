@@ -10,7 +10,7 @@ keine Aufgabe sind, stehen in `IDEEN.md`, Theoriefragen in `docs/theorie.md`.
 
 | Tool | Status | Nächster Schritt | Wo |
 |---|---|---|---|
-| Skalen & Akkorde – Griffbrett | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz; Akkordname und Griffliste gemergt (PR #1, 07.12.2026), iPad-Test offen | siehe Block | `pentatonik/` |
+| Skalen & Akkorde – Griffbrett | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz; Akkordname und Griffliste gemergt (PR #1), iPad getestet; Erklär-Knöpfe gebaut, PR #2 offen (07.12.2026) | siehe Block | `pentatonik/` |
 
 ## Unterbrochen
 
@@ -177,34 +177,144 @@ keine Aufgabe sind, stehen in `IDEEN.md`, Theoriefragen in `docs/theorie.md`.
            entsprechend ein Knopf „Positionen“ mit dem bisherigen Text
         Die Inhalte je Akkordtyp hat der Chat geschrieben (`docs/akkordtypen.md`); Andreas liest
         mit, Korrekturen laufen über den Chat
-  - [ ] Lage-Bereich „9.–11.“/„ab 12.“ ändern
-  - [ ] Knöpfe i) bis k) umsetzen und testen
+  - [x] Lage-Bereich „9.–11.“/„ab 12.“ geändert (07.12.2026, PR #2)
+  - [x] Knöpfe i) bis k) umgesetzt (07.12.2026, Branch `akkord-erklaert`, PR #2). Texte aus
+        `docs/akkordtypen.md` unverändert als Block in `index.html`, eingebaut mit
+        `werkzeuge/akkordtypen_einbauen.py` (nach Korrekturen erneut ausführen). Zuordnung über
+        Intervalle (Varianten, Umkehrungen, Slash treffen denselben Eintrag; C9sus4 = C11 ohne
+        Terz). Alle Testfälle aus dem Auftrag in Edge bestanden, bisherige Tests weiter grün.
+        Abweichung: Die bisherigen Hinweistexte sind jetzt eingeklappt (Knöpfe „Regeln“ bzw.
+        „Positionen“) statt immer sichtbar
+  - [x] Entscheidungen im Chat zu den Fragen 1–4 (07.12.2026, Empfehlungen des Chats von Andreas
+        übernommen):
+        1) Abschnitte „Terzschichtung“ und „Stufen und Funktion“ werden immer angezeigt, aber **nie
+           hervorgehoben**; in `docs/akkordtypen.md` heißen sie jetzt „(Grundlage)“ statt „(immer)“
+        2) C7♯11: kein eigener Skalen-Eintrag mehr; der Text nennt Lydisch-Dominant als anderen Namen
+           derselben Tonleiter (in `docs/akkordtypen.md` geändert)
+        3) `Cj7` (deutsche Jazz-Schreibweise, eindeutig) wird in der Namenseingabe verstanden.
+           `C7+` wird **nicht** aufgenommen: mehrdeutig (Jazz meist C7♯5, französische und
+           lateinamerikanische Notation Cmaj7); in `docs/akkordtypen.md` ersetzt durch `C+7`
+        4) ♯9 bleibt als übermäßige None geschrieben (Fisis bei E7♯9: große Terz und ♯9 klingen
+           gleichzeitig, das ist der Witz des Akkords), mit klingendem Ton daneben: „Fisis (klingend G)“
+  - [x] Entscheidungen 1–4 umgesetzt (07.12.2026, PR #2): „(Grundlage)“ nie hervorgehoben (C: nur
+        „Die vier Dreiklänge“ und „CAGED“); Texte neu eingebaut; `Cj7`/`Cj9`/`Cj13` = maj, `C+7` =
+        C7♯5 ging schon, `C7+` bleibt unverstanden; „Fisis (klingend G)“ in Tonliste und „Akkord
+        erklärt“, auf dem Griffbrett nur „Fisis“. Gilt für alle ungewohnten Namen (Doppelvorzeichen,
+        Ces, Fes, Eis, His), z. B. As-Moll: „Ces (klingend H)“. Alle Tests in Edge grün
+  - [x] Test durch Andreas (07.12.2026, Testanleitung PR #2, Edge): 2, 3, 5–7, 10–12, 14–17 passen;
+        Wünsche zu 1, 4, 8, 9/14 und zur Schriftgröße bei „Regeln“; 13 (iPad) noch offen
+  - [x] Entscheidungen im Chat (07.12.2026) zum Test:
+        l) **Knöpfe exklusiv:** Es ist höchstens ein Bereich offen. Ein Knopf öffnet seinen Bereich
+           und schließt einen anderen offenen; ein zweiter Tipp auf den aktiven Knopf schließt ihn.
+           Gespeichert wird, welcher Knopf offen ist
+        m) **Tonarten verständlicher** („Akkord erklärt“): Einleitungssatz, z. B. „C kommt in diesen
+           Tonarten als leitereigener Akkord vor:“; je Tonart Stufe **und** Funktionsname mit kurzer
+           Erklärung in Klammern, z. B. „C-Dur: I · Tonika (Grundakkord, Zuhause)“, „F-Dur: V ·
+           Dominante (führt zurück zum F)“, „G-Dur: IV · Subdominante (entfernt sich vom G)“, in Moll
+           z. B. „a-Moll: III · Durparallele“. Übrige Stufen mit den deutschen Funktionsnamen
+           (Tonikaparallele, Subdominantparallele, Dominantparallele …). Sortierung: zuerst die
+           Tonart, in der der Akkord Tonika ist, dann die übrigen
+        n) **Gleichwertige Namen als Link** (z. B. D°7 → F°7, As°7, H°7, ebenso bei übermäßigen
+           Dreiklängen und anderen Mehrfachdeutungen): Ein Tipp öffnet diesen Akkord im Modus
+           „Akkordname“, damit man sieht, dass die Töne gleich bleiben und der Griff wandert. Kein
+           Link ins Internet (App läuft offline)
+        o) **Akkordlehre nur passende Abschnitte:** Angezeigt werden nur die Abschnitte, die zum
+           Akkord passen, darunter ein Knopf „alle Abschnitte zeigen“ (dort ohne Hervorhebung).
+           Die Abschnitte „(Grundlage)“ erscheinen nur noch unter „alle“; das **ersetzt
+           Entscheidung 1)** von vorhin
+        p) **Schrift bei „Regeln“ und „Positionen“** so groß wie der übrige Erklärtext
+        q) **„klingend“ bleibt bei allen ungewohnten Namen** (Doppelvorzeichen, Ces, Fes, Eis, His),
+           wie gebaut: Die App ist für einen Gitarristen, dort sind diese Namen ungewohnt. Damit ist
+           die Frage an den Chat beantwortet
+  - [x] l) bis p) umgesetzt (07.12.2026): Knöpfe im Reiter „Akkorde“ exklusiv; Tonarten mit
+        Einleitungssatz, Stufe und Funktion (Tonika zuerst, Tonartname passend zur Schreibweise:
+        Fis ist IV in Cis-Dur); andere und gleichwertige Namen als Links (bei °7 und + ohne
+        Bassangabe: C+ = E+ = As+); Akkordlehre nur passende Abschnitte mit „alle Abschnitte
+        zeigen“; Schrift in „Regeln“ und „Positionen“ 15 px wie der übrige Text. Testanleitung in
+        PR #2 angepasst, alle Tests in Edge grün
+  - [x] Test durch Andreas (07.12.2026, Edge): Testanleitung PR #2, Punkte 1–12 und 14–20 passen
+  - [x] Entscheidungen im Chat (07.12.2026) zu den Fragen nach dem zweiten Test:
+        r) **Zielgruppe erweitert:** Das Tool ist zuerst für Andreas, soll aber auch an andere
+           weitergegeben werden, die weniger Grundwissen haben. Erklärtexte deshalb ausführlicher
+           und ohne Fachwissen verständlich (Fachbegriffe erklären statt voraussetzen)
+        s) **Funktionstexte nach `docs/akkordtypen.md`:** Die Kurzerklärungen der Funktionen
+           (Konstante `FUNKTION`) wandern als eigener Abschnitt in die Datei und werden dort vom
+           Chat nach r) ausführlicher geschrieben; die App bekommt sie über
+           `werkzeuge/akkordtypen_einbauen.py`
+        t) **D°7 zeigt „Septakkorde“ und „Symmetrische Akkorde“:** bleibt so, beides trifft zu
+        Reihenfolge (Andreas): erst Merge und iPad-Test, dann s)
+  - [ ] iPad-Safari: Erklär-Knöpfe (Andreas, Testanleitung in PR #2, Punkt 13)
+  - [ ] s) Funktionstexte nach `docs/akkordtypen.md` verlegen (Claude Code, nach dem iPad-Test)
+  - [ ] Funktionstexte ausführlicher schreiben (Chat, danach); anschließend die übrigen Texte in
+        `docs/akkordtypen.md` nach r) durchsehen (Chat)
+  - [ ] PR #2 mergen (Andreas)
   - [x] PR #1 gemergt (07.12.2026, auf Wunsch von Andreas, Merge-Commit `5795a15`)
-- **Nächster Handgriff:** Andreas: auf dem iPad prüfen (Testanleitung in PR #1); die Home-Bildschirm-App
-  übernimmt den neuen Stand erst beim übernächsten Start (einmal mit Internet starten, schließen, neu starten)
+- **Nächster Handgriff:** Andreas: geänderte Punkte 1, 4, 8, 9, 14 und neu 18–20 der Testanleitung
+  in PR #2 prüfen (`pentatonik/index.html` per Doppelklick, solange `akkord-erklaert` ausgecheckt
+  ist), mergen, auf dem iPad prüfen
 - **Ungeprüft / unsicher:** iPad-Safari (Touch, Breite der Griffliste); welche Griffe „die
   besten“ und welche „ungewohnt“ sind, ist eine Bewertung (Formel in `findGrips`); Daumen-Griffe
   nur grob begrenzt (Daumen höchstens 2 Bünde vom Zeigefinger entfernt); per Doppelklick
   (`file://`) nur geprüft, dass die App lädt und zeichnet (Tests liefen über einen lokalen Server)
-- **Wartet auf Andreas:** nach dem Auftrag: Ergebnis ansehen, `docs/akkordtypen.md` lesen
-- **Wo:** `main` (PR #1 gemergt, Branch `akkordname-griffe` besteht noch); `pentatonik/index.html`,
-  `pentatonik/README.md`, `README.md`
+- **Wartet auf Andreas:** Ergebnis ansehen (PR #2), `docs/akkordtypen.md` lesen
+- **Wo:** Branch `akkord-erklaert` (gepusht, PR #2); `pentatonik/index.html`, `pentatonik/README.md`,
+  `README.md`, `docs/akkordtypen.md`, `werkzeuge/akkordtypen_einbauen.py`. PR #1 gemergt, Branch
+  `akkordname-griffe` besteht noch
 - **Nicht gesichert:** –
 - **Chats:** https://claude.ai/chat/f6239a54-6cce-4100-a2ce-972dac427489
-- **Auftrag:**
-  Zuerst die Dateien unter „Nicht gesichert“ auf `main` committen. Dann auf einem neuen Branch
-  den Lage-Bereich ändern und die Knöpfe i) bis k) umsetzen. Die Texte je Akkordtyp und die
-  Akkordlehre aus `docs/akkordtypen.md` übernehmen (die App bleibt eine einzelne Datei ohne
-  Nachladen; die Texte also einbauen, nicht zur Laufzeit lesen). Inhaltlich nichts umformulieren;
-  fällt ein fachlicher Fehler oder ein Widerspruch zur Namensfindung auf, in „Fragen an den Chat“.
-  Die Zuordnung Akkordname → Eintrag soll auch Varianten treffen (z. B. `C9` mit ausgelassener
-  Quinte, Umkehrungen, Slash); seltene Mischformen ohne Eintrag zeigen nur die berechneten
-  Angaben und den Hinweis aus der Datei. Testfälle: E7♯9 `x 7 6 7 8 x` zeigt „Hendrix-Akkord“,
-  Stilmittel, Links Moll-Pentatonik und Moll-Blues auf E, Klick stellt den Reiter „Skalen“ auf
-  E-Moll-Pentatonik; C zeigt die Tonarten mit Stufe (u. a. I in C-Dur, IV in G-Dur, V in F-Dur);
-  H7 zeigt „löst sich nach E auf“; C/E zeigt „1. Umkehrung“; E-Dur `x x 2 4 5 4` zeigt „D-Form“;
-  D°7 zeigt die vier gleichwertigen Namen und hebt in der Akkordlehre „Symmetrische Akkorde“
-  hervor; A5 `x x 7 9 10 x` zeigt Powerchord; Lage-Filter hat „9.–11.“ und „ab 12.“; iPad-tauglich
-  (Knöpfe antippbar, Bereiche lesbar). PR mit Testanleitung. Eine neue Frage zum Was oder Warum
-  in „Fragen an den Chat“ schreiben.
+- **Auftrag:** (Chat, 07.12.2026, auf Wunsch von Andreas) PR #2 nach `main` mergen (Desktop-Test
+  bestanden, siehe Punkte; die Fragen an den Chat sind mit r) bis t) beantwortet). Danach prüfen, dass GitHub Pages neu gebaut hat und die veröffentlichte
+  `pentatonik/index.html` dem Stand von `main` entspricht; Punkt „PR #2 mergen“ abhaken, Tabelle
+  oben aktualisieren. Andreas testet anschließend auf dem iPad (Punkt 13): App mit Internet
+  starten, ganz schließen, neu starten.
+  **Erst nach dem iPad-Test** (Punkt 13 abgehakt): Entscheidung s) umsetzen, d. h. die Texte aus
+  `FUNKTION` als eigenen Abschnitt in `docs/akkordtypen.md` verlegen (Format wie die übrigen
+  Abschnitte, je Stufe in Dur und Moll ein Eintrag), Einbau über das Skript, Anzeige unverändert.
+  Die Texte selbst nicht umschreiben, das macht danach der Chat
+- **Fragen an den Chat:**
+
+### Skalen & Akkorde – Skala über Akkord nach Position
+- **Zustand:** geplant
+- **Tool:** Skalen & Akkorde – Griffbrett
+- **Seit:** 07.12.2026 · **Zuletzt:** 07.12.2026
+- **Schlagworte:** Skalen, Überlagerung, Positionen, Boxen, CAGED, Solospiel
+- **Ziel:** Solospiel über Akkorde überall auf dem Hals üben: zu einem Akkord bzw. einem gewählten
+  Griff die Skala nur in der passenden Position sehen, mit erkennbaren Zieltönen und Akkordtönen
+  außerhalb der Skala; Pentatonik-Boxen und CAGED-Griffe sprechen dieselbe Sprache
+- **Fertig, wenn:**
+  - **Überlagerung in allen Eingabemodi:** Der Schalter „Skala aus Reiter ‚Skalen‘ einblenden“ wirkt
+    nicht nur im Baukasten, sondern auch bei Akkordname, Töne eingeben, Griff eingeben und bei
+    einem gewählten Griff aus der Griffliste
+  - **Überlagerung nach Position:** Die Überlagerung zeigt die Skala im Bereich der Position bzw.
+    Box, die im Reiter „Skalen“ gewählt ist („alle“ = ganzer Hals). Ist die Überlagerung an, stehen
+    die Positionsknöpfe auch im Reiter „Akkorde“ (derselbe Zustand wie im Reiter „Skalen“, damit
+    man auf dem iPad nicht wechseln muss)
+  - **Akkordtöne außerhalb der Skala** sind bei aktiver Überlagerung eigens gekennzeichnet
+    (Griffbrett und Legende, z. B. „nicht in der Skala“). Testfall: E7 mit A-Moll-Pentatonik → Gis
+    gekennzeichnet
+  - **Boxen mit CAGED-Namen:** In Standardstimmung tragen die 5 Boxen von Pentatonik und Blues den
+    Namen der CAGED-Form des Grundton-Akkords, die in der Box liegt (Dur-Akkord bei Dur-Pentatonik
+    und Dur-Blues, Moll-Akkord bei Moll-Pentatonik und Moll-Blues), z. B. „Box 1 · E-Form“. Nach
+    Einschätzung des Chats ist die Reihenfolge ab Box 1 E–D–C–A–G; **nicht übernehmen, sondern
+    berechnen bzw. prüfen** (die Form liegt im Bundbereich der Box, Formvorlagen wie im Reiter
+    „Akkorde“). Andere Stimmungen und 7-Ton-Skalen: keine Formnamen
+  - Testfälle: Am als Griff „5. Bund · E-Form“ + A-Moll-Pentatonik Box 1 → Skalentöne nur im
+    Bereich der Box; C mit C-Dur-Pentatonik „alle“ → ganze Skala wie bisher; Baukasten verhält
+    sich ohne Überlagerung wie bisher
+  - Funktioniert in Edge und iPad-Safari; Offline-Betrieb bleibt; README beschreibt die Funktionen
+- **Grenzen:** eine Datei ohne Bibliotheken; Reiter „Skalen“ zeichnet unverändert (bis auf die
+  Boxnamen); gespeicherte Einstellungen bleiben erhalten
+- **Punkte:**
+  - [x] Entscheidung im Chat (07.12.2026): Lücken 1–4 aus der Durchsicht des Skalen-Reiters
+        werden eine Aufgabe; Akkordfolge durchschalten und 3NPS-Pentatonik/CAGED für 7-Ton-Skalen
+        sind Ideen (`IDEEN.md`), „nicht zu viel auf einmal“
+  - [ ] Umsetzen (Claude Code)
+  - [ ] Test iPad (Andreas)
+- **Nächster Handgriff:** erst nach dem Merge von PR #2 beginnen, neuer Branch von `main`
+- **Wartet auf Andreas:** –
+- **Wo:** `pentatonik/index.html`
+- **Nicht gesichert:** –
+- **Auftrag:** (Chat, 07.12.2026) Nach dem Merge von PR #2 umsetzen wie unter „Fertig, wenn“.
+  Darstellung der Kennzeichnung „nicht in der Skala“ und die Lage der Positionsknöpfe im Reiter
+  „Akkorde“ entscheidet die Umsetzung (iPad-tauglich, Knöpfe mindestens 36 px)
 - **Fragen an den Chat:**

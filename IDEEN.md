@@ -16,3 +16,11 @@ Die beiden Ideen vom 06.12.2026 sind seit 07.12.2026 eine Aufgabe in `STAND.md`
   Tönen (z. B. `F G C`) und Eingabe per Griff, aber keine Eingabe eines Akkordnamens wie
   `F2`, `D°` oder `Csus4`. Offen: wie mehrdeutige Symbole wie `F2` behandelt werden
   (sus2 oder add9).
+- **07.12.2026 – Akkordfolge durchschalten.** Anlass: Solospiel über Songs üben. Eine Akkordfolge
+  hinterlegen (z. B. Am – F – C – G) und per Knopf bzw. Pfeiltaste zum nächsten Akkord wechseln;
+  Skala und Position bleiben, die Zieltöne (Akkordtöne in der Skala) wandern mit. Baut auf der
+  Aufgabe „Skala über Akkord nach Position“ in `STAND.md` auf.
+- **07.12.2026 – Weitere Positionssysteme.** Anlass: künftig deutlich mehr E-Gitarre. (a)
+  3NPS-Pentatonik: drei Pentatoniktöne pro Saite, lange diagonale Formen für schnelle Läufe; (b)
+  CAGED-Positionen (5 Boxen) auch für 7-Ton-Skalen, ergänzend zu den vorhandenen 7
+  3NPS-Positionen. Bewusst später: „nicht zu viel auf einmal“.
