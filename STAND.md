@@ -185,6 +185,18 @@ keine Aufgabe sind, stehen in `IDEEN.md`, Theoriefragen in `docs/theorie.md`.
         Terz). Alle Testfälle aus dem Auftrag in Edge bestanden, bisherige Tests weiter grün.
         Abweichung: Die bisherigen Hinweistexte sind jetzt eingeklappt (Knöpfe „Regeln“ bzw.
         „Positionen“) statt immer sichtbar
+  - [x] Entscheidungen im Chat zu den Fragen 1–4 (07.12.2026, Empfehlungen des Chats von Andreas
+        übernommen):
+        1) Abschnitte „Terzschichtung“ und „Stufen und Funktion“ werden immer angezeigt, aber **nie
+           hervorgehoben**; in `docs/akkordtypen.md` heißen sie jetzt „(Grundlage)“ statt „(immer)“
+        2) C7♯11: kein eigener Skalen-Eintrag mehr; der Text nennt Lydisch-Dominant als anderen Namen
+           derselben Tonleiter (in `docs/akkordtypen.md` geändert)
+        3) `Cj7` (deutsche Jazz-Schreibweise, eindeutig) wird in der Namenseingabe verstanden.
+           `C7+` wird **nicht** aufgenommen: mehrdeutig (Jazz meist C7♯5, französische und
+           lateinamerikanische Notation Cmaj7); in `docs/akkordtypen.md` ersetzt durch `C+7`
+        4) ♯9 bleibt als übermäßige None geschrieben (Fisis bei E7♯9: große Terz und ♯9 klingen
+           gleichzeitig, das ist der Witz des Akkords), mit klingendem Ton daneben: „Fisis (klingend G)“
+  - [ ] Entscheidungen 1–4 umsetzen (Claude Code, siehe Auftrag)
   - [ ] iPad-Safari: Erklär-Knöpfe (Andreas, Testanleitung in PR #2)
   - [ ] PR #2 mergen (Andreas)
   - [x] PR #1 gemergt (07.12.2026, auf Wunsch von Andreas, Merge-Commit `5795a15`)
@@ -194,23 +206,72 @@ keine Aufgabe sind, stehen in `IDEEN.md`, Theoriefragen in `docs/theorie.md`.
   besten“ und welche „ungewohnt“ sind, ist eine Bewertung (Formel in `findGrips`); Daumen-Griffe
   nur grob begrenzt (Daumen höchstens 2 Bünde vom Zeigefinger entfernt); per Doppelklick
   (`file://`) nur geprüft, dass die App lädt und zeichnet (Tests liefen über einen lokalen Server)
-- **Wartet auf Andreas:** Ergebnis ansehen (PR #2), `docs/akkordtypen.md` lesen; Chat: Fragen 1–4
+- **Wartet auf Andreas:** Ergebnis ansehen (PR #2), `docs/akkordtypen.md` lesen
 - **Wo:** Branch `akkord-erklaert` (gepusht, PR #2); `pentatonik/index.html`, `pentatonik/README.md`,
   `README.md`, `docs/akkordtypen.md`, `werkzeuge/akkordtypen_einbauen.py`. PR #1 gemergt, Branch
   `akkordname-griffe` besteht noch
 - **Nicht gesichert:** –
 - **Chats:** https://claude.ai/chat/f6239a54-6cce-4100-a2ce-972dac427489
-- **Auftrag:**
+- **Auftrag:** (Chat, 07.12.2026) Entscheidungen 1–4 umsetzen, auf Branch `akkord-erklaert`
+  (gehört zu PR #2):
+  1. Akkordlehre: Abschnitte mit „(Grundlage)“ in der Überschrift immer anzeigen, nie hervorheben.
+     Die Überschriften in `docs/akkordtypen.md` sind geändert („(immer)“ → „(Grundlage)“); die
+     Zuordnung in der App entsprechend anpassen
+  2. `python werkzeuge/akkordtypen_einbauen.py` ausführen (Texte zu 1–3 sind in der Datei geändert)
+  3. Namenseingabe: `Cj7` = Cmaj7 (auch `Cj7` mit Optionstönen wie `Cj9`, falls die Erkennung das
+     ohne Sonderfall hergibt). `C7+` nicht aufnehmen. Prüfen, ob `C+7` verstanden wird; wenn nicht,
+     ergänzen
+  4. ♯9: Wo der Tonname ein Doppelkreuz bzw. ein ungewohnter Name ist (Fisis), in Tonliste und
+     „Akkord erklärt“ den klingenden Ton in Klammern dazu: „Fisis (klingend G)“. Gilt sinngemäß für
+     andere Doppelvorzeichen, falls die Namensfindung solche bildet. Auf dem Griffbrett genügt
+     einer der beiden Namen (Entscheidung bei der Umsetzung)
+  Fertig, wenn: Testfälle `Cj7`, `C+7`, `E7♯9` (Tonliste zeigt „Fisis (klingend G)“), C7♯11 („Akkord
+  erklärt“ ohne zweiten Skalen-Eintrag), Akkordlehre bei C (nur „Die vier Dreiklänge“ und ggf.
+  „CAGED“ hervorgehoben) in Edge grün; bisherige Tests weiter grün; Testanleitung in PR #2 ergänzt
 - **Fragen an den Chat:**
-  1. Akkordlehre: Die Abschnitte „Terzschichtung (immer)“ und „Stufen und Funktion (immer)“ sind
-     bei jedem Akkord hervorgehoben (so umgesetzt). Damit hebt sich das wirklich Passende weniger ab.
-     Ist „immer“ so gemeint, oder sollen diese Abschnitte nur immer angezeigt, aber nie
-     hervorgehoben werden?
-  2. Fachlich, C7♯11: „Lydisch auf R mit kleiner Septime“ gibt es in der App nicht (und es ist
-     dieselbe Tonleiter wie der erste Eintrag, Melodisch Moll auf der Quinte). In der App steht es
-     als Text ohne Link. Streichen oder als Hinweis umformulieren?
-  3. Widerspruch zur Namensfindung: `Cj7` (bei maj7) und `C7+` (bei C7♯5) stehen als
-     gleichwertige Schreibweisen in `docs/akkordtypen.md`, die Namenseingabe versteht beide nicht
-     (alle anderen genannten Schreibweisen gehen). Eingabe ergänzen oder aus der Datei streichen?
-  4. Die Namensfindung schreibt die ♯9 als übermäßige None, bei E7♯9 also „Fisis“ (theoretisch
-     richtig, Gitarristen sagen meist G). Soll das so bleiben?
+
+### Skalen & Akkorde – Skala über Akkord nach Position
+- **Zustand:** geplant
+- **Tool:** Skalen & Akkorde – Griffbrett
+- **Seit:** 07.12.2026 · **Zuletzt:** 07.12.2026
+- **Schlagworte:** Skalen, Überlagerung, Positionen, Boxen, CAGED, Solospiel
+- **Ziel:** Solospiel über Akkorde überall auf dem Hals üben: zu einem Akkord bzw. einem gewählten
+  Griff die Skala nur in der passenden Position sehen, mit erkennbaren Zieltönen und Akkordtönen
+  außerhalb der Skala; Pentatonik-Boxen und CAGED-Griffe sprechen dieselbe Sprache
+- **Fertig, wenn:**
+  - **Überlagerung in allen Eingabemodi:** Der Schalter „Skala aus Reiter ‚Skalen‘ einblenden“ wirkt
+    nicht nur im Baukasten, sondern auch bei Akkordname, Töne eingeben, Griff eingeben und bei
+    einem gewählten Griff aus der Griffliste
+  - **Überlagerung nach Position:** Die Überlagerung zeigt die Skala im Bereich der Position bzw.
+    Box, die im Reiter „Skalen“ gewählt ist („alle“ = ganzer Hals). Ist die Überlagerung an, stehen
+    die Positionsknöpfe auch im Reiter „Akkorde“ (derselbe Zustand wie im Reiter „Skalen“, damit
+    man auf dem iPad nicht wechseln muss)
+  - **Akkordtöne außerhalb der Skala** sind bei aktiver Überlagerung eigens gekennzeichnet
+    (Griffbrett und Legende, z. B. „nicht in der Skala“). Testfall: E7 mit A-Moll-Pentatonik → Gis
+    gekennzeichnet
+  - **Boxen mit CAGED-Namen:** In Standardstimmung tragen die 5 Boxen von Pentatonik und Blues den
+    Namen der CAGED-Form des Grundton-Akkords, die in der Box liegt (Dur-Akkord bei Dur-Pentatonik
+    und Dur-Blues, Moll-Akkord bei Moll-Pentatonik und Moll-Blues), z. B. „Box 1 · E-Form“. Nach
+    Einschätzung des Chats ist die Reihenfolge ab Box 1 E–D–C–A–G; **nicht übernehmen, sondern
+    berechnen bzw. prüfen** (die Form liegt im Bundbereich der Box, Formvorlagen wie im Reiter
+    „Akkorde“). Andere Stimmungen und 7-Ton-Skalen: keine Formnamen
+  - Testfälle: Am als Griff „5. Bund · E-Form“ + A-Moll-Pentatonik Box 1 → Skalentöne nur im
+    Bereich der Box; C mit C-Dur-Pentatonik „alle“ → ganze Skala wie bisher; Baukasten verhält
+    sich ohne Überlagerung wie bisher
+  - Funktioniert in Edge und iPad-Safari; Offline-Betrieb bleibt; README beschreibt die Funktionen
+- **Grenzen:** eine Datei ohne Bibliotheken; Reiter „Skalen“ zeichnet unverändert (bis auf die
+  Boxnamen); gespeicherte Einstellungen bleiben erhalten
+- **Punkte:**
+  - [x] Entscheidung im Chat (07.12.2026): Lücken 1–4 aus der Durchsicht des Skalen-Reiters
+        werden eine Aufgabe; Akkordfolge durchschalten und 3NPS-Pentatonik/CAGED für 7-Ton-Skalen
+        sind Ideen (`IDEEN.md`), „nicht zu viel auf einmal“
+  - [ ] Umsetzen (Claude Code)
+  - [ ] Test iPad (Andreas)
+- **Nächster Handgriff:** erst nach dem Merge von PR #2 beginnen, neuer Branch von `main`
+- **Wartet auf Andreas:** –
+- **Wo:** `pentatonik/index.html`
+- **Nicht gesichert:** –
+- **Auftrag:** (Chat, 07.12.2026) Nach dem Merge von PR #2 umsetzen wie unter „Fertig, wenn“.
+  Darstellung der Kennzeichnung „nicht in der Skala“ und die Lage der Positionsknöpfe im Reiter
+  „Akkorde“ entscheidet die Umsetzung (iPad-tauglich, Knöpfe mindestens 36 px)
+- **Fragen an den Chat:**
