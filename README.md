@@ -29,6 +29,20 @@ Eingabe auf vier Arten: **Baukasten**, **Akkordname**, **Töne eingeben**, **Gri
   Eingabe- oder Auswahlfeld aktiv ist). Reihenfolge: „alle Töne“, dann die sichtbaren Griffe der
   Liste; kein Umlauf, am Anfang bzw. Ende ist der Knopf ausgegraut. Wird beim Zuklappen ein
   ungewohnter Griff unsichtbar, springt die Anzeige auf „alle Töne“.
+  **Umkehrungen** (Schalter, Standard aus): jeder Akkordton darf im Bass liegen; solche Griffe heißen
+  mit Bass, z. B. „C/E · 1. Umkehrung“ (Terz 1., Quinte 2., Septime 3.; bei 9, 11, 13 im Bass nur
+  der Slash-Name). Bei einem Slash-Akkord aus dem Namen (`C/E`) gibt es den Schalter nicht.
+  **Eigene Bewertung:** Für den gewählten Griff ★ (gut, steht vorn und ist immer sichtbar) oder ✕
+  (ausblenden; „ausgeblendet (n)“ zeigt sie wieder, ✕ holt einen zurück). Nochmal tippen hebt die
+  Bewertung auf. Sie gilt je Akkord (Stimmung, Grundton, Töne, Bass, nicht die Schreibweise) und
+  Griff und liegt im localStorage, also je Gerät und Browser getrennt.
+  **CAGED-Formen:** In Standardstimmung tragen Dur- und Moll-Griffe den Formnamen (z. B.
+  „2. Bund · D-Form“), wenn jede klingende Saite zur verschobenen offenen Vorlage passt
+  (Teilgriffe ab 4 Saiten). Vorlagen Dur `x 3 2 0 1 0`, `x 0 2 2 2 0`, `3 2 0 0 0 3`, `0 2 2 1 0 0`,
+  `x x 0 2 3 2`; Moll `x 3 1 0 1 x`, `x 0 2 2 1 0`, `3 1 0 0 3 3`, `0 2 2 0 0 0`, `x x 0 2 3 1`.
+  CAGED-Formen gelten als gebräuchlich; fehlt eine in der Auswahl, wird sie ergänzt. Für sie gilt
+  die Fingerregel „gleicher Bund mit höherem dazwischen nur als Barré“ nicht (sonst fiele die
+  D-Form `x x 2 4 5 4` heraus).
   Regeln:
   - ein Ton pro Saite, gedämpfte Saiten nur am Rand, höchstens 4 Bünde Spannweite (Leersaiten
     zählen nicht), mindestens 4 klingende Saiten, der tiefste Ton ist der Basston
@@ -40,7 +54,7 @@ Eingabe auf vier Arten: **Baukasten**, **Akkordname**, **Töne eingeben**, **Gri
     **Daumen** auf der tiefen E-Saite gehen (Zusatz „Daumen“, zählt nicht als Finger), nur mit einem
     **flachen Finger** über benachbarte Saiten im selben Bund (z. B. `2 2 4 4 5 5`), oder mit zwei
     und mehr gedämpften hohen Saiten
-  - je Lage höchstens zwei gebräuchliche und drei ungewohnte Griffe; ein Griff, der nur ein
+  - je Lage (und Basston) höchstens zwei gebräuchliche und drei ungewohnte Griffe; ein Griff, der nur ein
     gezeigter mit weniger Saiten ist, entfällt (deshalb erscheint F `1 0 3 2 1 x` als
     `1 0 3 2 1 1 · Daumen`)
 

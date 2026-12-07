@@ -125,10 +125,18 @@ keine Aufgabe sind, stehen in `IDEEN.md`, Theoriefragen in `docs/theorie.md`.
            gelten als gebräuchlich. Andere Stimmungen und Septakkorde: keine Formnamen
         h) **Blättern:** ▶ klappt die ungewohnten Griffe nicht automatisch auf; sie kommen erst
            nach „weitere Griffe“ dazu (bleibt wie gebaut)
-  - [ ] e) bis g) umsetzen und testen
+  - [x] e) bis g) umgesetzt und in Edge getestet (07.12.2026, Claude Code): E, C, Am zeigen alle
+        fünf CAGED-Formen (G-Form voll), in Drop D und bei C7/Cmaj7/C/E keine Formnamen; C13 mit
+        Umkehrungen zeigt `6 5 5 5 5 5` als „C13/B · 3. Umkehrung“ (ohne Schalter nicht), C zeigt
+        `0 3 2 0 1 0` als „C/E · 1. Umkehrung“; ★ und ✕ (44 px, neben ◀ ▶, wie entschieden statt an
+        jedem Griff) überstehen ein Neuladen, „ausgeblendet (n)“ zeigt und ✕ holt zurück, ◀ ▶ folgt
+        der Reihenfolge. **Abweichung:** Die D-Form (`x x 2 4 5 4`) verstieß gegen die Fingerregel
+        „gleicher Bund mit höherem dazwischen nur als Barré“; für CAGED-Formen gilt sie deshalb nicht.
+        Umkehrungen: Auswahl je Lage und Basston (sonst verdrängen sie sich gegenseitig). Bisherige
+        Tests weiter grün
   - [ ] iPad-Safari: Andreas (Testanleitung im PR); Offline-Betrieb erst nach dem Merge prüfbar
   - [ ] PR prüfen und mergen (Andreas)
-- **Nächster Handgriff:** Claude Code: Auftrag ausführen; danach Andreas: PR #1 ansehen
+- **Nächster Handgriff:** Andreas: PR #1 ansehen
   (`pentatonik/index.html` per Doppelklick in Edge, solange der Branch ausgecheckt ist;
   Testanleitung im PR), mergen, auf dem iPad prüfen
 - **Ungeprüft / unsicher:** iPad-Safari (Touch, Breite der Griffliste); welche Griffe „die
@@ -141,16 +149,7 @@ keine Aufgabe sind, stehen in `IDEEN.md`, Theoriefragen in `docs/theorie.md`.
 - **Nicht gesichert:** –
 - **Chats:** https://claude.ai/chat/f6239a54-6cce-4100-a2ce-972dac427489
 - **Auftrag:**
-  Auf dem Branch `akkordname-griffe` die Punkte e) bis g) umsetzen. Testfälle:
-  E-Dur zeigt alle fünf Formen: `0 2 2 1 0 0` offen · E-Form, `x x 2 4 5 4` 2. Bund · D-Form,
-  `x 7 6 4 5 4` 4. Bund · C-Form, `x 7 9 9 9 7` 7. Bund · A-Form, `12 11 9 9 9 12` 9. Bund ·
-  G-Form (oder ein Teilgriff davon); C-Dur: `x 3 2 0 1 0` C-Form, `x 3 5 5 5 3` A-Form,
-  `8 10 10 9 8 8` E-Form, `x x 10 12 13 12` D-Form, G-Form im 5. Bund ganz oder als Teilgriff;
-  A-Moll `x 0 2 2 1 0` A-Form, `5 7 7 5 5 5` E-Form; in Drop D keine Formnamen.
-  Umkehrungen: C13 mit Schalter an zeigt `6 5 5 5 5 5` als „C13/B · 3. Umkehrung“, mit Schalter
-  aus nicht; C-Dur mit Schalter an zeigt z. B. `0 3 2 0 1 0` als „C/E · 1. Umkehrung“.
-  Bewertung: ★ setzt den Griff nach vorn, ✕ blendet ihn aus, beides übersteht ein Neuladen,
-  Ausgeblendete lassen sich wieder zeigen. Blättern (◀ ▶) berücksichtigt die neue Reihenfolge.
-  PR und Testanleitung aktualisieren. Eine neue Frage zum Was oder Warum in „Fragen an den
-  Chat“ schreiben.
 - **Fragen an den Chat:**
+  1. Mit „Umkehrungen“ wird die Liste sehr lang (C13: 8 → 64 Griffe), weil je
+     Lage und Basston zwei Griffe erscheinen. Soll es je Lage insgesamt nur wenige geben, oder sollen
+     die Umkehrungen wie die ungewohnten Griffe eingeklappt hinter „Umkehrungen (n)“ stehen?
