@@ -156,7 +156,29 @@ keine Aufgabe sind, stehen in `IDEEN.md`, Theoriefragen in `docs/theorie.md`.
         Auswahl übersteht Neuladen; ◀ ▶ nur durch gefilterte Griffe. Standardfilter: H7 12 Griffe
         (15 mit „weitere Griffe“), C13 7 (19). Alter Schalter „Umkehrungen“ wird verworfen,
         Bewertungen bleiben. Bisherige Tests weiter grün
-  - [ ] iPad-Safari: Andreas (Testanleitung im PR); Offline-Betrieb erst nach dem Merge prüfbar
+  - [x] iPad-Safari: von Andreas erfolgreich getestet (07.12.2026)
+  - [x] Entscheidung (07.12.2026): Lage-Bereiche „9.–11.“ und „ab 12.“ (statt „9.–12.“), damit jeder
+        Griff genau einem Bereich angehört; ab dem 12. Bund wiederholen sich die offenen Griffe
+  - [x] Entscheidung (07.12.2026): Erklärteile unter dem Griffbrett werden zu **Knöpfen**, die je
+        einen aufklappbaren Bereich unter dem Griffbrett öffnen (kein Fenster darüber, Griffbrett
+        bleibt sichtbar):
+        i) **„Akkord erklärt“** (Reiter „Akkorde“): zum angezeigten Akkord und Griff. Aus der
+           Rechnung: ausgeschriebener Name, Töne mit Rolle (z. B. H Grundton, Dis große Terz …),
+           Aufbau als Terzen und Halbtonschritte, andere Namen für dieselben Töne (inkl. der
+           Deutungen der Namensfindung), Tonarten, in denen der Akkord leitereigen vorkommt, mit
+           Stufe (Dur und natürliches Moll), wohin er sich auflöst (bei Dominanten: Quintfall);
+           zum gewählten Griff: Basston/Umkehrung, CAGED-Form, fehlende Töne, Dopplungen,
+           Leersaiten/Barré/Daumen. Aus `docs/akkordtypen.md` (je Akkordtyp): Ausgeschrieben,
+           Klang, Stil, Gebräuchlichkeit (Alltag/Stilmittel/Exot), Verwendung, Skalen; Skalen als
+           Link, der in den Reiter „Skalen“ wechselt und Skala und Grundton einstellt
+        j) **„Akkordlehre“**: feste Kurztexte aus `docs/akkordtypen.md`, der zum Akkord passende
+           Abschnitt hervorgehoben
+        k) **„Regeln“**: die bisherigen Texte „Namensfindung“ und „Griffe“; im Reiter „Skalen“
+           entsprechend ein Knopf „Positionen“ mit dem bisherigen Text
+        Die Inhalte je Akkordtyp hat der Chat geschrieben (`docs/akkordtypen.md`); Andreas liest
+        mit, Korrekturen laufen über den Chat
+  - [ ] Lage-Bereich „9.–11.“/„ab 12.“ ändern
+  - [ ] Knöpfe i) bis k) umsetzen und testen
   - [x] PR #1 gemergt (07.12.2026, auf Wunsch von Andreas, Merge-Commit `5795a15`)
 - **Nächster Handgriff:** Andreas: auf dem iPad prüfen (Testanleitung in PR #1); die Home-Bildschirm-App
   übernimmt den neuen Stand erst beim übernächsten Start (einmal mit Internet starten, schließen, neu starten)
@@ -164,13 +186,25 @@ keine Aufgabe sind, stehen in `IDEEN.md`, Theoriefragen in `docs/theorie.md`.
   besten“ und welche „ungewohnt“ sind, ist eine Bewertung (Formel in `findGrips`); Daumen-Griffe
   nur grob begrenzt (Daumen höchstens 2 Bünde vom Zeigefinger entfernt); per Doppelklick
   (`file://`) nur geprüft, dass die App lädt und zeichnet (Tests liefen über einen lokalen Server)
-- **Wartet auf Andreas:** iPad-Test, dabei prüfen, ob nach dem Einklang-Filter gute Griffe fehlen
+- **Wartet auf Andreas:** nach dem Auftrag: Ergebnis ansehen, `docs/akkordtypen.md` lesen
 - **Wo:** `main` (PR #1 gemergt, Branch `akkordname-griffe` besteht noch); `pentatonik/index.html`,
   `pentatonik/README.md`, `README.md`
 - **Nicht gesichert:** –
 - **Chats:** https://claude.ai/chat/f6239a54-6cce-4100-a2ce-972dac427489
 - **Auftrag:**
+  Zuerst die Dateien unter „Nicht gesichert“ auf `main` committen. Dann auf einem neuen Branch
+  den Lage-Bereich ändern und die Knöpfe i) bis k) umsetzen. Die Texte je Akkordtyp und die
+  Akkordlehre aus `docs/akkordtypen.md` übernehmen (die App bleibt eine einzelne Datei ohne
+  Nachladen; die Texte also einbauen, nicht zur Laufzeit lesen). Inhaltlich nichts umformulieren;
+  fällt ein fachlicher Fehler oder ein Widerspruch zur Namensfindung auf, in „Fragen an den Chat“.
+  Die Zuordnung Akkordname → Eintrag soll auch Varianten treffen (z. B. `C9` mit ausgelassener
+  Quinte, Umkehrungen, Slash); seltene Mischformen ohne Eintrag zeigen nur die berechneten
+  Angaben und den Hinweis aus der Datei. Testfälle: E7♯9 `x 7 6 7 8 x` zeigt „Hendrix-Akkord“,
+  Stilmittel, Links Moll-Pentatonik und Moll-Blues auf E, Klick stellt den Reiter „Skalen“ auf
+  E-Moll-Pentatonik; C zeigt die Tonarten mit Stufe (u. a. I in C-Dur, IV in G-Dur, V in F-Dur);
+  H7 zeigt „löst sich nach E auf“; C/E zeigt „1. Umkehrung“; E-Dur `x x 2 4 5 4` zeigt „D-Form“;
+  D°7 zeigt die vier gleichwertigen Namen und hebt in der Akkordlehre „Symmetrische Akkorde“
+  hervor; A5 `x x 7 9 10 x` zeigt Powerchord; Lage-Filter hat „9.–11.“ und „ab 12.“; iPad-tauglich
+  (Knöpfe antippbar, Bereiche lesbar). PR mit Testanleitung. Eine neue Frage zum Was oder Warum
+  in „Fragen an den Chat“ schreiben.
 - **Fragen an den Chat:**
-  1. Lage-Bereiche „9.–12.“ und „ab 12.“ überschneiden sich im 12. Bund (umgesetzt wie beschlossen,
-     ein Griff im 12. Bund gehört zu beiden). Soll „ab 12.“ besser „ab 13.“ heißen, damit jeder Griff
-     genau einem Bereich angehört?
