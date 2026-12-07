@@ -201,7 +201,33 @@ keine Aufgabe sind, stehen in `IDEEN.md`, Theoriefragen in `docs/theorie.md`.
         C7♯5 ging schon, `C7+` bleibt unverstanden; „Fisis (klingend G)“ in Tonliste und „Akkord
         erklärt“, auf dem Griffbrett nur „Fisis“. Gilt für alle ungewohnten Namen (Doppelvorzeichen,
         Ces, Fes, Eis, His), z. B. As-Moll: „Ces (klingend H)“. Alle Tests in Edge grün
-  - [ ] iPad-Safari: Erklär-Knöpfe (Andreas, Testanleitung in PR #2)
+  - [x] Test durch Andreas (07.12.2026, Testanleitung PR #2, Edge): 2, 3, 5–7, 10–12, 14–17 passen;
+        Wünsche zu 1, 4, 8, 9/14 und zur Schriftgröße bei „Regeln“; 13 (iPad) noch offen
+  - [x] Entscheidungen im Chat (07.12.2026) zum Test:
+        l) **Knöpfe exklusiv:** Es ist höchstens ein Bereich offen. Ein Knopf öffnet seinen Bereich
+           und schließt einen anderen offenen; ein zweiter Tipp auf den aktiven Knopf schließt ihn.
+           Gespeichert wird, welcher Knopf offen ist
+        m) **Tonarten verständlicher** („Akkord erklärt“): Einleitungssatz, z. B. „C kommt in diesen
+           Tonarten als leitereigener Akkord vor:“; je Tonart Stufe **und** Funktionsname mit kurzer
+           Erklärung in Klammern, z. B. „C-Dur: I · Tonika (Grundakkord, Zuhause)“, „F-Dur: V ·
+           Dominante (führt zurück zum F)“, „G-Dur: IV · Subdominante (entfernt sich vom G)“, in Moll
+           z. B. „a-Moll: III · Durparallele“. Übrige Stufen mit den deutschen Funktionsnamen
+           (Tonikaparallele, Subdominantparallele, Dominantparallele …). Sortierung: zuerst die
+           Tonart, in der der Akkord Tonika ist, dann die übrigen
+        n) **Gleichwertige Namen als Link** (z. B. D°7 → F°7, As°7, H°7, ebenso bei übermäßigen
+           Dreiklängen und anderen Mehrfachdeutungen): Ein Tipp öffnet diesen Akkord im Modus
+           „Akkordname“, damit man sieht, dass die Töne gleich bleiben und der Griff wandert. Kein
+           Link ins Internet (App läuft offline)
+        o) **Akkordlehre nur passende Abschnitte:** Angezeigt werden nur die Abschnitte, die zum
+           Akkord passen, darunter ein Knopf „alle Abschnitte zeigen“ (dort ohne Hervorhebung).
+           Die Abschnitte „(Grundlage)“ erscheinen nur noch unter „alle“; das **ersetzt
+           Entscheidung 1)** von vorhin
+        p) **Schrift bei „Regeln“ und „Positionen“** so groß wie der übrige Erklärtext
+        q) **„klingend“ bleibt bei allen ungewohnten Namen** (Doppelvorzeichen, Ces, Fes, Eis, His),
+           wie gebaut: Die App ist für einen Gitarristen, dort sind diese Namen ungewohnt. Damit ist
+           die Frage an den Chat beantwortet
+  - [ ] l) bis p) umsetzen (Claude Code, siehe Auftrag)
+  - [ ] iPad-Safari: Erklär-Knöpfe (Andreas, Testanleitung in PR #2, Punkt 13)
   - [ ] PR #2 mergen (Andreas)
   - [x] PR #1 gemergt (07.12.2026, auf Wunsch von Andreas, Merge-Commit `5795a15`)
 - **Nächster Handgriff:** Andreas: PR #2 ansehen (`pentatonik/index.html` per Doppelklick, solange
@@ -216,11 +242,21 @@ keine Aufgabe sind, stehen in `IDEEN.md`, Theoriefragen in `docs/theorie.md`.
   `akkordname-griffe` besteht noch
 - **Nicht gesichert:** –
 - **Chats:** https://claude.ai/chat/f6239a54-6cce-4100-a2ce-972dac427489
-- **Auftrag:**
+- **Auftrag:** (Chat, 07.12.2026) Entscheidungen l) bis p) umsetzen, auf Branch `akkord-erklaert`
+  (PR #2). Fertig, wenn:
+  - l) Öffnen von „Akkordlehre“ schließt „Akkord erklärt“ und umgekehrt; Tipp auf den aktiven Knopf
+    schließt; nach Neuladen ist derselbe Bereich offen (bzw. keiner); im Reiter „Skalen“ unverändert
+  - m) C zeigt Einleitungssatz, C-Dur zuerst als „I · Tonika (…)“, F-Dur „V · Dominante (…)“,
+    G-Dur „IV · Subdominante (…)“, Moll-Tonarten mit Funktionsnamen; Am analog (a-Moll zuerst)
+  - n) D°7: F°7, As°7, H°7 sind Links und öffnen den Akkord im Modus „Akkordname“; C+: E+ und As+
+    ebenso; F2: Fadd9 ebenso
+  - o) C: Akkordlehre zeigt nur „Die vier Dreiklänge“ und „CAGED“, darunter „alle Abschnitte
+    zeigen“; dort alle Abschnitte ohne Hervorhebung, Zuklappen möglich; D°7 nur „Symmetrische
+    Akkorde“ (und ggf. weitere passende); A5 nur „Powerchords“
+  - p) Schrift in „Regeln“ und „Positionen“ wie im übrigen Erklärtext
+  - Testanleitung in PR #2 für die geänderten Punkte (1, 4, 8, 9, 14) angepasst; bisherige Tests
+    weiter grün
 - **Fragen an den Chat:**
-  1. „klingend“ steht jetzt auch bei Ces, Fes, Eis, His (z. B. As-Moll: „Ces (klingend H)“), nicht nur
-     bei Doppelvorzeichen. In Tonarten mit vielen ♭ (As-Moll, Es-Moll) ist Ces aber die übliche
-     Schreibweise. Soll der Zusatz dort bleiben oder nur bei Doppelvorzeichen stehen?
 
 ### Skalen & Akkorde – Skala über Akkord nach Position
 - **Zustand:** geplant
