@@ -352,23 +352,25 @@ keine Aufgabe sind, stehen in `IDEEN.md`, Theoriefragen in `docs/theorie.md`.
            Text ohne Link; Umschreiben in R-Schreibweise wäre für Einsteiger zu abstrakt
            (Empfehlung des Chats; Andreas hatte die festen Beispiele beim Test gesehen und nicht
            beanstandet)
-  - [ ] v) und w) umsetzen (Claude Code, siehe Auftrag)
+  - [x] Klärung vor der Umsetzung (09.12.2026, Andreas bestätigt): Im Modus „Griff eingeben“ gibt es
+        weder Griffliste noch Lage-Knöpfe, er bleibt unverändert; der Fall „kein Griff in 0–4“ wird
+        mit einem Akkordnamen geprüft. Der Lage-Filter wird bei jedem neuen Akkord (andere Töne oder
+        anderer Bass, auch Zwischenstände beim Tippen) auf „offen–4.“ gesetzt; „alle“ bleibt
+  - [x] v) und w) umgesetzt und in Edge getestet (09.12.2026, Claude Code, PR #4): Feldnamen in
+        Textfarbe und 15 px, halbfett, „In einem Satz“ gleich groß; neuer Akkord → Lage „offen–4.“
+        bzw. erster Bereich mit sichtbarem Griff, erster Griff gewählt (Link E7♭9, Name, Baukasten,
+        Töne); „ganzer Hals“ rechts neben „ab 12.“ ersetzt „alle Töne“ in der Griffliste, ◀ und ←
+        enden dort; „Griff eingeben“ unverändert. Kein Akkordname unter 70 geprüften ohne Griff in
+        0–4; der Fall wurde nachgestellt (bei C alle Griffe in 0–4 mit ✕ ausgeblendet → „5.–8.“).
+        72 Prüfungen grün, Reiter „Akkorde“ bei „alle“/„ganzer Hals“ weiter gleich wie `main`;
+        Testanleitung in PR #4 um Punkte 14–20 ergänzt
   - [ ] Nachtest durch Andreas, dann PR #4 mergen; danach iPad
-- **Nächster Handgriff:** Claude Code: v) und w) umsetzen (siehe Auftrag)
-- **Wartet auf Andreas:** –
+- **Nächster Handgriff:** Andreas: Nachtest PR #4 (Testanleitung Punkte 14–20), mergen
+- **Wartet auf Andreas:** Nachtest PR #4
 - **Wo:** Branch `skala-erklaert` (gepusht, PR #4); `pentatonik/index.html`, `docs/skalen.md`,
   `werkzeuge/akkordtypen_einbauen.py`, `README.md`, `pentatonik/README.md`
 - **Nicht gesichert:** –
-- **Auftrag:** (Chat, 09.12.2026) Entscheidungen v) und w) auf Branch `skala-erklaert` (PR #4)
-  umsetzen, nicht mergen. Fertig, wenn:
-  - v) Feldnamen in „Skala erklärt“ und „Akkord erklärt“ in Textfarbe und Schriftgröße des
-    Fließtexts; Abstand und Ausrichtung der Zeilen bleiben lesbar (auch bei 820 px)
-  - w) Testfälle: Link „E7♭9“ aus „Skala erklärt“ → Bünde 0–4, erster Griff ausgewählt; Name `C` →
-    0–4, erster Griff; Baukasten und Töne-Eingabe ebenso; Knopf „ganzer Hals“ rechts neben „ab 12“
-    zeigt alle Akkordtöne wie bisher ohne gewählten Griff; ein Akkord ohne Griff in 0–4 (z. B. per
-    Griffeingabe hoch am Hals) springt in den ersten Bereich mit Griff; Pfeiltasten und Bereiche
-    funktionieren wie bisher
-  - Testanleitung in PR #4 ergänzt; bisherige Tests weiter grün
+- **Auftrag:**
 - **Fragen an den Chat:**
 
 ### Skalen & Akkorde – Skala über Akkord nach Position
@@ -415,4 +417,48 @@ keine Aufgabe sind, stehen in `IDEEN.md`, Theoriefragen in `docs/theorie.md`.
 - **Auftrag:** (Chat, 07.12.2026) Nach dem Merge von PR #2 umsetzen wie unter „Fertig, wenn“.
   Darstellung der Kennzeichnung „nicht in der Skala“ und die Lage der Positionsknöpfe im Reiter
   „Akkorde“ entscheidet die Umsetzung (iPad-tauglich, Knöpfe mindestens 36 px)
+- **Fragen an den Chat:**
+
+### Skalen & Akkorde – Töne abspielen
+- **Zustand:** geplant
+- **Tool:** Skalen & Akkorde – Griffbrett
+- **Seit:** 09.12.2026 · **Zuletzt:** 09.12.2026
+- **Schlagworte:** Ton, Klang, Web Audio, Anschlag, Arpeggio, Skala abspielen, Mitleuchten
+- **Ziel:** Akkorde und Skalen hören, nicht nur sehen: den gewählten Griff anschlagen, eine Skala in
+  der geübten Position abspielen, einzelne Töne antippen; der klingende Ton leuchtet auf dem
+  Griffbrett mit, damit sich Klang und Lage verbinden
+- **Fertig, wenn:**
+  - **Klang:** gezupfte Saite (Karplus-Strong) über die Web Audio API, selbst erzeugt; keine
+    Audiodateien, keine Bibliothek, offline; Tonhöhe je Saite aus Stimmung und Bund
+  - **Akkorde:** Knopf „▶ Anschlag“ spielt den gewählten Griff, Saiten leicht versetzt von tief nach
+    hoch (Abschlag); Knopf „▶ Arpeggio“ spielt die Saiten einzeln nacheinander; nicht gespielte
+    Saiten (x) bleiben stumm. Ist „ganzer Hals“ gewählt und kein Griff ausgewählt, erklingt der
+    Akkord eng in Grundstellung (wie auf dem Klavier, mittlere Lage)
+  - **Skalen:** Knopf „▶ Skala“ spielt auf- und abwärts; mit gewählter Position bzw. Box genau deren
+    Töne von der tiefen zur hohen Saite, bei „alle“ eine Oktave ab dem tiefsten Grundton;
+    Tempo-Regler (etwa 60–200 Schläge pro Minute, ein Ton pro Achtel); erneuter Tipp während des
+    Abspielens hält an
+  - **Antippen:** Ein Tipp auf einen Punkt im Griffbrett spielt diesen Ton, in beiden Reitern, auch
+    in der Griffeingabe (zusätzlich zum bisherigen Verhalten)
+  - **Mitleuchten:** Der gerade klingende Ton leuchtet auf dem Griffbrett kurz auf (Anschlag,
+    Arpeggio, Skala, Antippen)
+  - **Schalter „Ton an/aus“**, gespeichert; aus = Antippen still, Abspielknöpfe ausgegraut
+  - **iPad:** Ton startet nach dem ersten Antippen (Safari-Vorgabe); im Test prüfen, ob Stummschalter
+    bzw. Stumm-Modus den Ton unterdrückt, Ergebnis im README
+  - Funktioniert in Edge und iPad-Safari; README beschreibt die Funktion
+- **Grenzen:** eine Datei ohne Bibliotheken; bisheriges Verhalten beim Antippen (z. B. Griffeingabe)
+  bleibt; Lautstärke über das Gerät
+- **Punkte:**
+  - [x] Entwurf im Chat, von Andreas bestätigt (09.12.2026); bewusst später: Akkordfolge
+        durchschalten (`IDEEN.md`), Metronom, eigene Rhythmen
+  - [ ] Umsetzen (Claude Code)
+  - [ ] Test Edge und iPad (Andreas)
+- **Nächster Handgriff:** erst nach dem Merge von PR #4 (und dem iPad-Test dort) beginnen, neuer
+  Branch von `main`
+- **Wartet auf Andreas:** –
+- **Wo:** `pentatonik/index.html`
+- **Nicht gesichert:** dieser Block (Chat, 09.12.2026)
+- **Auftrag:** (Chat, 09.12.2026) Nach dem Merge von PR #4 umsetzen wie unter „Fertig, wenn“. Klang
+  (Abklingzeit, Helligkeit), Versatz beim Anschlag, Aussehen von Knöpfen und Mitleuchten
+  entscheidet die Umsetzung (iPad-tauglich, Knöpfe mindestens 36 px); PR mit Testanleitung
 - **Fragen an den Chat:**
