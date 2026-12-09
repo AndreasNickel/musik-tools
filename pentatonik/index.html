@@ -112,7 +112,7 @@
   .panel ul { margin: 4px 0; padding-left: 20px; }
   .panel code { font-family: ui-monospace, Menlo, Consolas, monospace; }
   .panel dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 10px 0 0; }
-  .panel dt { color: var(--muted); font-size: 13px; padding-top: 2px; }
+  .panel dt { color: var(--ink); font-size: inherit; font-weight: 600; }   /* Feldnamen wie der Fließtext (Entscheidung v) */
   .panel dd { margin: 0; }
   .panel .teil { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--line); }
   .panel a.skala, .panel a.akkord { color: var(--blue); cursor: pointer; text-decoration: underline; padding: 2px 0; }
@@ -121,7 +121,7 @@
   .lehre { border-left: 3px solid transparent; padding: 4px 0 4px 12px; margin: 8px 0; }
   .lehre.hl { border-left-color: var(--root); background: var(--hover); border-radius: 0 8px 8px 0; }
   .panel .auch { font-weight: 400; color: var(--muted); font-size: 15px; }
-  .panel .satz { font-size: 16px; margin: 6px 0 2px; }
+  .panel .satz { margin: 6px 0 2px; }
   .panel details { margin-top: 12px; border-top: 1px solid var(--line); }
   .panel summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 650;
                    touch-action: manipulation; color: var(--blue); }
@@ -243,7 +243,7 @@
     <div class="gfilter" id="cFilter">
       <div class="ctl" id="cBassWrap"><span>Basston</span><div class="seg" id="cBassSel"></div></div>
       <div class="ctl"><span>Lage</span><div class="seg" id="cLageSel">
-        <button data-v="">alle</button><button data-v="o">offen–4.</button><button data-v="m">5.–8.</button><button data-v="h">9.–11.</button><button data-v="x">ab 12.</button>
+        <button data-v="">alle</button><button data-v="o">offen–4.</button><button data-v="m">5.–8.</button><button data-v="h">9.–11.</button><button data-v="x">ab 12.</button><button id="cHals" title="alle Akkordtöne auf dem ganzen Hals, kein Griff gewählt">ganzer Hals</button>
       </div></div>
     </div>
     <div class="cands grips" id="cGrips"></div>
@@ -279,6 +279,8 @@
     Dur und Moll in Standardstimmung: Griffe nach den CAGED-Formen (verschobene offene Griffe C, A, G, E, D) tragen den Formnamen.
     Kein Ton doppelt im Einklang (Oktaven ja). „Basston“: welche Akkordtöne im Bass liegen dürfen (z. B. Terz → C/E · 1. Umkehrung),
     mehrere wählbar. „Lage“: nur Griffe aus den gewählten Bereichen (jeder Griff gehört zu genau einem); beides wird gespeichert.
+    Bei jedem neuen Akkord sind „offen–4.“ (bzw. der erste Bereich mit einem Griff) und der erste Griff gewählt;
+    „ganzer Hals“ zeigt alle Akkordtöne ohne gewählten Griff.
     Eigene Bewertung für den gewählten Griff: ★ = gut (steht vorn), ✕ = ausblenden; nochmal tippen hebt sie auf.
     Gilt für diesen Akkord in dieser Stimmung und wird nur auf diesem Gerät gespeichert.
   </p>
@@ -1257,10 +1259,11 @@ const state = {
   root: 9, scale: 'pent-minor', box: 0, blue: false, char: true,
   cmode: 'build', cRoot: 0, cBase: 'maj', cFifth: 'std', cSeventh: '7', cExt: [], cBass: -1, cOverlay: false,
   cText: 'E G C', grip: [null, 3, 2, 0, 1, 0], cPick: 0,
-  cName: 'F2', cVoice: '',         // cVoice: gewählter Griff aus der Griffliste (z. B. "x 3 2 0 1 0"), leer = alle Töne
+  cName: 'F2', cVoice: '',         // cVoice: gewählter Griff aus der Griffliste (z. B. "x 3 2 0 1 0"), leer = ganzer Hals (alle Töne)
   cMore: false,                    // ungewohnte Griffe aufgeklappt
   cBassWahl: ['g'],                // Basstöne der Griffliste: g Grundton, t Terz/Vorhalt, q Quinte, s Septime, sonst Intervall (9, 11 …)
   cLage: [],                       // Lage-Filter: leer = alle; o = offen–4., m = 5.–8., h = 9.–11., x = ab 12.
+  cAkk: '',                        // zuletzt angezeigter Akkord (Grundton|Töne|Bass); ein neuer setzt Lage und Griff zurück
   cRate: {},                       // eigene Bewertung: { Akkordschlüssel: { Griff: 1 (★) | -1 (✕) } }
   offen: []                        // aufgeklappte Bereiche unter dem Griffbrett: erkl, lehre, regeln, pos
 };
@@ -2050,6 +2053,15 @@ function renderChords() {
     // eigene Bewertung je Akkord (Stimmung, Grundton, Töne, Bass), nicht je Schreibweise
     const ck = [state.tuning, pick.root, [...new Set(gripTones.map(t => t.pc))].sort((a, b) => a - b).join(','), bassPc].join('|');
     rate = state.cRate[ck] || {};
+    // Neuer Akkord (andere Töne oder anderer Bass, aus jeder Eingabe): Lage „offen–4.“ bzw. der erste Bereich
+    // mit einem sichtbaren Griff, und der erste Griff ist gewählt (Entscheidung w)
+    const akk = [pick.root, [...new Set(gripTones.map(t => t.pc))].sort((a, b) => a - b).join(','), bassPc].join('|');
+    const neuerAkkord = akk !== state.cAkk;
+    if (neuerAkkord) {
+      state.cAkk = akk;
+      const sichtbar = g => rate[g.key] !== -1 && (!g.ungewohnt || state.cMore || rate[g.key] === 1);
+      state.cLage = [['o', 'm', 'h', 'x'].find(b => grips.some(g => sichtbar(g) && LAGEN[b](g.lage))) || 'o'];
+    }
     // Reihenfolge: ★ vorn (immer sichtbar), gebräuchliche, ungewohnte (aufgeklappt), ausgeblendete (auf Wunsch)
     // Lage-Filter gilt für alle Gruppen, auch für ★
     const imBereich = g => !state.cLage.length || state.cLage.some(b => LAGEN[b](g.lage));
@@ -2060,7 +2072,8 @@ function renderChords() {
     normal = gf.filter(g => !rate[g.key] && !g.ungewohnt);
     ungew = gf.filter(g => !rate[g.key] && g.ungewohnt);
     anzeige = stern.concat(normal, state.cMore ? ungew : [], zeigeAusgeblendete ? aus : []);
-    voice = anzeige.find(g => g.key === state.cVoice) || null;    // nur sichtbare Griffe sind wählbar
+    if (neuerAkkord) state.cVoice = anzeige.length ? anzeige[0].key : '';
+    voice =anzeige.find(g => g.key === state.cVoice) || null;    // nur sichtbare Griffe sind wählbar
     aktuell = { ck, key: voice ? voice.key : '', wert: voice ? rate[voice.key] || 0 : 0 };
   }
   sichtbareGriffe = anzeige.map(g => g.key);
@@ -2090,8 +2103,10 @@ function renderChords() {
       };
       bs.appendChild(b);
     });
-    document.querySelectorAll('#cLageSel button').forEach(b =>
+    document.querySelectorAll('#cLageSel button[data-v]').forEach(b =>
       b.classList.toggle('on', b.dataset.v ? state.cLage.includes(b.dataset.v) : !state.cLage.length));
+    // „ganzer Hals“: alle Akkordtöne, kein Griff gewählt (früher „alle Töne“ in der Griffliste)
+    $('cHals').classList.toggle('on', !voice);
   }
 
   // Markierungen
@@ -2153,12 +2168,6 @@ function renderChords() {
     lbl.textContent = !grips.length ? 'Griffe: keine spielbaren Griffe nach den Regeln unten gefunden'
       : gefiltert === grips.length ? 'Griffe: keine im gewählten Lagebereich' : 'Griffe:';
     gl.appendChild(lbl);
-    if (grips.length > gefiltert) {
-      const all = document.createElement('button'); all.textContent = 'alle Töne';
-      all.className = voice ? '' : 'on';
-      all.onclick = () => { state.cVoice = ''; render(); };
-      gl.appendChild(all);
-    }
     // Umkehrung: Name mit Bass, bei Terz, Quinte, Septime im Bass dazu die Nummer
     const zusatz = g => {
       if (g.bass === bassPc) return '';
@@ -2729,7 +2738,7 @@ on('cTextIn', 'input', e => { state.cText = e.target.value; state.cPick = 0; });
 on('cNameIn', 'input', e => { state.cName = e.target.value; state.cPick = 0; });
 on('gripClear', 'click', () => { state.grip = [null, null, null, null, null, null]; state.cPick = 0; });
 
-// Blättern durch die sichtbaren Griffe: „alle Töne“, dann die Griffe der Liste. Kein Umlauf: am Anfang
+// Blättern durch die sichtbaren Griffe: „ganzer Hals“, dann die Griffe der Liste. Kein Umlauf: am Anfang
 // bzw. Ende ist der Knopf ausgegraut und die Pfeiltaste tut nichts.
 function blaettern(d) {
   const keys = [''].concat(sichtbareGriffe);
@@ -2741,7 +2750,8 @@ function blaettern(d) {
 $('cPrev').addEventListener('click', () => blaettern(-1));
 $('cNext').addEventListener('click', () => blaettern(1));
 // Lage-Filter: „alle“ schließt die Bereiche aus; ist kein Bereich mehr gewählt, gilt wieder „alle“
-document.querySelectorAll('#cLageSel button').forEach(b => b.onclick = () => {
+$('cHals').onclick = () => { state.cVoice = ''; render(); };
+document.querySelectorAll('#cLageSel button[data-v]').forEach(b => b.onclick = () => {
   const v = b.dataset.v;
   state.cLage = !v ? [] : state.cLage.includes(v) ? state.cLage.filter(x => x !== v) : state.cLage.concat(v);
   render();

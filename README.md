@@ -46,13 +46,17 @@ Eingabe auf vier Arten: **Baukasten**, **Akkordname**, **Töne eingeben**, **Gri
   deren Schreibweise (z. B. `C-7` → Cm7). Was nicht verstanden wird, gibt eine Meldung.
 - **Griffe:** Unter dem Akkord (außer bei „Griff eingeben“) stehen spielbare Griffe, nach Lage
   sortiert („offen“, „1. Bund“ …). Ein Klick zeigt nur diesen Griff, die übrigen Akkordtöne
-  bleiben blass sichtbar; „alle Töne“ oder ein zweiter Klick zeigt wieder alle. Die ungewohnten
+  bleiben blass sichtbar; „ganzer Hals“ (rechts neben den Lage-Knöpfen) oder ein zweiter Klick
+  zeigt wieder alle Akkordtöne. **Neuer Akkord** (andere Töne oder anderer Bass, aus jeder Eingabe
+  außer „Griff eingeben“, auch über Links): Lage „offen–4.“ und der erste Griff sind gewählt; gibt
+  es dort keinen Griff, der erste Bereich mit einem Griff. Die ungewohnten
   Griffe (siehe unten) sind eingeklappt hinter „weitere Griffe (n)“; der Zustand wird gespeichert.
   **Blättern:** ◀ ▶ neben dem Akkordnamen, am Laptop auch die Pfeiltasten ← → (nicht, solange ein
-  Eingabe- oder Auswahlfeld aktiv ist). Reihenfolge: „alle Töne“, dann die sichtbaren Griffe der
+  Eingabe- oder Auswahlfeld aktiv ist). Reihenfolge: „ganzer Hals“, dann die sichtbaren Griffe der
   Liste; kein Umlauf, am Anfang bzw. Ende ist der Knopf ausgegraut. Wird beim Zuklappen ein
-  ungewohnter Griff unsichtbar, springt die Anzeige auf „alle Töne“.
-  **Filter** (beide gespeichert, gelten auch für ★-Griffe und für ◀ ▶):
+  ungewohnter Griff unsichtbar, springt die Anzeige auf „ganzer Hals“.
+  **Filter** (beide gespeichert, gelten auch für ★-Griffe und für ◀ ▶; die Lage setzt ein neuer
+  Akkord zurück, siehe oben):
   - **Basston:** Knöpfe Grundton, Terz (bei sus „Vorhalt“), Quinte, Septime und die Optionstöne
     des Akkords, mehrfach wählbar, Standard nur Grundton. Die Auswahl gilt für alle Akkorde; fehlt
     ein gewählter Ton im Akkord, bleibt er ohne Wirkung; der letzte wirksame Knopf lässt sich nicht
