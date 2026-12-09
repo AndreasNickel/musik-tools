@@ -289,7 +289,7 @@ erledigte Aufgaben in `ARCHIV.md`.
 ### Skalen & Akkorde – Skala über Akkord nach Position
 - **Zustand:** geplant
 - **Tool:** Skalen & Akkorde – Griffbrett
-- **Seit:** 07.12.2026 · **Zuletzt:** 07.12.2026
+- **Seit:** 07.12.2026 · **Zuletzt:** 10.12.2026
 - **Schlagworte:** Skalen, Überlagerung, Positionen, Boxen, CAGED, Solospiel
 - **Ziel:** Solospiel über Akkorde überall auf dem Hals üben: zu einem Akkord bzw. einem gewählten
   Griff die Skala nur in der passenden Position sehen, mit erkennbaren Zieltönen und Akkordtönen
@@ -321,13 +321,34 @@ erledigte Aufgaben in `ARCHIV.md`.
   - [x] Entscheidung im Chat (07.12.2026): Lücken 1–4 aus der Durchsicht des Skalen-Reiters
         werden eine Aufgabe; Akkordfolge durchschalten und 3NPS-Pentatonik/CAGED für 7-Ton-Skalen
         sind Ideen (`IDEEN.md`), „nicht zu viel auf einmal“
+  - [x] Rückfrage von Claude Code (09.12.2026, wie der Auftrag vom 07.12. mit w) vom 09.12.
+        zusammenpasst) beantwortet im Chat (10.12.2026, von Andreas bestätigt):
+        y) **Darstellung mit gewähltem Griff** (seit w) der Normalfall) wie von Claude Code
+           vorgeschlagen: Griff kräftig, übrige Akkordtöne blass, Skalentöne als Ringe wie bisher
+           im Baukasten, aber nur im Bereich der gewählten Box bzw. Position; Grifftöne außerhalb
+           der Skala gekennzeichnet
+        z) **Zwei Knopfreihen im Reiter „Akkorde“** wie vorgeschlagen: „Lage“ filtert die
+           Griffliste; „Position“ bzw. „Box“ gilt für die Skala, erscheint nur bei aktiver
+           Überlagerung und hat denselben Zustand wie im Reiter „Skalen“. **Aber Kopplung in eine
+           Richtung:** Wählt man eine Box bzw. Position, wählt die App den Griff des Akkords, der
+           in dieser Box liegt (bei Pentatonik und Blues die CAGED-Form aus Punkt 4, z. B. Box 1
+           A-Moll-Pentatonik → Am in E-Form, 5. Bund), und die Lage springt mit. Wählt man danach
+           eine andere Lage oder einen anderen Griff, bleibt die Box unverändert („Griff hier,
+           Skala dort“ bleibt möglich). Liegt in der Box kein Griff des Akkords, bleiben Griff und
+           Lage unverändert. Grund: Ohne Kopplung stünden im häufigsten Fall Griff (offen–4.) und
+           Skala (5. Bund) getrennt – genau das soll der Block verhindern
+        aa) **Kein „▶ Skala“ im Reiter „Akkorde“** (nicht beschlossen)
   - [ ] Umsetzen (Claude Code)
-  - [ ] Test iPad (Andreas)
-- **Nächster Handgriff:** PR #2 ist gemergt (07.12.2026): neuer Branch von `main`, Auftrag umsetzen
+  - [ ] Test Edge und iPad (Andreas)
+- **Nächster Handgriff:** Claude Code: neuer Branch von `main`, Auftrag umsetzen
 - **Wartet auf Andreas:** –
 - **Wo:** `pentatonik/index.html`
 - **Nicht gesichert:** –
-- **Auftrag:** (Chat, 07.12.2026) Nach dem Merge von PR #2 umsetzen wie unter „Fertig, wenn“.
-  Darstellung der Kennzeichnung „nicht in der Skala“ und die Lage der Positionsknöpfe im Reiter
-  „Akkorde“ entscheidet die Umsetzung (iPad-tauglich, Knöpfe mindestens 36 px)
+- **Auftrag:** (Chat, 07.12.2026, ergänzt 10.12.2026 auf Wunsch von Andreas) Umsetzen wie unter
+  „Fertig, wenn“ mit den Entscheidungen y), z), aa); neuer Branch von `main`, am Ende PR mit
+  Testanleitung, nicht mergen. Zusätzliche Testfälle zu z): A-Moll-Pentatonik, Akkord Am,
+  Überlagerung an → Box 1 antippen: Griff „5. Bund · E-Form“ ausgewählt, Lage „5.–8.“; danach Lage
+  „offen–4.“ antippen: Box 1 bleibt; Box wählen, in der kein Am-Griff liegt (falls es eine gibt):
+  Griff bleibt. Darstellung der Kennzeichnung „nicht in der Skala“ und die Anordnung der
+  Knopfreihen entscheidet die Umsetzung (iPad-tauglich, Knöpfe mindestens 36 px)
 - **Fragen an den Chat:**
