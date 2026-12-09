@@ -11,7 +11,7 @@ erledigte Aufgaben in `ARCHIV.md`.
 
 | Tool | Status | Nächster Schritt | Wo |
 |---|---|---|---|
-| Skalen & Akkorde – Griffbrett | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz; Akkordname und Griffliste gemergt (PR #1), iPad getestet; Erklär-Knöpfe gemergt (PR #2, 07.12.2026); Positionen-Text und Funktionstexte gemergt (PR #3, 09.12.2026); Skala erklärt gemergt (PR #4, 09.12.2026), iPad getestet; Töne abspielen gemergt (PR #5, 09.12.2026), iPad getestet | siehe Block | `pentatonik/` |
+| Skalen & Akkorde – Griffbrett | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz; Akkordname und Griffliste gemergt (PR #1), iPad getestet; Erklär-Knöpfe gemergt (PR #2, 07.12.2026); Positionen-Text und Funktionstexte gemergt (PR #3, 09.12.2026); Skala erklärt gemergt (PR #4, 09.12.2026), iPad getestet; Töne abspielen gemergt (PR #5, 09.12.2026), iPad getestet; Skala über Akkord nach Position in PR #6 | siehe Block | `pentatonik/` |
 
 ## Unterbrochen
 
@@ -287,7 +287,7 @@ erledigte Aufgaben in `ARCHIV.md`.
 - **Fragen an den Chat:**
 
 ### Skalen & Akkorde – Skala über Akkord nach Position
-- **Zustand:** geplant
+- **Zustand:** unterbrochen
 - **Tool:** Skalen & Akkorde – Griffbrett
 - **Seit:** 07.12.2026 · **Zuletzt:** 10.12.2026
 - **Schlagworte:** Skalen, Überlagerung, Positionen, Boxen, CAGED, Solospiel
@@ -338,17 +338,30 @@ erledigte Aufgaben in `ARCHIV.md`.
            Lage unverändert. Grund: Ohne Kopplung stünden im häufigsten Fall Griff (offen–4.) und
            Skala (5. Bund) getrennt – genau das soll der Block verhindern
         aa) **Kein „▶ Skala“ im Reiter „Akkorde“** (nicht beschlossen)
-  - [ ] Umsetzen (Claude Code)
-  - [ ] Test Edge und iPad (Andreas)
-- **Nächster Handgriff:** Claude Code: neuer Branch von `main`, Auftrag umsetzen
-- **Wartet auf Andreas:** –
-- **Wo:** `pentatonik/index.html`
+  - [x] Auftrag des Chats (07.12.2026, ergänzt 10.12.2026): umsetzen wie unter „Fertig, wenn“ mit
+        y), z), aa); Testfälle zu z) (Am + A-Moll-Pentatonik Box 1, Lage danach ändern, Box ohne
+        Griff); Kennzeichnung und Anordnung der Knopfreihen entscheidet die Umsetzung. Klärung vor
+        dem Start (Andreas bestätigt, 10.12.2026): „in der Box“ = alle gegriffenen Bünde im
+        Bundbereich, Leersaiten zählen nicht; Reihenfolge CAGED-Form der Box, sonst erster
+        passender Griff der Liste; „Alle“ koppelt nicht
+  - [x] Umgesetzt und in Edge getestet (10.12.2026, Claude Code, Branch `skala-ueber-akkord`,
+        PR #6). Box-Formen berechnet: E–D–C–A–G für alle 12 Grundtöne, Dur wie Moll, Pentatonik wie
+        Blues, je Box eindeutig (Einschätzung des Chats bestätigt). 45 neue Prüfungen, 106 bisherige
+        grün, Griffbrett und Griffliste in 52 Fällen gleich wie `main`. **Umsetzung entschieden:**
+        Schalter „Überlagerung“ neben „Eingabe“ (nicht mehr im Baukasten), darunter die Box-Knöpfe
+        mit Überschrift „Box · A Moll-Pentatonik“; Formname klein unter der Nummer (Knöpfe 46 px),
+        Tooltip „Box 1 · E-Form“; Kennzeichnung als gestrichelter violetter Ring nur an kräftig
+        gezeichneten Akkordtönen; Ringe nur, wo kein Akkordton steht; die Überlagerung übernimmt
+        die Blue Note, wenn sie im Reiter „Skalen“ ergänzt ist; Kopplung nur über die Box-Knöpfe im
+        Reiter „Akkorde“, unter sichtbaren Griffen (★ zuerst); kommt eine Box zweimal auf dem Hals
+        vor, gewinnt der Griff, der in der Liste zuerst steht. **Hinweis:** E7 über A-Moll-Pentatonik
+        kennzeichnet Gis und auch H (Quinte, ebenfalls nicht in der Skala)
+  - [ ] Test Edge und iPad (Andreas, Testanleitung PR #6)
+- **Nächster Handgriff:** Andreas: PR #6 am Laptop testen (`pentatonik/index.html` per Doppelklick,
+  solange `skala-ueber-akkord` ausgecheckt ist; Testanleitung im PR), mergen; danach iPad (Punkt 13)
+- **Wartet auf Andreas:** Test PR #6
+- **Wo:** Branch `skala-ueber-akkord` (gepusht, PR #6); `pentatonik/index.html`, `README.md`,
+  `pentatonik/README.md`
 - **Nicht gesichert:** –
-- **Auftrag:** (Chat, 07.12.2026, ergänzt 10.12.2026 auf Wunsch von Andreas) Umsetzen wie unter
-  „Fertig, wenn“ mit den Entscheidungen y), z), aa); neuer Branch von `main`, am Ende PR mit
-  Testanleitung, nicht mergen. Zusätzliche Testfälle zu z): A-Moll-Pentatonik, Akkord Am,
-  Überlagerung an → Box 1 antippen: Griff „5. Bund · E-Form“ ausgewählt, Lage „5.–8.“; danach Lage
-  „offen–4.“ antippen: Box 1 bleibt; Box wählen, in der kein Am-Griff liegt (falls es eine gibt):
-  Griff bleibt. Darstellung der Kennzeichnung „nicht in der Skala“ und die Anordnung der
-  Knopfreihen entscheidet die Umsetzung (iPad-tauglich, Knöpfe mindestens 36 px)
+- **Auftrag:**
 - **Fragen an den Chat:**
