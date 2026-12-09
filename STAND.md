@@ -10,7 +10,7 @@ keine Aufgabe sind, stehen in `IDEEN.md`, Theoriefragen in `docs/theorie.md`.
 
 | Tool | Status | Nächster Schritt | Wo |
 |---|---|---|---|
-| Skalen & Akkorde – Griffbrett | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz; Akkordname und Griffliste gemergt (PR #1), iPad getestet; Erklär-Knöpfe gemergt (PR #2, 07.12.2026); Positionen-Text und Funktionstexte gemergt (PR #3, 09.12.2026); Skala erklärt gemergt (PR #4, 09.12.2026), iPad-Test offen | siehe Block | `pentatonik/` |
+| Skalen & Akkorde – Griffbrett | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz; Akkordname und Griffliste gemergt (PR #1), iPad getestet; Erklär-Knöpfe gemergt (PR #2, 07.12.2026); Positionen-Text und Funktionstexte gemergt (PR #3, 09.12.2026); Skala erklärt gemergt (PR #4, 09.12.2026), iPad getestet | siehe Block | `pentatonik/` |
 
 ## Unterbrochen
 
@@ -367,10 +367,10 @@ keine Aufgabe sind, stehen in `IDEEN.md`, Theoriefragen in `docs/theorie.md`.
   - [x] Nachtest durch Andreas (09.12.2026): passt
   - [x] PR #4 gemergt (09.12.2026, auf Wunsch von Andreas, Merge-Commit `550583e`); GitHub Pages neu
         gebaut, veröffentlichte `pentatonik/index.html` gleich `main`
-  - [ ] iPad-Test (Andreas, Testanleitung PR #4 Punkt 13)
-- **Nächster Handgriff:** Andreas: iPad-Test (Home-Bildschirm-App einmal mit Internet starten, dann
-  neu starten; Punkt 13 der Testanleitung). Danach kann „Töne abspielen“ beginnen
-- **Wartet auf Andreas:** iPad-Test
+  - [x] iPad-Test (Andreas, 09.12.2026, Testanleitung PR #4 Punkt 13): passt
+- **Nächster Handgriff:** – (alle Punkte erledigt; als erledigt nach `ARCHIV.md` ablegen, wenn
+  Andreas es sagt). Als Nächstes im Repo: „Töne abspielen“ (Auftrag liegt bereit)
+- **Wartet auf Andreas:** –
 - **Wo:** `main` (PR #4 gemergt, Branch `skala-erklaert` besteht noch); `pentatonik/index.html`, `docs/skalen.md`,
   `werkzeuge/akkordtypen_einbauen.py`, `README.md`, `pentatonik/README.md`
 - **Nicht gesichert:** –
