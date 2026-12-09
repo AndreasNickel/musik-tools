@@ -30,8 +30,9 @@ Bibliothek, offline. Die Tonhöhe ergibt sich aus Stimmung und Bund.
   (Grundton zwischen C3 und H3, Optionstöne eine Oktave höher, ein Slash-Bass darunter).
 - **Mitleuchten:** Der klingende Ton bekommt auf dem Griffbrett kurz einen gelben Ring; ohne
   Saitenangabe (Skala bei „Alle“, Akkord bei „ganzer Hals“) leuchten alle Punkte dieser Tonhöhe.
-- **iPad:** Safari gibt Ton erst nach der ersten Berührung frei. Ob der Stummschalter bzw. der
-  Stumm-Modus den Ton unterdrückt, steht nach dem iPad-Test hier.
+- **iPad:** Safari gibt Ton erst nach der ersten Berührung frei. **Im Stumm-Modus (Stummschalter
+  bzw. Glocke im Kontrollzentrum) bleibt die App still** (getestet 09.12.2026); zum Üben den
+  Stumm-Modus ausschalten.
 
 ### Reiter „Skalen“
 
