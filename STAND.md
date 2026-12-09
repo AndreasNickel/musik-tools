@@ -10,7 +10,7 @@ keine Aufgabe sind, stehen in `IDEEN.md`, Theoriefragen in `docs/theorie.md`.
 
 | Tool | Status | Nächster Schritt | Wo |
 |---|---|---|---|
-| Skalen & Akkorde – Griffbrett | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz; Akkordname und Griffliste gemergt (PR #1), iPad getestet; Erklär-Knöpfe gemergt (PR #2, 07.12.2026); Positionen-Text und Funktionstexte gemergt (PR #3, 09.12.2026); Skala erklärt in PR #4 | siehe Block | `pentatonik/` |
+| Skalen & Akkorde – Griffbrett | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz; Akkordname und Griffliste gemergt (PR #1), iPad getestet; Erklär-Knöpfe gemergt (PR #2, 07.12.2026); Positionen-Text und Funktionstexte gemergt (PR #3, 09.12.2026); Skala erklärt gemergt (PR #4, 09.12.2026), iPad-Test offen | siehe Block | `pentatonik/` |
 
 ## Unterbrochen
 
@@ -364,10 +364,14 @@ keine Aufgabe sind, stehen in `IDEEN.md`, Theoriefragen in `docs/theorie.md`.
         0–4; der Fall wurde nachgestellt (bei C alle Griffe in 0–4 mit ✕ ausgeblendet → „5.–8.“).
         72 Prüfungen grün, Reiter „Akkorde“ bei „alle“/„ganzer Hals“ weiter gleich wie `main`;
         Testanleitung in PR #4 um Punkte 14–20 ergänzt
-  - [ ] Nachtest durch Andreas, dann PR #4 mergen; danach iPad
-- **Nächster Handgriff:** Andreas: Nachtest PR #4 (Testanleitung Punkte 14–20), mergen
-- **Wartet auf Andreas:** Nachtest PR #4
-- **Wo:** Branch `skala-erklaert` (gepusht, PR #4); `pentatonik/index.html`, `docs/skalen.md`,
+  - [x] Nachtest durch Andreas (09.12.2026): passt
+  - [x] PR #4 gemergt (09.12.2026, auf Wunsch von Andreas, Merge-Commit `550583e`); GitHub Pages neu
+        gebaut, veröffentlichte `pentatonik/index.html` gleich `main`
+  - [ ] iPad-Test (Andreas, Testanleitung PR #4 Punkt 13)
+- **Nächster Handgriff:** Andreas: iPad-Test (Home-Bildschirm-App einmal mit Internet starten, dann
+  neu starten; Punkt 13 der Testanleitung). Danach kann „Töne abspielen“ beginnen
+- **Wartet auf Andreas:** iPad-Test
+- **Wo:** `main` (PR #4 gemergt, Branch `skala-erklaert` besteht noch); `pentatonik/index.html`, `docs/skalen.md`,
   `werkzeuge/akkordtypen_einbauen.py`, `README.md`, `pentatonik/README.md`
 - **Nicht gesichert:** –
 - **Auftrag:**
