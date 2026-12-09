@@ -52,12 +52,35 @@ Knöpfe; es ist höchstens einer offen:
   „Was sind Kirchentonarten?“ (bei Dur, natürlichem Moll und den Modi) und „Grundbegriffe“.
   `R` in den Texten wird durch den Grundton ersetzt.
 
+**Boxen mit CAGED-Namen:** In Standardstimmung tragen die 5 Boxen von Dur- und Moll-Pentatonik
+sowie Dur- und Moll-Blues unter der Nummer den Namen der CAGED-Form des Grundton-Akkords (Dur bzw.
+Moll), die in der Box liegt: Box 1–5 = E-, D-, C-, A-, G-Form (z. B. „Box 1 · E-Form“). Berechnet,
+nicht hinterlegt: die Form, deren Bünde samt Leersaiten ganz im Bundbereich der Box liegen (Vorlagen
+wie bei den Griffen, siehe „CAGED-Formen“). Andere Stimmungen und 7-Ton-Skalen: nur die Nummer.
+
 Anzeigenamen „Dur“, „Natürliches Moll“, „Melodisch Moll“, „Phrygisch-Dominant“ (früher mit
 Zusatz in Klammern); die Skalen-Links in `docs/akkordtypen.md` dürfen noch die alten Namen nutzen.
 
 ### Reiter „Akkorde“
 
 Eingabe auf vier Arten: **Baukasten**, **Akkordname**, **Töne eingeben**, **Griff eingeben**.
+
+- **Skala über dem Akkord (Überlagerung):** Schalter „Skala aus Reiter ‚Skalen‘ einblenden“ neben
+  der Eingabe, wirkt in allen vier Eingabearten und mit gewähltem Griff (gespeichert).
+  - Die Skala aus dem Reiter „Skalen“ (Grundton, Skala, Blue Note wie dort) erscheint als Ringe,
+    nur in der gewählten **Box bzw. Position** („Alle“ = ganzer Hals) und nur, wo kein Akkordton
+    steht. Mit gewähltem Griff: Griff kräftig, übrige Akkordtöne blass, Skala als Ringe.
+  - Bei aktiver Überlagerung stehen die Box- bzw. Positionsknöpfe auch hier („Box · A
+    Moll-Pentatonik“), derselbe Zustand wie im Reiter „Skalen“.
+  - **Kopplung in eine Richtung:** Ein Tipp auf eine Box wählt den Griff des Akkords, der in dieser
+    Box liegt (alle gegriffenen Bünde im Bundbereich der Box, Leersaiten zählen nicht), und die
+    Lage springt mit. Bei Pentatonik und Blues zuerst die CAGED-Form der Box (A-Moll-Pentatonik
+    Box 1 → Am „5. Bund · E-Form“), sonst der erste passende sichtbare Griff der Liste (★ zuerst).
+    Danach eine andere Lage oder einen anderen Griff wählen ändert die Box nicht („Griff hier, Skala
+    dort“). Liegt kein Griff in der Box, oder bei „Alle“, bleiben Griff und Lage. Eine Box im Reiter
+    „Skalen“ koppelt nicht.
+  - **Akkordtöne außerhalb der Skala** (kräftig gezeichnete) bekommen einen gestrichelten violetten
+    Ring, Legende „nicht in der Skala“ (E7 über A-Moll-Pentatonik: Gis und H).
 
 - **Akkordname:** z. B. `F2`, `Csus4`, `D°`, `D°7`, `Am7`, `Cmaj7` (auch `Cj7`, `CΔ7`, `CM7`), `G7`, `C/E`,
   `C6/9`, `Cm7b5`, `C7(♭9)`, `C+7` (= C7♯5; `C7+` wird bewusst nicht verstanden, weil mehrdeutig).
