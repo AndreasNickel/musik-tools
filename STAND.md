@@ -457,7 +457,7 @@ keine Aufgabe sind, stehen in `IDEEN.md`, Theoriefragen in `docs/theorie.md`.
   Branch von `main`
 - **Wartet auf Andreas:** –
 - **Wo:** `pentatonik/index.html`
-- **Nicht gesichert:** dieser Block (Chat, 09.12.2026)
+- **Nicht gesichert:** –
 - **Auftrag:** (Chat, 09.12.2026) Nach dem Merge von PR #4 umsetzen wie unter „Fertig, wenn“. Klang
   (Abklingzeit, Helligkeit), Versatz beim Anschlag, Aussehen von Knöpfen und Mitleuchten
   entscheidet die Umsetzung (iPad-tauglich, Knöpfe mindestens 36 px); PR mit Testanleitung
