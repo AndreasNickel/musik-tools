@@ -10,7 +10,7 @@ keine Aufgabe sind, stehen in `IDEEN.md`, Theoriefragen in `docs/theorie.md`.
 
 | Tool | Status | Nächster Schritt | Wo |
 |---|---|---|---|
-| Skalen & Akkorde – Griffbrett | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz; Akkordname und Griffliste gemergt (PR #1), iPad getestet; Erklär-Knöpfe gemergt (PR #2, 07.12.2026); Positionen-Text und Funktionstexte gemergt (PR #3, 09.12.2026); Skala erklärt als Nächstes | siehe Block | `pentatonik/` |
+| Skalen & Akkorde – Griffbrett | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz; Akkordname und Griffliste gemergt (PR #1), iPad getestet; Erklär-Knöpfe gemergt (PR #2, 07.12.2026); Positionen-Text und Funktionstexte gemergt (PR #3, 09.12.2026); Skala erklärt in PR #4 | siehe Block | `pentatonik/` |
 
 ## Unterbrochen
 
@@ -286,7 +286,7 @@ keine Aufgabe sind, stehen in `IDEEN.md`, Theoriefragen in `docs/theorie.md`.
 - **Fragen an den Chat:**
 
 ### Skalen & Akkorde – Skala erklärt
-- **Zustand:** geplant
+- **Zustand:** unterbrochen
 - **Tool:** Skalen & Akkorde – Griffbrett
 - **Seit:** 07.12.2026 · **Zuletzt:** 09.12.2026
 - **Schlagworte:** Skalen, Erklärung, Tonleitern, Kirchentonarten, Einsteiger
@@ -318,40 +318,37 @@ keine Aufgabe sind, stehen in `IDEEN.md`, Theoriefragen in `docs/theorie.md`.
         Akkorde“), dazu ein Grundbegriff, der beide erklärt; R im Dateikopf erklärt (auch in
         `docs/akkordtypen.md`)
   - [x] `docs/skalen.md` gegengelesen (Andreas, 09.12.2026): passt
-  - [ ] Umsetzen (Claude Code)
-- **Nächster Handgriff:** Claude Code: umsetzen (siehe Auftrag)
-- **Wartet auf Andreas:** –
-- **Wo:** `pentatonik/index.html`, `docs/skalen.md` (neu)
+  - [x] Auftrag des Chats (09.12.2026) zur Umsetzung, ergänzend zu „Fertig, wenn“: Reihenfolge
+        Name mit anderen Namen, „In einem Satz“, Töne (gerechnet), Herkunft, Aufbau, Charakterton,
+        Klang, Verwendung, Über ganze Stücke, Über einzelne Akkorde, Verwandt, darunter aufklappbar
+        „Grundbegriffe“; „Was sind Kirchentonarten?“ bei Dur, Natürliches Moll und den fünf Modi;
+        R überall ersetzen, Verwandt und Akkordsymbole als Links; Akkorde der Tonart gerechnet (bei
+        Pentatonik/Blues die von Natürliches Moll bzw. Dur); Charakterton passend zu `char`/Blue Note;
+        alte Skalennamen aus `docs/akkordtypen.md` müssen weiter funktionieren
+  - [x] Umgesetzt und in Edge getestet (09.12.2026, Claude Code, Branch `skala-erklaert`, PR #4):
+        Knopf „Skala erklärt“ neben „Positionen“, beide exklusiv (alter Speicherstand mit beiden offen
+        wird bereinigt). Texte als Block `mdSkalen` in `index.html`, eingebaut mit
+        `werkzeuge/akkordtypen_einbauen.py` (baut jetzt beide Dateien ein). Alle Testfälle aus dem
+        Auftrag bestanden, dazu 336 Kombinationen (14 Skalen × 12 Grundtöne × deutsch/englisch) ohne
+        Befund; Reiter „Akkorde“ in 52 Fällen gleich wie `main`; Bildschirmfotos in 1280 und 820 px.
+        Alte Namen („Dur (Ionisch)“ …) bleiben als Zweitnamen in der App zugeordnet, `docs/akkordtypen.md`
+        unverändert. **Umsetzung entschieden:** Verwandt-Link heißt „Dur auf C“, die Lage steht
+        daneben („– einen Ganzton unter D“); beim Charakterton steht der Ton dazu („auf D: H“);
+        Akkorde der Tonart mit Stufe (Dm I · Em II …); aufgeklappte Abschnitte bleiben beim
+        Neuzeichnen offen
+  - [ ] PR #4 testen (Andreas, Testanleitung im PR), mergen; danach iPad
+- **Nächster Handgriff:** Andreas: PR #4 testen (`pentatonik/index.html` per Doppelklick, solange
+  `skala-erklaert` ausgecheckt ist; Testanleitung im PR), mergen
+- **Wartet auf Andreas:** PR #4 testen
+- **Wo:** Branch `skala-erklaert` (gepusht, PR #4); `pentatonik/index.html`, `docs/skalen.md`,
+  `werkzeuge/akkordtypen_einbauen.py`, `README.md`, `pentatonik/README.md`
 - **Nicht gesichert:** –
-- **Auftrag:** (Chat, 09.12.2026) Umsetzen wie unter „Fertig, wenn“, Quelle `docs/skalen.md`
-  (Aufbau der Einträge im Dateikopf). Ergänzend festgelegt:
-  - **Reihenfolge in „Skala erklärt“:** Name mit anderen Namen („Dur · auch: Ionisch,
-    Dur-Tonleiter“), „In einem Satz“, die Töne auf dem gewählten Grundton (gerechnet), dann
-    Herkunft, Aufbau, Charakterton, Klang, Verwendung, Über ganze Stücke, Über einzelne Akkorde,
-    Verwandt. Darunter aufklappbar „Grundbegriffe“ (Abschnitt `## Grundbegriffe`)
-  - **Kirchentonarten:** Der Einleitungstext unter `## Kirchentonarten (Modi)` erscheint bei
-    Dorisch, Phrygisch, Lydisch, Mixolydisch, Lokrisch sowie bei Dur und Natürliches Moll als
-    aufklappbarer Abschnitt „Was sind Kirchentonarten?“
-  - **R ersetzen** überall durch den gewählten Grundton; „auf X über R“ bzw. „einen Ganzton unter
-    R“ in „Verwandt“ zu Links, die die Skala mit dem berechneten Grundton öffnen; Akkordsymbole
-    (Rm7, R7♭9 …) in „Über einzelne Akkorde“ zu Links in den Reiter „Akkorde“ (Modus
-    „Akkordname“), wie die Links in „Akkord erklärt“
-  - **Akkorde der Tonart** unter „Über ganze Stücke“ aus der Rechnung: bei 7-Ton-Skalen die
-    Dreiklänge der Skala, bei Moll-Pentatonik/Moll-Blues die von Natürliches Moll auf R, bei
-    Dur-Pentatonik/Dur-Blues die von Dur auf R; als Links
-  - **Charakterton** im Text passt zum Feld `char` bzw. zur Blue Note in der App; bei Dur und
-    Natürliches Moll keiner
-  - **Anzeigenamen** laut Dateikopf; die Skalen-Links in `docs/akkordtypen.md` nutzen noch die alten
-    Namen und müssen weiter funktionieren (beide Namen zuordnen oder dort ersetzen); gespeicherte
-    Einstellungen bleiben gültig
-  - Einbau per Skript (bestehendes erweitern oder eigenes, entscheidet die Umsetzung);
-    erst nach dem Merge von PR #3 beginnen, neuer Branch von `main`
-  - Testfälle: Dur auf C (Töne C D E F G A H; Akkorde der Tonart C, Dm, Em, F, G, Am, H°; Link
-    „Natürliches Moll auf A“); Moll-Pentatonik auf A (Akkorde von a-Moll; Link Dur-Pentatonik auf
-    C); Dorisch auf D (Link „Dur auf C“, Abschnitt Kirchentonarten); Phrygisch-Dominant auf E
-    (Link Harmonisch Moll auf A; E7♭9 öffnet den Akkord); „Positionen“ und „Skala erklärt“
-    schließen sich gegenseitig; Text auf dem iPad gut lesbar; PR mit Testanleitung
+- **Auftrag:**
 - **Fragen an den Chat:**
+  1. Beispiele mit festen Akkordnamen in `docs/skalen.md` (z. B. Harmonisch Moll „über den
+     Septakkord auf der Quinte (bei A: E7, E7♭9)“, Dorisch „über Dm7 in C-Dur“) bleiben Text ohne
+     Link, weil sie nicht zum gewählten Grundton passen. Links gibt es nur für Akkordzeichen mit R.
+     Passt das so, oder sollen solche Stellen in R-Schreibweise umformuliert werden?
 
 ### Skalen & Akkorde – Skala über Akkord nach Position
 - **Zustand:** geplant
