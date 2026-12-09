@@ -11,7 +11,7 @@ erledigte Aufgaben in `ARCHIV.md`.
 
 | Tool | Status | Nächster Schritt | Wo |
 |---|---|---|---|
-| Skalen & Akkorde – Griffbrett | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz; Akkordname und Griffliste gemergt (PR #1), iPad getestet; Erklär-Knöpfe gemergt (PR #2, 07.12.2026); Positionen-Text und Funktionstexte gemergt (PR #3, 09.12.2026); Skala erklärt gemergt (PR #4, 09.12.2026), iPad getestet; Töne abspielen in PR #5 | siehe Block | `pentatonik/` |
+| Skalen & Akkorde – Griffbrett | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz; Akkordname und Griffliste gemergt (PR #1), iPad getestet; Erklär-Knöpfe gemergt (PR #2, 07.12.2026); Positionen-Text und Funktionstexte gemergt (PR #3, 09.12.2026); Skala erklärt gemergt (PR #4, 09.12.2026), iPad getestet; Töne abspielen gemergt (PR #5, 09.12.2026), iPad-Test offen | siehe Block | `pentatonik/` |
 
 ## Unterbrochen
 
@@ -379,11 +379,16 @@ erledigte Aufgaben in `ARCHIV.md`.
         alle Punkte gleicher Tonhöhe; Arpeggio nutzt das Tempo des Reglers; Reiterwechsel hält an;
         „ganzer Hals“: Grundton zwischen C3 und H3, Optionstöne eine Oktave höher, Slash-Bass
         darunter. Nicht geprüft: der Klang selbst (am Laptop ohne Hören)
-  - [ ] Test Edge und iPad (Andreas, Testanleitung PR #5); Stummschalter-Ergebnis ins README
-- **Nächster Handgriff:** Andreas: PR #5 am Laptop testen (`pentatonik/index.html` per Doppelklick,
-  solange `toene-abspielen` ausgecheckt ist; Testanleitung im PR), mergen; danach iPad (Punkt 13)
-- **Wartet auf Andreas:** Test PR #5
-- **Wo:** Branch `toene-abspielen` (gepusht, PR #5); `pentatonik/index.html`, `README.md`,
+  - [x] Test am Laptop (Andreas, 09.12.2026, Testanleitung PR #5): passt
+  - [x] PR #5 gemergt (09.12.2026, auf Wunsch von Andreas, Merge-Commit `9f210fb`); GitHub Pages neu
+        gebaut, veröffentlichte `pentatonik/index.html` gleich `main`
+  - [ ] iPad-Test (Andreas, Testanleitung PR #5 Punkt 13); Stummschalter-Ergebnis ins README
+        (Claude Code)
+- **Nächster Handgriff:** Andreas: iPad-Test (Home-Bildschirm-App einmal mit Internet starten, dann
+  neu starten; Punkt 13), dabei Stummschalter bzw. Stumm-Modus prüfen; Claude Code trägt das
+  Ergebnis ins README ein
+- **Wartet auf Andreas:** iPad-Test mit Stummschalter
+- **Wo:** `main` (PR #5 gemergt, Branch `toene-abspielen` besteht noch); `pentatonik/index.html`, `README.md`,
   `pentatonik/README.md`
 - **Nicht gesichert:** –
 - **Auftrag:**
