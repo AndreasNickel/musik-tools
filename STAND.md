@@ -336,19 +336,40 @@ keine Aufgabe sind, stehen in `IDEEN.md`, Theoriefragen in `docs/theorie.md`.
         daneben („– einen Ganzton unter D“); beim Charakterton steht der Ton dazu („auf D: H“);
         Akkorde der Tonart mit Stufe (Dm I · Em II …); aufgeklappte Abschnitte bleiben beim
         Neuzeichnen offen
-  - [ ] PR #4 testen (Andreas, Testanleitung im PR), mergen; danach iPad
-- **Nächster Handgriff:** Andreas: PR #4 testen (`pentatonik/index.html` per Doppelklick, solange
-  `skala-erklaert` ausgecheckt ist; Testanleitung im PR), mergen
-- **Wartet auf Andreas:** PR #4 testen
+  - [x] PR #4 getestet (Andreas, 09.12.2026, Testanleitung im PR): alle Tests bestanden
+  - [x] Änderungswünsche aus dem Test, entschieden im Chat (09.12.2026):
+        v) **Feldnamen schwarz und groß:** In „Skala erklärt“ stehen die Feldnamen (Töne auf …,
+           Herkunft, Aufbau …) in normaler Textfarbe und in derselben Schriftgröße wie der Satz
+           „In einem Satz“, nicht grau und kleiner. Gleiches gilt für „Akkord erklärt“, damit
+           beide gleich aussehen
+        w) **Akkord öffnen mit Bünde 0–4 und erstem Griff:** Bei **jedem** neuen Akkord (Link aus
+           „Skala erklärt“/„Akkord erklärt“, Namenseingabe, Töne, Griff, Baukasten) ist der
+           Bundbereich 0–4 gewählt und der erste Griff der Liste ausgewählt (wie nach einem Klick
+           auf den Pfeil nach rechts). Die bisherige Darstellung aller Akkordtöne über den ganzen
+           Hals bekommt einen eigenen Knopf **„ganzer Hals“** rechts neben „ab 12“. Gibt es in
+           0–4 keinen Griff, gilt der erste Bereich, in dem es einen gibt
+        x) **Frage 1 von Claude Code** (feste Beispiele wie „bei A: E7“, „über Dm7 in C-Dur“): bleiben
+           Text ohne Link; Umschreiben in R-Schreibweise wäre für Einsteiger zu abstrakt
+           (Empfehlung des Chats; Andreas hatte die festen Beispiele beim Test gesehen und nicht
+           beanstandet)
+  - [ ] v) und w) umsetzen (Claude Code, siehe Auftrag)
+  - [ ] Nachtest durch Andreas, dann PR #4 mergen; danach iPad
+- **Nächster Handgriff:** Claude Code: v) und w) umsetzen (siehe Auftrag)
+- **Wartet auf Andreas:** –
 - **Wo:** Branch `skala-erklaert` (gepusht, PR #4); `pentatonik/index.html`, `docs/skalen.md`,
   `werkzeuge/akkordtypen_einbauen.py`, `README.md`, `pentatonik/README.md`
 - **Nicht gesichert:** –
-- **Auftrag:**
+- **Auftrag:** (Chat, 09.12.2026) Entscheidungen v) und w) auf Branch `skala-erklaert` (PR #4)
+  umsetzen, nicht mergen. Fertig, wenn:
+  - v) Feldnamen in „Skala erklärt“ und „Akkord erklärt“ in Textfarbe und Schriftgröße des
+    Fließtexts; Abstand und Ausrichtung der Zeilen bleiben lesbar (auch bei 820 px)
+  - w) Testfälle: Link „E7♭9“ aus „Skala erklärt“ → Bünde 0–4, erster Griff ausgewählt; Name `C` →
+    0–4, erster Griff; Baukasten und Töne-Eingabe ebenso; Knopf „ganzer Hals“ rechts neben „ab 12“
+    zeigt alle Akkordtöne wie bisher ohne gewählten Griff; ein Akkord ohne Griff in 0–4 (z. B. per
+    Griffeingabe hoch am Hals) springt in den ersten Bereich mit Griff; Pfeiltasten und Bereiche
+    funktionieren wie bisher
+  - Testanleitung in PR #4 ergänzt; bisherige Tests weiter grün
 - **Fragen an den Chat:**
-  1. Beispiele mit festen Akkordnamen in `docs/skalen.md` (z. B. Harmonisch Moll „über den
-     Septakkord auf der Quinte (bei A: E7, E7♭9)“, Dorisch „über Dm7 in C-Dur“) bleiben Text ohne
-     Link, weil sie nicht zum gewählten Grundton passen. Links gibt es nur für Akkordzeichen mit R.
-     Passt das so, oder sollen solche Stellen in R-Schreibweise umformuliert werden?
 
 ### Skalen & Akkorde – Skala über Akkord nach Position
 - **Zustand:** geplant
