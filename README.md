@@ -11,6 +11,28 @@ Akkorderkennung aus Griff oder Name. Einstellungen werden im Browser gespeichert
 
 - App: https://andreasnickel.github.io/musik-tools/pentatonik/
 
+### Töne abspielen
+
+Schalter **„Ton an“** in den gemeinsamen Einstellungen (gespeichert). Die App erzeugt den Klang
+selbst: gezupfte Saite nach Karplus-Strong über die Web Audio API, keine Audiodateien, keine
+Bibliothek, offline. Die Tonhöhe ergibt sich aus Stimmung und Bund.
+
+- **Antippen:** Ein Tipp auf einen angezeigten Punkt spielt diesen Ton, in beiden Reitern. Bei
+  „Griff eingeben“ setzt ein Tipp wie bisher den Ton und spielt ihn; Entfernen bleibt still.
+- **Reiter „Skalen“:** „▶ Skala“ spielt auf- und abwärts, ein Ton je Achtel, Tempo-Regler 60–200
+  bpm (gespeichert). Mit gewählter Position bzw. Box deren Töne von der tiefen zur hohen Saite
+  (nur der erste Bundbereich, falls sich die Box weiter oben wiederholt), bei „Alle“ eine Oktave ab
+  dem tiefsten Grundton auf dem Griffbrett. Nochmal tippen („■ Stopp“) hält an, ein Reiterwechsel
+  ebenso.
+- **Reiter „Akkorde“:** „▶ Anschlag“ spielt den gewählten Griff (Griffliste oder „Griff eingeben“)
+  als Abschlag, die Saiten 35 ms versetzt; „▶ Arpeggio“ die Saiten einzeln im Tempo des Reglers.
+  Gedämpfte Saiten bleiben stumm. Bei „ganzer Hals“ erklingt der Akkord eng in Grundstellung
+  (Grundton zwischen C3 und H3, Optionstöne eine Oktave höher, ein Slash-Bass darunter).
+- **Mitleuchten:** Der klingende Ton bekommt auf dem Griffbrett kurz einen gelben Ring; ohne
+  Saitenangabe (Skala bei „Alle“, Akkord bei „ganzer Hals“) leuchten alle Punkte dieser Tonhöhe.
+- **iPad:** Safari gibt Ton erst nach der ersten Berührung frei. Ob der Stummschalter bzw. der
+  Stumm-Modus den Ton unterdrückt, steht nach dem iPad-Test hier.
+
 ### Reiter „Skalen“
 
 Grundton und Skala wählen (Pentatonik und Blues, Dur und die Moll-Arten, Kirchentonarten,

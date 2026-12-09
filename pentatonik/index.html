@@ -20,6 +20,7 @@
     --line: #d9d3c8; --wood: #efe6d6; --fret: #b9ad99; --string: #8a7f70;
     --note: #2f2b27; --note-ink: #fff; --root: #c4482b; --blue: #2f6db3; --char: #1f8a70;
     --dim: rgba(47,43,39,.14); --dim-ink: rgba(47,43,39,.45); --hover: rgba(196,72,43,.18);
+    --klingt: #f2b705;
   }
   @media (prefers-color-scheme: dark) {
     :root {
@@ -27,6 +28,7 @@
       --line: #36322d; --wood: #2a2622; --fret: #5c544a; --string: #8f8578;
       --note: #ece7df; --note-ink: #161513; --root: #e2694c; --blue: #6aa3e8; --char: #3fbf98;
       --dim: rgba(236,231,223,.12); --dim-ink: rgba(236,231,223,.4); --hover: rgba(226,105,76,.25);
+      --klingt: #ffd23f;
     }
   }
   * { box-sizing: border-box; }
@@ -84,6 +86,13 @@
                 touch-action: manipulation; }
   .nav button:disabled { opacity: .35; cursor: default; }
   .nav #cStar { margin-left: 10px; }
+  .nav.play button { font-size: 15px; padding: 0 14px; min-width: 0; }
+  .nav.play button.laeuft { border-color: var(--root); color: var(--root); font-weight: 650; }
+  .tempo { display: flex; align-items: center; gap: 8px; }
+  .tempo input[type=range] { width: 140px; min-height: 36px; accent-color: var(--root); }
+  .tempo output { min-width: 3.5em; color: var(--muted); font-size: 13px; }
+  svg circle.punkt.spielbar { cursor: pointer; }
+  svg circle.klingt { stroke: var(--klingt); stroke-width: 5px; }   /* Mitleuchten beim Abspielen */
   .nav button.on { border-color: var(--root); box-shadow: inset 0 0 0 1px var(--root); color: var(--root); }
   .grips button .stern { color: var(--root); margin-right: 4px; }
   .grips button.aus { border-style: dashed; background: transparent; color: var(--muted); text-decoration: line-through; }
@@ -152,6 +161,9 @@
     <div class="ctl"><span>Namen</span>
       <label class="chk"><input type="checkbox" id="german"> Deutsch (H, B, Fis…)</label>
     </div>
+    <div class="ctl"><span>Ton</span>
+      <label class="chk"><input type="checkbox" id="ton"> Ton an (Punkte antippen, Abspielen)</label>
+    </div>
   </div>
 
   <!-- Reiter Skalen -->
@@ -164,6 +176,12 @@
         <div class="opts">
           <label class="chk" id="blueWrap"><input type="checkbox" id="blue"> Blue Note ergänzen</label>
           <label class="chk" id="charWrap"><input type="checkbox" id="char"> Charakterton hervorheben</label>
+        </div>
+      </div>
+      <div class="ctl"><span>Abspielen</span>
+        <div class="tempo">
+          <div class="nav play"><button id="sPlay" title="Skala auf- und abwärts spielen (gewählte Position bzw. eine Oktave); nochmal tippen hält an">▶ Skala</button></div>
+          <input type="range" id="tempo" min="60" max="200" step="5" aria-label="Tempo in Schlägen pro Minute"><output id="tempoOut"></output>
         </div>
       </div>
     </div>
@@ -236,6 +254,9 @@
       <div class="nav" id="cNav" title="Griffe durchblättern (am Laptop auch mit den Pfeiltasten ← →)">
         <button id="cPrev" aria-label="vorheriger Griff">◀</button><button id="cNext" aria-label="nächster Griff">▶</button>
         <button id="cStar" class="rate" aria-label="Griff als gut markieren" title="gut: Griff steht vorn">★</button><button id="cHide" class="rate" aria-label="Griff ausblenden" title="ausblenden">✕</button>
+      </div>
+      <div class="nav play" id="cPlay">
+        <button id="cStrum" title="Griff anschlagen (Abschlag); bei „ganzer Hals“ eng in Grundstellung">▶ Anschlag</button><button id="cArp" title="Saiten einzeln nacheinander; nochmal tippen hält an">▶ Arpeggio</button>
       </div>
       <div class="notes" id="cNotes"></div>
     </div>
@@ -1264,6 +1285,7 @@ const state = {
   cBassWahl: ['g'],                // Basstöne der Griffliste: g Grundton, t Terz/Vorhalt, q Quinte, s Septime, sonst Intervall (9, 11 …)
   cLage: [],                       // Lage-Filter: leer = alle; o = offen–4., m = 5.–8., h = 9.–11., x = ab 12.
   cAkk: '',                        // zuletzt angezeigter Akkord (Grundton|Töne|Bass); ein neuer setzt Lage und Griff zurück
+  ton: true, tempo: 100,           // Töne abspielen an/aus; Tempo für Skala und Arpeggio (Schläge/min, ein Ton je Achtel)
   cRate: {},                       // eigene Bewertung: { Akkordschlüssel: { Griff: 1 (★) | -1 (✕) } }
   offen: []                        // aufgeklappte Bereiche unter dem Griffbrett: erkl, lehre, regeln, pos
 };
@@ -1278,6 +1300,8 @@ if (!state.cRate || typeof state.cRate !== 'object' || Array.isArray(state.cRate
 if (!Array.isArray(state.cBassWahl) || !state.cBassWahl.length) state.cBassWahl = ['g'];
 if (!Array.isArray(state.cLage)) state.cLage = [];
 if (!Array.isArray(state.offen)) state.offen = [];
+if (!(state.tempo >= 60 && state.tempo <= 200)) state.tempo = 100;
+state.ton = state.ton !== false;
 const AKK_BEREICHE = ['erkl', 'lehre', 'regeln'];   // im Reiter „Akkorde“ ist höchstens einer davon offen
 const SKL_BEREICHE = ['pos', 'skl'];                // im Reiter „Skalen“ ebenso
 const gruppe = p => AKK_BEREICHE.includes(p) ? AKK_BEREICHE : SKL_BEREICHE.includes(p) ? SKL_BEREICHE : [p];
@@ -1871,7 +1895,9 @@ function drawBoard(marks, opts = {}) {
     if (m.kind === 'ghost') { el('circle', { cx: x, cy: y, r: 6, fill: 'none', stroke: c('--muted'), 'stroke-width': 1.5 }); continue; }
     const fill = { root: c('--root'), blue: c('--blue'), char: c('--char'), dim: c('--dim'), note: c('--note') }[m.kind];
     const ink = m.kind === 'dim' ? c('--dim-ink') : m.kind === 'note' ? c('--note-ink') : '#fff';
-    el('circle', { cx: x, cy: y, r: 13.5, fill });
+    const punkt = el('circle', { cx: x, cy: y, r: 13.5, fill, class: 'punkt' + (state.ton ? ' spielbar' : ''), 'data-s': m.s, 'data-f': m.f });
+    // Antippen spielt den Ton (zusätzlich zum bisherigen Verhalten; bei „Griff eingeben“ liegen die Klickflächen darüber)
+    punkt.addEventListener('click', () => spieleEinzelton(m.s, m.f));
     const t = m.text || '';
     el('text', { x, y: y + 4, 'text-anchor': 'middle', 'font-size': t.length > 3 ? 9 : t.length > 2 ? 10 : 12,
                  'font-weight': 600, fill: ink, 'pointer-events': 'none' }, t);
@@ -1905,6 +1931,7 @@ function renderScales() {
     marks.push({ s, f, kind, text: state.label === 'note' ? t.name : t.label });
   }
   drawBoard(marks);
+  skalenStand = { marks, box, tones };   // für „▶ Skala“
 
   $('title').textContent = fmt(r.letter, r.acc) + ' ' + scale.name;
   $('notes').innerHTML = tones.slice().sort((a, b) => a.iv - b.iv).map(t => {
@@ -2016,7 +2043,10 @@ function renderChords() {
     }
     if (pcsList.length) cands = recognize(new Set(pcsList), bass);
     gripBass = bass;
-    clickable =(s, f) => { state.grip[s] = state.grip[s] === f ? null : f; state.cPick = 0; render(); };
+    clickable =(s, f) => {
+      state.grip[s] = state.grip[s] === f ? null : f; state.cPick = 0; render();
+      if (state.grip[s] === f) spieleEinzelton(s, f);   // gesetzter Ton klingt, entfernter bleibt still
+    };
     $('gripTab').textContent = state.grip.map(f => f === null ? 'x' : f).join(' ');
   }
 
@@ -2625,6 +2655,141 @@ function renderSkalaErklaert() {
   $('pn-skl').querySelectorAll('details > summary').forEach(s => { if (auf.includes(s.textContent)) s.parentNode.open = true; });
 }
 
+// ================= Töne abspielen =================
+// Gezupfte Saite nach Karplus-Strong, selbst erzeugt über die Web Audio API (keine Audiodateien, offline).
+// Tonhöhen als MIDI-Nummern (E2 = 40, wie TUNINGS.open). Der AudioContext entsteht beim ersten Antippen
+// (Safari erlaubt Ton erst nach einer Berührung).
+let audioCtx = null, skalenStand = null, letzterReiter = null;
+const tonPuffer = {};                       // MIDI -> { buf, rate }
+const tonProtokoll = [];                    // die letzten gespielten Töne { midi, t, s, f } (für Tests)
+let wiedergabe = null;                      // laufende Folge: { art, quellen, timer }
+function audio() {
+  if (!audioCtx) {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    audioCtx = new AC();
+  }
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+  return audioCtx;
+}
+// Puffer einer Saite: Rauschen (weich gefiltert) durchläuft eine Verzögerung der Länge N mit
+// Mittelwertfilter; die Abweichung durch die ganzzahlige Länge gleicht playbackRate aus
+function saitenPuffer(ctx, midi) {
+  if (tonPuffer[midi]) return tonPuffer[midi];
+  const sr = ctx.sampleRate, f = 440 * Math.pow(2, (midi - 69) / 12);
+  const N = Math.max(2, Math.floor(sr / f - 0.5)), echt = sr / (N + 0.5);
+  const dauer = 2.6, len = Math.floor(sr * dauer), y = new Float32Array(len);
+  let vor = 0;
+  for (let i = 0; i < N; i++) { const r = Math.random() * 2 - 1; vor = vor * 0.45 + r * 0.55; y[i] = vor; }   // Anschlag etwas weicher
+  const daempfung = 0.996 - Math.min(0.004, (midi - 40) * 0.00006);   // hohe Töne klingen schneller ab
+  for (let i = N; i < len; i++) y[i] = daempfung * 0.5 * (y[i - N] + y[i - N - 1 < 0 ? 0 : i - N - 1]);
+  const aus = Math.floor(sr * 0.25);                                  // Ausblenden am Ende (kein Knacken)
+  for (let i = 0; i < aus; i++) y[len - 1 - i] *= i / aus;
+  const buf = ctx.createBuffer(1, len, sr);
+  buf.copyToChannel ? buf.copyToChannel(y, 0) : buf.getChannelData(0).set(y);
+  return (tonPuffer[midi] = { buf, rate: f / echt });
+}
+// Einen Ton zum Zeitpunkt „wann“ (Sekunden ab jetzt) spielen; leuchtet auf dem Griffbrett mit.
+// s/f: Saite und Bund des Punkts; fehlen sie, leuchten alle Punkte mit genau dieser Tonhöhe
+function ton(midi, wann = 0, s = null, f = null, laut = 0.32) {
+  tonProtokoll.push({ midi, t: +wann.toFixed(3), s, f });
+  if (tonProtokoll.length > 300) tonProtokoll.shift();
+  const ctx = audio();
+  const timer = setTimeout(() => leuchte(midi, s, f), Math.max(0, wann * 1000));
+  if (wiedergabe) wiedergabe.timer.push(timer);
+  if (!ctx) return;
+  const { buf, rate } = saitenPuffer(ctx, midi);
+  const q = ctx.createBufferSource(), g = ctx.createGain();
+  q.buffer = buf; q.playbackRate.value = rate; g.gain.value = laut;
+  q.connect(g); g.connect(ctx.destination);
+  q.start(ctx.currentTime + 0.02 + wann);
+  if (wiedergabe) wiedergabe.quellen.push(q);
+}
+function leuchte(midi, s, f) {
+  const open = TUNING[state.tuning].open;
+  const punkte = [...svg.querySelectorAll('circle.punkt')].filter(c => s !== null
+    ? +c.dataset.s === s && +c.dataset.f === f : open[+c.dataset.s] + +c.dataset.f === midi);
+  punkte.forEach(c => c.classList.add('klingt'));
+  setTimeout(() => punkte.forEach(c => c.classList.remove('klingt')), 380);
+}
+function stoppe() {
+  if (!wiedergabe) return;
+  wiedergabe.quellen.forEach(q => { try { q.stop(); } catch (e) {} });
+  wiedergabe.timer.forEach(clearTimeout);
+  wiedergabe = null;
+  zeigeWiedergabe();
+}
+// Folge starten: töne = [{ midi, s, f, t }] mit t in Sekunden; ein zweiter Tipp auf denselben Knopf hält an
+function spieleFolge(art, toene) {
+  const lief = wiedergabe && wiedergabe.art;
+  stoppe();
+  if (lief === art || !state.ton || !toene.length) return;
+  wiedergabe = { art, quellen: [], timer: [] };
+  toene.forEach(n => ton(n.midi, n.t, n.s, n.f));
+  const ende = Math.max(...toene.map(n => n.t)) + 0.5;
+  wiedergabe.timer.push(setTimeout(() => { wiedergabe = null; zeigeWiedergabe(); }, ende * 1000));
+  zeigeWiedergabe();
+}
+function zeigeWiedergabe() {
+  const art = wiedergabe && wiedergabe.art;
+  [['sPlay', 'skala', '▶ Skala'], ['cArp', 'arpeggio', '▶ Arpeggio']].forEach(([id, a, text]) => {
+    $(id).textContent = art === a ? '■ Stopp' : text;
+    $(id).classList.toggle('laeuft', art === a);
+  });
+}
+const achtel = () => 60 / state.tempo / 2;
+function spieleEinzelton(s, f) {
+  if (!state.ton) return;
+  ton(TUNING[state.tuning].open[s] + f, 0, s, f);
+}
+// Skala: mit Position bzw. Box deren Töne von der tiefen zur hohen Saite (nur der erste Bundbereich,
+// falls sich die Box weiter oben wiederholt); bei „alle“ eine Oktave ab dem tiefsten Grundton.
+// Auf- und abwärts, ein Ton je Achtel
+function skalenFolge() {
+  const open = TUNING[state.tuning].open, st = skalenStand;
+  if (!st) return [];
+  let auf;
+  if (st.box) {
+    const [a, b] = st.box.ranges[0];
+    auf = st.marks.filter(m => m.kind !== 'dim' && m.f >= a && m.f <= b)
+      .map(m => ({ midi: open[m.s] + m.f, s: m.s, f: m.f }))
+      .sort((x, y) => x.s - y.s || x.f - y.f);
+    auf = auf.filter((n, i) => !auf.slice(0, i).some(m => m.midi === n.midi));   // gleiche Tonhöhe nur einmal
+  } else {
+    const ivs = st.tones.map(t => t.iv);
+    let tief = Infinity;
+    for (let s = 0; s < 6; s++) for (let f = 0; f <= state.frets; f++) if (mod12(open[s] + f - state.root) === 0) tief = Math.min(tief, open[s] + f);
+    auf = [];
+    for (let m = tief; m <= tief + 12; m++) if (ivs.includes(mod12(m - state.root))) auf.push({ midi: m, s: null, f: null });
+  }
+  const folge = auf.concat(auf.slice(0, -1).reverse());
+  return folge.map((n, i) => ({ ...n, t: i * achtel() }));
+}
+// Akkord: gewählter Griff (Griffliste bzw. „Griff eingeben“) von der tiefen zur hohen Saite; ohne Griff
+// („ganzer Hals“) eng in Grundstellung, Grundton zwischen C3 und H3, Optionstöne eine Oktave höher,
+// ein abweichender Bass darunter
+function akkordToene() {
+  const d = erklDaten, open = TUNING[state.tuning].open;
+  if (!d || !d.pick) return [];
+  const frets = d.voice ? d.voice.frets : state.cmode === 'grip' ? state.grip : null;
+  if (frets) return frets.map((f, s) => f === null || f > state.frets ? null : { midi: open[s] + f, s, f }).filter(Boolean);
+  const grund = 48 + d.pick.root;
+  const hoch = t => t.iv + (degreeOf(t.label) >= 9 ? 12 : 0);
+  const toene = d.pick.tones.map(t => ({ midi: grund + hoch(t), s: null, f: null })).sort((a, b) => a.midi - b.midi);
+  if (d.tiefster !== null && d.tiefster !== undefined && d.tiefster !== d.pick.root)
+    toene.unshift({ midi: grund - 12 + mod12(d.tiefster - d.pick.root), s: null, f: null });
+  return toene;
+}
+function anschlag() {
+  const t = akkordToene();
+  if (!state.ton || !t.length) return;
+  stoppe();
+  t.forEach((n, i) => ton(n.midi, i * 0.035, n.s, n.f, 0.26));   // Abschlag: Saiten leicht versetzt
+}
+function arpeggio() {
+  spieleFolge('arpeggio', akkordToene().map((n, i) => ({ ...n, t: i * achtel() })));
+}
+
 // ================= Bedienung =================
 const $ = id => document.getElementById(id);
 function setLegend(items) {
@@ -2685,6 +2850,9 @@ function render() {
   $('blue').checked = state.blue; $('char').checked = state.char; $('german').checked = state.german;
   $('cBase').value = state.cBase; $('cFifth').value = state.cFifth; $('cSeventh').value = state.cSeventh;
   $('cOverlay').checked = state.cOverlay;
+  $('ton').checked = state.ton; $('tempo').value = state.tempo; $('tempoOut').textContent = state.tempo + ' bpm';
+  ['sPlay', 'cStrum', 'cArp'].forEach(id => $(id).disabled = !state.ton);
+  if (state.tab !== letzterReiter) { letzterReiter = state.tab; stoppe(); }   // Reiterwechsel hält die Wiedergabe an
   if (document.activeElement !== $('cTextIn')) $('cTextIn').value = state.cText;
   if (document.activeElement !== $('cNameIn')) $('cNameIn').value = state.cName;
   // °7 nur bei vermindert sinnvoll
@@ -2716,6 +2884,7 @@ function render() {
   if (offen('erkl')) renderErklaert();
   if (offen('lehre')) renderLehre();
   if (offen('skl')) renderSkalaErklaert();
+  $('cPlay').classList.toggle('hidden', sc || !(erklDaten && erklDaten.pick));
   try { localStorage.setItem('skalen-v3', JSON.stringify(state)); } catch (e) {}
 }
 
@@ -2728,6 +2897,11 @@ on('frets', 'change', e => state.frets = +e.target.value);
 on('blue', 'change', e => state.blue = e.target.checked);
 on('char', 'change', e => state.char = e.target.checked);
 on('german', 'change', e => state.german = e.target.checked);
+on('ton', 'change', e => { state.ton = e.target.checked; if (!state.ton) stoppe(); });
+on('tempo', 'input', e => state.tempo = +e.target.value);
+$('sPlay').addEventListener('click', () => spieleFolge('skala', skalenFolge()));
+$('cStrum').addEventListener('click', anschlag);
+$('cArp').addEventListener('click', arpeggio);
 on('cRoot', 'change', e => { state.cRoot = +e.target.value; state.cPick = 0; });
 on('cBase', 'change', e => { state.cBase = e.target.value; state.cPick = 0; });
 on('cFifth', 'change', e => { state.cFifth = e.target.value; state.cPick = 0; });
