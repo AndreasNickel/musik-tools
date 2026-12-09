@@ -278,11 +278,14 @@
   </div>
   <div class="panel" id="pn-pos">
   <p class="hint" id="hintScales">
-    Positionen: Bei Pentatonik und Blues gibt es 5 Boxen mit zwei Tönen pro Saite (Box 1 beginnt mit dem Grundton auf der
-    tiefsten Saite; die Blue Note liegt jeweils im Bundbereich der Box). Bei 7-Ton-Skalen gibt es 7 Positionen mit drei Tönen
-    pro Saite, Position 1 beginnt ebenfalls mit dem Grundton auf der tiefsten Saite. In offenen und Drop-Stimmungen
-    werden die Positionen nach demselben Prinzip berechnet, dort entstehen andere Griffbilder als in Standardstimmung.
-    Der Charakterton ist der Ton, der einen Modus von Dur bzw. natürlichem Moll unterscheidet.
+    <!-- je nach gewählter Skala nur einer der beiden Texte (Pentatonik und Blues: 5 Boxen; 7-Ton-Skalen: 7 Positionen) -->
+    <span id="posBoxen">Positionen: Bei Pentatonik und Blues gibt es 5 Boxen mit zwei Tönen pro Saite (Box 1 beginnt mit dem
+    Grundton auf der tiefsten Saite; die Blue Note liegt jeweils im Bundbereich der Box).</span>
+    <span id="pos7">Positionen: Bei 7-Ton-Skalen gibt es 7 Positionen mit drei Tönen pro Saite, Position 1 beginnt mit dem
+    Grundton auf der tiefsten Saite.</span>
+    In offenen und Drop-Stimmungen werden die Positionen nach demselben Prinzip berechnet, dort entstehen andere Griffbilder
+    als in Standardstimmung.
+    <span id="posChar">Der Charakterton ist der Ton, der einen Modus von Dur bzw. natürlichem Moll unterscheidet.</span>
   </p>
   </div>
 </main>
@@ -670,6 +673,72 @@ Griffen C, A, G, E und D. Verschiebt man eine Form den Hals hinauf, wird der Sat
 In der Reihenfolge C – A – G – E – D schließen die Formen lückenlos aneinander an und decken den
 ganzen Hals ab. Eine Form ist keine Umkehrung: Der Grundton bleibt im Bass, nur die Griffform
 ändert sich.
+
+---
+
+## Funktionen
+
+Kurztexte für „Akkord erklärt“, Zeile „Tonarten“: je Stufe in Dur und natürlichem Moll der Name
+der Funktion und eine kurze Erklärung. Die App zeigt „Funktion (Erklärung)“, z. B. „F-Dur: V ·
+Dominante (führt zurück zum F)“. **T** steht für den Grundton der Tonart, die App setzt ihn ein.
+Überschrift immer „Dur, Stufe …“ bzw. „Moll, Stufe …“ mit römischer Zahl (Entscheidung s),
+07.12.2026; Texte vorerst unverändert aus der App übernommen).
+
+### Dur, Stufe I
+- **Funktion:** Tonika
+- **Erklärung:** Grundakkord, Zuhause
+
+### Dur, Stufe II
+- **Funktion:** Subdominantparallele
+- **Erklärung:** vertritt die Subdominante, oft vor der Dominante
+
+### Dur, Stufe III
+- **Funktion:** Dominantparallele
+- **Erklärung:** vertritt die Dominante, eher selten
+
+### Dur, Stufe IV
+- **Funktion:** Subdominante
+- **Erklärung:** entfernt sich vom T
+
+### Dur, Stufe V
+- **Funktion:** Dominante
+- **Erklärung:** führt zurück zum T
+
+### Dur, Stufe VI
+- **Funktion:** Tonikaparallele
+- **Erklärung:** vertritt die Tonika, weicher
+
+### Dur, Stufe VII
+- **Funktion:** verkürzte Dominante
+- **Erklärung:** wie ein Dominantseptakkord ohne Grundton, drängt zum T
+
+### Moll, Stufe I
+- **Funktion:** Tonika
+- **Erklärung:** Grundakkord, Zuhause
+
+### Moll, Stufe II
+- **Funktion:** verminderter Akkord mit Subdominantfunktion
+- **Erklärung:** oft vor der Dominante
+
+### Moll, Stufe III
+- **Funktion:** Durparallele
+- **Erklärung:** Dur-Tonart mit denselben Tönen
+
+### Moll, Stufe IV
+- **Funktion:** Subdominante
+- **Erklärung:** entfernt sich vom T
+
+### Moll, Stufe V
+- **Funktion:** Moll-Dominante
+- **Erklärung:** im natürlichen Moll: zieht schwächer zurück zum T als eine Dur-Dominante
+
+### Moll, Stufe VI
+- **Funktion:** Subdominantparallele
+- **Erklärung:** vertritt die Subdominante
+
+### Moll, Stufe VII
+- **Funktion:** Dominantparallele
+- **Erklärung:** Durakkord einen Ganzton unter der Tonika
 </script>
 
 <script>
@@ -1684,22 +1753,25 @@ function renderChords() {
 
 // ================= Akkord erklärt und Akkordlehre =================
 // Texte: Block #mdAkkordtypen (Kopie von docs/akkordtypen.md), beim Start zerlegt in
-// typen: [{ titel, symbol, felder: { Ausgeschrieben, Formel, Klang, … } }] und lehre: [{ titel, wann, zeilen }]
+// typen: [{ titel, symbol, felder: { Ausgeschrieben, Formel, Klang, … } }], lehre: [{ titel, wann, zeilen }] und
+// funktionen: [{ art: 'Dur' | 'Moll', stufe: 'I' … 'VII', felder: { Funktion, Erklärung } }]
 const AKKORDTEXTE = (() => {
   const md = document.getElementById('mdAkkordtypen').textContent.replace(/\r\n/g, '\n');
-  const typen = [], lehre = [];
+  const typen = [], lehre = [], funktionen = [];
   let teil = 'typen', akt = null, m;
   for (const zeile of md.split('\n')) {
     if (/^## Akkordlehre/.test(zeile)) { teil = 'lehre'; akt = null; continue; }
+    if (/^## Funktionen/.test(zeile)) { teil = 'funktion'; akt = null; continue; }
+    if (teil === 'funktion' && (m = zeile.match(/^### (Dur|Moll), Stufe ([IV]+)\s*$/))) { akt = { art: m[1], stufe: m[2], felder: {} }; funktionen.push(akt); continue; }
     if (teil === 'typen' && (m = zeile.match(/^### (.+?) – `([^`]+)`/))) { akt = { titel: m[1], symbol: m[2], felder: {} }; typen.push(akt); continue; }
     if (teil === 'lehre' && (m = zeile.match(/^### (.+?)(?: \(([^)]*)\))?\s*$/))) { akt = { titel: m[1], wann: m[2] || '', zeilen: [] }; lehre.push(akt); continue; }
-    if (/^(#|---)/.test(zeile)) { if (teil === 'typen') akt = null; continue; }
+    if (/^(#|---)/.test(zeile)) { if (teil !== 'lehre') akt = null; continue; }
     if (!akt) continue;
-    if (teil === 'typen') { if ((m = zeile.match(/^- \*\*(.+?):\*\* (.*)$/))) akt.felder[m[1]] = m[2]; }
+    if (teil !== 'lehre') { if ((m = zeile.match(/^- \*\*(.+?):\*\* (.*)$/))) akt.felder[m[1]] = m[2]; }
     else akt.zeilen.push(zeile);
   }
   const h = md.match(/den Hinweis „([^“]+)“/);
-  return { typen, lehre, hinweis: h ? h[1].replace(/\s+/g, ' ') : '' };
+  return { typen, lehre, funktionen, hinweis: h ? h[1].replace(/\s+/g, ' ') : '' };
 })();
 // Welche Intervalle ein Eintrag verlangt (p) und welche fehlen dürfen (o); die reine Quinte darf immer fehlen.
 // Mehrere Muster je Eintrag möglich (z. B. C11 ohne Terz: die Namensfindung nennt ihn C9sus4).
@@ -1855,23 +1927,14 @@ function griffZeilen(frets, pick, gripTones, g) {
   return z;
 }
 let erklDaten = null;              // von renderChords: { pick, cands, voice, gripTones, tiefster }
-// Funktion je Stufe (Funktionstheorie, deutsche Namen); § = Grundton der Tonart
-const FUNKTION = {
-  Dur: ['Tonika (Grundakkord, Zuhause)',
-        'Subdominantparallele (vertritt die Subdominante, oft vor der Dominante)',
-        'Dominantparallele (vertritt die Dominante, eher selten)',
-        'Subdominante (entfernt sich vom §)',
-        'Dominante (führt zurück zum §)',
-        'Tonikaparallele (vertritt die Tonika, weicher)',
-        'verkürzte Dominante (wie ein Dominantseptakkord ohne Grundton, drängt zum §)'],
-  Moll: ['Tonika (Grundakkord, Zuhause)',
-         'verminderter Akkord mit Subdominantfunktion (oft vor der Dominante)',
-         'Durparallele (Dur-Tonart mit denselben Tönen)',
-         'Subdominante (entfernt sich vom §)',
-         'Moll-Dominante (im natürlichen Moll: zieht schwächer zurück zum § als eine Dur-Dominante)',
-         'Subdominantparallele (vertritt die Subdominante)',
-         'Dominantparallele (Durakkord einen Ganzton unter der Tonika)']
-};
+// Funktion je Stufe in Dur und natürlichem Moll (Abschnitt „Funktionen“ in docs/akkordtypen.md):
+// „Funktion (Erklärung)“; T steht für den Grundton der Tonart
+const FUNKTION = { Dur: [], Moll: [] };
+AKKORDTEXTE.funktionen.forEach(e => {
+  const i = ROEM.indexOf(e.stufe), f = e.felder;
+  if (i >= 0 && f.Funktion) FUNKTION[e.art][i] = f.Funktion + (f['Erklärung'] ? ` (${f['Erklärung']})` : '');
+});
+const mitT = (s, t) => s.replace(/(^|[^A-Za-zÄÖÜäöüß])T(?![A-Za-zÄÖÜäöüß&])/g, (x, v) => v + t);
 const istUebermaessig = pcs => pcs.size === 3 && [...pcs].every(p => pcs.has(mod12(p + 4)));
 // Akkordname als Link, wenn die App ihn als Akkordname versteht
 function akkordLink(n) {
@@ -1919,7 +1982,7 @@ function renderErklaert() {
       if (!pcs.every(p => leiter.includes(p))) continue;
       const st = leiter.indexOf(pick.root);
       const tn = tonartName(k, st, SCALE[id]), name = art === 'Moll' && state.german ? tn[0].toLowerCase() + tn.slice(1) : tn;
-      ton.push({ st, art, html: `<b>${esc(name)}-${art}:</b> ${ROEM[st]} · ${esc(FUNKTION[art][st].replace('§', tn))}` });
+      ton.push({ st, art, html: `<b>${esc(name)}-${art}:</b> ${ROEM[st]}${FUNKTION[art][st] ? ' · ' + esc(mitT(FUNKTION[art][st], tn)) : ''}` });
     }
   }
   // Reihenfolge: Tonika zuerst, dann Dur vor Moll, innerhalb nach Gewicht der Funktion (I, V, IV, VI, II, III, VII)
@@ -2048,6 +2111,11 @@ function render() {
   $('pScales').classList.toggle('hidden', !sc);
   $('pChords').classList.toggle('hidden', sc);
   $('hintGrips').classList.toggle('hidden', state.cmode === 'grip');
+  // „Positionen“: nur der Text zur Art der gewählten Skala (5 Boxen bzw. 7 Positionen)
+  const boxen = (SCALE[state.scale].boxBase || SCALE[state.scale].ints).length === 5;
+  $('posBoxen').classList.toggle('hidden', !boxen);
+  $('pos7').classList.toggle('hidden', boxen);
+  $('posChar').classList.toggle('hidden', boxen);
   // Erklär-Knöpfe: im Reiter „Akkorde“ erkl, lehre, regeln; im Reiter „Skalen“ pos
   const offen = p => state.offen.includes(p) && (p === 'pos' ? sc : !sc);
   document.querySelectorAll('#erklBar button').forEach(b => {

@@ -10,7 +10,7 @@ keine Aufgabe sind, stehen in `IDEEN.md`, Theoriefragen in `docs/theorie.md`.
 
 | Tool | Status | Nächster Schritt | Wo |
 |---|---|---|---|
-| Skalen & Akkorde – Griffbrett | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz; Akkordname und Griffliste gemergt (PR #1), iPad getestet; Erklär-Knöpfe gemergt (PR #2, 07.12.2026), iPad-Test offen | siehe Block | `pentatonik/` |
+| Skalen & Akkorde – Griffbrett | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz; Akkordname und Griffliste gemergt (PR #1), iPad getestet; Erklär-Knöpfe gemergt (PR #2, 07.12.2026); Positionen-Text und Funktionstexte in PR #3 | siehe Block | `pentatonik/` |
 
 ## Unterbrochen
 
@@ -251,34 +251,38 @@ keine Aufgabe sind, stehen in `IDEEN.md`, Theoriefragen in `docs/theorie.md`.
            7 Positionen (3 Töne pro Saite). Bisher stand bei Dur auch der Pentatonik-/Blues-Text da.
            Hinweis zu offenen und Drop-Stimmungen bleibt bei beiden
         Eine Erklärung je Skala („Skala erklärt“) ist eine eigene Aufgabe, siehe Block „Skala erklärt“
-  - [ ] u) umsetzen (Claude Code, siehe Auftrag)
-  - [ ] s) Funktionstexte nach `docs/akkordtypen.md` verlegen (Claude Code, nach dem iPad-Test)
+  - [x] u) umgesetzt (07.12.2026, Branch `positionen-funktionen`, PR #3): „Positionen“ zeigt bei
+        Pentatonik und Blues nur die 5 Boxen, bei 7-Ton-Skalen nur die 7 Positionen (dazu der Satz
+        zum Charakterton); Hinweis zu offenen und Drop-Stimmungen bei beiden; Wechsel tauscht den Text
+  - [x] s) umgesetzt (07.12.2026, PR #3): Abschnitt „Funktionen“ am Ende von
+        `docs/akkordtypen.md`, je Stufe „### Dur, Stufe V“ bzw. „### Moll, Stufe V“ mit Feldern
+        `Funktion` und `Erklärung`; **T** = Grundton der Tonart (bisher `§` im Code). Texte
+        unverändert; Anzeige in Edge gegen `main` verglichen (19 Akkorde, deutsch und englisch: gleich)
+  - [ ] PR #3 testen und mergen (Andreas, Testanleitung im PR)
   - [ ] Funktionstexte ausführlicher schreiben (Chat, danach); anschließend die übrigen Texte in
         `docs/akkordtypen.md` nach r) durchsehen (Chat)
   - [x] PR #2 gemergt (07.12.2026, auf Wunsch von Andreas über den Auftrag, Merge-Commit `dd645c1`);
         GitHub Pages neu gebaut, veröffentlichte `pentatonik/index.html` gleich `main`
   - [x] PR #1 gemergt (07.12.2026, auf Wunsch von Andreas, Merge-Commit `5795a15`)
-- **Nächster Handgriff:** Claude Code: u) und s) umsetzen (siehe Auftrag)
+- **Nächster Handgriff:** Andreas: PR #3 testen (`pentatonik/index.html` per Doppelklick, solange
+  `positionen-funktionen` ausgecheckt ist; Testanleitung im PR), mergen; Chat: Funktionstexte in
+  `docs/akkordtypen.md` (Abschnitt „Funktionen“) ausführlicher schreiben
 - **Ungeprüft / unsicher:** iPad-Safari (Touch, Breite der Griffliste); welche Griffe „die
   besten“ und welche „ungewohnt“ sind, ist eine Bewertung (Formel in `findGrips`); Daumen-Griffe
   nur grob begrenzt (Daumen höchstens 2 Bünde vom Zeigefinger entfernt); per Doppelklick
   (`file://`) nur geprüft, dass die App lädt und zeichnet (Tests liefen über einen lokalen Server)
-- **Wartet auf Andreas:** `docs/akkordtypen.md` lesen
-- **Wo:** `main` (PR #2 gemergt, Branch `akkord-erklaert` besteht noch); `pentatonik/index.html`, `pentatonik/README.md`,
+- **Wartet auf Andreas:** PR #3 testen und mergen, `docs/akkordtypen.md` lesen
+- **Wo:** Branch `positionen-funktionen` (gepusht, PR #3); PR #2 gemergt, Branch `akkord-erklaert` besteht noch; `pentatonik/index.html`, `pentatonik/README.md`,
   `README.md`, `docs/akkordtypen.md`, `werkzeuge/akkordtypen_einbauen.py`. PR #1 gemergt, Branch
   `akkordname-griffe` besteht noch
 - **Nicht gesichert:** –
 - **Chats:** https://claude.ai/chat/f6239a54-6cce-4100-a2ce-972dac427489
-- **Auftrag:** (Chat, 07.12.2026; Merge-Teil erledigt, iPad-Test abgehakt) Neuer Branch von `main`:
-  1. Entscheidung u) umsetzen. Fertig, wenn: Dur, Dorisch, Harmonisch Moll zeigen unter
-     „Positionen“ nur den Text zu den 7 Positionen; Moll-Pentatonik und Dur-Blues nur den Text zu
-     den 5 Boxen; Wechsel der Skala bei offenem Bereich tauscht den Text
-  2. Entscheidung s) umsetzen, d. h. die Texte aus
-  `FUNKTION` als eigenen Abschnitt in `docs/akkordtypen.md` verlegen (Format wie die übrigen
-  Abschnitte, je Stufe in Dur und Moll ein Eintrag), Einbau über das Skript, Anzeige unverändert.
-  Die Texte selbst nicht umschreiben, das macht danach der Chat
-  Beides als ein PR mit kurzer Testanleitung
+- **Auftrag:**
 - **Fragen an den Chat:**
+  1. Der Einleitungstext zu „## Akkordlehre“ in `docs/akkordtypen.md` beschreibt noch das alte
+     Verhalten („hebt hervor“, „Grundlage immer angezeigt“). Seit o) zeigt die App nur passende
+     Abschnitte, „Grundlage“ nur unter „alle Abschnitte zeigen“. Bitte beim Überarbeiten nach r)
+     anpassen (Claude Code hat den Text nicht geändert)
 
 ### Skalen & Akkorde – Skala erklärt
 - **Zustand:** geplant
