@@ -112,7 +112,7 @@
   .panel ul { margin: 4px 0; padding-left: 20px; }
   .panel code { font-family: ui-monospace, Menlo, Consolas, monospace; }
   .panel dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 10px 0 0; }
-  .panel dt { color: var(--muted); font-size: 13px; padding-top: 2px; }
+  .panel dt { color: var(--ink); font-size: inherit; font-weight: 600; }   /* Feldnamen wie der Fließtext (Entscheidung v) */
   .panel dd { margin: 0; }
   .panel .teil { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--line); }
   .panel a.skala, .panel a.akkord { color: var(--blue); cursor: pointer; text-decoration: underline; padding: 2px 0; }
@@ -120,6 +120,12 @@
   .lehre-alle { min-height: 44px; margin: 8px 0; touch-action: manipulation; }
   .lehre { border-left: 3px solid transparent; padding: 4px 0 4px 12px; margin: 8px 0; }
   .lehre.hl { border-left-color: var(--root); background: var(--hover); border-radius: 0 8px 8px 0; }
+  .panel .auch { font-weight: 400; color: var(--muted); font-size: 15px; }
+  .panel .satz { margin: 6px 0 2px; }
+  .panel details { margin-top: 12px; border-top: 1px solid var(--line); }
+  .panel summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 650;
+                   touch-action: manipulation; color: var(--blue); }
+  .panel details > div { padding-bottom: 6px; }
   @media (max-width: 600px) { .panel dl { grid-template-columns: 1fr; gap: 2px 0; } .panel dt { padding-top: 8px; } }
   .hidden { display: none !important; }
 </style>
@@ -237,7 +243,7 @@
     <div class="gfilter" id="cFilter">
       <div class="ctl" id="cBassWrap"><span>Basston</span><div class="seg" id="cBassSel"></div></div>
       <div class="ctl"><span>Lage</span><div class="seg" id="cLageSel">
-        <button data-v="">alle</button><button data-v="o">offen–4.</button><button data-v="m">5.–8.</button><button data-v="h">9.–11.</button><button data-v="x">ab 12.</button>
+        <button data-v="">alle</button><button data-v="o">offen–4.</button><button data-v="m">5.–8.</button><button data-v="h">9.–11.</button><button data-v="x">ab 12.</button><button id="cHals" title="alle Akkordtöne auf dem ganzen Hals, kein Griff gewählt">ganzer Hals</button>
       </div></div>
     </div>
     <div class="cands grips" id="cGrips"></div>
@@ -249,8 +255,9 @@
 
   <!-- Erklär-Knöpfe: jeder öffnet einen eigenen Bereich unter dem Griffbrett -->
   <div class="erklbar" id="erklBar">
-    <button data-p="erkl" class="akk">Akkord erklärt</button><button data-p="lehre" class="akk">Akkordlehre</button><button data-p="regeln" class="akk">Regeln</button><button data-p="pos" class="skl">Positionen</button>
+    <button data-p="erkl" class="akk">Akkord erklärt</button><button data-p="lehre" class="akk">Akkordlehre</button><button data-p="regeln" class="akk">Regeln</button><button data-p="pos" class="skl">Positionen</button><button data-p="skl" class="skl">Skala erklärt</button>
   </div>
+  <div class="panel" id="pn-skl"></div>
   <div class="panel" id="pn-erkl"></div>
   <div class="panel" id="pn-lehre"></div>
   <div class="panel" id="pn-regeln">
@@ -272,6 +279,8 @@
     Dur und Moll in Standardstimmung: Griffe nach den CAGED-Formen (verschobene offene Griffe C, A, G, E, D) tragen den Formnamen.
     Kein Ton doppelt im Einklang (Oktaven ja). „Basston“: welche Akkordtöne im Bass liegen dürfen (z. B. Terz → C/E · 1. Umkehrung),
     mehrere wählbar. „Lage“: nur Griffe aus den gewählten Bereichen (jeder Griff gehört zu genau einem); beides wird gespeichert.
+    Bei jedem neuen Akkord sind „offen–4.“ (bzw. der erste Bereich mit einem Griff) und der erste Griff gewählt;
+    „ganzer Hals“ zeigt alle Akkordtöne ohne gewählten Griff.
     Eigene Bewertung für den gewählten Griff: ★ = gut (steht vorn), ✕ = ausblenden; nochmal tippen hebt sie auf.
     Gilt für diesen Akkord in dieser Stimmung und wird nur auf diesem Gerät gespeichert.
   </p>
@@ -298,7 +307,8 @@
 Quelle für die Texte im Reiter „Akkorde“ des Skalen-Programms (`pentatonik/index.html`).
 Geschrieben im Chat (07.12.2026), gepflegt im Chat; Claude Code übernimmt die Texte in die App.
 Die Einträge gelten je **Akkordtyp**, unabhängig vom Grundton: In den Texten steht **R** für den
-Grundton, die App setzt den echten Ton ein (Beispiele hier immer auf C bzw. wie angegeben).
+Grundton (von englisch *root* = Wurzel, Grundton; ein Buchstabe, der kein Tonname ist), die App
+setzt den echten Ton ein (Beispiele hier immer auf C bzw. wie angegeben).
 
 ## Aufbau eines Eintrags
 
@@ -614,9 +624,10 @@ Mischform – keine Beschreibung hinterlegt“.
 
 ## Akkordlehre
 
-Feste Kurztexte für den Knopf „Akkordlehre“. Die App hebt den Abschnitt hervor, der zum
-angezeigten Akkord passt (in Klammern: wann). Abschnitte mit „Grundlage“ werden immer angezeigt,
-aber nie hervorgehoben (Entscheidung 07.12.2026).
+Feste Kurztexte für den Knopf „Akkordlehre“. Die App zeigt nur die Abschnitte, die zum
+angezeigten Akkord passen (in Klammern: wann); alle übrigen erscheinen erst über „alle Abschnitte
+zeigen“, dort ohne Hervorhebung. Abschnitte mit „Grundlage“ passen zu keinem bestimmten Akkord und
+stehen deshalb nur unter „alle Abschnitte zeigen“ (Entscheidung o), 07.12.2026).
 
 ### Terzschichtung (Grundlage)
 Akkorde entstehen, indem man auf einen Grundton Terzen stapelt: 1 – 3 – 5 – 7 – 9 – 11 – 13. Drei
@@ -741,6 +752,448 @@ Dominante (führt zurück zum F)“. **T** steht für den Grundton der Tonart, d
 - **Erklärung:** Durakkord einen Ganzton unter der Tonika
 </script>
 
+<!-- Texte je Skala für „Skala erklärt“: unveränderte Kopie von docs/skalen.md (nicht hier ändern,
+     sondern dort, dann: python werkzeuge/akkordtypen_einbauen.py) -->
+<script type="text/markdown" id="mdSkalen">
+# Skalen – Inhalte für „Skala erklärt“
+
+Quelle für die Texte im Reiter „Skalen“ des Skalen-Programms (`pentatonik/index.html`).
+Geschrieben im Chat (09.12.2026), gepflegt im Chat; Claude Code übernimmt die Texte per Skript in
+die App. Zielgruppe nach Entscheidung r): verständlich auch ohne Vorwissen, Fachbegriffe werden
+erklärt (siehe „Grundbegriffe“ am Ende).
+
+Die Einträge gelten je **Skala**, unabhängig vom Grundton. **R** steht für den Grundton (von englisch
+*root* = Wurzel, Grundton; gewählt, weil R kein Tonname ist und nicht mit A bis H verwechselt
+werden kann), die App setzt den echten Ton ein; in der App erscheint R deshalb nie. Die Töne der Skala auf dem gewählten Grundton rechnet die App selbst aus
+und zeigt sie oben an; die Beispiele hier stehen auf einem festen Grundton.
+
+## Aufbau eines Eintrags
+
+| Feld | Bedeutung |
+|---|---|
+| **Name** | Anzeigename in der Auswahl; dahinter andere gebräuchliche Namen |
+| **In einem Satz** | was die Skala ist, ohne Fachwissen (erste Zeile in „Skala erklärt“) |
+| **Herkunft** | woher Skala und Name kommen |
+| **Aufbau** | Stufen ab Grundton, Abstände (G = Ganzton = 2 Bünde, H = Halbton = 1 Bund, 1½ = anderthalb Töne = 3 Bünde), Vergleich mit Dur bzw. Moll, Beispiel auf einem Grundton |
+| **Charakterton** | der Ton, der die Skala von ihren Nachbarn unterscheidet (die App hebt ihn auf Wunsch hervor); „–“ wenn es keinen gibt |
+| **Klang** | Charakter in wenigen Worten |
+| **Verwendung** | Stile, typische Beispiele, Tipps für die Gitarre |
+| **Über ganze Stücke** | in welcher Tonart bzw. welcher Art von Stück man die Skala über alle Akkorde spielen kann (Denkweise „Skala zur Tonart“) |
+| **Über einzelne Akkorde** | über welchen Akkorden die Skala die passende Wahl ist, wenn man bei jedem Akkordwechsel neu wählt (Denkweise „Skala zum Akkord“); Akkordsymbole als Link in den Reiter „Akkorde“ |
+| **Verwandt** | verwandte Skalen mit Beziehung, als Link; „auf X“ relativ zum Grundton wie in `docs/akkordtypen.md` |
+
+Die Akkorde einer Tonart (welcher Dreiklang auf welcher Stufe entsteht) rechnet die App aus und
+zeigt sie unter „Über ganze Stücke“ als Links: bei 7-Ton-Skalen die Akkorde der Skala selbst, bei
+Pentatonik und Blues die der zugehörigen Tonart (Moll-Pentatonik und Moll-Blues: natürliches Moll
+auf R; Dur-Pentatonik und Dur-Blues: Dur auf R). Die Texte zählen sie deshalb nicht auf, sondern
+nennen höchstens ein Beispiel. Beide Denkweisen erklärt der Grundbegriff „Skala zur Tonart oder
+zum Akkord“.
+
+Anzeigenamen (Entscheidung 07.12.2026, „Dur“ statt „Dur (Ionisch)“): Moll-Pentatonik,
+Dur-Pentatonik, Moll-Blues, Dur-Blues, Dur, Natürliches Moll, Harmonisch Moll, Melodisch Moll,
+Dorisch, Phrygisch, Lydisch, Mixolydisch, Lokrisch, Phrygisch-Dominant. Der bisherige Zusatz in
+Klammern (Ionisch, Äolisch, Jazz-Moll, Spanisch) steht jetzt unter „Name“ als anderer Name.
+`docs/akkordtypen.md` verlinkt noch mit den alten Namen; die Zuordnung muss beides verstehen.
+
+---
+
+## Pentatonik & Blues
+
+### Moll-Pentatonik
+- **Name:** Moll-Pentatonik (auch: Moll-Fünftonleiter)
+- **In einem Satz:** Eine Tonleiter aus nur fünf Tönen mit Moll-Klang – die erste Skala, die fast
+  jeder Gitarrist lernt, weil man mit ihr kaum einen falschen Ton spielen kann.
+- **Herkunft:** „Penta“ ist griechisch für fünf. Fünftonleitern gibt es in der Volksmusik fast
+  aller Kulturen, von Westafrika über Schottland bis China. Über den Blues wurde die
+  Moll-Pentatonik zur Grundlage von Rock und Pop.
+- **Aufbau:** 1 – ♭3 – 4 – 5 – ♭7; Abstände 1½ – G – G – 1½ – G. Es ist das natürliche Moll ohne
+  die beiden Töne 2 und ♭6, die am ehesten „schief“ klingen können. Weil keine Halbtonschritte
+  vorkommen, reibt sich kein Ton hart mit einem anderen. Beispiel auf A: A – C – D – E – G.
+- **Charakterton:** –
+- **Klang:** erdig, bluesig, rockig; traurig und zugleich kraftvoll
+- **Verwendung:** Blues, Rock, Pop, Funk – die meisten Rock-Soli basieren darauf, etwa das Solo von
+  „Stairway to Heaven“ (A-Moll-Pentatonik). Über Dur- und Septakkorden ziehen Gitarristen
+  die ♭3 gern mit einem Bending ein Stück nach oben, Richtung Dur-Terz. Auf der Gitarre: Box 1 (Grundton unter dem Zeigefinger auf der tiefen E-Saite) ist die
+  bekannteste Griffform überhaupt.
+- **Über ganze Stücke:** in R-Moll über alle Akkorde der Tonart (bei A u. a. Am, Dm, Em, F, G, C) –
+  kein Ton reibt sich dort hart. In Blues und Rock auch über Stücke in R-Dur (bei A: A, D, E): Die
+  kleine Terz der Skala reibt sich mit der großen Terz der Akkorde, das ist der gewollte
+  Blues-Klang. In ruhigen Dur-Stücken klingt das schnell schief, dort passt die Dur-Pentatonik.
+- **Über einzelne Akkorde:** Rm, Rm7, Rm9, R5; im Blues R7; auch über einen Moll-Akkord mitten in
+  einem Stück in anderer Tonart (über Am in einem C-Dur-Stück)
+- **Verwandt:** Moll-Blues auf R (gleiche Töne plus ♭5, die Blue Note); Natürliches Moll auf R (plus
+  2 und ♭6); Dorisch auf R (plus 2 und 6); Dur-Pentatonik auf der kleinen Terz über R (dieselben
+  fünf Töne, nur ein anderer Ton ist das Zuhause: A-Moll-Pentatonik = C-Dur-Pentatonik)
+
+### Dur-Pentatonik
+- **Name:** Dur-Pentatonik (auch: Dur-Fünftonleiter)
+- **In einem Satz:** Die Dur-Tonleiter auf fünf Töne verkleinert – fröhlich, offen und so
+  einfach, dass sie in Kinder- und Volksliedern auf der ganzen Welt steckt.
+- **Herkunft:** wie die Moll-Pentatonik eine der ältesten Tonleitern überhaupt; viele Volkslieder
+  sind rein pentatonisch, zum Beispiel „Amazing Grace“ und „Auld Lang Syne“.
+- **Aufbau:** 1 – 2 – 3 – 5 – 6; Abstände G – G – 1½ – G – 1½. Es ist die Dur-Tonleiter ohne 4 und
+  7 – genau die beiden Töne, die einen Halbton neben einem anderen Skalenton liegen und deshalb
+  „ziehen“. Beispiel auf C: C – D – E – G – A.
+- **Charakterton:** –
+- **Klang:** hell, fröhlich, offen, ein bisschen ländlich
+- **Verwendung:** Country, Folk, Southern Rock, Pop, fröhlicher Blues; Melodien und Soli über
+  Dur-Akkorden. Gleiche Griffformen wie die Moll-Pentatonik, nur mit anderem Grundton – wer die
+  Moll-Pentatonik kann, kann diese schon.
+- **Über ganze Stücke:** in R-Dur über alle Akkorde der Tonart (bei C u. a. C, Dm, Em, F, G, Am).
+  Weil die beiden heiklen Töne fehlen, gibt es kaum einen Akkord, über dem sie schief klingt.
+- **Über einzelne Akkorde:** R, R6, Radd9, R6/9; auch über einen Dur-Akkord mitten in einem Stück
+  (über F in einem C-Dur-Stück die F-Dur-Pentatonik)
+- **Verwandt:** Dur-Blues auf R (plus ♭3, die Blue Note); Dur auf R (plus 4 und 7); Moll-Pentatonik
+  auf der Sexte über R (dieselben fünf Töne: C-Dur-Pentatonik = A-Moll-Pentatonik)
+
+### Moll-Blues
+- **Name:** Moll-Blues (auch: Blues-Tonleiter, Blues-Skala)
+- **In einem Satz:** Die Moll-Pentatonik mit einem zusätzlichen „schrägen“ Ton, der Blue Note – das
+  ist der Klang, den die meisten Menschen mit dem Wort „Blues“ verbinden.
+- **Herkunft:** aus dem afroamerikanischen Blues des frühen 20. Jahrhunderts. Die Blue Notes sind
+  Töne, die „zwischen“ den Tönen unseres Tonsystems liegen; Sänger und Gitarristen treffen sie
+  durch Ziehen und Rutschen. Die ♭5 ist die Blue Note, die man auf der Gitarre fest greifen kann.
+- **Aufbau:** 1 – ♭3 – 4 – ♭5 – 5 – ♭7; Abstände 1½ – G – H – H – 1½ – G. Die ♭5 liegt genau
+  zwischen 4 und 5. Beispiel auf A: A – C – D – E♭ – E – G.
+- **Charakterton:** ♭5 (die Blue Note)
+- **Klang:** dreckig, schmerzlich, bluesig
+- **Verwendung:** Blues, Blues-Rock, Hard Rock, Jazz. Die ♭5 ist ein Durchgangston: Man rutscht
+  über sie von der 4 zur 5 (oder zurück), bleibt aber nicht auf ihr stehen. Das Riff von „Sunshine
+  of Your Love“ (Cream) nutzt sie.
+- **Über ganze Stücke:** über einen Blues in R (beim 12-Takt-Blues in A: A7, D7, E7) und über
+  Rock- und Moll-Stücke in R-Moll – wie die Moll-Pentatonik, mit der Blue Note als Würze.
+- **Über einzelne Akkorde:** R7, R9, Rm7, Rm
+- **Verwandt:** Moll-Pentatonik auf R (ohne ♭5); Dur-Blues auf der kleinen Terz über R (dieselben
+  sechs Töne)
+
+### Dur-Blues
+- **Name:** Dur-Blues (auch: Dur-Blues-Tonleiter)
+- **In einem Satz:** Die Dur-Pentatonik mit einer zusätzlichen kleinen Terz als Blue Note – fröhlich,
+  aber mit einem Schuss Blues.
+- **Herkunft:** wie der Moll-Blues aus dem Blues; im Country und im frühen Rock'n'Roll beliebt, weil
+  sie Dur-Klang und Blues-Färbung verbindet.
+- **Aufbau:** 1 – 2 – ♭3 – 3 – 5 – 6; Abstände G – H – H – 1½ – G – 1½. Die ♭3 liegt zwischen 2 und
+  3. Beispiel auf C: C – D – E♭ – E – G – A.
+- **Charakterton:** ♭3 (die Blue Note)
+- **Klang:** fröhlich, swingend, mit Blues-Würze
+- **Verwendung:** Country, Rockabilly, Rock'n'Roll, Southern Rock, Dur-Blues. Typischer Lick: von
+  der ♭3 zur 3 rutschen oder hämmern (Hammer-on) – das klingt sofort nach Country. Gute Blues-Soli
+  wechseln oft zwischen Dur- und Moll-Blues auf demselben Grundton.
+- **Über ganze Stücke:** über Country, Rock'n'Roll und fröhlichen Blues in R-Dur (bei A: A, D, E
+  bzw. A7, D7, E7). Über dem Akkord auf der Quarte (D7) reibt sich die große Terz der Skala (Cis)
+  mit der Septime des Akkords (C); dort wechseln viele Gitarristen kurz zur Moll-Blues-Skala.
+- **Über einzelne Akkorde:** R, R6, R7, R9
+- **Verwandt:** Dur-Pentatonik auf R (ohne ♭3); Moll-Blues auf der Sexte über R (dieselben sechs
+  Töne)
+
+---
+
+## Dur & Moll
+
+### Dur
+- **Name:** Dur (auch: Ionisch, Dur-Tonleiter)
+- **In einem Satz:** Die ganz normale Tonleiter, die jeder kennt: do – re – mi – fa – sol – la – ti –
+  do; auf dem Klavier ab C nur die weißen Tasten.
+- **Herkunft:** Grundlage fast aller westlichen Musik seit etwa 400 Jahren. Der Zweitname
+  „Ionisch“ stammt aus dem System der Kirchentonarten (siehe „Grundbegriffe“): Spielt man die
+  weißen Tasten ab C, heißt das Ionisch. Der Name kommt von Ionien, einer antiken griechischen
+  Landschaft; der Schweizer Musiktheoretiker Heinrich Glarean hat ihn 1547 eingeführt.
+- **Aufbau:** 1 – 2 – 3 – 4 – 5 – 6 – 7; Abstände G – G – H – G – G – G – H. Die Halbtöne liegen
+  zwischen 3 und 4 und zwischen 7 und 8. Die 7 liegt einen Halbton unter dem Grundton und „will“
+  dorthin – sie heißt deshalb Leitton. Beispiel auf C: C – D – E – F – G – A – H. Der Anfang von
+  „Alle meine Entchen“ ist nichts anderes als die Dur-Tonleiter aufwärts.
+- **Charakterton:** – (die Dur-Tonleiter ist der Maßstab, mit dem alle anderen verglichen werden)
+- **Klang:** hell, fröhlich, stabil, „fertig“
+- **Verwendung:** überall: Pop, Rock, Volkslied, Klassik, Schlager. Für Soli über Dur-Akkorden
+  klingt sie oft brav; Rock und Blues nehmen deshalb lieber die Dur-Pentatonik. Zum Lernen
+  wichtig, weil alle anderen Skalen als „Dur mit Änderungen“ erklärt werden.
+- **Über ganze Stücke:** in R-Dur über alle Akkorde der Tonart (bei C u. a. C, Dm, Em, F, G, Am). Der 4.
+  Ton reibt sich mit der Terz des Grundakkords (F über C-Dur, ein Halbton zum E): als Durchgang
+  gut, zum Stehenbleiben nicht.
+- **Über einzelne Akkorde:** R, Rmaj7, R6, Radd9 – über dem Akkord, der das Zuhause des Stücks ist
+- **Verwandt:** Dur-Pentatonik auf R (ohne 4 und 7); Lydisch auf R (♯4 statt 4); Mixolydisch auf R
+  (♭7 statt 7); Natürliches Moll auf der Sexte über R (dieselben sieben Töne: C-Dur = A-Moll)
+
+### Natürliches Moll
+- **Name:** Natürliches Moll (auch: Äolisch, reines Moll)
+- **In einem Satz:** Die traurige Schwester der Dur-Tonleiter – auf dem Klavier die weißen Tasten
+  ab A.
+- **Herkunft:** wie Dur seit Jahrhunderten die zweite Grundtonleiter der westlichen Musik.
+  „Äolisch“ ist der Name aus den Kirchentonarten (weiße Tasten ab A), nach Äolien, einer antiken
+  griechischen Landschaft; ebenfalls von Glarean 1547 eingeführt. „Natürlich“ heißt sie, weil sie
+  ohne die Änderungen von harmonischem und melodischem Moll auskommt.
+- **Aufbau:** 1 – 2 – ♭3 – 4 – 5 – ♭6 – ♭7; Abstände G – H – G – G – H – G – G. Gegenüber Dur sind
+  Terz, Sexte und Septime einen Halbton tiefer. Die kleine Terz macht den Moll-Klang. Beispiel auf
+  A: A – H – C – D – E – F – G.
+- **Charakterton:** – (Maßstab für die Moll-Skalen; vom Dorischen unterscheidet sie die ♭6)
+- **Klang:** traurig, ernst, nachdenklich, dunkel
+- **Verwendung:** Rock, Pop, Metal, Balladen, Filmmusik. Typische Akkordfolgen daraus sind Am – G –
+  F („All Along the Watchtower“) oder Em – C – G – D. Gut für Soli über Moll-Akkorden, wenn die
+  Moll-Pentatonik zu einfach wird: Sie fügt 2 und ♭6 hinzu.
+- **Über ganze Stücke:** in R-Moll über alle Akkorde der Tonart (bei A u. a. Am, Dm, Em, F, G, C). Steht
+  im Stück statt Em ein E-Dur- bzw. E7-Akkord (in Moll sehr häufig), passt dort Harmonisch Moll,
+  weil der Akkord ein Gis enthält.
+- **Über einzelne Akkorde:** Rm, Rm7, Rm9; auch über den Moll-Akkord auf der 6. Stufe eines
+  Dur-Stücks (über Am in C-Dur – dieselben Töne wie C-Dur)
+- **Verwandt:** Moll-Pentatonik auf R (ohne 2 und ♭6); Harmonisch Moll auf R (7 statt ♭7);
+  Melodisch Moll auf R (6 und 7 statt ♭6 und ♭7); Dorisch auf R (6 statt ♭6); Dur auf der kleinen
+  Terz über R (dieselben sieben Töne: A-Moll = C-Dur)
+
+### Harmonisch Moll
+- **Name:** Harmonisch Moll (auch: harmonische Molltonleiter)
+- **In einem Satz:** Natürliches Moll mit einem einzigen erhöhten Ton, der Septime – dadurch
+  entsteht ein großer Sprung zwischen 6. und 7. Ton, der orientalisch oder „klassisch-dramatisch“
+  klingt.
+- **Herkunft:** aus der klassischen Harmonielehre, daher der Name. In natürlichem Moll ist der
+  Akkord auf der 5. Stufe ein Moll-Akkord (in a-Moll: Em), der nur schwach zum Grundton
+  zurückzieht. Erhöht man die 7 (G → Gis), wird daraus ein Dur-Akkord bzw. Septakkord (E bzw. E7),
+  der stark zum Grundton drängt. Die Skala entstand also, damit die Akkorde (die Harmonie)
+  funktionieren.
+- **Aufbau:** 1 – 2 – ♭3 – 4 – 5 – ♭6 – 7; Abstände G – H – G – G – H – 1½ – H. Zwischen ♭6 und 7
+  liegt ein Schritt von anderthalb Tönen (übermäßige Sekunde) – genau der macht den exotischen
+  Klang. Beispiel auf A: A – H – C – D – E – F – Gis.
+- **Charakterton:** 7 (der Leitton, einen Halbton unter dem Grundton)
+- **Klang:** dramatisch, orientalisch, klassisch, düster-elegant
+- **Verwendung:** Klassik (Moll-Stücke mit Dur-Dominante), Neoklassik-Metal (Yngwie Malmsteen),
+  Gypsy-Jazz, Flamenco, Filmmusik.
+- **Über ganze Stücke:** selten über ein ganzes Stück. In Moll-Stücken spielt man meist
+  natürliches Moll und wechselt nur über dem Dur- bzw. Septakkord auf der Quinte zu Harmonisch
+  Moll (in a-Moll über E bzw. E7). In Neoklassik und Metal auch über ganze Passagen.
+- **Über einzelne Akkorde:** über den Septakkord auf der Quinte (bei A: E7, E7♭9); Rm(maj7)
+- **Verwandt:** Natürliches Moll auf R (♭7 statt 7); Melodisch Moll auf R (zusätzlich 6 statt ♭6);
+  Phrygisch-Dominant auf der Quinte über R (dieselben sieben Töne, ab der 5 gespielt)
+
+### Melodisch Moll
+- **Name:** Melodisch Moll (auch: Jazz-Moll, melodische Molltonleiter)
+- **In einem Satz:** Moll mit Dur-Ende – die ersten fünf Töne sind Moll, die letzten beiden wie in
+  Dur.
+- **Herkunft:** aus der klassischen Melodielehre. Den großen Sprung von Harmonisch Moll fand man in
+  Melodien unschön; also erhöhte man auch die 6, und der Weg nach oben wurde glatt. In der Klassik
+  gilt die Skala nur aufwärts, abwärts spielt man natürliches Moll. Im Jazz gilt sie in beide
+  Richtungen, daher der Name „Jazz-Moll“.
+- **Aufbau:** 1 – 2 – ♭3 – 4 – 5 – 6 – 7; Abstände G – H – G – G – G – G – H. Unterschied zu Dur:
+  nur die Terz ist klein. Beispiel auf A: A – H – C – D – E – Fis – Gis.
+- **Charakterton:** 6 (große Sexte in einer Moll-Tonleiter)
+- **Klang:** modern, elegant, schwebend, „jazzig“; weniger traurig als natürliches Moll
+- **Verwendung:** vor allem Jazz und Fusion. Jazzmusiker leiten aus ihr weitere Skalen ab, indem sie
+  sie auf einem anderen ihrer Töne beginnen (Lydisch-Dominant, alterierte Skala).
+- **Über ganze Stücke:** im Jazz über Moll-Stücke, deren Zuhause-Akkord Rm6 oder Rm(maj7) ist; in
+  Pop und Rock selten.
+- **Über einzelne Akkorde:** Rm6, Rm(maj7); abgeleitet (Skala auf einem anderen Ton beginnen)
+  auch über Septakkorden: über einem Septakkord mit ♯11 Melodisch Moll auf seiner Quinte, über
+  einem alterierten Septakkord Melodisch Moll einen Halbton über seinem Grundton
+- **Verwandt:** Harmonisch Moll auf R (♭6 statt 6); Dorisch auf R (♭7 statt 7); Dur auf R (♭3 statt
+  3)
+
+---
+
+## Kirchentonarten (Modi)
+
+Die Kirchentonarten sind sieben Tonleitern aus denselben Tönen: Man spielt die weißen Klaviertasten
+und beginnt jeweils auf einem anderen Ton. Ab C ist das Ionisch (= Dur), ab D Dorisch, ab E
+Phrygisch, ab F Lydisch, ab G Mixolydisch, ab A Äolisch (= natürliches Moll), ab H Lokrisch. Weil
+sich dadurch die Lage der Halbtonschritte verschiebt, klingt jede anders. Die Namen stammen von
+antiken griechischen Landschaften und Völkern; das Mittelalter hat sie aus der Antike übernommen,
+aber anderen Tonleitern zugeordnet als die alten Griechen. Mehr in den „Grundbegriffen“ unter
+„Modus“.
+
+### Dorisch
+- **Name:** Dorisch (auch: dorischer Modus)
+- **In einem Satz:** Moll mit einem hellen Ton – die Moll-Tonleiter, die nicht traurig, sondern
+  cool klingt.
+- **Herkunft:** benannt nach den Dorern, einem antiken griechischen Volksstamm; im Mittelalter die
+  erste der Kirchentonarten. Auf dem Klavier: die weißen Tasten ab D.
+- **Aufbau:** 1 – 2 – ♭3 – 4 – 5 – 6 – ♭7; Abstände G – H – G – G – G – H – G. Wie natürliches Moll,
+  aber mit großer Sexte. Beispiel auf D: D – E – F – G – A – H – C.
+- **Charakterton:** 6 (große Sexte)
+- **Klang:** Moll, aber hell, cool, groovig, ein bisschen mystisch
+- **Verwendung:** Funk, Soul, Jazz, Latin, Rock, keltische Volksmusik. Bekannte Beispiele: „Oye Como
+  Va“ (Santana, Am7 – D9), „So What“ (Miles Davis), „Scarborough Fair“. Beim Wechsel Am – D steckt die
+  große Sexte von A (Fis) im D-Akkord – deshalb klingt diese Folge so dorisch.
+- **Über ganze Stücke:** nur in Stücken, die R als Zuhause haben und die große Sexte hörbar
+  machen, typisch der Wechsel Rm – Dur-Akkord auf der Quarte (Am – D, „Oye Como Va“) oder ein
+  einziger Rm7-Groove (Funk, „So What“). In einem gewöhnlichen C-Dur-Stück sind die Töne von
+  D-Dorisch einfach C-Dur – „dorisch“ klingt es nur, wenn D das Zuhause ist.
+- **Über einzelne Akkorde:** Rm7, Rm6, Rm9; in Dur-Stücken über den Moll-Akkord auf der 2. Stufe
+  (über Dm7 in C-Dur)
+- **Verwandt:** Natürliches Moll auf R (♭6 statt 6); Moll-Pentatonik auf R (ohne 2 und 6); Dur
+  einen Ganzton unter R (dieselben sieben Töne: D-Dorisch = C-Dur ab D)
+
+### Phrygisch
+- **Name:** Phrygisch (auch: phrygischer Modus)
+- **In einem Satz:** Moll mit einem dunklen Ton direkt über dem Grundton – klingt spanisch und
+  bedrohlich.
+- **Herkunft:** benannt nach Phrygien, einer antiken Landschaft in Kleinasien (heutige Türkei). Auf
+  dem Klavier: die weißen Tasten ab E.
+- **Aufbau:** 1 – ♭2 – ♭3 – 4 – 5 – ♭6 – ♭7; Abstände H – G – G – G – H – G – G. Wie natürliches
+  Moll, aber mit kleiner Sekunde: Der zweite Ton liegt nur einen Halbton (einen Bund) über dem
+  Grundton. Beispiel auf E: E – F – G – A – H – C – D.
+- **Charakterton:** ♭2 (kleine Sekunde)
+- **Klang:** dunkel, spanisch, bedrohlich, archaisch
+- **Verwendung:** Flamenco, Metal, Filmmusik. Auf der Gitarre besonders bequem in E: leere tiefe
+  E-Saite, dann F im 1. Bund – der typische Metal-Riff-Klang. Im Flamenco meist mit Dur-Terz
+  gespielt, siehe Phrygisch-Dominant.
+- **Über ganze Stücke:** in Stücken mit R als Zuhause, die den Akkord einen Halbton darüber
+  nutzen (Em – F), vor allem Metal-Riffs und Flamenco (dort meist Phrygisch-Dominant).
+- **Über einzelne Akkorde:** Rm, Rm7; in Dur-Stücken über den Moll-Akkord auf der 3. Stufe (über
+  Em7 in C-Dur)
+- **Verwandt:** Natürliches Moll auf R (2 statt ♭2); Phrygisch-Dominant auf R (große statt kleine
+  Terz); Dur auf der kleinen Sexte über R (dieselben sieben Töne: E-Phrygisch = C-Dur ab E)
+
+### Lydisch
+- **Name:** Lydisch (auch: lydischer Modus)
+- **In einem Satz:** Dur mit einem erhöhten Ton – klingt noch heller als Dur, verträumt und
+  schwebend.
+- **Herkunft:** benannt nach Lydien, einer antiken Landschaft in Kleinasien. Auf dem Klavier: die
+  weißen Tasten ab F.
+- **Aufbau:** 1 – 2 – 3 – ♯4 – 5 – 6 – 7; Abstände G – G – G – H – G – G – H. Wie Dur, aber mit
+  übermäßiger Quarte: Drei Ganztonschritte hintereinander. Beispiel auf F: F – G – A – H – C – D –
+  E.
+- **Charakterton:** ♯4 (übermäßige Quarte)
+- **Klang:** hell, verträumt, schwebend, magisch, staunend
+- **Verwendung:** Filmmusik (Zauber, Fliegen, Staunen), Fusion, instrumentaler Gitarrenrock.
+  Bekannte Beispiele: die Titelmelodie der „Simpsons“, Joe Satrianis „Flying in a Blue Dream“.
+- **Über ganze Stücke:** in Stücken mit R als Zuhause und dem Dur-Akkord einen Ganzton darüber
+  (F – G, C – D), vor allem Filmmusik und Fusion.
+- **Über einzelne Akkorde:** R, Rmaj7, Rmaj7♯11; in Dur-Stücken über den Dur-Akkord auf der 4.
+  Stufe (über F in C-Dur)
+- **Verwandt:** Dur auf R (4 statt ♯4); Dur auf der Quinte über R (dieselben sieben Töne:
+  F-Lydisch = C-Dur ab F)
+
+### Mixolydisch
+- **Name:** Mixolydisch (auch: mixolydischer Modus)
+- **In einem Satz:** Dur mit einer kleinen Septime – die Tonleiter des Rock'n'Roll und des
+  Septakkords.
+- **Herkunft:** „Mixo“ heißt im Griechischen gemischt, also „gemischt Lydisch“. Auf dem Klavier:
+  die weißen Tasten ab G.
+- **Aufbau:** 1 – 2 – 3 – 4 – 5 – 6 – ♭7; Abstände G – G – H – G – G – H – G. Wie Dur, aber mit
+  kleiner Septime. Die Töne 1, 3, 5 und ♭7 ergeben genau einen Septakkord. Beispiel auf G: G – A – H
+  – C – D – E – F.
+- **Charakterton:** ♭7 (kleine Septime)
+- **Klang:** Dur, aber locker, rockig, bodenständig, ohne den „Zug“ zum Grundton
+- **Verwendung:** Rock, Blues, Funk, Country, irische Volksmusik. Bekannte Beispiele: „Sweet Home
+  Alabama“ (D – C – G), „Norwegian Wood“ (Beatles).
+- **Über ganze Stücke:** in Rock- und Folk-Stücken mit R als Zuhause und dem Dur-Akkord einen
+  Ganzton tiefer (D – C – G, „Sweet Home Alabama“) und über Grooves auf einem einzigen Septakkord.
+- **Über einzelne Akkorde:** R7, R9, R13, R; in Dur-Stücken über den Akkord auf der 5. Stufe (über G
+  bzw. G7 in C-Dur); im Blues Akkord für Akkord (A7 → A-Mixolydisch, D7 → D-Mixolydisch, E7 →
+  E-Mixolydisch)
+- **Verwandt:** Dur auf R (7 statt ♭7); Dorisch auf R (♭3 statt 3); Dur-Pentatonik auf R (ohne 4 und
+  ♭7); Dur auf der Quarte über R (dieselben sieben Töne: G-Mixolydisch = C-Dur ab G)
+
+### Lokrisch
+- **Name:** Lokrisch (auch: lokrischer Modus)
+- **In einem Satz:** Die unruhigste der Kirchentonarten – schon der Akkord auf ihrem Grundton ist
+  vermindert und hat keinen festen Halt.
+- **Herkunft:** benannt nach Lokris, einer antiken griechischen Landschaft. Lange galt sie als rein
+  theoretisch und wurde erst spät als Modus ergänzt. Auf dem Klavier: die weißen Tasten ab H.
+- **Aufbau:** 1 – ♭2 – ♭3 – 4 – ♭5 – ♭6 – ♭7; Abstände H – G – G – H – G – G – G. Wie Phrygisch,
+  aber zusätzlich mit verminderter Quinte. Weil die reine Quinte fehlt, wirkt der Grundton nie wie
+  ein Zuhause. Beispiel auf H: H – C – D – E – F – G – A.
+- **Charakterton:** ♭5 (verminderte Quinte)
+- **Klang:** instabil, unheimlich, düster, schwebend
+- **Verwendung:** selten als Tonart eines ganzen Stücks, vor allem in Metal und Jazz. Im Jazz
+  über halbverminderten Akkorden.
+- **Über ganze Stücke:** kaum – höchstens in einzelnen Metal-Stücken, weil der Grundton nie wie
+  ein Zuhause klingt.
+- **Über einzelne Akkorde:** Rm7♭5 (halbvermindert), R°; zum Beispiel über den Akkord auf der 7.
+  Stufe in Dur (Hm7♭5 in C-Dur) oder auf der 2. Stufe in Moll (Hm7♭5 in a-Moll)
+- **Verwandt:** Phrygisch auf R (5 statt ♭5); Dur einen Halbton über R (dieselben sieben Töne:
+  H-Lokrisch = C-Dur ab H)
+
+---
+
+## Weitere
+
+### Phrygisch-Dominant
+- **Name:** Phrygisch-Dominant (auch: Spanisch, spanisch-phrygisch, Freygish)
+- **In einem Satz:** Phrygisch mit Dur-Terz – der Klang von Flamenco, Klezmer und orientalischer
+  Musik.
+- **Herkunft:** Es ist Harmonisch Moll, ab dem 5. Ton gespielt (A-Harmonisch Moll ab E). Den Namen
+  „dominant“ hat sie, weil ihr Grundakkord ein Dur- bzw. Septakkord ist, also eine Dominante. In
+  der jüdischen Musik heißt sie Ahava Rabbah oder Freygish, in der arabischen ähnelt sie dem Maqam Hidschas.
+- **Aufbau:** 1 – ♭2 – 3 – 4 – 5 – ♭6 – ♭7; Abstände H – 1½ – H – G – H – G – G. Zwischen ♭2 und 3
+  liegt ein Schritt von anderthalb Tönen – derselbe exotische Sprung wie in Harmonisch Moll.
+  Beispiel auf E: E – F – Gis – A – H – C – D.
+- **Charakterton:** 3 (große Terz, die sie vom Phrygischen unterscheidet)
+- **Klang:** spanisch, orientalisch, feurig, dramatisch
+- **Verwendung:** Flamenco, Klezmer („Hava Nagila“), Musik aus dem Nahen Osten, Metal, Surf-Rock.
+- **Über ganze Stücke:** in Flamenco, Klezmer und orientalischer Musik mit R als Zuhause (E – F –
+  E, oder die Folge Am – G – F – E, die auf E endet und dort zur Ruhe kommt).
+- **Über einzelne Akkorde:** R, R7, R7♭9 – vor allem über den Septakkord auf der Quinte eines
+  Moll-Stücks (über E7 in a-Moll)
+- **Verwandt:** Phrygisch auf R (♭3 statt 3); Harmonisch Moll auf der Quarte über R (dieselben
+  sieben Töne: E-Phrygisch-Dominant = A-Harmonisch Moll ab E)
+
+---
+
+## Grundbegriffe
+
+Kurze Erklärungen der Wörter, die in den Einträgen vorkommen. Die App zeigt sie unter „Skala
+erklärt“ als eigenen Bereich zum Aufklappen.
+
+### Tonleiter / Skala
+Eine Auswahl von Tönen in fester Reihenfolge, von einem Grundton bis zu seiner Oktave. Beide
+Wörter meinen dasselbe; „Skala“ kommt vom italienischen „scala“ = Treppe. Melodien und Soli
+bestehen meist aus den Tönen einer Skala.
+
+### Grundton
+Der Ton, mit dem die Skala beginnt und auf dem sie „zu Hause“ ist. Am Grundton fühlt sich eine
+Melodie fertig an. Auf dem Griffbrett ist er eigens markiert (siehe Legende).
+
+### Ganzton und Halbton
+Der kleinste Abstand in unserer Musik ist der **Halbton**: auf der Gitarre ein Bund, auf dem
+Klavier die nächste Taste. Ein **Ganzton** sind zwei Halbtöne, also zwei Bünde. Welche Abstände
+in welcher Reihenfolge vorkommen, bestimmt den Klang einer Skala.
+
+### Stufen und Intervalle (1, ♭3, ♯4 …)
+Die Zahlen geben an, der wievielte Ton ab dem Grundton gemeint ist, gemessen an der Dur-Tonleiter:
+1 = Grundton, 3 = Terz, 5 = Quinte usw. Ein ♭ (sprich „be“) heißt einen Halbton tiefer als in Dur,
+ein ♯ („Kreuz“) einen Halbton höher. „♭3“ ist also die kleine Terz – der Ton, der Moll ausmacht.
+
+### Dur und Moll
+Die beiden Grundfarben unserer Musik. Entscheidend ist die Terz: große Terz (4 Bünde über dem
+Grundton) = Dur, eher hell und fröhlich; kleine Terz (3 Bünde) = Moll, eher dunkel und traurig.
+
+### Skala zur Tonart oder zum Akkord
+Es gibt zwei Arten, eine Skala für ein Solo auszuwählen. **Zur Tonart:** Man bestimmt die Tonart
+des Stücks (zum Beispiel a-Moll) und spielt eine passende Skala über alle Akkorde – so arbeiten
+Rock, Blues und Pop, meist mit der Pentatonik. **Zum Akkord:** Man wählt bei jedem Akkordwechsel
+die Skala neu, passend zum gerade klingenden Akkord – so denkt der Jazz, und so sind die
+Kirchentonarten meist gemeint (Mixolydisch über einem Septakkord, Dorisch über einem Moll-Septakkord).
+Beide Wege sind richtig; die Einträge nennen deshalb „Über ganze Stücke“ und „Über einzelne
+Akkorde“. Ob es gut klingt, entscheidet am Ende das Ohr: Über ein A-Dur-Stück die
+A-Moll-Pentatonik zu spielen, ist im Blues gewollt und in einer Ballade meist zu schräg.
+
+### Charakterton
+Der Ton, in dem sich eine Skala von der ihr ähnlichsten unterscheidet, zum Beispiel die große
+Sexte, die Dorisch von natürlichem Moll unterscheidet. Wer ihn betont, lässt die Skala
+unverwechselbar klingen. Die App kann ihn hervorheben.
+
+### Pentatonik
+Jede Tonleiter mit fünf Tönen. Gemeint sind meist die Dur- und die Moll-Pentatonik. Weil die
+heiklen Halbtonschritte fehlen, klingt fast jeder Ton über fast jedem passenden Akkord gut.
+
+### Blue Note
+Ein Ton, der eigentlich zwischen zwei Tönen unseres Systems liegt und im Blues durch Ziehen und
+Rutschen gespielt wird. In den Blues-Skalen ist er als fester Ton eingebaut (♭5 bzw. ♭3). Er ist
+ein Durchgangston: Man spielt über ihn hinweg, statt auf ihm stehen zu bleiben.
+
+### Modus / Kirchentonart
+Eine Tonleiter, die aus denselben Tönen besteht wie eine andere, aber auf einem anderen Ton
+beginnt. Die sieben Kirchentonarten sind die Modi der Dur-Tonleiter (die weißen Tasten ab C, D, E
+…). Das Wort „Kirchentonart“ kommt daher, dass die Kirchenmusik des Mittelalters in diesen
+Tonleitern geschrieben war.
+
+### Leitton
+Ein Ton einen Halbton unter dem Grundton (die große Septime). Er „zieht“ hörbar zum Grundton, so
+wie in Dur das H zum C. Natürliches Moll hat keinen Leitton, Harmonisch Moll fügt ihn hinzu.
+
+### Position / Box
+Ein Ausschnitt der Skala, den man in einer Handlage greifen kann, ohne zu rutschen. Die App zeigt
+sie unter „Positionen“.
+</script>
+
 <script>
 // ================= Daten =================
 const SCALES = [
@@ -756,13 +1209,13 @@ const SCALES = [
   { id: 'blues-major', group: 'Pentatonik & Blues', name: 'Dur-Blues',
     ints: [0, 2, 3, 4, 7, 9], labels: ['1', '2', '♭3', '3', '5', '6'], blue: 3,
     boxBase: [0, 2, 4, 7, 9], rel: ['blues-minor', 9, 'gleiche Töne wie'] },
-  { id: 'major', group: 'Dur & Moll', name: 'Dur (Ionisch)',
+  { id: 'major', group: 'Dur & Moll', name: 'Dur', alt: ['Dur (Ionisch)'],
     ints: [0, 2, 4, 5, 7, 9, 11], labels: ['1', '2', '3', '4', '5', '6', '7'], rel: ['minor', 9, 'gleiche Töne wie'] },
-  { id: 'minor', group: 'Dur & Moll', name: 'Natürlich Moll (Äolisch)',
+  { id: 'minor', group: 'Dur & Moll', name: 'Natürliches Moll', alt: ['Natürlich Moll (Äolisch)'],
     ints: [0, 2, 3, 5, 7, 8, 10], labels: ['1', '2', '♭3', '4', '5', '♭6', '♭7'], rel: ['major', 3, 'gleiche Töne wie'] },
   { id: 'harm-minor', group: 'Dur & Moll', name: 'Harmonisch Moll',
     ints: [0, 2, 3, 5, 7, 8, 11], labels: ['1', '2', '♭3', '4', '5', '♭6', '7'], char: 11 },
-  { id: 'mel-minor', group: 'Dur & Moll', name: 'Melodisch Moll (Jazz-Moll)',
+  { id: 'mel-minor', group: 'Dur & Moll', name: 'Melodisch Moll', alt: ['Melodisch Moll (Jazz-Moll)'],
     ints: [0, 2, 3, 5, 7, 9, 11], labels: ['1', '2', '♭3', '4', '5', '6', '7'], char: 9 },
   { id: 'dorian', group: 'Kirchentonarten (Modi)', name: 'Dorisch',
     ints: [0, 2, 3, 5, 7, 9, 10], labels: ['1', '2', '♭3', '4', '5', '6', '♭7'], char: 9, rel: ['major', 10, '2. Modus von'] },
@@ -774,10 +1227,13 @@ const SCALES = [
     ints: [0, 2, 4, 5, 7, 9, 10], labels: ['1', '2', '3', '4', '5', '6', '♭7'], char: 10, rel: ['major', 5, '5. Modus von'] },
   { id: 'locrian', group: 'Kirchentonarten (Modi)', name: 'Lokrisch',
     ints: [0, 1, 3, 5, 6, 8, 10], labels: ['1', '♭2', '♭3', '4', '♭5', '♭6', '♭7'], char: 6, rel: ['major', 1, '7. Modus von'] },
-  { id: 'phryg-dom', group: 'Weitere', name: 'Phrygisch-Dominant (Spanisch)',
+  { id: 'phryg-dom', group: 'Weitere', name: 'Phrygisch-Dominant', alt: ['Phrygisch-Dominant (Spanisch)'],
     ints: [0, 1, 4, 5, 7, 8, 10], labels: ['1', '♭2', '3', '4', '5', '♭6', '♭7'], char: 4, rel: ['harm-minor', 5, '5. Modus von'] }
 ];
 const SCALE = Object.fromEntries(SCALES.map(s => [s.id, s]));
+// Skalennamen für Links in Texten: Anzeigename und frühere Namen (docs/akkordtypen.md nutzt z. B. noch
+// „Dur (Ionisch)“), längste zuerst, damit „Dur (Ionisch)“ vor „Dur“ greift
+const SKALEN_NAMEN = SCALES.flatMap(s => [s.name].concat(s.alt || []).map(n => [n, s.id])).sort((a, b) => b[0].length - a[0].length);
 
 const TUNINGS = [
   { id: 'std',    name: 'Standard',                     open: [40, 45, 50, 55, 59, 64], names: ['E','A','D','G','B','E'] },
@@ -803,10 +1259,11 @@ const state = {
   root: 9, scale: 'pent-minor', box: 0, blue: false, char: true,
   cmode: 'build', cRoot: 0, cBase: 'maj', cFifth: 'std', cSeventh: '7', cExt: [], cBass: -1, cOverlay: false,
   cText: 'E G C', grip: [null, 3, 2, 0, 1, 0], cPick: 0,
-  cName: 'F2', cVoice: '',         // cVoice: gewählter Griff aus der Griffliste (z. B. "x 3 2 0 1 0"), leer = alle Töne
+  cName: 'F2', cVoice: '',         // cVoice: gewählter Griff aus der Griffliste (z. B. "x 3 2 0 1 0"), leer = ganzer Hals (alle Töne)
   cMore: false,                    // ungewohnte Griffe aufgeklappt
   cBassWahl: ['g'],                // Basstöne der Griffliste: g Grundton, t Terz/Vorhalt, q Quinte, s Septime, sonst Intervall (9, 11 …)
   cLage: [],                       // Lage-Filter: leer = alle; o = offen–4., m = 5.–8., h = 9.–11., x = ab 12.
+  cAkk: '',                        // zuletzt angezeigter Akkord (Grundton|Töne|Bass); ein neuer setzt Lage und Griff zurück
   cRate: {},                       // eigene Bewertung: { Akkordschlüssel: { Griff: 1 (★) | -1 (✕) } }
   offen: []                        // aufgeklappte Bereiche unter dem Griffbrett: erkl, lehre, regeln, pos
 };
@@ -822,7 +1279,9 @@ if (!Array.isArray(state.cBassWahl) || !state.cBassWahl.length) state.cBassWahl 
 if (!Array.isArray(state.cLage)) state.cLage = [];
 if (!Array.isArray(state.offen)) state.offen = [];
 const AKK_BEREICHE = ['erkl', 'lehre', 'regeln'];   // im Reiter „Akkorde“ ist höchstens einer davon offen
-state.offen = state.offen.filter((x, i, a) => !AKK_BEREICHE.includes(x) || a.findIndex(y => AKK_BEREICHE.includes(y)) === i);
+const SKL_BEREICHE = ['pos', 'skl'];                // im Reiter „Skalen“ ebenso
+const gruppe = p => AKK_BEREICHE.includes(p) ? AKK_BEREICHE : SKL_BEREICHE.includes(p) ? SKL_BEREICHE : [p];
+state.offen = state.offen.filter((x, i, a) => a.findIndex(y => gruppe(x).includes(y)) === i);
 delete state.cUmk;                 // früherer Schalter „Umkehrungen“, ersetzt durch die Basston-Auswahl
 
 // ================= Notennamen / Schreibweise =================
@@ -1594,6 +2053,15 @@ function renderChords() {
     // eigene Bewertung je Akkord (Stimmung, Grundton, Töne, Bass), nicht je Schreibweise
     const ck = [state.tuning, pick.root, [...new Set(gripTones.map(t => t.pc))].sort((a, b) => a - b).join(','), bassPc].join('|');
     rate = state.cRate[ck] || {};
+    // Neuer Akkord (andere Töne oder anderer Bass, aus jeder Eingabe): Lage „offen–4.“ bzw. der erste Bereich
+    // mit einem sichtbaren Griff, und der erste Griff ist gewählt (Entscheidung w)
+    const akk = [pick.root, [...new Set(gripTones.map(t => t.pc))].sort((a, b) => a - b).join(','), bassPc].join('|');
+    const neuerAkkord = akk !== state.cAkk;
+    if (neuerAkkord) {
+      state.cAkk = akk;
+      const sichtbar = g => rate[g.key] !== -1 && (!g.ungewohnt || state.cMore || rate[g.key] === 1);
+      state.cLage = [['o', 'm', 'h', 'x'].find(b => grips.some(g => sichtbar(g) && LAGEN[b](g.lage))) || 'o'];
+    }
     // Reihenfolge: ★ vorn (immer sichtbar), gebräuchliche, ungewohnte (aufgeklappt), ausgeblendete (auf Wunsch)
     // Lage-Filter gilt für alle Gruppen, auch für ★
     const imBereich = g => !state.cLage.length || state.cLage.some(b => LAGEN[b](g.lage));
@@ -1604,7 +2072,8 @@ function renderChords() {
     normal = gf.filter(g => !rate[g.key] && !g.ungewohnt);
     ungew = gf.filter(g => !rate[g.key] && g.ungewohnt);
     anzeige = stern.concat(normal, state.cMore ? ungew : [], zeigeAusgeblendete ? aus : []);
-    voice = anzeige.find(g => g.key === state.cVoice) || null;    // nur sichtbare Griffe sind wählbar
+    if (neuerAkkord) state.cVoice = anzeige.length ? anzeige[0].key : '';
+    voice =anzeige.find(g => g.key === state.cVoice) || null;    // nur sichtbare Griffe sind wählbar
     aktuell = { ck, key: voice ? voice.key : '', wert: voice ? rate[voice.key] || 0 : 0 };
   }
   sichtbareGriffe = anzeige.map(g => g.key);
@@ -1634,8 +2103,10 @@ function renderChords() {
       };
       bs.appendChild(b);
     });
-    document.querySelectorAll('#cLageSel button').forEach(b =>
+    document.querySelectorAll('#cLageSel button[data-v]').forEach(b =>
       b.classList.toggle('on', b.dataset.v ? state.cLage.includes(b.dataset.v) : !state.cLage.length));
+    // „ganzer Hals“: alle Akkordtöne, kein Griff gewählt (früher „alle Töne“ in der Griffliste)
+    $('cHals').classList.toggle('on', !voice);
   }
 
   // Markierungen
@@ -1697,12 +2168,6 @@ function renderChords() {
     lbl.textContent = !grips.length ? 'Griffe: keine spielbaren Griffe nach den Regeln unten gefunden'
       : gefiltert === grips.length ? 'Griffe: keine im gewählten Lagebereich' : 'Griffe:';
     gl.appendChild(lbl);
-    if (grips.length > gefiltert) {
-      const all = document.createElement('button'); all.textContent = 'alle Töne';
-      all.className = voice ? '' : 'on';
-      all.onclick = () => { state.cVoice = ''; render(); };
-      gl.appendChild(all);
-    }
     // Umkehrung: Name mit Bass, bei Terz, Quinte, Septime im Bass dazu die Nummer
     const zusatz = g => {
       if (g.bass === bassPc) return '';
@@ -1829,13 +2294,13 @@ function mdBlock(zeilen) {
 const LAGE_ANGABE = [['auf der großen Sexte über R', 9], ['auf der Quinte über R', 7], ['auf der Quarte über R', 5],
   ['einen Halbton über R', 1], ['auf R', 0]];
 function skalenHtml(roh, rootPc, rName) {
-  const namen = SCALES.map(s => [s.name, s.id]).sort((a, b) => b[0].length - a[0].length);
+  const namen = SKALEN_NAMEN;
   return roh.split('; ').map(teil => {
     const tok = [];
     const frei = (a, b) => !tok.some(t => a < t.b && b > t.a);
     for (const [n, id] of namen) for (let i = teil.indexOf(n); i >= 0; i = teil.indexOf(n, i + 1)) {
       const vor = teil[i - 1] || ' ', nach = teil[i + n.length] || ' ';
-      if (/[A-Za-zÄÖÜäöüß-]/.test(vor) || nach === '-' || !frei(i, i + n.length)) continue;
+      if (/[A-Za-zÄÖÜäöüß-]/.test(vor) || /[A-Za-zÄÖÜäöüß-]/.test(nach) || !frei(i, i + n.length)) continue;
       tok.push({ a: i, b: i + n.length, id });
     }
     for (const [n, off] of LAGE_ANGABE) for (let i = teil.indexOf(n); i >= 0; i = teil.indexOf(n, i + 1)) {
@@ -2041,6 +2506,125 @@ function renderLehre() {
     + knopf;
 }
 
+// ================= Skala erklärt =================
+// Texte: Block #mdSkalen (Kopie von docs/skalen.md), beim Start zerlegt in
+// skalen: { Titel: { felder: { Name, In einem Satz, Herkunft, … } } } (Felder dürfen über mehrere Zeilen gehen),
+// kirche: Einleitung unter „## Kirchentonarten (Modi)“, begriffe: [{ titel, zeilen }] aus „## Grundbegriffe“
+const SKALENTEXTE = (() => {
+  const md = document.getElementById('mdSkalen').textContent.replace(/\r\n/g, '\n');
+  const skalen = {}, begriffe = [], kirche = [];
+  let teil = '', akt = null, feld = null, m;
+  for (const zeile of md.split('\n')) {
+    if ((m = zeile.match(/^## (.+?)\s*$/))) { teil = m[1]; akt = null; feld = null; continue; }
+    if (/^---/.test(zeile)) { akt = null; feld = null; continue; }
+    if ((m = zeile.match(/^### (.+?)\s*$/))) {
+      feld = null;
+      if (teil === 'Grundbegriffe') { akt = { titel: m[1], zeilen: [] }; begriffe.push(akt); }
+      else if (/^Aufbau/.test(teil)) akt = null;
+      else { akt = { titel: m[1], felder: {} }; skalen[m[1]] = akt; }
+      continue;
+    }
+    if (/^Kirchentonarten/.test(teil) && !akt) { kirche.push(zeile); continue; }
+    if (!akt) continue;
+    if (akt.zeilen) { akt.zeilen.push(zeile); continue; }
+    if ((m = zeile.match(/^- \*\*(.+?):\*\* ?(.*)$/))) { feld = m[1]; akt.felder[feld] = m[2]; continue; }
+    if (feld && /^\s+\S/.test(zeile)) akt.felder[feld] += ' ' + zeile.trim();
+    else feld = null;
+  }
+  return { skalen, begriffe, kirche };
+})();
+// Skalen, bei denen „Was sind Kirchentonarten?“ erscheint (die sieben Modi der Dur-Tonleiter)
+const KIRCHENTONARTEN = ['major', 'minor', 'dorian', 'phrygian', 'lydian', 'mixolydian', 'locrian'];
+// R = Grundton, auch direkt vor einem Akkordzeichen (Rm7, Rmaj7, Radd9), nicht in Wörtern (Rock, R&B)
+const mitGrundton = (s, r) => s.replace(/(^|[^A-Za-zÄÖÜäöüß])R(?=m|maj|add|sus|[^A-Za-zÄÖÜäöüß&]|$)/g, (x, v) => v + r);
+// Akkordzeichen mit R (R, Rm7, Rm(maj7), R7♭9, R6/9, R° …) als Links in den Reiter „Akkorde“
+function akkordeHtml(roh, rName) {
+  const re = /(^|[^A-Za-zÄÖÜäöüß])R((?:m|maj|add|sus)?[0-9♭♯°ø+\/]*(?:\(maj7\))?(?:maj7)?[0-9♭♯]*)(?![A-Za-zÄÖÜäöüß&])/g;
+  let html = '', pos = 0, m;
+  while ((m = re.exec(roh))) {
+    const a = m.index + m[1].length;
+    html += inline(mitGrundton(roh.slice(pos, a), rName)) + akkordLink(rName + m[2]);
+    pos = a + 1 + m[2].length;
+  }
+  return html + inline(mitGrundton(roh.slice(pos), rName));
+}
+// „Verwandt“: je Teil „Skalenname + Lageangabe (Erklärung)“; Skalenname und Lage ergeben einen Link
+// „Dur auf C“, der die Skala mit dem berechneten Grundton öffnet
+const VERWANDT_LAGE = [['auf der kleinen Terz über R', 3], ['auf der großen Sexte über R', 9], ['auf der kleinen Sexte über R', 8],
+  ['auf der Sexte über R', 9], ['auf der Quinte über R', 7], ['auf der Quarte über R', 5], ['einen Ganzton unter R', 10],
+  ['einen Halbton über R', 1], ['auf R', 0]];
+function skalaLink(id, pc, text) {
+  const r = spellRoot(pc, SCALE[id]), ziel = fmt(r.letter, r.acc);
+  return `<a class="skala" data-skala="${id}" data-pc="${pc}" title="${esc(ziel + ' ' + SCALE[id].name)} zeigen">${text || esc(SCALE[id].name + ' auf ' + ziel)}</a>`;
+}
+function verwandtHtml(roh, rootPc, rName) {
+  return roh.split('; ').map(teil => {
+    const n = SKALEN_NAMEN.find(([nm]) => teil.startsWith(nm + ' '));
+    const rest = n ? teil.slice(n[0].length + 1) : '';
+    const l = n && VERWANDT_LAGE.find(([p]) => rest.startsWith(p) && !/[A-Za-zÄÖÜäöüß]/.test(rest[p.length] || ' '));
+    if (!l) return inline(mitGrundton(teil, rName));
+    return skalaLink(n[1], mod12(rootPc + l[1]))
+      + (l[1] ? ` <span class="muted">– ${esc(mitGrundton(l[0], rName))}</span>` : '')
+      + inline(mitGrundton(rest.slice(l[0].length), rName));
+  }).join('; ');
+}
+// Akkorde der Tonart: Dreiklänge auf jeder Stufe. 7-Ton-Skalen: die Skala selbst; Moll-Pentatonik und
+// Moll-Blues: natürliches Moll auf dem Grundton; Dur-Pentatonik und Dur-Blues: Dur auf dem Grundton
+function tonartAkkorde(scale, rootPc, r) {
+  const basis = scale.ints.length === 7 ? scale : SCALE[/minor$/.test(scale.id) ? 'minor' : 'major'];
+  const t = spellTones(r.letter, rootPc, basis.ints, basis.labels);
+  const pcs = basis.ints.map(i => mod12(rootPc + i));
+  const art = { '4,7': '', '3,7': 'm', '3,6': '°', '4,8': '+' };
+  return { basis, akkorde: pcs.map((pc, i) => {
+    const q = art[[mod12(pcs[(i + 2) % 7] - pc), mod12(pcs[(i + 4) % 7] - pc)].join(',')];
+    return q === undefined ? null : { name: fmt(t[i].letter, t[i].acc) + q, stufe: ROEM[i] };
+  }).filter(Boolean) };
+}
+function renderSkalaErklaert() {
+  const { scale, r, tones } = currentScaleTones();
+  const rName = fmt(r.letter, r.acc), rootPc = state.root;
+  const e = SKALENTEXTE.skalen[scale.name] || SKALENTEXTE.skalen[(scale.alt || []).find(n => SKALENTEXTE.skalen[n])];
+  const f = e ? e.felder : {};
+  const zeile = (dt, dd) => dd ? `<dt>${dt}</dt><dd>${dd}</dd>` : '';
+  const txt = s => s ? inline(mitGrundton(s, rName)) : '';
+  // Name mit anderen Namen: „Dur · auch: Ionisch, Dur-Tonleiter“
+  const nm = (f.Name || scale.name).match(/^(.*?)\s*\(auch: (.*)\)\s*$/);
+  let html = `<h3>${esc(nm ? nm[1] : f.Name || scale.name)}${nm ? ` <span class="auch">· auch: ${esc(nm[2])}</span>` : ''}</h3>`;
+  if (!e) html += '<p class="muted">Für diese Skala gibt es noch keinen Text.</p>';
+  if (f['In einem Satz']) html += `<p class="satz">${txt(f['In einem Satz'])}</p>`;
+  html += '<dl>';
+  html += zeile(`Töne auf ${esc(rName)}`, tones.filter(t => !t.added).map(t => `<b>${mitKlingend({ name: t.name, pc: mod12(rootPc + t.iv) })}</b> ${esc(t.label)}`).join(' · '));
+  html += zeile('Herkunft', txt(f.Herkunft));
+  html += zeile('Aufbau', txt(f.Aufbau));
+  if (f.Charakterton) {
+    // Intervall am Anfang („♭5 (die Blue Note)“): den Ton auf dem gewählten Grundton dazu
+    const lab = f.Charakterton.match(/^([♭♯]?\d+)/), t = lab && tones.find(x => x.label === lab[1]);
+    html += zeile('Charakterton', txt(f.Charakterton) + (t ? ` – auf ${esc(rName)}: <b>${esc(t.name)}</b>` : ''));
+  }
+  html += zeile('Klang', txt(f.Klang));
+  html += zeile('Verwendung', txt(f.Verwendung));
+  if (f['Über ganze Stücke'] || e) {
+    const { basis, akkorde } = tonartAkkorde(scale, rootPc, r);
+    const moll = basis.id === 'minor', dur = basis.id === 'major';
+    const ton = dur || moll ? `${moll && state.german ? rName[0].toLowerCase() + rName.slice(1) : rName}-${dur ? 'Dur' : 'Moll'}` : `${rName} ${basis.name}`;
+    const liste = akkorde.map(a => `${akkordLink(a.name)} <span class="muted">${a.stufe}</span>`).join(' · ');
+    html += zeile('Über ganze Stücke', txt(f['Über ganze Stücke'])
+      + `<p>Akkorde von ${esc(ton)}${basis !== scale ? ` (${esc(basis.name)} auf ${esc(rName)})` : ''}: ${liste}</p>`);
+  }
+  if (f['Über einzelne Akkorde']) html += zeile('Über einzelne Akkorde', akkordeHtml(f['Über einzelne Akkorde'], rName));
+  if (f.Verwandt) html += zeile('Verwandt', verwandtHtml(f.Verwandt, rootPc, rName));
+  html += '</dl>';
+  if (KIRCHENTONARTEN.includes(scale.id) && SKALENTEXTE.kirche.some(z => z.trim()))
+    html += `<details><summary>Was sind Kirchentonarten?</summary><div>${mdBlock(SKALENTEXTE.kirche)}</div></details>`;
+  if (SKALENTEXTE.begriffe.length)
+    html += `<details><summary>Grundbegriffe</summary><div>${SKALENTEXTE.begriffe
+      .map(b => `<section class="lehre"><h4>${inline(b.titel)}</h4>${mdBlock(b.zeilen)}</section>`).join('')}</div></details>`;
+  // aufgeklappte Abschnitte bleiben beim Neuzeichnen offen
+  const auf = [...$('pn-skl').querySelectorAll('details[open] > summary')].map(s => s.textContent);
+  $('pn-skl').innerHTML = html;
+  $('pn-skl').querySelectorAll('details > summary').forEach(s => { if (auf.includes(s.textContent)) s.parentNode.open = true; });
+}
+
 // ================= Bedienung =================
 const $ = id => document.getElementById(id);
 function setLegend(items) {
@@ -2116,14 +2700,14 @@ function render() {
   $('posBoxen').classList.toggle('hidden', !boxen);
   $('pos7').classList.toggle('hidden', boxen);
   $('posChar').classList.toggle('hidden', boxen);
-  // Erklär-Knöpfe: im Reiter „Akkorde“ erkl, lehre, regeln; im Reiter „Skalen“ pos
-  const offen = p => state.offen.includes(p) && (p === 'pos' ? sc : !sc);
+  // Erklär-Knöpfe: im Reiter „Akkorde“ erkl, lehre, regeln; im Reiter „Skalen“ pos, skl
+  const offen = p => state.offen.includes(p) && (SKL_BEREICHE.includes(p) ? sc : !sc);
   document.querySelectorAll('#erklBar button').forEach(b => {
     b.classList.toggle('hidden', b.classList.contains('skl') ? !sc : sc);
     b.classList.toggle('on', offen(b.dataset.p));
     b.setAttribute('aria-expanded', offen(b.dataset.p));
   });
-  ['erkl', 'lehre', 'regeln', 'pos'].forEach(p => $('pn-' + p).classList.toggle('hidden', !offen(p)));
+  ['erkl', 'lehre', 'regeln', 'pos', 'skl'].forEach(p => $('pn-' + p).classList.toggle('hidden', !offen(p)));
   Object.entries({ build: 'cBuild', name: 'cChord', text: 'cText', grip: 'cGrip' })
     .forEach(([m, id]) => $(id).classList.toggle('hidden', sc || state.cmode !== m));
 
@@ -2131,6 +2715,7 @@ function render() {
   if (!sc) renderChords();
   if (offen('erkl')) renderErklaert();
   if (offen('lehre')) renderLehre();
+  if (offen('skl')) renderSkalaErklaert();
   try { localStorage.setItem('skalen-v3', JSON.stringify(state)); } catch (e) {}
 }
 
@@ -2153,7 +2738,7 @@ on('cTextIn', 'input', e => { state.cText = e.target.value; state.cPick = 0; });
 on('cNameIn', 'input', e => { state.cName = e.target.value; state.cPick = 0; });
 on('gripClear', 'click', () => { state.grip = [null, null, null, null, null, null]; state.cPick = 0; });
 
-// Blättern durch die sichtbaren Griffe: „alle Töne“, dann die Griffe der Liste. Kein Umlauf: am Anfang
+// Blättern durch die sichtbaren Griffe: „ganzer Hals“, dann die Griffe der Liste. Kein Umlauf: am Anfang
 // bzw. Ende ist der Knopf ausgegraut und die Pfeiltaste tut nichts.
 function blaettern(d) {
   const keys = [''].concat(sichtbareGriffe);
@@ -2165,7 +2750,8 @@ function blaettern(d) {
 $('cPrev').addEventListener('click', () => blaettern(-1));
 $('cNext').addEventListener('click', () => blaettern(1));
 // Lage-Filter: „alle“ schließt die Bereiche aus; ist kein Bereich mehr gewählt, gilt wieder „alle“
-document.querySelectorAll('#cLageSel button').forEach(b => b.onclick = () => {
+$('cHals').onclick = () => { state.cVoice = ''; render(); };
+document.querySelectorAll('#cLageSel button[data-v]').forEach(b => b.onclick = () => {
   const v = b.dataset.v;
   state.cLage = !v ? [] : state.cLage.includes(v) ? state.cLage.filter(x => x !== v) : state.cLage.concat(v);
   render();
@@ -2184,11 +2770,11 @@ function bewerteGriff(wert) {
   }
   render();
 }
-// Erklär-Knöpfe: im Reiter „Akkorde“ ist höchstens ein Bereich offen; ein Knopf öffnet seinen Bereich und
+// Erklär-Knöpfe: je Reiter ist höchstens ein Bereich offen; ein Knopf öffnet seinen Bereich und
 // schließt den anderen, ein zweiter Tipp auf den aktiven Knopf schließt ihn (gespeichert)
 document.querySelectorAll('#erklBar button').forEach(b => b.onclick = () => {
   const p = b.dataset.p, war = state.offen.includes(p);
-  state.offen = state.offen.filter(x => x !== p && !(AKK_BEREICHE.includes(p) && AKK_BEREICHE.includes(x)));
+  state.offen = state.offen.filter(x => !gruppe(p).includes(x));
   if (!war) state.offen.push(p);
   if (p === 'lehre') lehreAlle = false;
   render();
@@ -2212,6 +2798,22 @@ $('pn-erkl').addEventListener('click', e => {
   if (!a) return;
   e.preventDefault();
   state.tab = 'scales'; state.scale = a.dataset.skala; state.root = +a.dataset.pc;
+  render();
+});
+// Links in „Skala erklärt“: Skala mit berechnetem Grundton öffnen bzw. Akkord im Reiter „Akkorde“
+// (Modus „Akkordname“)
+$('pn-skl').addEventListener('click', e => {
+  const k = e.target.closest('a.akkord');
+  if (k) {
+    e.preventDefault();
+    state.tab = 'chords'; state.cmode = 'name'; state.cName = k.dataset.akkord; state.cPick = 0; state.cVoice = '';
+    render();
+    return;
+  }
+  const a = e.target.closest('a.skala');
+  if (!a) return;
+  e.preventDefault();
+  state.scale = a.dataset.skala; state.root = +a.dataset.pc;
   render();
 });
 $('cStar').addEventListener('click', () => bewerteGriff(1));

@@ -1,11 +1,15 @@
-"""Kopiert docs/akkordtypen.md unverändert in die App (pentatonik/index.html).
+"""Kopiert die Texte aus docs/ unverändert in die App (pentatonik/index.html).
 
-Die App bleibt eine einzelne Datei ohne Nachladen. Die Texte für „Akkord erklärt“ und „Akkordlehre“
-stehen deshalb als Block <script type="text/markdown" id="mdAkkordtypen"> in index.html und werden
-beim Start ausgelesen. Nach jeder Änderung an docs/akkordtypen.md (Korrekturen kommen über den Chat):
+Die App bleibt eine einzelne Datei ohne Nachladen. Die Texte stehen deshalb als Blöcke
+<script type="text/markdown" id="…"> in index.html und werden beim Start ausgelesen:
 
-    python werkzeuge/akkordtypen_einbauen.py           # Block erneuern
-    python werkzeuge/akkordtypen_einbauen.py --pruefen # nur prüfen, ob der Block aktuell ist (Exitcode 1, wenn nicht)
+    docs/akkordtypen.md -> Block mdAkkordtypen („Akkord erklärt“, „Akkordlehre“, Funktionen)
+    docs/skalen.md      -> Block mdSkalen      („Skala erklärt“)
+
+Nach jeder Änderung an einer dieser Dateien (Korrekturen kommen über den Chat):
+
+    python werkzeuge/akkordtypen_einbauen.py           # Blöcke erneuern
+    python werkzeuge/akkordtypen_einbauen.py --pruefen # nur prüfen, ob die Blöcke aktuell sind (Exitcode 1, wenn nicht)
 
 Aufruf aus dem Repo-Wurzelordner oder von überall (Pfade relativ zu diesem Skript).
 """
@@ -13,33 +17,47 @@ import pathlib
 import sys
 
 WURZEL = pathlib.Path(__file__).resolve().parent.parent
-QUELLE = WURZEL / "docs" / "akkordtypen.md"
 APP = WURZEL / "pentatonik" / "index.html"
-ANFANG = '<script type="text/markdown" id="mdAkkordtypen">'
+BLOECKE = [
+    (WURZEL / "docs" / "akkordtypen.md", "mdAkkordtypen"),
+    (WURZEL / "docs" / "skalen.md", "mdSkalen"),
+]
 ENDE = "</script>"
 
 
-def main() -> int:
-    md = QUELLE.read_text(encoding="utf-8").replace("\r\n", "\n").strip("\n")
+def einsetzen(html: str, quelle: pathlib.Path, block_id: str) -> str:
+    md = quelle.read_text(encoding="utf-8").replace("\r\n", "\n").strip("\n")
     if "</script" in md.lower():
-        print("Fehler: docs/akkordtypen.md enthält „</script“ und kann so nicht eingebettet werden.")
-        return 2
+        raise ValueError(f"docs/{quelle.name} enthält „</script“ und kann so nicht eingebettet werden.")
+    anfang = f'<script type="text/markdown" id="{block_id}">'
+    if anfang not in html:
+        raise ValueError(f"Block {block_id} fehlt in index.html.")
+    a = html.index(anfang) + len(anfang)
+    b = html.index(ENDE, a)
+    return html[:a] + "\n" + md + "\n" + html[b:]
+
+
+def main() -> int:
     roh = APP.read_bytes().decode("utf-8")
     crlf = "\r\n" in roh
     html = roh.replace("\r\n", "\n")
-    a = html.index(ANFANG) + len(ANFANG)
-    b = html.index(ENDE, a)
-    neu = html[:a] + "\n" + md + "\n" + html[b:]
+    neu = html
+    try:
+        for quelle, block_id in BLOECKE:
+            neu = einsetzen(neu, quelle, block_id)
+    except ValueError as fehler:
+        print("Fehler:", fehler)
+        return 2
     if "--pruefen" in sys.argv:
         if neu == html:
-            print("aktuell: Block in index.html entspricht docs/akkordtypen.md")
+            print("aktuell: Blöcke in index.html entsprechen docs/akkordtypen.md und docs/skalen.md")
             return 0
         print("veraltet: python werkzeuge/akkordtypen_einbauen.py ausführen")
         return 1
     if crlf:
         neu = neu.replace("\n", "\r\n")
     APP.write_bytes(neu.encode("utf-8"))   # UTF-8 ohne BOM
-    print("eingebaut:", QUELLE.name, "->", APP.relative_to(WURZEL))
+    print("eingebaut:", ", ".join(q.name for q, _ in BLOECKE), "->", APP.relative_to(WURZEL))
     return 0
 
 

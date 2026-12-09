@@ -24,7 +24,7 @@ Die beiden Ideen vom 06.12.2026 sind seit 07.12.2026 eine Aufgabe in `STAND.md`
   3NPS-Pentatonik: drei Pentatoniktöne pro Saite, lange diagonale Formen für schnelle Läufe; (b)
   CAGED-Positionen (5 Boxen) auch für 7-Ton-Skalen, ergänzend zu den vorhandenen 7
   3NPS-Positionen. Bewusst später: „nicht zu viel auf einmal“.
-- **07.12.2026 – Töne abspielen.** Anlass: einen gewählten Akkord hören. Die App erzeugt die Töne
+- **07.12.2026 – Töne abspielen.** *Seit 09.12.2026 Aufgabe in `STAND.md` („Töne abspielen“).* Anlass: einen gewählten Akkord hören. Die App erzeugt die Töne
   selbst (Web Audio API, gezupfte Saite nach Karplus-Strong, keine Bibliothek, offline). Gespielt
   wird genau der gewählte Griff (jede Saite mit ihrer Tonhöhe aus Stimmung und Bund), als Anschlag
   (leicht versetzt, ab-/aufwärts) oder Arpeggio; Tipp auf einen Ton spielt ihn; im Reiter

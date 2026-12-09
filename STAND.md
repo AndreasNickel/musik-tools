@@ -10,7 +10,7 @@ keine Aufgabe sind, stehen in `IDEEN.md`, Theoriefragen in `docs/theorie.md`.
 
 | Tool | Status | Nächster Schritt | Wo |
 |---|---|---|---|
-| Skalen & Akkorde – Griffbrett | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz; Akkordname und Griffliste gemergt (PR #1), iPad getestet; Erklär-Knöpfe gemergt (PR #2, 07.12.2026); Positionen-Text und Funktionstexte gemergt (PR #3, 09.12.2026); Skala erklärt als Nächstes | siehe Block | `pentatonik/` |
+| Skalen & Akkorde – Griffbrett | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz; Akkordname und Griffliste gemergt (PR #1), iPad getestet; Erklär-Knöpfe gemergt (PR #2, 07.12.2026); Positionen-Text und Funktionstexte gemergt (PR #3, 09.12.2026); Skala erklärt in PR #4 | siehe Block | `pentatonik/` |
 
 ## Unterbrochen
 
@@ -286,7 +286,7 @@ keine Aufgabe sind, stehen in `IDEEN.md`, Theoriefragen in `docs/theorie.md`.
 - **Fragen an den Chat:**
 
 ### Skalen & Akkorde – Skala erklärt
-- **Zustand:** geplant
+- **Zustand:** unterbrochen
 - **Tool:** Skalen & Akkorde – Griffbrett
 - **Seit:** 07.12.2026 · **Zuletzt:** 09.12.2026
 - **Schlagworte:** Skalen, Erklärung, Tonleitern, Kirchentonarten, Einsteiger
@@ -318,39 +318,59 @@ keine Aufgabe sind, stehen in `IDEEN.md`, Theoriefragen in `docs/theorie.md`.
         Akkorde“), dazu ein Grundbegriff, der beide erklärt; R im Dateikopf erklärt (auch in
         `docs/akkordtypen.md`)
   - [x] `docs/skalen.md` gegengelesen (Andreas, 09.12.2026): passt
-  - [ ] Umsetzen (Claude Code)
-- **Nächster Handgriff:** Claude Code: umsetzen (siehe Auftrag)
-- **Wartet auf Andreas:** –
-- **Wo:** `pentatonik/index.html`, `docs/skalen.md` (neu)
+  - [x] Auftrag des Chats (09.12.2026) zur Umsetzung, ergänzend zu „Fertig, wenn“: Reihenfolge
+        Name mit anderen Namen, „In einem Satz“, Töne (gerechnet), Herkunft, Aufbau, Charakterton,
+        Klang, Verwendung, Über ganze Stücke, Über einzelne Akkorde, Verwandt, darunter aufklappbar
+        „Grundbegriffe“; „Was sind Kirchentonarten?“ bei Dur, Natürliches Moll und den fünf Modi;
+        R überall ersetzen, Verwandt und Akkordsymbole als Links; Akkorde der Tonart gerechnet (bei
+        Pentatonik/Blues die von Natürliches Moll bzw. Dur); Charakterton passend zu `char`/Blue Note;
+        alte Skalennamen aus `docs/akkordtypen.md` müssen weiter funktionieren
+  - [x] Umgesetzt und in Edge getestet (09.12.2026, Claude Code, Branch `skala-erklaert`, PR #4):
+        Knopf „Skala erklärt“ neben „Positionen“, beide exklusiv (alter Speicherstand mit beiden offen
+        wird bereinigt). Texte als Block `mdSkalen` in `index.html`, eingebaut mit
+        `werkzeuge/akkordtypen_einbauen.py` (baut jetzt beide Dateien ein). Alle Testfälle aus dem
+        Auftrag bestanden, dazu 336 Kombinationen (14 Skalen × 12 Grundtöne × deutsch/englisch) ohne
+        Befund; Reiter „Akkorde“ in 52 Fällen gleich wie `main`; Bildschirmfotos in 1280 und 820 px.
+        Alte Namen („Dur (Ionisch)“ …) bleiben als Zweitnamen in der App zugeordnet, `docs/akkordtypen.md`
+        unverändert. **Umsetzung entschieden:** Verwandt-Link heißt „Dur auf C“, die Lage steht
+        daneben („– einen Ganzton unter D“); beim Charakterton steht der Ton dazu („auf D: H“);
+        Akkorde der Tonart mit Stufe (Dm I · Em II …); aufgeklappte Abschnitte bleiben beim
+        Neuzeichnen offen
+  - [x] PR #4 getestet (Andreas, 09.12.2026, Testanleitung im PR): alle Tests bestanden
+  - [x] Änderungswünsche aus dem Test, entschieden im Chat (09.12.2026):
+        v) **Feldnamen schwarz und groß:** In „Skala erklärt“ stehen die Feldnamen (Töne auf …,
+           Herkunft, Aufbau …) in normaler Textfarbe und in derselben Schriftgröße wie der Satz
+           „In einem Satz“, nicht grau und kleiner. Gleiches gilt für „Akkord erklärt“, damit
+           beide gleich aussehen
+        w) **Akkord öffnen mit Bünde 0–4 und erstem Griff:** Bei **jedem** neuen Akkord (Link aus
+           „Skala erklärt“/„Akkord erklärt“, Namenseingabe, Töne, Griff, Baukasten) ist der
+           Bundbereich 0–4 gewählt und der erste Griff der Liste ausgewählt (wie nach einem Klick
+           auf den Pfeil nach rechts). Die bisherige Darstellung aller Akkordtöne über den ganzen
+           Hals bekommt einen eigenen Knopf **„ganzer Hals“** rechts neben „ab 12“. Gibt es in
+           0–4 keinen Griff, gilt der erste Bereich, in dem es einen gibt
+        x) **Frage 1 von Claude Code** (feste Beispiele wie „bei A: E7“, „über Dm7 in C-Dur“): bleiben
+           Text ohne Link; Umschreiben in R-Schreibweise wäre für Einsteiger zu abstrakt
+           (Empfehlung des Chats; Andreas hatte die festen Beispiele beim Test gesehen und nicht
+           beanstandet)
+  - [x] Klärung vor der Umsetzung (09.12.2026, Andreas bestätigt): Im Modus „Griff eingeben“ gibt es
+        weder Griffliste noch Lage-Knöpfe, er bleibt unverändert; der Fall „kein Griff in 0–4“ wird
+        mit einem Akkordnamen geprüft. Der Lage-Filter wird bei jedem neuen Akkord (andere Töne oder
+        anderer Bass, auch Zwischenstände beim Tippen) auf „offen–4.“ gesetzt; „alle“ bleibt
+  - [x] v) und w) umgesetzt und in Edge getestet (09.12.2026, Claude Code, PR #4): Feldnamen in
+        Textfarbe und 15 px, halbfett, „In einem Satz“ gleich groß; neuer Akkord → Lage „offen–4.“
+        bzw. erster Bereich mit sichtbarem Griff, erster Griff gewählt (Link E7♭9, Name, Baukasten,
+        Töne); „ganzer Hals“ rechts neben „ab 12.“ ersetzt „alle Töne“ in der Griffliste, ◀ und ←
+        enden dort; „Griff eingeben“ unverändert. Kein Akkordname unter 70 geprüften ohne Griff in
+        0–4; der Fall wurde nachgestellt (bei C alle Griffe in 0–4 mit ✕ ausgeblendet → „5.–8.“).
+        72 Prüfungen grün, Reiter „Akkorde“ bei „alle“/„ganzer Hals“ weiter gleich wie `main`;
+        Testanleitung in PR #4 um Punkte 14–20 ergänzt
+  - [ ] Nachtest durch Andreas, dann PR #4 mergen; danach iPad
+- **Nächster Handgriff:** Andreas: Nachtest PR #4 (Testanleitung Punkte 14–20), mergen
+- **Wartet auf Andreas:** Nachtest PR #4
+- **Wo:** Branch `skala-erklaert` (gepusht, PR #4); `pentatonik/index.html`, `docs/skalen.md`,
+  `werkzeuge/akkordtypen_einbauen.py`, `README.md`, `pentatonik/README.md`
 - **Nicht gesichert:** –
-- **Auftrag:** (Chat, 09.12.2026) Umsetzen wie unter „Fertig, wenn“, Quelle `docs/skalen.md`
-  (Aufbau der Einträge im Dateikopf). Ergänzend festgelegt:
-  - **Reihenfolge in „Skala erklärt“:** Name mit anderen Namen („Dur · auch: Ionisch,
-    Dur-Tonleiter“), „In einem Satz“, die Töne auf dem gewählten Grundton (gerechnet), dann
-    Herkunft, Aufbau, Charakterton, Klang, Verwendung, Über ganze Stücke, Über einzelne Akkorde,
-    Verwandt. Darunter aufklappbar „Grundbegriffe“ (Abschnitt `## Grundbegriffe`)
-  - **Kirchentonarten:** Der Einleitungstext unter `## Kirchentonarten (Modi)` erscheint bei
-    Dorisch, Phrygisch, Lydisch, Mixolydisch, Lokrisch sowie bei Dur und Natürliches Moll als
-    aufklappbarer Abschnitt „Was sind Kirchentonarten?“
-  - **R ersetzen** überall durch den gewählten Grundton; „auf X über R“ bzw. „einen Ganzton unter
-    R“ in „Verwandt“ zu Links, die die Skala mit dem berechneten Grundton öffnen; Akkordsymbole
-    (Rm7, R7♭9 …) in „Über einzelne Akkorde“ zu Links in den Reiter „Akkorde“ (Modus
-    „Akkordname“), wie die Links in „Akkord erklärt“
-  - **Akkorde der Tonart** unter „Über ganze Stücke“ aus der Rechnung: bei 7-Ton-Skalen die
-    Dreiklänge der Skala, bei Moll-Pentatonik/Moll-Blues die von Natürliches Moll auf R, bei
-    Dur-Pentatonik/Dur-Blues die von Dur auf R; als Links
-  - **Charakterton** im Text passt zum Feld `char` bzw. zur Blue Note in der App; bei Dur und
-    Natürliches Moll keiner
-  - **Anzeigenamen** laut Dateikopf; die Skalen-Links in `docs/akkordtypen.md` nutzen noch die alten
-    Namen und müssen weiter funktionieren (beide Namen zuordnen oder dort ersetzen); gespeicherte
-    Einstellungen bleiben gültig
-  - Einbau per Skript (bestehendes erweitern oder eigenes, entscheidet die Umsetzung);
-    erst nach dem Merge von PR #3 beginnen, neuer Branch von `main`
-  - Testfälle: Dur auf C (Töne C D E F G A H; Akkorde der Tonart C, Dm, Em, F, G, Am, H°; Link
-    „Natürliches Moll auf A“); Moll-Pentatonik auf A (Akkorde von a-Moll; Link Dur-Pentatonik auf
-    C); Dorisch auf D (Link „Dur auf C“, Abschnitt Kirchentonarten); Phrygisch-Dominant auf E
-    (Link Harmonisch Moll auf A; E7♭9 öffnet den Akkord); „Positionen“ und „Skala erklärt“
-    schließen sich gegenseitig; Text auf dem iPad gut lesbar; PR mit Testanleitung
+- **Auftrag:**
 - **Fragen an den Chat:**
 
 ### Skalen & Akkorde – Skala über Akkord nach Position
@@ -397,4 +417,48 @@ keine Aufgabe sind, stehen in `IDEEN.md`, Theoriefragen in `docs/theorie.md`.
 - **Auftrag:** (Chat, 07.12.2026) Nach dem Merge von PR #2 umsetzen wie unter „Fertig, wenn“.
   Darstellung der Kennzeichnung „nicht in der Skala“ und die Lage der Positionsknöpfe im Reiter
   „Akkorde“ entscheidet die Umsetzung (iPad-tauglich, Knöpfe mindestens 36 px)
+- **Fragen an den Chat:**
+
+### Skalen & Akkorde – Töne abspielen
+- **Zustand:** geplant
+- **Tool:** Skalen & Akkorde – Griffbrett
+- **Seit:** 09.12.2026 · **Zuletzt:** 09.12.2026
+- **Schlagworte:** Ton, Klang, Web Audio, Anschlag, Arpeggio, Skala abspielen, Mitleuchten
+- **Ziel:** Akkorde und Skalen hören, nicht nur sehen: den gewählten Griff anschlagen, eine Skala in
+  der geübten Position abspielen, einzelne Töne antippen; der klingende Ton leuchtet auf dem
+  Griffbrett mit, damit sich Klang und Lage verbinden
+- **Fertig, wenn:**
+  - **Klang:** gezupfte Saite (Karplus-Strong) über die Web Audio API, selbst erzeugt; keine
+    Audiodateien, keine Bibliothek, offline; Tonhöhe je Saite aus Stimmung und Bund
+  - **Akkorde:** Knopf „▶ Anschlag“ spielt den gewählten Griff, Saiten leicht versetzt von tief nach
+    hoch (Abschlag); Knopf „▶ Arpeggio“ spielt die Saiten einzeln nacheinander; nicht gespielte
+    Saiten (x) bleiben stumm. Ist „ganzer Hals“ gewählt und kein Griff ausgewählt, erklingt der
+    Akkord eng in Grundstellung (wie auf dem Klavier, mittlere Lage)
+  - **Skalen:** Knopf „▶ Skala“ spielt auf- und abwärts; mit gewählter Position bzw. Box genau deren
+    Töne von der tiefen zur hohen Saite, bei „alle“ eine Oktave ab dem tiefsten Grundton;
+    Tempo-Regler (etwa 60–200 Schläge pro Minute, ein Ton pro Achtel); erneuter Tipp während des
+    Abspielens hält an
+  - **Antippen:** Ein Tipp auf einen Punkt im Griffbrett spielt diesen Ton, in beiden Reitern, auch
+    in der Griffeingabe (zusätzlich zum bisherigen Verhalten)
+  - **Mitleuchten:** Der gerade klingende Ton leuchtet auf dem Griffbrett kurz auf (Anschlag,
+    Arpeggio, Skala, Antippen)
+  - **Schalter „Ton an/aus“**, gespeichert; aus = Antippen still, Abspielknöpfe ausgegraut
+  - **iPad:** Ton startet nach dem ersten Antippen (Safari-Vorgabe); im Test prüfen, ob Stummschalter
+    bzw. Stumm-Modus den Ton unterdrückt, Ergebnis im README
+  - Funktioniert in Edge und iPad-Safari; README beschreibt die Funktion
+- **Grenzen:** eine Datei ohne Bibliotheken; bisheriges Verhalten beim Antippen (z. B. Griffeingabe)
+  bleibt; Lautstärke über das Gerät
+- **Punkte:**
+  - [x] Entwurf im Chat, von Andreas bestätigt (09.12.2026); bewusst später: Akkordfolge
+        durchschalten (`IDEEN.md`), Metronom, eigene Rhythmen
+  - [ ] Umsetzen (Claude Code)
+  - [ ] Test Edge und iPad (Andreas)
+- **Nächster Handgriff:** erst nach dem Merge von PR #4 (und dem iPad-Test dort) beginnen, neuer
+  Branch von `main`
+- **Wartet auf Andreas:** –
+- **Wo:** `pentatonik/index.html`
+- **Nicht gesichert:** –
+- **Auftrag:** (Chat, 09.12.2026) Nach dem Merge von PR #4 umsetzen wie unter „Fertig, wenn“. Klang
+  (Abklingzeit, Helligkeit), Versatz beim Anschlag, Aussehen von Knöpfen und Mitleuchten
+  entscheidet die Umsetzung (iPad-tauglich, Knöpfe mindestens 36 px); PR mit Testanleitung
 - **Fragen an den Chat:**

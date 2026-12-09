@@ -11,6 +11,27 @@ Akkorderkennung aus Griff oder Name. Einstellungen werden im Browser gespeichert
 
 - App: https://andreasnickel.github.io/musik-tools/pentatonik/
 
+### Reiter „Skalen“
+
+Grundton und Skala wählen (Pentatonik und Blues, Dur und die Moll-Arten, Kirchentonarten,
+Phrygisch-Dominant), dazu Box bzw. Position, Blue Note und Charakterton. Unter dem Griffbrett zwei
+Knöpfe; es ist höchstens einer offen:
+
+- **Positionen:** wie die Boxen bzw. Positionen aufgebaut sind (nur der Text zur gewählten Skala).
+- **Skala erklärt:** die gewählte Skala für Leser ohne Vorwissen. Name mit anderen Namen („Dur ·
+  auch: Ionisch, Dur-Tonleiter“), ein Satz zur Skala, die Töne auf dem gewählten Grundton
+  (berechnet), dann aus `docs/skalen.md` Herkunft, Aufbau, Charakterton (mit dem Ton auf dem
+  Grundton), Klang, Verwendung, „Über ganze Stücke“, „Über einzelne Akkorde“, „Verwandt“. Unter
+  „Über ganze Stücke“ die Dreiklänge der Tonart, berechnet: bei 7-Ton-Skalen die der Skala selbst,
+  bei Moll-Pentatonik und Moll-Blues die von natürlichem Moll, bei Dur-Pentatonik und Dur-Blues die
+  von Dur auf dem Grundton. Akkorde sind Links in den Reiter „Akkorde“ (Modus „Akkordname“),
+  verwandte Skalen Links mit berechnetem Grundton (Dorisch auf D → „Dur auf C“). Aufklappbar:
+  „Was sind Kirchentonarten?“ (bei Dur, natürlichem Moll und den Modi) und „Grundbegriffe“.
+  `R` in den Texten wird durch den Grundton ersetzt.
+
+Anzeigenamen „Dur“, „Natürliches Moll“, „Melodisch Moll“, „Phrygisch-Dominant“ (früher mit
+Zusatz in Klammern); die Skalen-Links in `docs/akkordtypen.md` dürfen noch die alten Namen nutzen.
+
 ### Reiter „Akkorde“
 
 Eingabe auf vier Arten: **Baukasten**, **Akkordname**, **Töne eingeben**, **Griff eingeben**.
@@ -25,13 +46,17 @@ Eingabe auf vier Arten: **Baukasten**, **Akkordname**, **Töne eingeben**, **Gri
   deren Schreibweise (z. B. `C-7` → Cm7). Was nicht verstanden wird, gibt eine Meldung.
 - **Griffe:** Unter dem Akkord (außer bei „Griff eingeben“) stehen spielbare Griffe, nach Lage
   sortiert („offen“, „1. Bund“ …). Ein Klick zeigt nur diesen Griff, die übrigen Akkordtöne
-  bleiben blass sichtbar; „alle Töne“ oder ein zweiter Klick zeigt wieder alle. Die ungewohnten
+  bleiben blass sichtbar; „ganzer Hals“ (rechts neben den Lage-Knöpfen) oder ein zweiter Klick
+  zeigt wieder alle Akkordtöne. **Neuer Akkord** (andere Töne oder anderer Bass, aus jeder Eingabe
+  außer „Griff eingeben“, auch über Links): Lage „offen–4.“ und der erste Griff sind gewählt; gibt
+  es dort keinen Griff, der erste Bereich mit einem Griff. Die ungewohnten
   Griffe (siehe unten) sind eingeklappt hinter „weitere Griffe (n)“; der Zustand wird gespeichert.
   **Blättern:** ◀ ▶ neben dem Akkordnamen, am Laptop auch die Pfeiltasten ← → (nicht, solange ein
-  Eingabe- oder Auswahlfeld aktiv ist). Reihenfolge: „alle Töne“, dann die sichtbaren Griffe der
+  Eingabe- oder Auswahlfeld aktiv ist). Reihenfolge: „ganzer Hals“, dann die sichtbaren Griffe der
   Liste; kein Umlauf, am Anfang bzw. Ende ist der Knopf ausgegraut. Wird beim Zuklappen ein
-  ungewohnter Griff unsichtbar, springt die Anzeige auf „alle Töne“.
-  **Filter** (beide gespeichert, gelten auch für ★-Griffe und für ◀ ▶):
+  ungewohnter Griff unsichtbar, springt die Anzeige auf „ganzer Hals“.
+  **Filter** (beide gespeichert, gelten auch für ★-Griffe und für ◀ ▶; die Lage setzt ein neuer
+  Akkord zurück, siehe oben):
   - **Basston:** Knöpfe Grundton, Terz (bei sus „Vorhalt“), Quinte, Septime und die Optionstöne
     des Akkords, mehrfach wählbar, Standard nur Grundton. Die Auswahl gilt für alle Akkorde; fehlt
     ein gewählter Ton im Akkord, bleibt er ohne Wirkung; der letzte wirksame Knopf lässt sich nicht
@@ -114,11 +139,12 @@ Neue Versionen lädt die App bei Internetverbindung im Hintergrund und übernimm
 | `sw.js` | Service Worker: Offline-Betrieb, Updates beim nächsten Start (Aufbau wie Setlist-Tool) |
 | `icons/` | App-Icons (192, 512, maskable 512, apple-touch 180) |
 | `../docs/akkordtypen.md` | Texte für „Akkord erklärt“ (Akkordtypen, Funktionen) und „Akkordlehre“ (im Chat gepflegt) |
-| `../werkzeuge/akkordtypen_einbauen.py` | kopiert `docs/akkordtypen.md` unverändert in `index.html` (Block `mdAkkordtypen`); `--pruefen` prüft nur |
+| `../docs/skalen.md` | Texte für „Skala erklärt“ (je Skala, Kirchentonarten, Grundbegriffe; im Chat gepflegt) |
+| `../werkzeuge/akkordtypen_einbauen.py` | kopiert `docs/akkordtypen.md` und `docs/skalen.md` unverändert in `index.html` (Blöcke `mdAkkordtypen`, `mdSkalen`); `--pruefen` prüft nur |
 
 Neue Dateien der App müssen in `sw.js` (Liste `DATEIEN`) eingetragen werden. Die App lädt nichts
 nach: Texte aus `docs/` werden mit dem Skript eingebaut, nach jeder Änderung an
-`docs/akkordtypen.md` also `python werkzeuge/akkordtypen_einbauen.py` ausführen.
+`docs/akkordtypen.md` oder `docs/skalen.md` also `python werkzeuge/akkordtypen_einbauen.py` ausführen.
 Cache-Namen in `sw.js` müssen je App eindeutig sein, weil sich alle Apps unter
 `andreasnickel.github.io` einen Speicher teilen.
 
