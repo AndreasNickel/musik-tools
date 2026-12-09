@@ -20,7 +20,7 @@
     --line: #d9d3c8; --wood: #efe6d6; --fret: #b9ad99; --string: #8a7f70;
     --note: #2f2b27; --note-ink: #fff; --root: #c4482b; --blue: #2f6db3; --char: #1f8a70;
     --dim: rgba(47,43,39,.14); --dim-ink: rgba(47,43,39,.45); --hover: rgba(196,72,43,.18);
-    --klingt: #f2b705;
+    --klingt: #f2b705; --fremd: #8a4fbf;
   }
   @media (prefers-color-scheme: dark) {
     :root {
@@ -28,7 +28,7 @@
       --line: #36322d; --wood: #2a2622; --fret: #5c544a; --string: #8f8578;
       --note: #ece7df; --note-ink: #161513; --root: #e2694c; --blue: #6aa3e8; --char: #3fbf98;
       --dim: rgba(236,231,223,.12); --dim-ink: rgba(236,231,223,.4); --hover: rgba(226,105,76,.25);
-      --klingt: #ffd23f;
+      --klingt: #ffd23f; --fremd: #c08cf0;
     }
   }
   * { box-sizing: border-box; }
@@ -55,6 +55,9 @@
   .seg button:last-child { border-right: 0; }
   .seg button.on { background: var(--ink); color: var(--bg); }
   .seg button:disabled { opacity: .35; cursor: default; }
+  /* Box-Knöpfe mit CAGED-Formnamen: Nummer oben, Form klein darunter */
+  .seg button small { display: block; font-size: 11px; line-height: 1.1; opacity: .75; }
+  .seg.boxen button { min-height: 36px; }
   .btn { font: inherit; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--line);
          background: var(--bg); color: var(--ink); cursor: pointer; }
   label.chk { display: flex; align-items: center; gap: 6px; cursor: pointer; padding: 6px 0; }
@@ -106,6 +109,7 @@
   .legend { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 12px; color: var(--muted); font-size: 13px; }
   .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; vertical-align: -1px; margin-right: 6px; }
   .legend i.ring { background: transparent !important; border: 2px solid var(--muted); }
+  .legend i.fremd { background: transparent !important; border: 2px dashed var(--fremd); width: 14px; height: 14px; }
   .hint { color: var(--muted); font-size: 13px; margin-top: 16px; max-width: 860px; }
   /* Erklär-Knöpfe unter dem Griffbrett, je Knopf ein aufklappbarer Bereich */
   .erklbar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
@@ -171,7 +175,7 @@
     <div class="controls">
       <div class="ctl"><span>Grundton</span><select id="root"></select></div>
       <div class="ctl"><span>Skala</span><select id="scale"></select></div>
-      <div class="ctl"><span id="boxTitle">Position</span><div class="seg" id="box"></div></div>
+      <div class="ctl"><span id="boxTitle">Position</span><div class="seg boxen" id="box"></div></div>
       <div class="ctl"><span>Optionen</span>
         <div class="opts">
           <label class="chk" id="blueWrap"><input type="checkbox" id="blue"> Blue Note ergänzen</label>
@@ -200,6 +204,11 @@
           <button data-v="build">Baukasten</button><button data-v="name">Akkordname</button><button data-v="text">Töne eingeben</button><button data-v="grip">Griff eingeben</button>
         </div>
       </div>
+      <div class="ctl"><span>Überlagerung</span>
+        <label class="chk"><input type="checkbox" id="cOverlay"> Skala aus Reiter „Skalen“ einblenden</label>
+      </div>
+      <!-- Box bzw. Position der Skala: derselbe Zustand wie im Reiter „Skalen“; nur bei aktiver Überlagerung -->
+      <div class="ctl" id="cBoxWrap"><span id="cBoxTitle">Box</span><div class="seg boxen" id="cBox"></div></div>
     </div>
 
     <div class="controls" id="cChord">
@@ -231,9 +240,6 @@
       </div>
       <div class="ctl"><span>Optionstöne</span><div class="seg" id="cExt"></div></div>
       <div class="ctl"><span>Bass</span><select id="cBass"></select></div>
-      <div class="ctl"><span>Überlagerung</span>
-        <label class="chk"><input type="checkbox" id="cOverlay"> Skala aus Reiter „Skalen“ einblenden</label>
-      </div>
     </div>
 
     <div class="controls" id="cText">
@@ -1805,7 +1811,7 @@ function fingerZahl(fr, snd, flach, locker) {
 }
 
 // ================= Positionen (Skalen) =================
-function computeBox(k, scale, open) {
+function computeBox(k, scale, open, N = state.frets) {
   const base = scale.boxBase || scale.ints;
   const nps = base.length <= 5 ? 2 : 3;
   const pcs = base.map(i => mod12(state.root + i));
@@ -1818,12 +1824,45 @@ function computeBox(k, scale, open) {
   const set = new Set(), ranges = [];
   for (const shift of [-12, 0, 12, 24]) {
     const fr = cells.map(c => c[1] + shift);
-    if (Math.min(...fr) >= 0 && Math.max(...fr) <= state.frets) {
+    if (Math.min(...fr) >= 0 && Math.max(...fr) <= N) {
       cells.forEach(([s, f]) => set.add(s + ':' + (f + shift)));
       ranges.push([Math.min(...fr), Math.max(...fr)]);
     }
   }
   return { set, ranges };
+}
+
+// CAGED-Form je Box (nur Standardstimmung, Dur- und Moll-Pentatonik sowie Dur- und Moll-Blues): die Form des
+// Grundton-Akkords (Dur bzw. Moll), deren Bünde samt Leersaiten ganz im Bundbereich der Box liegen. Berechnet,
+// nicht hinterlegt; unabhängig von der Zahl der angezeigten Bünde. Ergebnis 'E-Form' … oder ''
+function boxForm(k, scale) {
+  if (state.tuning !== 'std') return '';
+  const base = (scale.boxBase || scale.ints).slice().sort((a, b) => a - b).join(',');
+  const art = base === '0,2,4,7,9' ? 'maj' : base === '0,3,5,7,10' ? 'min' : null;
+  if (!art) return '';
+  const { ranges } = computeBox(k, scale, TUNING.std.open, 36);
+  for (const [name, tr, tpl] of CAGED[art]) {
+    const d0 = mod12(state.root - tr);
+    for (const d of [d0, d0 + 12, d0 + 24]) {
+      const fr = tpl.filter(f => f !== null).map(f => f + d);
+      if (ranges.some(([a, b]) => fr.every(f => f >= a && f <= b))) return name + '-Form';
+    }
+  }
+  return '';
+}
+
+// Skala aus dem Reiter „Skalen“ für die Überlagerung im Reiter „Akkorde“: Tonhöhenklassen (mit Blue Note, wenn
+// ergänzt) und Test, ob ein Punkt in der gewählten Box bzw. Position liegt (bei „Alle“ der ganze Hals) –
+// dieselbe Regel wie beim Zeichnen im Reiter „Skalen“
+function ueberlagerung() {
+  const { scale, tones } = currentScaleTones();
+  const open = TUNING[state.tuning].open;
+  const pcs = new Set(tones.map(t => mod12(state.root + t.iv)));
+  const box = state.box ? computeBox(state.box - 1, scale, open) : null;
+  const base = scale.boxBase || scale.ints;
+  const imBereich = (s, f) => !box || (base.includes(mod12(open[s] + f - state.root))
+    ? box.set.has(s + ':' + f) : box.ranges.some(([a, b]) => f >= a && f <= b));
+  return { pcs, box, imBereich };
 }
 
 function currentScaleTones() {
@@ -1898,6 +1937,9 @@ function drawBoard(marks, opts = {}) {
     const punkt = el('circle', { cx: x, cy: y, r: 13.5, fill, class: 'punkt' + (state.ton ? ' spielbar' : ''), 'data-s': m.s, 'data-f': m.f });
     // Antippen spielt den Ton (zusätzlich zum bisherigen Verhalten; bei „Griff eingeben“ liegen die Klickflächen darüber)
     punkt.addEventListener('click', () => spieleEinzelton(m.s, m.f));
+    // Akkordton außerhalb der überlagerten Skala: gestrichelter Ring
+    if (m.fremd) el('circle', { cx: x, cy: y, r: 18, fill: 'none', stroke: c('--fremd'), 'stroke-width': 2.5,
+                                'stroke-dasharray': '4 3', class: 'fremd', 'pointer-events': 'none' });
     const t = m.text || '';
     el('text', { x, y: y + 4, 'text-anchor': 'middle', 'font-size': t.length > 3 ? 9 : t.length > 2 ? 10 : 12,
                  'font-weight': 600, fill: ink, 'pointer-events': 'none' }, t);
@@ -1965,6 +2007,7 @@ let aktuell = null;                // gewählter Griff für ★ / ✕: { ck: Akk
 let zeigeAusgeblendete = false;    // ausgeblendete Griffe zeigen (nicht gespeichert)
 let bassKnoepfe = [];              // Basston-Knöpfe des aktuellen Akkords: [{ art, text }]
 let gefiltert = 0;                 // Griffe, die der Lage-Filter gerade ausblendet
+let boxKopplung = false;           // Box im Reiter „Akkorde“ angetippt: beim nächsten Zeichnen den Griff dazu wählen
 // Lage-Bereiche des Filters (Lage 0 = offen); jeder Griff gehört zu genau einem Bereich
 const LAGEN = { o: l => l <= 4, m: l => l >= 5 && l <= 8, h: l => l >= 9 && l <= 11, x: l => l >= 12 };
 // Art eines Akkordtons für die Basston-Auswahl
@@ -1983,6 +2026,7 @@ function renderChords() {
   let cands = [], marks = [], error = '', muted = [], clickable = null, fixedRoot = null;
   let bassPc = null, bassName = '';            // tiefster Ton für die Griffliste
   let gripBass = null;                         // tiefster Ton im Modus „Griff eingeben“
+  const koppeln = boxKopplung; boxKopplung = false;
 
   if (state.cmode === 'build') {
     const I = builderIntervals();
@@ -2103,6 +2147,28 @@ function renderChords() {
     ungew = gf.filter(g => !rate[g.key] && g.ungewohnt);
     anzeige = stern.concat(normal, state.cMore ? ungew : [], zeigeAusgeblendete ? aus : []);
     if (neuerAkkord) state.cVoice = anzeige.length ? anzeige[0].key : '';
+    // Kopplung (Entscheidung z): Box bzw. Position im Reiter „Akkorde“ gewählt → Griff des Akkords in dieser Box,
+    // die Lage springt mit. Bei Pentatonik und Blues zuerst die CAGED-Form der Box, sonst der erste passende Griff
+    // in der Reihenfolge der Liste. „In der Box“: alle gegriffenen Bünde im Bundbereich (Leersaiten zählen nicht).
+    // Kein passender Griff oder „Alle“: Griff und Lage bleiben.
+    if (koppeln && state.box) {
+      const { ranges } = computeBox(state.box - 1, SCALE[state.scale], open);
+      const inBox = g => { const fr = g.frets.filter(f => f); return fr.length > 0 && ranges.some(([a, b]) => fr.every(f => f >= a && f <= b)); };
+      const sichtbar = g => rate[g.key] !== -1 && (!g.ungewohnt || state.cMore || rate[g.key] === 1);
+      const reihe = grips.filter(g => sichtbar(g) && rate[g.key] === 1).concat(grips.filter(g => sichtbar(g) && rate[g.key] !== 1));
+      const form = boxForm(state.box - 1, SCALE[state.scale]);
+      const g = reihe.find(g => inBox(g) && form && g.form && g.form.form === form) || reihe.find(inBox);
+      if (g) {
+        state.cLage = [['o', 'm', 'h', 'x'].find(b => LAGEN[b](g.lage))];
+        state.cVoice = g.key;
+        stern = grips.filter(g => imBereich(g) && rate[g.key] === 1);
+        aus = grips.filter(g => imBereich(g) && rate[g.key] === -1);
+        normal = grips.filter(g => imBereich(g) && !rate[g.key] && !g.ungewohnt);
+        ungew = grips.filter(g => imBereich(g) && !rate[g.key] && g.ungewohnt);
+        anzeige = stern.concat(normal, state.cMore ? ungew : [], zeigeAusgeblendete ? aus : []);
+        gefiltert = grips.length - grips.filter(imBereich).length;
+      }
+    }
     voice =anzeige.find(g => g.key === state.cVoice) || null;    // nur sichtbare Griffe sind wählbar
     aktuell = { ck, key: voice ? voice.key : '', wert: voice ? rate[voice.key] || 0 : 0 };
   }
@@ -2167,13 +2233,20 @@ function renderChords() {
       for (let s = 0; s < 6; s++) for (let f = 0; f <= state.frets; f++) {
         const pc = mod12(open[s] + f), t = toneOf(pc);
         if (t) marks.push({ s, f, kind: chordMarkKind(t), text: state.label === 'note' ? t.name : t.label });
-        else if (state.cmode === 'build' && state.cOverlay) {
-          const iv = mod12(pc - state.root);
-          if (SCALE[state.scale].ints.includes(iv)) marks.push({ s, f, kind: 'ghost' });
-        }
       }
-      if (state.cmode === 'build' && state.cOverlay) marks.sort((a, b) => (a.kind === 'ghost' ? -1 : 0) - (b.kind === 'ghost' ? -1 : 0));
     }
+  }
+  // Überlagerung (alle Eingabearten): Skalentöne als Ringe, nur in der gewählten Box bzw. Position und nur dort,
+  // wo kein Akkordton steht; kräftig gezeichnete Akkordtöne außerhalb der Skala bekommen einen gestrichelten Ring
+  let fremde = false;
+  if (state.cOverlay && pick) {
+    const ue = ueberlagerung();
+    const belegt = new Set(marks.map(m => m.s + ':' + m.f));
+    const ringe = [];
+    for (let s = 0; s < 6; s++) for (let f = 0; f <= state.frets; f++)
+      if (!belegt.has(s + ':' + f) && ue.pcs.has(mod12(open[s] + f)) && ue.imBereich(s, f)) ringe.push({ s, f, kind: 'ghost' });
+    marks.forEach(m => { if (m.kind !== 'dim' && !ue.pcs.has(mod12(open[m.s] + m.f))) { m.fremd = true; fremde = true; } });
+    marks = ringe.concat(marks);
   }
   drawBoard(marks, { clickable, muted });
 
@@ -2242,7 +2315,8 @@ function renderChords() {
   setLegend([
     ['root', 'Grundton'], ['note', 'Terz, Quinte, Septime'], ['char', 'Optionstöne (6, 9, 11, 13 …)'],
     voice && ['dim', 'übrige Akkordtöne (nicht im gewählten Griff)'],
-    state.cmode === 'build' && state.cOverlay && !voice && ['ghost', 'Skala ' + $('title').textContent]
+    state.cOverlay && pick && ['ghost', 'Skala ' + $('title').textContent + (state.box ? ` (${boxText(state.box)})` : '')],
+    fremde && ['fremd', 'nicht in der Skala']
   ]);
 }
 
@@ -2794,9 +2868,14 @@ function arpeggio() {
 const $ = id => document.getElementById(id);
 function setLegend(items) {
   $('legend').innerHTML = items.filter(Boolean).map(([k, t]) => {
-    const st = k === 'ghost' ? 'class="ring"' : `style="background:var(--${k === 'note' ? 'note' : k})"`;
+    const st = k === 'ghost' ? 'class="ring"' : k === 'fremd' ? 'class="fremd"' : `style="background:var(--${k === 'note' ? 'note' : k})"`;
     return `<span><i ${st}></i>${t}</span>`;
   }).join('');
+}
+// „Box 1 · E-Form“, „Box 3“ bzw. „Position 2“ (Nummer i ab 1)
+function boxText(i) {
+  const scale = SCALE[state.scale], form = boxForm(i - 1, scale);
+  return ((scale.boxBase || scale.ints).length <= 5 ? 'Box ' : 'Position ') + i + (form ? ' · ' + form : '');
 }
 function syncSeg(id, val) {
   document.querySelectorAll(`#${id} button`).forEach(b => b.classList.toggle('on', b.dataset.v === String(val)));
@@ -2828,11 +2907,19 @@ function fillDynamic() {
   const base = SCALE[state.scale].boxBase || SCALE[state.scale].ints;
   if (state.box > base.length) state.box = 0;
   $('boxTitle').textContent = base.length <= 5 ? 'Box (2 Töne/Saite)' : 'Position (3 Töne/Saite)';
-  const bx = $('box'); bx.innerHTML = '';
-  for (let i = 0; i <= base.length; i++) {
-    const b = document.createElement('button'); b.dataset.v = i; b.textContent = i ? i : 'Alle';
-    b.onclick = () => { state.box = i; render(); };
-    bx.appendChild(b);
+  const sr = spellRoot(state.root, SCALE[state.scale]);
+  $('cBoxTitle').textContent = (base.length <= 5 ? 'Box' : 'Position') + ' · ' + fmt(sr.letter, sr.acc) + ' ' + SCALE[state.scale].name;
+  // Box-Knöpfe in beiden Reitern (derselbe Zustand); im Reiter „Akkorde“ wählt ein Tipp auch den Griff (Kopplung)
+  for (const [id, koppeln] of [['box', false], ['cBox', true]]) {
+    const bx = $(id); bx.innerHTML = '';
+    for (let i = 0; i <= base.length; i++) {
+      const b = document.createElement('button'); b.dataset.v = i;
+      const form = i ? boxForm(i - 1, SCALE[state.scale]) : '';
+      if (!i) b.textContent = 'Alle';
+      else { b.textContent = i; if (form) { b.insertAdjacentHTML('beforeend', `<small>${form}</small>`); b.title = boxText(i); } }
+      b.onclick = () => { state.box = i; boxKopplung = koppeln; render(); };
+      bx.appendChild(b);
+    }
   }
   // Akkord-Grundton und Bass
   const cr = $('cRoot'), cb = $('cBass'); cr.innerHTML = ''; cb.innerHTML = '<option value="-1">Grundton</option>';
@@ -2844,7 +2931,8 @@ function fillDynamic() {
 }
 function render() {
   fillDynamic();
-  syncSeg('tabs', state.tab); syncSeg('label', state.label); syncSeg('box', state.box); syncSeg('cmode', state.cmode);
+  syncSeg('tabs', state.tab); syncSeg('label', state.label); syncSeg('box', state.box); syncSeg('cBox', state.box); syncSeg('cmode', state.cmode);
+  $('cBoxWrap').classList.toggle('hidden', !state.cOverlay);
   document.querySelectorAll('#cExt button').forEach(b => b.classList.toggle('on', state.cExt.includes(b.dataset.v)));
   $('scale').value = state.scale; $('tuning').value = state.tuning; $('frets').value = state.frets;
   $('blue').checked = state.blue; $('char').checked = state.char; $('german').checked = state.german;

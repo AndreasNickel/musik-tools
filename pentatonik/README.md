@@ -2,7 +2,7 @@
 name: Skalen & Akkorde – Griffbrett
 bereich: Privat
 art: Browser-Tool
-zweck: Zeigt Skalen (u. a. Pentatonik-Positionen) und Akkorde auf dem Gitarrengriffbrett, erkennt Akkorde aus Griff oder Tönen, nimmt Akkordnamen an und schlägt spielbare Griffe nach Lage vor und erklärt Akkorde (Aufbau, Tonarten, Klang, passende Skalen) und Skalen (Herkunft, Aufbau, Klang, Akkorde der Tonart, verwandte Skalen); spielt Töne, Griffe und Skalen ab (selbst erzeugter Saitenklang, offline)
+zweck: Zeigt Skalen (u. a. Pentatonik-Positionen) und Akkorde auf dem Gitarrengriffbrett, erkennt Akkorde aus Griff oder Tönen, nimmt Akkordnamen an und schlägt spielbare Griffe nach Lage vor und erklärt Akkorde (Aufbau, Tonarten, Klang, passende Skalen) und Skalen (Herkunft, Aufbau, Klang, Akkorde der Tonart, verwandte Skalen); spielt Töne, Griffe und Skalen ab (selbst erzeugter Saitenklang, offline); blendet die Skala in der gewählten Box über dem Akkord ein (Box wählt den passenden Griff, CAGED-Namen der Boxen)
 status: fertig
 ausloeser: [von Hand]
 einsatz:
@@ -10,7 +10,7 @@ einsatz:
   - 'Laptop: python -m http.server 8000 im Repo, dann /pentatonik/ öffnen'
 getestet: ['Chromium (Windows)', iPad Safari]
 suchworte: [Pentatonik, Skalen, Akkorde, Griffbrett, Gitarre, Boxen, Akkorderkennung, Akkordname, Akkordsymbol,
-            Griffe, Lagen, Voicings, Akkordlehre, Stufen, Tonarten, Kirchentonarten, Modi, Skala erklärt, Ton, Abspielen, Arpeggio]
+            Griffe, Lagen, Voicings, Akkordlehre, Stufen, Tonarten, Kirchentonarten, Modi, Skala erklärt, Ton, Abspielen, Arpeggio, Überlagerung, CAGED, Solospiel]
 stolperfallen:
   - Cache-Namen in sw.js müssen je App eindeutig sein (gemeinsamer Speicher unter andreasnickel.github.io)
   - Texte für „Akkord erklärt“ und „Akkordlehre“ in docs/akkordtypen.md, für „Skala erklärt“ in docs/skalen.md ändern, dann python werkzeuge/akkordtypen_einbauen.py
