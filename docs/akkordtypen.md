@@ -3,7 +3,8 @@
 Quelle für die Texte im Reiter „Akkorde“ des Skalen-Programms (`pentatonik/index.html`).
 Geschrieben im Chat (07.12.2026), gepflegt im Chat; Claude Code übernimmt die Texte in die App.
 Die Einträge gelten je **Akkordtyp**, unabhängig vom Grundton: In den Texten steht **R** für den
-Grundton, die App setzt den echten Ton ein (Beispiele hier immer auf C bzw. wie angegeben).
+Grundton (von englisch *root* = Wurzel, Grundton; ein Buchstabe, der kein Tonname ist), die App
+setzt den echten Ton ein (Beispiele hier immer auf C bzw. wie angegeben).
 
 ## Aufbau eines Eintrags
 
@@ -319,9 +320,10 @@ Mischform – keine Beschreibung hinterlegt“.
 
 ## Akkordlehre
 
-Feste Kurztexte für den Knopf „Akkordlehre“. Die App hebt den Abschnitt hervor, der zum
-angezeigten Akkord passt (in Klammern: wann). Abschnitte mit „Grundlage“ werden immer angezeigt,
-aber nie hervorgehoben (Entscheidung 07.12.2026).
+Feste Kurztexte für den Knopf „Akkordlehre“. Die App zeigt nur die Abschnitte, die zum
+angezeigten Akkord passen (in Klammern: wann); alle übrigen erscheinen erst über „alle Abschnitte
+zeigen“, dort ohne Hervorhebung. Abschnitte mit „Grundlage“ passen zu keinem bestimmten Akkord und
+stehen deshalb nur unter „alle Abschnitte zeigen“ (Entscheidung o), 07.12.2026).
 
 ### Terzschichtung (Grundlage)
 Akkorde entstehen, indem man auf einen Grundton Terzen stapelt: 1 – 3 – 5 – 7 – 9 – 11 – 13. Drei
