@@ -333,7 +333,7 @@ erledigte Aufgaben in `ARCHIV.md`.
 - **Fragen an den Chat:**
 
 ### Skalen & Akkorde – Töne abspielen
-- **Zustand:** geplant
+- **Zustand:** unterbrochen
 - **Tool:** Skalen & Akkorde – Griffbrett
 - **Seit:** 09.12.2026 · **Zuletzt:** 09.12.2026
 - **Schlagworte:** Ton, Klang, Web Audio, Anschlag, Arpeggio, Skala abspielen, Mitleuchten
@@ -364,14 +364,27 @@ erledigte Aufgaben in `ARCHIV.md`.
 - **Punkte:**
   - [x] Entwurf im Chat, von Andreas bestätigt (09.12.2026); bewusst später: Akkordfolge
         durchschalten (`IDEEN.md`), Metronom, eigene Rhythmen
-  - [ ] Umsetzen (Claude Code)
-  - [ ] Test Edge und iPad (Andreas)
-- **Nächster Handgriff:** erst nach dem Merge von PR #4 (und dem iPad-Test dort) beginnen, neuer
-  Branch von `main`
-- **Wartet auf Andreas:** –
-- **Wo:** `pentatonik/index.html`
+  - [x] Auftrag des Chats (09.12.2026): umsetzen wie unter „Fertig, wenn“; Klang, Versatz beim
+        Anschlag, Aussehen von Knöpfen und Mitleuchten entscheidet die Umsetzung (iPad-tauglich,
+        Knöpfe mindestens 36 px). Klärung vor dem Start (Andreas bestätigt): Antippen nur auf
+        angezeigten Punkten; bei „Griff eingeben“ klingt ein gesetzter Ton, Entfernen bleibt still;
+        Stummschalter-Ergebnis kommt nach dem iPad-Test ins README
+  - [x] Umgesetzt und in Edge getestet (09.12.2026, Claude Code, Branch `toene-abspielen`, PR #5):
+        Schalter „Ton an“ (gemeinsame Einstellungen), „▶ Skala“ mit Tempo-Regler 60–200 bpm (beides
+        gespeichert), „▶ Anschlag“ (35 ms versetzt) und „▶ Arpeggio“ neben ◀ ▶ ★ ✕, Mitleuchten als
+        gelber Ring. Tonfolgen, Zeitabstände und Mitleuchten automatisch geprüft; Tonhöhe der
+        erzeugten Saite gemessen, E2–E6 höchstens 2,4 Cent daneben; 106 Prüfungen grün, Griffbrett
+        und Griffliste gleich wie `main`. **Umsetzung entschieden:** Box, die sich weiter oben
+        wiederholt: nur der erste Bundbereich; ohne Saitenangabe („Alle“, „ganzer Hals“) leuchten
+        alle Punkte gleicher Tonhöhe; Arpeggio nutzt das Tempo des Reglers; Reiterwechsel hält an;
+        „ganzer Hals“: Grundton zwischen C3 und H3, Optionstöne eine Oktave höher, Slash-Bass
+        darunter. Nicht geprüft: der Klang selbst (am Laptop ohne Hören)
+  - [ ] Test Edge und iPad (Andreas, Testanleitung PR #5); Stummschalter-Ergebnis ins README
+- **Nächster Handgriff:** Andreas: PR #5 am Laptop testen (`pentatonik/index.html` per Doppelklick,
+  solange `toene-abspielen` ausgecheckt ist; Testanleitung im PR), mergen; danach iPad (Punkt 13)
+- **Wartet auf Andreas:** Test PR #5
+- **Wo:** Branch `toene-abspielen` (gepusht, PR #5); `pentatonik/index.html`, `README.md`,
+  `pentatonik/README.md`
 - **Nicht gesichert:** –
-- **Auftrag:** (Chat, 09.12.2026) Nach dem Merge von PR #4 umsetzen wie unter „Fertig, wenn“. Klang
-  (Abklingzeit, Helligkeit), Versatz beim Anschlag, Aussehen von Knöpfen und Mitleuchten
-  entscheidet die Umsetzung (iPad-tauglich, Knöpfe mindestens 36 px); PR mit Testanleitung
+- **Auftrag:**
 - **Fragen an den Chat:**
