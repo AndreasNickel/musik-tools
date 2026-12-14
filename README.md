@@ -157,7 +157,13 @@ Eingabe auf vier Arten: **Baukasten**, **Akkordname**, **Töne eingeben**, **Gri
     Namen; jeder Name ist ein Link und öffnet den Akkord im Modus „Akkordname“), Tonarten, in denen
     er leitereigen ist, mit Stufe und Funktion (z. B. „F-Dur: V · Dominante“; Dur und natürliches
     Moll; die Tonart, in der er Tonika ist, zuerst; Funktionstexte aus `docs/akkordtypen.md`,
-    Abschnitt „Funktionen“), bei
+    Abschnitt „Funktionen“, so wie sie dort stehen). Danach bei Dur-Dreiklängen und
+    Dominantseptakkorden die Tonarten, in denen der Akkord nicht leitereigen ist, aber als
+    **Doppeldominante** oder **Zwischendominante** vorkommt: in Dur als Dominante zur II., IV., V.
+    und VI. Stufe, in Moll nur als Doppeldominante (z. B. D: „C-Dur: Doppeldominante (führt zur
+    Dominante G)“, „F-Dur: Zwischendominante zu Gm“; H7: „a-Moll: Doppeldominante“). Darunter
+    aufklappbar „Was bedeuten die Funktionen?“: der ausführliche Text jeder Funktion, die in der
+    Zeile vorkommt (je einmal), dann die „Grundbegriffe der Funktionen“. Bei
     Dominantseptakkorden die Auflösung (Quintfall). Aus `docs/akkordtypen.md` je Akkordtyp:
     Ausgeschrieben, Klang, Stil, Gebräuchlichkeit, Verwendung, Skalen. Die Skalen sind Links: ein
     Tipp stellt den Reiter „Skalen“ auf Skala und Grundton (z. B. E7♯9 → E-Moll-Pentatonik); eine

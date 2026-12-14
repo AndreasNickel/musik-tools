@@ -130,6 +130,7 @@
   .panel .teil { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--line); }
   .panel a.skala, .panel a.akkord { color: var(--blue); cursor: pointer; text-decoration: underline; padding: 2px 0; }
   .panel ul.tonarten { margin: 4px 0 0; }
+  .panel p.tonarten-fremd { margin: 8px 0 0; }
   .lehre-alle { min-height: 44px; margin: 8px 0; touch-action: manipulation; }
   .lehre { border-left: 3px solid transparent; padding: 4px 0 4px 12px; margin: 8px 0; }
   .lehre.hl { border-left-color: var(--root); background: var(--hover); border-radius: 0 8px 8px 0; }
@@ -140,7 +141,7 @@
                    touch-action: manipulation; color: var(--blue); }
   .panel details > div { padding-bottom: 6px; }
   @media (max-width: 600px) { .panel dl { grid-template-columns: 1fr; gap: 2px 0; } .panel dt { padding-top: 8px; } }
-  .teil { color: var(--muted); font-size: 13px; margin-top: 4px; max-width: 420px; }   /* Hinweis: Position nur teilweise sichtbar */
+  .teilhinweis { color: var(--muted); font-size: 13px; margin-top: 4px; max-width: 420px; }   /* Hinweis: Position nur teilweise sichtbar */
   .hidden { display: none !important; }
 </style>
 </head>
@@ -176,7 +177,7 @@
     <div class="controls">
       <div class="ctl"><span>Grundton</span><select id="root"></select></div>
       <div class="ctl"><span>Skala</span><select id="scale"></select></div>
-      <div class="ctl"><span id="boxTitle">Position</span><div class="seg boxen" id="box"></div><div class="teil hidden" id="boxTeil"></div></div>
+      <div class="ctl"><span id="boxTitle">Position</span><div class="seg boxen" id="box"></div><div class="teilhinweis hidden" id="boxTeil"></div></div>
       <div class="ctl"><span>Optionen</span>
         <div class="opts">
           <label class="chk" id="blueWrap"><input type="checkbox" id="blue"> Blue Note ergänzen</label>
@@ -209,7 +210,7 @@
         <label class="chk"><input type="checkbox" id="cOverlay"> Skala aus Reiter „Skalen“ einblenden</label>
       </div>
       <!-- Box bzw. Position der Skala: derselbe Zustand wie im Reiter „Skalen“; nur bei aktiver Überlagerung -->
-      <div class="ctl" id="cBoxWrap"><span id="cBoxTitle">Box</span><div class="seg boxen" id="cBox"></div><div class="teil hidden" id="cBoxTeil"></div></div>
+      <div class="ctl" id="cBoxWrap"><span id="cBoxTitle">Box</span><div class="seg boxen" id="cBox"></div><div class="teilhinweis hidden" id="cBoxTeil"></div></div>
     </div>
 
     <div class="controls" id="cChord">
@@ -717,67 +718,184 @@ ganzen Hals ab. Eine Form ist keine Umkehrung: Der Grundton bleibt im Bass, nur 
 
 ## Funktionen
 
-Kurztexte für „Akkord erklärt“, Zeile „Tonarten“: je Stufe in Dur und natürlichem Moll der Name
-der Funktion und eine kurze Erklärung. Die App zeigt „Funktion (Erklärung)“, z. B. „F-Dur: V ·
-Dominante (führt zurück zum F)“. **T** steht für den Grundton der Tonart, die App setzt ihn ein.
-Überschrift immer „Dur, Stufe …“ bzw. „Moll, Stufe …“ mit römischer Zahl (Entscheidung s),
-07.12.2026; Texte vorerst unverändert aus der App übernommen).
+Texte für „Akkord erklärt“, Zeile „Tonarten“: je Stufe in Dur und natürlichem Moll der Name der
+Funktion, eine kurze Erklärung und eine ausführliche. Die App zeigt in der Zeile „Funktion (Erklärung)“,
+z. B. „F-Dur: V · Dominante (führt zurück zum Grundton der Tonart)“. Früher stand hier der
+Platzhalter T, den die App durch den Ton ersetzte; seit 14.12.2026 ausgeschrieben (Wunsch von
+Andreas). Überschrift immer „Dur, Stufe …“ bzw. „Moll, Stufe …“ mit römischer Zahl
+(Entscheidung s), 07.12.2026). Dazu zwei Einträge für Akkorde, die nicht zur Tonart gehören:
+„Doppeldominante“ und „Zwischendominante“ (14.12.2026, Wunsch von Andreas: D-Dur als
+Übergangsakkord in C-Dur). Feld **Ausführlich** neu (14.12.2026, Zielgruppe nach r)): für
+Einsteiger, mit festen Beispielen in C-Dur bzw. a-Moll wie in `docs/skalen.md`; wie die App es
+zeigt, steht im Block in `STAND.md`. Die Grundbegriffe am Ende des Abschnitts erklären die Wörter,
+die in allen Einträgen vorkommen.
 
 ### Dur, Stufe I
 - **Funktion:** Tonika
 - **Erklärung:** Grundakkord, Zuhause
+- **Ausführlich:** Die Tonika ist der Akkord auf dem Grundton der Tonart, in C-Dur also C. Er
+  klingt nach Ruhe und Ankommen: Die meisten Lieder beginnen und enden mit ihm. Alle anderen
+  Akkorde der Tonart werden danach eingeteilt, ob sie sich von der Tonika entfernen oder zu ihr
+  zurückführen.
 
 ### Dur, Stufe II
 - **Funktion:** Subdominantparallele
 - **Erklärung:** vertritt die Subdominante, oft vor der Dominante
+- **Ausführlich:** Der Moll-Akkord auf der 2. Stufe, in C-Dur Dm. Er hat zwei Töne mit der
+  Subdominante F gemeinsam (F und A) und kann sie deshalb vertreten: Er klingt ähnlich „auf dem Weg
+  weg vom Zuhause“, nur weicher. Besonders häufig steht er direkt vor der Dominante. Die Folge
+  II – V – I (Dm – G – C) ist die wichtigste Akkordfolge im Jazz und kommt auch im Pop ständig vor.
 
 ### Dur, Stufe III
 - **Funktion:** Dominantparallele
 - **Erklärung:** vertritt die Dominante, eher selten
+- **Ausführlich:** Der Moll-Akkord auf der 3. Stufe, in C-Dur Em. Er teilt zwei Töne mit der
+  Dominante G (G und H) und zwei mit der Tonika C (E und G) und steht damit zwischen beiden. Er wird
+  seltener gebraucht als die anderen Akkorde; oft dient er als sanfter Übergang, etwa C – Em – F.
 
 ### Dur, Stufe IV
 - **Funktion:** Subdominante
-- **Erklärung:** entfernt sich vom T
+- **Erklärung:** entfernt sich vom Grundton der Tonart
+- **Ausführlich:** Der Dur-Akkord auf der 4. Stufe, in C-Dur F. Er führt vom Zuhause weg, klingt
+  dabei aber freundlich und offen, nicht angespannt. Zusammen mit Tonika und Dominante bildet er
+  die drei Hauptakkorde einer Tonart: Mit C, F und G lassen sich unzählige Lieder in C-Dur
+  begleiten. Der Schritt IV – I (F – C) heißt auch „Amen-Schluss“, weil er am Ende vieler
+  Kirchenlieder steht.
 
 ### Dur, Stufe V
 - **Funktion:** Dominante
-- **Erklärung:** führt zurück zum T
+- **Erklärung:** führt zurück zum Grundton der Tonart
+- **Ausführlich:** Der Dur-Akkord auf der 5. Stufe, in C-Dur G, oft als Septakkord G7. Er
+  erzeugt Spannung, die sich in der Tonika auflösen will: Nach G7 erwartet das Ohr C. Der Grund ist
+  der Leitton H, der einen Halbton unter dem Grundton C liegt und zu ihm hinzieht. Die Folge
+  V – I (G – C) ist der stärkste Schluss, den es in Dur gibt.
 
 ### Dur, Stufe VI
 - **Funktion:** Tonikaparallele
 - **Erklärung:** vertritt die Tonika, weicher
+- **Ausführlich:** Der Moll-Akkord auf der 6. Stufe, in C-Dur Am. Am und C haben zwei Töne
+  gemeinsam (C und E); deshalb kann Am die Tonika vertreten, klingt aber nachdenklicher. a-Moll ist
+  zugleich die Paralleltonart von C-Dur (dieselben Töne). Bekannt ist der Trugschluss: Statt nach
+  der Dominante G zur Tonika C zu gehen, geht man zu Am – das Ohr wird überrascht. Die Folge
+  I – VI – IV – V (C – Am – F – G) trägt unzählige Popsongs.
 
 ### Dur, Stufe VII
 - **Funktion:** verkürzte Dominante
-- **Erklärung:** wie ein Dominantseptakkord ohne Grundton, drängt zum T
+- **Erklärung:** wie ein Dominantseptakkord ohne Grundton, drängt zum Grundton der Tonart
+- **Ausführlich:** Der verminderte Akkord auf der 7. Stufe, in C-Dur H° (H – D – F). Er besteht
+  aus genau den drei oberen Tönen von G7 (G – H – D – F) und wirkt deshalb wie eine Dominante ohne
+  Grundton: angespannt, mit starkem Zug zur Tonika. Im Pop selten als eigener Akkord, in Klassik
+  und Jazz als Durchgang häufiger.
 
 ### Moll, Stufe I
 - **Funktion:** Tonika
 - **Erklärung:** Grundakkord, Zuhause
+- **Ausführlich:** Der Moll-Akkord auf dem Grundton, in a-Moll also Am. Wie in Dur ist er das
+  Zuhause: Hier beginnt und endet das Stück, hier kommt die Musik zur Ruhe – nur mit dem dunkleren
+  Moll-Klang.
 
 ### Moll, Stufe II
 - **Funktion:** verminderter Akkord mit Subdominantfunktion
 - **Erklärung:** oft vor der Dominante
+- **Ausführlich:** Der verminderte Akkord auf der 2. Stufe, in a-Moll H° (H – D – F), oft als
+  halbverminderter Septakkord Hm7♭5. Er teilt zwei Töne mit der Subdominante Dm (D und F) und
+  übernimmt ihre Rolle: Er führt weg vom Zuhause, mit leicht düsterer Spannung. Wie in Dur steht er
+  gern direkt vor der Dominante: II – V – I in Moll (Hm7♭5 – E7 – Am) ist im Jazz ein Standard.
 
 ### Moll, Stufe III
 - **Funktion:** Durparallele
 - **Erklärung:** Dur-Tonart mit denselben Tönen
+- **Ausführlich:** Der Dur-Akkord auf der 3. Stufe, in a-Moll C. C-Dur ist die Paralleltonart
+  von a-Moll: beide bestehen aus denselben Tönen, nur das Zuhause ist ein anderes. Der Akkord
+  bringt Licht in ein Moll-Stück, und viele Moll-Lieder wechseln im Refrain kurz in die
+  Durparallele.
 
 ### Moll, Stufe IV
 - **Funktion:** Subdominante
-- **Erklärung:** entfernt sich vom T
+- **Erklärung:** entfernt sich vom Grundton der Tonart
+- **Ausführlich:** Der Moll-Akkord auf der 4. Stufe, in a-Moll Dm. Wie in Dur führt er vom
+  Zuhause weg, klingt in Moll aber eher wehmütig als offen. Zusammen mit Tonika und Dominante gehört
+  er zu den drei Hauptakkorden der Tonart (Am, Dm, E bzw. Em).
 
 ### Moll, Stufe V
 - **Funktion:** Moll-Dominante
-- **Erklärung:** im natürlichen Moll: zieht schwächer zurück zum T als eine Dur-Dominante
+- **Erklärung:** im natürlichen Moll: zieht schwächer zurück zum Grundton der Tonart als eine Dur-Dominante
+- **Ausführlich:** Im natürlichen Moll ist der Akkord auf der 5. Stufe ein Moll-Akkord, in a-Moll
+  Em. Ihm fehlt der Leitton (Gis), der zum Grundton A hinzieht; deshalb führt er nur schwach zurück.
+  Darum ersetzen die meisten Moll-Stücke ihn durch E bzw. E7 (Dur): Das Gis entsteht durch die
+  erhöhte Septime aus Harmonisch Moll, und der Schluss E7 – Am klingt so zwingend wie G7 – C in Dur.
+  Die Moll-Dominante Em findet man vor allem in Rock, Folk und älterer Musik.
 
 ### Moll, Stufe VI
 - **Funktion:** Subdominantparallele
 - **Erklärung:** vertritt die Subdominante
+- **Ausführlich:** Der Dur-Akkord auf der 6. Stufe, in a-Moll F. Er teilt zwei Töne mit der
+  Subdominante Dm (F und A) und kann sie vertreten, klingt aber warm und weit statt düster. Die
+  Folge Am – F – G – Am oder Am – G – F – E gehört zu den häufigsten in Rock und Pop.
 
 ### Moll, Stufe VII
 - **Funktion:** Dominantparallele
 - **Erklärung:** Durakkord einen Ganzton unter der Tonika
+- **Ausführlich:** Der Dur-Akkord auf der 7. Stufe, in a-Moll G. Er ist die Parallele der
+  Moll-Dominante Em (gemeinsame Töne G und H) und führt ebenfalls zur Tonika zurück, aber ohne
+  Leitton – weich und „modal“ statt zwingend. Der Schritt G – Am (VII – I) ist typisch für Rock,
+  Folk und keltische Musik.
+
+### Doppeldominante
+- **Funktion:** Doppeldominante
+- **Erklärung:** Dominante der Dominante, führt zur V
+- **Ausführlich:** In C-Dur der Akkord D bzw. D7. Er gehört nicht zur Tonart, denn sein Fis kommt
+  in C-Dur nicht vor. D ist die Dominante von G, so wie G die Dominante von C ist – daher der Name
+  „Doppeldominante“. Das Fis liegt einen Halbton unter G und zieht als Leitton dorthin; deshalb
+  klingt D – G – C so zwingend. Sehr beliebt als Übergang zur Dominante: C – D – G – C, oder D7
+  vor dem Schluss G7 – C. Statt des leitereigenen Dm auf der 2. Stufe klingt D heller und drängender.
+  In Moll ist es entsprechend der Dur-Akkord auf der 2. Stufe, der zur Dur-Dominante führt (in
+  a-Moll H bzw. H7 → E).
+  Woher der Name kommt: „Doppeldominante“ ist ein Begriff der deutschen Funktionstheorie (siehe
+  Grundbegriffe) und wird vor allem im Musikunterricht im deutschsprachigen Raum benutzt. Im
+  Englischen heißt der Akkord „secondary dominant“ oder kurz „V of V“ (Dominante der Dominante),
+  geschrieben V/V. Unter Gitarristen und in Songbüchern hat er meist gar keinen Namen – dort steht
+  einfach „D“ in einem Lied in C-Dur.
+
+### Zwischendominante
+- **Funktion:** Zwischendominante
+- **Erklärung:** Dominante zu einem anderen Akkord der Tonart
+- **Ausführlich:** Nicht nur die Tonika, sondern fast jeder Akkord der Tonart kann seine eigene
+  Dominante bekommen: einen Dur- bzw. Septakkord, dessen Grundton eine Quinte über dem Ziel liegt.
+  In C-Dur: A7 → Dm, H7 → Em, C7 → F, D7 → G (die Doppeldominante) und E7 → Am. Jede bringt einen
+  Ton von außerhalb der Tonart mit (A7 das Cis, E7 das Gis …), der als Leitton zum Ziel zieht. Für
+  einen kurzen Moment klingt das Ziel dadurch wie eine eigene kleine Tonika. Häufig sind E7 – Am
+  in einem C-Dur-Stück und Folgen wie C – A7 – Dm – G7 – C.
+  Andere Namen: im Englischen „secondary dominant“, geschrieben V/ und die Stufe des Ziels (E7 in
+  C-Dur = V/VI, „Dominante der sechsten Stufe“). Die Doppeldominante ist die bekannteste
+  Zwischendominante.
+
+### Grundbegriffe der Funktionen
+
+- **Stufe:** Jeder Ton einer Tonleiter trägt eine Nummer, meist als römische Zahl geschrieben: I
+  für den Grundton, II für den zweiten Ton usw. Auf jeder Stufe lässt sich ein Akkord aus den Tönen
+  der Tonleiter bilden; in C-Dur: I = C, II = Dm, III = Em, IV = F, V = G, VI = Am, VII = H°.
+- **Funktion:** die Rolle, die ein Akkord in einer Tonart spielt: zu Hause sein (Tonika),
+  weggehen (Subdominante) oder Spannung aufbauen und zurückführen (Dominante). Derselbe Akkord hat
+  in verschiedenen Tonarten verschiedene Rollen: G ist in C-Dur Dominante, in G-Dur Tonika.
+- **Hauptfunktionen:** Tonika (I), Subdominante (IV) und Dominante (V). Mit diesen drei Akkorden
+  lassen sich viele Lieder vollständig begleiten.
+- **Parallele:** Zu jedem Dur-Akkord gehört ein Moll-Akkord, dessen Grundton eine kleine Terz
+  tiefer liegt und der zwei Töne mit ihm teilt (C ↔ Am, F ↔ Dm, G ↔ Em). Er kann den Dur-Akkord
+  vertreten. Ebenso haben C-Dur und a-Moll als Tonarten dieselben Töne: Sie sind Paralleltonarten.
+- **Funktionstheorie und Stufentheorie:** zwei Arten, Akkorde in einer Tonart zu beschreiben.
+  Die **Stufentheorie** nummeriert die Akkorde nach ihrem Grundton (I, II, III …); sie ist im
+  englischsprachigen Raum, im Jazz und in der Popmusik üblich. Die **Funktionstheorie** fragt nach
+  der Rolle des Akkords (Tonika, Subdominante, Dominante) und benennt alle anderen Akkorde als
+  Verwandte dieser drei (Parallele, Doppeldominante …). Sie geht auf den deutschen
+  Musiktheoretiker Hugo Riemann zurück (Ende des 19. Jahrhunderts) und wird vor allem im
+  Musikunterricht in Deutschland gelehrt – daher stammen Wörter wie „Doppeldominante“, die man
+  in englischen Quellen nicht findet. Die App nennt beides: die Stufe und die Funktion.
+- **Kadenz:** eine Akkordfolge, die eine Tonart deutlich macht und zur Tonika zurückkehrt, am
+  bekanntesten I – IV – V – I (C – F – G – C).
+- **Leitton:** der Ton einen Halbton unter dem Grundton der Tonart, in C-Dur H. Er zieht hörbar
+  zum Grundton und gibt der Dominante ihre Kraft. Natürliches Moll hat keinen; in a-Moll entsteht
+  er (Gis) erst durch die erhöhte Septime aus Harmonisch Moll.
 </script>
 
 <!-- Texte je Skala für „Skala erklärt“: unveränderte Kopie von docs/skalen.md (nicht hier ändern,
@@ -2350,24 +2468,31 @@ function renderChords() {
 // ================= Akkord erklärt und Akkordlehre =================
 // Texte: Block #mdAkkordtypen (Kopie von docs/akkordtypen.md), beim Start zerlegt in
 // typen: [{ titel, symbol, felder: { Ausgeschrieben, Formel, Klang, … } }], lehre: [{ titel, wann, zeilen }] und
-// funktionen: [{ art: 'Dur' | 'Moll', stufe: 'I' … 'VII', felder: { Funktion, Erklärung } }]
+// funktionen: [{ art: 'Dur' | 'Moll', stufe: 'I' … 'VII', felder: { Funktion, Erklärung, Ausführlich } }],
+// dazu ohne Stufe { art: '', titel: 'Doppeldominante' | 'Zwischendominante', felder } und
+// funktionBegriffe: Zeilen unter „### Grundbegriffe der Funktionen“. Felder im Abschnitt „Funktionen“ dürfen
+// über mehrere eingerückte Zeilen gehen
 const AKKORDTEXTE = (() => {
   const md = document.getElementById('mdAkkordtypen').textContent.replace(/\r\n/g, '\n');
-  const typen = [], lehre = [], funktionen = [];
-  let teil = 'typen', akt = null, m;
+  const typen = [], lehre = [], funktionen = [], funktionBegriffe = [];
+  let teil = 'typen', akt = null, m, feld = null;
   for (const zeile of md.split('\n')) {
     if (/^## Akkordlehre/.test(zeile)) { teil = 'lehre'; akt = null; continue; }
     if (/^## Funktionen/.test(zeile)) { teil = 'funktion'; akt = null; continue; }
-    if (teil === 'funktion' && (m = zeile.match(/^### (Dur|Moll), Stufe ([IV]+)\s*$/))) { akt = { art: m[1], stufe: m[2], felder: {} }; funktionen.push(akt); continue; }
+    if (teil === 'funktion' && /^### Grundbegriffe der Funktionen\s*$/.test(zeile)) { teil = 'fbegriffe'; akt = null; continue; }
+    if (teil === 'fbegriffe') { if (/^#{1,2} /.test(zeile)) teil = ''; else funktionBegriffe.push(zeile); continue; }
+    if (teil === 'funktion' && (m = zeile.match(/^### (Dur|Moll), Stufe ([IV]+)\s*$/))) { akt = { art: m[1], stufe: m[2], felder: {} }; funktionen.push(akt); feld = null; continue; }
+    if (teil === 'funktion' && (m = zeile.match(/^### (Doppeldominante|Zwischendominante)\s*$/))) { akt = { art: '', titel: m[1], felder: {} }; funktionen.push(akt); feld = null; continue; }
+    if (teil === 'funktion' && akt && feld && /^ {2,}\S/.test(zeile)) { akt.felder[feld] += ' ' + zeile.trim(); continue; }
     if (teil === 'typen' && (m = zeile.match(/^### (.+?) – `([^`]+)`/))) { akt = { titel: m[1], symbol: m[2], felder: {} }; typen.push(akt); continue; }
     if (teil === 'lehre' && (m = zeile.match(/^### (.+?)(?: \(([^)]*)\))?\s*$/))) { akt = { titel: m[1], wann: m[2] || '', zeilen: [] }; lehre.push(akt); continue; }
     if (/^(#|---)/.test(zeile)) { if (teil !== 'lehre') akt = null; continue; }
     if (!akt) continue;
-    if (teil !== 'lehre') { if ((m = zeile.match(/^- \*\*(.+?):\*\* (.*)$/))) akt.felder[m[1]] = m[2]; }
+    if (teil !== 'lehre') { if ((m = zeile.match(/^- \*\*(.+?):\*\* (.*)$/))) { akt.felder[m[1]] = m[2]; feld = m[1]; } else feld = null; }
     else akt.zeilen.push(zeile);
   }
   const h = md.match(/den Hinweis „([^“]+)“/);
-  return { typen, lehre, funktionen, hinweis: h ? h[1].replace(/\s+/g, ' ') : '' };
+  return { typen, lehre, funktionen, funktionBegriffe, hinweis: h ? h[1].replace(/\s+/g, ' ') : '' };
 })();
 // Welche Intervalle ein Eintrag verlangt (p) und welche fehlen dürfen (o); die reine Quinte darf immer fehlen.
 // Mehrere Muster je Eintrag möglich (z. B. C11 ohne Terz: die Namensfindung nennt ihn C9sus4).
@@ -2413,6 +2538,7 @@ function mdBlock(zeilen) {
   for (const z of zeilen) {
     if (!z.trim()) { fertig(); continue; }
     if (z.startsWith('- ')) { if (absatz.length) fertig(); liste.push(z.slice(2)); continue; }
+    if (liste.length && /^ {2,}\S/.test(z)) { liste[liste.length - 1] += ' ' + z.trim(); continue; }
     if (liste.length) fertig();
     absatz.push(z.trim());
   }
@@ -2524,13 +2650,15 @@ function griffZeilen(frets, pick, gripTones, g) {
 }
 let erklDaten = null;              // von renderChords: { pick, cands, voice, gripTones, tiefster }
 // Funktion je Stufe in Dur und natürlichem Moll (Abschnitt „Funktionen“ in docs/akkordtypen.md):
-// „Funktion (Erklärung)“; T steht für den Grundton der Tonart
-const FUNKTION = { Dur: [], Moll: [] };
+// „Funktion (Erklärung)“, Text wie in der Datei (Entscheidung ae); FUNKTION_EINTRAG: der ganze Eintrag
+// (für „Was bedeuten die Funktionen?“, Entscheidung af), dazu DOPPEL bzw. ZWISCHEN für die Dominanten von
+// außerhalb der Tonart (Entscheidung ag)
+const FUNKTION = { Dur: [], Moll: [] }, FUNKTION_EINTRAG = { Dur: [], Moll: [] }, FUNKTION_EXTRA = {};
 AKKORDTEXTE.funktionen.forEach(e => {
+  if (!e.art) { FUNKTION_EXTRA[e.titel] = e; return; }
   const i = ROEM.indexOf(e.stufe), f = e.felder;
-  if (i >= 0 && f.Funktion) FUNKTION[e.art][i] = f.Funktion + (f['Erklärung'] ? ` (${f['Erklärung']})` : '');
+  if (i >= 0 && f.Funktion) { FUNKTION[e.art][i] = f.Funktion + (f['Erklärung'] ? ` (${f['Erklärung']})` : ''); FUNKTION_EINTRAG[e.art][i] = e; }
 });
-const mitT = (s, t) => s.replace(/(^|[^A-Za-zÄÖÜäöüß])T(?![A-Za-zÄÖÜäöüß&])/g, (x, v) => v + t);
 const istUebermaessig = pcs => pcs.size === 3 && [...pcs].every(p => pcs.has(mod12(p + 4)));
 // Akkordname als Link, wenn die App ihn als Akkordname versteht
 function akkordLink(n) {
@@ -2578,15 +2706,60 @@ function renderErklaert() {
       if (!pcs.every(p => leiter.includes(p))) continue;
       const st = leiter.indexOf(pick.root);
       const tn = tonartName(k, st, SCALE[id]), name = art === 'Moll' && state.german ? tn[0].toLowerCase() + tn.slice(1) : tn;
-      ton.push({ st, art, html: `<b>${esc(name)}-${art}:</b> ${ROEM[st]}${FUNKTION[art][st] ? ' · ' + esc(mitT(FUNKTION[art][st], tn)) : ''}` });
+      ton.push({ st, art, eintrag: FUNKTION_EINTRAG[art][st], html: `<b>${esc(name)}-${art}:</b> ${ROEM[st]}${FUNKTION[art][st] ? ' · ' + esc(FUNKTION[art][st]) : ''}` });
     }
   }
   // Reihenfolge: Tonika zuerst, dann Dur vor Moll, innerhalb nach Gewicht der Funktion (I, V, IV, VI, II, III, VII)
   const RANG = [0, 4, 3, 5, 1, 2, 6];
   ton.sort((a, b) => (a.st ? 1 : 0) - (b.st ? 1 : 0) || (a.art === b.art ? 0 : a.art === 'Dur' ? -1 : 1) || RANG.indexOf(a.st) - RANG.indexOf(b.st));
-  html += zeile('Tonarten', ton.length
+  // Doppeldominante und Zwischendominanten (Entscheidung ag): nur Dur-Dreiklang und Dominantseptakkord, nur in
+  // Tonarten, in denen der Akkord nicht leitereigen ist. Dur: Dominante zur II., IV., V. und VI. Stufe (V/V heißt
+  // Doppeldominante); Moll: nur die Doppeldominante (Dur-Akkord auf der II. Stufe, führt zur Dur-Dominante)
+  const LB = new Set(pick.tones.map(t => t.label));
+  const dominantArtig = LB.has('3') && [...LB].every(l => ['1', '3', '5', '♭7'].includes(l));
+  const fremd = [];
+  if (dominantArtig) {
+    // Ziel eine Quinte tiefer, Schreibweise vom Akkord-Grundton aus (D → G, Fis7 → H)
+    const zielName = (pc, moll) => {
+      if (rS) { const l = (rS.letter + 3) % 7, acc = normAcc(pc - LETTER_PC[l]); if (Math.abs(acc) <= 1) return fmt(l, acc) + (moll ? 'm' : ''); }
+      return plainName(pc) + (moll ? 'm' : '');
+    };
+    const ziel = mod12(pick.root + 5);
+    for (const [id, art, stufen] of [['major', 'Dur', [4, 1, 3, 5]], ['minor', 'Moll', [4]]]) {
+      for (const d of stufen) {
+        // Tonart, in der das Ziel auf Stufe d liegt; in Moll ist die Dominante (V) Dur, sonst die Stufe der Leiter
+        const k = mod12(ziel - SCALE[id].ints[d]);
+        const leiter = SCALE[id].ints.map(i => mod12(k + i));
+        if (pcs.every(p => leiter.includes(p))) continue;
+        const tn = tonartName(k, (d + 4) % 7, SCALE[id]), name = art === 'Moll' && state.german ? tn[0].toLowerCase() + tn.slice(1) : tn;
+        const doppel = d === 4;
+        const zielMoll = !doppel && mod12(leiter[(d + 2) % 7] - leiter[d]) === 3;
+        const text = doppel ? `Doppeldominante (führt zur Dominante ${zielName(ziel, false)})` : `Zwischendominante zu ${zielName(ziel, zielMoll)}`;
+        fremd.push({ doppel, art, d, eintrag: FUNKTION_EXTRA[doppel ? 'Doppeldominante' : 'Zwischendominante'],
+          html: `<b>${esc(name)}-${art}:</b> ${esc(text)}` });
+      }
+    }
+    // Reihenfolge: Doppeldominante zuerst (Dur vor Moll), dann Zwischendominanten zur II., IV., VI. Stufe
+    fremd.sort((a, b) => (b.doppel - a.doppel) || (a.art === b.art ? 0 : a.art === 'Dur' ? -1 : 1) || a.d - b.d);
+  }
+  const liste = ton.concat(fremd);
+  let tonHtml = ton.length
     ? `${esc(pick.name)} kommt in diesen Tonarten als leitereigener Akkord vor (Dur und natürliches Moll):<ul class="tonarten">${ton.map(x => `<li>${x.html}</li>`).join('')}</ul>`
-    : 'in keiner Dur- oder natürlichen Moll-Tonart leitereigen');
+    : 'in keiner Dur- oder natürlichen Moll-Tonart leitereigen';
+  if (fremd.length) tonHtml += `<p class="tonarten-fremd">Außerhalb der Tonart, als Dominante zu einem ihrer Akkorde:</p><ul class="tonarten">${fremd.map(x => `<li>${x.html}</li>`).join('')}</ul>`;
+  // „Was bedeuten die Funktionen?“ (Entscheidung af): je vorkommender Funktion einmal der ausführliche Text,
+  // in der Reihenfolge der Zeile, darunter die Grundbegriffe
+  const gesehen = new Set(), erkl = [];
+  for (const x of liste) {
+    const e = x.eintrag, f = e && e.felder;
+    if (!f || !f.Funktion || gesehen.has(f.Funktion)) continue;
+    gesehen.add(f.Funktion);
+    erkl.push(`<section class="lehre"><h4>${esc(f.Funktion)}</h4>${f['Ausführlich'] ? `<p>${inline(f['Ausführlich'])}</p>` : `<p>${esc(f['Erklärung'] || '')}</p>`}</section>`);
+  }
+  if (erkl.length) tonHtml += `<details class="funktionen"><summary>Was bedeuten die Funktionen?</summary><div>${erkl.join('')}`
+    + (AKKORDTEXTE.funktionBegriffe.some(z => z.trim()) ? `<section class="lehre"><h4>Grundbegriffe der Funktionen</h4>${mdBlock(AKKORDTEXTE.funktionBegriffe)}</section>` : '')
+    + '</div></details>';
+  html += zeile('Tonarten', tonHtml);
   // Auflösung: Dominantseptakkord (große Terz und kleine Septime) → Quintfall
   const L = new Set(pick.tones.map(t => t.label));
   if (L.has('3') && L.has('♭7')) {
@@ -2608,7 +2781,9 @@ function renderErklaert() {
     if (gz.length) html += `<div class="teil"><h4>Griff <code>${esc(frets.map(x => x === null ? 'x' : x).join(' '))}</code>${voice ? ' · ' + esc(voice.label) : ''}</h4>`
       + `<dl>${gz.map(([a, b]) => zeile(a, b)).join('')}</dl></div>`;
   } else html += '<p class="muted teil">Einen Griff aus der Liste wählen, dann stehen hier Basston, Form, fehlende Töne und Spielweise.</p>';
+  const auf = [...box.querySelectorAll('details[open] > summary')].map(s => s.textContent);
   box.innerHTML = html;
+  box.querySelectorAll('details > summary').forEach(s => { if (auf.includes(s.textContent)) s.parentNode.open = true; });
 }
 // Akkordlehre: nur die Abschnitte, die zum Akkord passen (Bedingung aus der Klammer der Überschrift), darunter
 // der Knopf „alle Abschnitte zeigen“ (dann alle ohne Hervorhebung). „Grundlage“ passt nie, steht also nur unter „alle“.
