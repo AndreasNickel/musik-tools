@@ -452,23 +452,24 @@ erledigte Aufgaben in `ARCHIV.md`.
         ai) **Testanleitung PR #6:** bei jedem Schritt angeben, welche Skala (Grundton, Skala,
             Position) im Reiter „Skalen“ eingestellt sein muss (3–9 A-Moll-Pentatonik, 10
             C-Dur-Pentatonik „ganze Skala“, 13 A-Dur Position 4 …)
-  - [ ] ah) und ai) umsetzen (Claude Code, siehe Auftrag)
-  - [ ] Nachtest der Umbenennung (Andreas), danach PR #6 mergen (Claude Code)
-  - [ ] Test iPad nach dem Merge (Andreas, Schritt 17)
-- **Nächster Handgriff:** Claude Code: ah) und ai) umsetzen; danach Andreas: Nachtest, dann Merge
+  - [x] ah) und ai) umgesetzt (14.12.2026, Claude Code, PR #6): Knöpfe „alle Lagen“, „alle
+        Akkordtöne“ und in beiden Box-/Positionsreihen „ganze Skala“; nur die Beschriftung, die
+        gespeicherten Werte bleiben gleich (in Edge mit altem gespeichertem Zustand geprüft, ohne
+        Fehler); Texte in App und README angepasst. Testanleitung PR #6 neu: jeder Schritt nennt
+        die Skala im Reiter „Skalen“, neuer Schritt 17 (Umbenennung), iPad jetzt Schritt 18
+  - [ ] Nachtest der Umbenennung (Andreas, Testanleitung PR #6, Schritt 17), danach PR #6 mergen
+        (Claude Code)
+  - [ ] Test iPad nach dem Merge (Andreas, Schritt 18)
+- **Nächster Handgriff:** Andreas: Nachtest (Schritt 17, bei Bedarf 1–16 mit den genannten
+  Skalen); danach Claude Code: PR #6 mergen
 - **Ungeprüft / unsicher:** Namen aus mehreren Wörtern mit Bindestrich wirken holprig:
   „A-Natürliches Moll“, „A-Harmonisch Moll“, „D-Harmonisch Moll“ (in „5. Modus von …“); iPad
   (Umbruch des Hinweises); `file://` nicht eigens geprüft
-- **Wartet auf Andreas:** Nachtest der Umbenennung (nach ah))
+- **Wartet auf Andreas:** Nachtest der Umbenennung (Schritt 17)
 - **Wo:** Branch `skala-ueber-akkord` (gepusht, PR #6); `pentatonik/index.html`, `README.md`,
   `pentatonik/README.md`
 - **Nicht gesichert:** –
-- **Auftrag:** (Chat, 14.12.2026) Auf Branch `skala-ueber-akkord` (PR #6), nicht mergen:
-  Entscheidungen ah) und ai) umsetzen. Fertig, wenn: in der Reihe „Lage“ „alle Lagen“ und „alle
-  Akkordtöne“, in den Positions-/Boxreihen beider Reiter „ganze Skala“; gespeicherte Einstellungen
-  bleiben gültig; Testanleitung in PR #6 nennt bei jedem Schritt die nötige Skala und ist um die
-  Umbenennung ergänzt. ab)–ad) hat Andreas im Test gesehen; falls sie im Block noch nicht als
-  umgesetzt vermerkt sind, bitte nachtragen
+- **Auftrag:**
 - **Fragen an den Chat:** Sollen Skalennamen aus mehreren Wörtern anders geschrieben werden (z. B.
   „A-Moll natürlich“, „A-Moll harmonisch“ oder „A-Harmonisch-Moll“ statt „A-Natürliches Moll“,
   „A-Harmonisch Moll“)?
