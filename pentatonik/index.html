@@ -140,6 +140,7 @@
                    touch-action: manipulation; color: var(--blue); }
   .panel details > div { padding-bottom: 6px; }
   @media (max-width: 600px) { .panel dl { grid-template-columns: 1fr; gap: 2px 0; } .panel dt { padding-top: 8px; } }
+  .teil { color: var(--muted); font-size: 13px; margin-top: 4px; max-width: 420px; }   /* Hinweis: Position nur teilweise sichtbar */
   .hidden { display: none !important; }
 </style>
 </head>
@@ -175,7 +176,7 @@
     <div class="controls">
       <div class="ctl"><span>Grundton</span><select id="root"></select></div>
       <div class="ctl"><span>Skala</span><select id="scale"></select></div>
-      <div class="ctl"><span id="boxTitle">Position</span><div class="seg boxen" id="box"></div></div>
+      <div class="ctl"><span id="boxTitle">Position</span><div class="seg boxen" id="box"></div><div class="teil hidden" id="boxTeil"></div></div>
       <div class="ctl"><span>Optionen</span>
         <div class="opts">
           <label class="chk" id="blueWrap"><input type="checkbox" id="blue"> Blue Note ergänzen</label>
@@ -208,7 +209,7 @@
         <label class="chk"><input type="checkbox" id="cOverlay"> Skala aus Reiter „Skalen“ einblenden</label>
       </div>
       <!-- Box bzw. Position der Skala: derselbe Zustand wie im Reiter „Skalen“; nur bei aktiver Überlagerung -->
-      <div class="ctl" id="cBoxWrap"><span id="cBoxTitle">Box</span><div class="seg boxen" id="cBox"></div></div>
+      <div class="ctl" id="cBoxWrap"><span id="cBoxTitle">Box</span><div class="seg boxen" id="cBox"></div><div class="teil hidden" id="cBoxTeil"></div></div>
     </div>
 
     <div class="controls" id="cChord">
@@ -1258,6 +1259,8 @@ const SCALES = [
     ints: [0, 1, 4, 5, 7, 8, 10], labels: ['1', '♭2', '3', '4', '5', '♭6', '♭7'], char: 4, rel: ['harm-minor', 5, '5. Modus von'] }
 ];
 const SCALE = Object.fromEntries(SCALES.map(s => [s.id, s]));
+// Grundton und Skalenname mit Bindestrich (Entscheidung ad): A-Dur, A-Moll-Pentatonik, Fis-Phrygisch-Dominant
+const skalaName = (grundton, scale) => grundton + '-' + scale.name;
 // Skalennamen für Links in Texten: Anzeigename und frühere Namen (docs/akkordtypen.md nutzt z. B. noch
 // „Dur (Ionisch)“), längste zuerst, damit „Dur (Ionisch)“ vor „Dur“ greift
 const SKALEN_NAMEN = SCALES.flatMap(s => [s.name].concat(s.alt || []).map(n => [n, s.id])).sort((a, b) => b[0].length - a[0].length);
@@ -1829,7 +1832,29 @@ function computeBox(k, scale, open, N = state.frets) {
       ranges.push([Math.min(...fr), Math.max(...fr)]);
     }
   }
-  return { set, ranges };
+  // Entscheidung ab): passt keine Lage ganz, gilt der sichtbare Teil der Lage mit den meisten sichtbaren Tönen
+  // (bei Gleichstand die tiefere); teil.bis = Bund, bis zu dem die tiefste ganze Lage reicht (cells beginnt bei Bund ≥ 0)
+  let teil = null;
+  if (!ranges.length) {
+    let best = null;
+    for (const shift of [-12, 0, 12, 24]) {
+      const n = cells.filter(c => c[1] + shift >= 0 && c[1] + shift <= N).length;
+      if (n && (!best || n > best.n)) best = { shift, n };
+    }
+    teil = { bis: Math.max(...cells.map(c => c[1])) };
+    if (best) {
+      const fr = cells.map(c => c[1] + best.shift).filter(f => f >= 0 && f <= N);
+      cells.forEach(([s, f]) => { const g = f + best.shift; if (g >= 0 && g <= N) set.add(s + ':' + g); });
+      ranges.push([Math.min(...fr), Math.max(...fr)]);
+    }
+  }
+  return { set, ranges, teil };
+}
+// Hinweis zu einer nur teilweise sichtbaren Box bzw. Position (Entscheidung ab), sonst ''
+function teilHinweis(box) {
+  if (!box || !box.teil) return '';
+  const scale = SCALE[state.scale], art = (scale.boxBase || scale.ints).length <= 5 ? 'Box' : 'Position';
+  return `${art} ${state.box} reicht bis Bund ${box.teil.bis} – für die ganze ${art} mehr Bünde einstellen`;
 }
 
 // CAGED-Form je Box (nur Standardstimmung, Dur- und Moll-Pentatonik sowie Dur- und Moll-Blues): die Form des
@@ -1973,9 +1998,11 @@ function renderScales() {
     marks.push({ s, f, kind, text: state.label === 'note' ? t.name : t.label });
   }
   drawBoard(marks);
+  // Hinweis bei nur teilweise sichtbarer Box bzw. Position, in beiden Reitern (Entscheidung ab)
+  for (const id of ['boxTeil', 'cBoxTeil']) { $(id).textContent = teilHinweis(box); $(id).classList.toggle('hidden', !teilHinweis(box)); }
   skalenStand = { marks, box, tones };   // für „▶ Skala“
 
-  $('title').textContent = fmt(r.letter, r.acc) + ' ' + scale.name;
+  $('title').textContent = skalaName(fmt(r.letter, r.acc), scale);
   $('notes').innerHTML = tones.slice().sort((a, b) => a.iv - b.iv).map(t => {
     const cls = t.root ? 'r' : t.blue ? 'b' : t.char ? 'c' : '';
     return `<span class="${cls}">${t.name}</span><small>${t.label}</small>`;
@@ -1983,7 +2010,7 @@ function renderScales() {
   if (scale.rel) {
     const [relId, shift, text] = scale.rel;
     const rs = SCALE[relId], rpc = mod12(state.root + shift), rr = spellRoot(rpc, rs);
-    $('rel').textContent = `${text} ${fmt(rr.letter, rr.acc)} ${rs.name}`;
+    $('rel').textContent = `${text} ${skalaName(fmt(rr.letter, rr.acc), rs)}`;
   } else $('rel').textContent = '';
   $('blueWrap').style.display = scale.addBlue ? '' : 'none';
   $('charWrap').style.display = scale.char !== undefined ? '' : 'none';
@@ -2659,7 +2686,7 @@ const VERWANDT_LAGE = [['auf der kleinen Terz über R', 3], ['auf der großen Se
   ['einen Halbton über R', 1], ['auf R', 0]];
 function skalaLink(id, pc, text) {
   const r = spellRoot(pc, SCALE[id]), ziel = fmt(r.letter, r.acc);
-  return `<a class="skala" data-skala="${id}" data-pc="${pc}" title="${esc(ziel + ' ' + SCALE[id].name)} zeigen">${text || esc(SCALE[id].name + ' auf ' + ziel)}</a>`;
+  return `<a class="skala" data-skala="${id}" data-pc="${pc}" title="${esc(skalaName(ziel, SCALE[id]))} zeigen">${text || esc(SCALE[id].name + ' auf ' + ziel)}</a>`;
 }
 function verwandtHtml(roh, rootPc, rName) {
   return roh.split('; ').map(teil => {
@@ -2710,7 +2737,7 @@ function renderSkalaErklaert() {
   if (f['Über ganze Stücke'] || e) {
     const { basis, akkorde } = tonartAkkorde(scale, rootPc, r);
     const moll = basis.id === 'minor', dur = basis.id === 'major';
-    const ton = dur || moll ? `${moll && state.german ? rName[0].toLowerCase() + rName.slice(1) : rName}-${dur ? 'Dur' : 'Moll'}` : `${rName} ${basis.name}`;
+    const ton = dur || moll ? `${moll && state.german ? rName[0].toLowerCase() + rName.slice(1) : rName}-${dur ? 'Dur' : 'Moll'}` : skalaName(rName, basis);
     const liste = akkorde.map(a => `${akkordLink(a.name)} <span class="muted">${a.stufe}</span>`).join(' · ');
     html += zeile('Über ganze Stücke', txt(f['Über ganze Stücke'])
       + `<p>Akkorde von ${esc(ton)}${basis !== scale ? ` (${esc(basis.name)} auf ${esc(rName)})` : ''}: ${liste}</p>`);
@@ -2908,7 +2935,8 @@ function fillDynamic() {
   if (state.box > base.length) state.box = 0;
   $('boxTitle').textContent = base.length <= 5 ? 'Box (2 Töne/Saite)' : 'Position (3 Töne/Saite)';
   const sr = spellRoot(state.root, SCALE[state.scale]);
-  $('cBoxTitle').textContent = (base.length <= 5 ? 'Box' : 'Position') + ' · ' + fmt(sr.letter, sr.acc) + ' ' + SCALE[state.scale].name;
+  // Entscheidung ac): eindeutig, woher die Skala kommt
+  $('cBoxTitle').textContent = `Skala ${skalaName(fmt(sr.letter, sr.acc), SCALE[state.scale])} (aus Reiter ‚Skalen‘) · ${base.length <= 5 ? 'Box' : 'Position'}`;
   // Box-Knöpfe in beiden Reitern (derselbe Zustand); im Reiter „Akkorde“ wählt ein Tipp auch den Griff (Kopplung)
   for (const [id, koppeln] of [['box', false], ['cBox', true]]) {
     const bx = $(id); bx.innerHTML = '';

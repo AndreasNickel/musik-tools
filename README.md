@@ -58,8 +58,16 @@ Moll), die in der Box liegt: Box 1–5 = E-, D-, C-, A-, G-Form (z. B. „Box 1 
 nicht hinterlegt: die Form, deren Bünde samt Leersaiten ganz im Bundbereich der Box liegen (Vorlagen
 wie bei den Griffen, siehe „CAGED-Formen“). Andere Stimmungen und 7-Ton-Skalen: nur die Nummer.
 
+**Box bzw. Position nur teilweise sichtbar:** Passt sie nicht ganz auf die eingestellten Bünde, zeigt
+die App den sichtbaren Teil (bei mehreren Oktaven den mit den meisten Tönen) und darunter einen
+Hinweis, z. B. „Position 4 reicht bis Bund 16 – für die ganze Position mehr Bünde einstellen“
+(A-Dur, 15 Bünde). Passt eine Oktave ganz, gilt wie bisher nur diese. Gilt auch für die
+Überlagerung im Reiter „Akkorde“ und für die Kopplung Box → Griff.
+
 Anzeigenamen „Dur“, „Natürliches Moll“, „Melodisch Moll“, „Phrygisch-Dominant“ (früher mit
 Zusatz in Klammern); die Skalen-Links in `docs/akkordtypen.md` dürfen noch die alten Namen nutzen.
+Grundton und Skalenname stehen überall mit Bindestrich: A-Dur, A-Moll-Pentatonik,
+Fis-Phrygisch-Dominant.
 
 ### Reiter „Akkorde“
 
@@ -70,8 +78,9 @@ Eingabe auf vier Arten: **Baukasten**, **Akkordname**, **Töne eingeben**, **Gri
   - Die Skala aus dem Reiter „Skalen“ (Grundton, Skala, Blue Note wie dort) erscheint als Ringe,
     nur in der gewählten **Box bzw. Position** („Alle“ = ganzer Hals) und nur, wo kein Akkordton
     steht. Mit gewähltem Griff: Griff kräftig, übrige Akkordtöne blass, Skala als Ringe.
-  - Bei aktiver Überlagerung stehen die Box- bzw. Positionsknöpfe auch hier („Box · A
-    Moll-Pentatonik“), derselbe Zustand wie im Reiter „Skalen“.
+  - Bei aktiver Überlagerung stehen die Box- bzw. Positionsknöpfe auch hier, mit der Überschrift
+    „Skala A-Moll-Pentatonik (aus Reiter ‚Skalen‘) · Box“ bzw. „… · Position“; derselbe Zustand wie
+    im Reiter „Skalen“.
   - **Kopplung in eine Richtung:** Ein Tipp auf eine Box wählt den Griff des Akkords, der in dieser
     Box liegt (alle gegriffenen Bünde im Bundbereich der Box, Leersaiten zählen nicht), und die
     Lage springt mit. Bei Pentatonik und Blues zuerst die CAGED-Form der Box (A-Moll-Pentatonik
