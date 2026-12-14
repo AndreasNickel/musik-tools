@@ -11,7 +11,7 @@ erledigte Aufgaben in `ARCHIV.md`.
 
 | Tool | Status | Nächster Schritt | Wo |
 |---|---|---|---|
-| Skalen & Akkorde – Griffbrett | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz; Akkordname und Griffliste gemergt (PR #1), iPad getestet; Erklär-Knöpfe gemergt (PR #2, 07.12.2026); Positionen-Text und Funktionstexte gemergt (PR #3, 09.12.2026); Skala erklärt gemergt (PR #4, 09.12.2026), iPad getestet; Töne abspielen gemergt (PR #5, 09.12.2026), iPad getestet; Skala über Akkord nach Position gemergt (PR #6, 14.12.2026), iPad getestet; Doppel- und Zwischendominanten gemergt (PR #7, 14.12.2026), iPad getestet; Dur-Dominante in Moll und Moll-Skalennamen gemergt (PR #8, 14.12.2026), iPad getestet; Klavierklang und gemeinsames Tempo gemergt (PR #9, 14.12.2026), iPad-Test offen | siehe Block | `pentatonik/` |
+| Skalen & Akkorde – Griffbrett | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz; Akkordname und Griffliste gemergt (PR #1), iPad getestet; Erklär-Knöpfe gemergt (PR #2, 07.12.2026); Positionen-Text und Funktionstexte gemergt (PR #3, 09.12.2026); Skala erklärt gemergt (PR #4, 09.12.2026), iPad getestet; Töne abspielen gemergt (PR #5, 09.12.2026), iPad getestet; Skala über Akkord nach Position gemergt (PR #6, 14.12.2026), iPad getestet; Doppel- und Zwischendominanten gemergt (PR #7, 14.12.2026), iPad getestet; Dur-Dominante in Moll und Moll-Skalennamen gemergt (PR #8, 14.12.2026), iPad getestet; Klavierklang und gemeinsames Tempo gemergt (PR #9, 14.12.2026), iPad getestet | siehe Block | `pentatonik/` |
 
 ## Unterbrochen
 
@@ -340,63 +340,5 @@ erledigte Aufgaben in `ARCHIV.md`.
   `README.md`, `docs/akkordtypen.md`, `werkzeuge/akkordtypen_einbauen.py`
 - **Nicht gesichert:** –
 - **Chats:** https://claude.ai/chat/f6239a54-6cce-4100-a2ce-972dac427489
-- **Auftrag:**
-- **Fragen an den Chat:**
-
-### Skalen & Akkorde – Klavierklang und gemeinsames Tempo
-- **Zustand:** unterbrochen
-- **Tool:** Skalen & Akkorde – Griffbrett
-- **Seit:** 14.12.2026 · **Zuletzt:** 14.12.2026
-- **Schlagworte:** Ton, Klavier, Klang, Tempo, Arpeggio, Umschalter
-- **Ziel:** Akkorde und Skalen auch mit Klavierklang hören (Andreas hat ein Klavier im Haus) und das
-  Arpeggio im eigenen Tempo üben
-- **Fertig, wenn:**
-  - **Klavierklang selbst erzeugt** (Web Audio, ohne Audiodateien, offline): mehrere Obertöne,
-    schneller Anschlag, natürliches Ausklingen, leichte Verstimmung der Obertöne wie bei
-    Klaviersaiten; soll erkennbar nach Klavier klingen (Digitalpiano-Niveau genügt)
-  - **Umschalter „Gitarre | Klavier“** in beiden Reitern rechts neben dem Tempo-Regler; gilt für
-    alles, was klingt (Anschlag, Arpeggio, Skala, Antippen); gespeichert
-  - **Klavier bei „▶ Anschlag“:** alle Töne gleichzeitig statt versetzt; Tonhöhen wie im
-    gewählten Griff (bzw. Grundstellung bei „alle Akkordtöne“)
-  - **Gemeinsamer Tempo-Regler:** ein Wert für Skala (Reiter „Skalen“) und Arpeggio (Reiter
-    „Akkorde“), in beiden Reitern angezeigt (im Reiter „Akkorde“ rechts neben „▶ Arpeggio“),
-    Bereich wie bisher (60–200 Schläge pro Minute, ein Ton pro Achtel); ändern in einem Reiter
-    ändert ihn im anderen; gespeichert, bisheriger gespeicherter Skalen-Tempowert wird übernommen
-  - Funktioniert in Edge und iPad-Safari; README beschreibt beides
-- **Grenzen:** eine Datei ohne Bibliotheken; Gitarrenklang unverändert
-- **Punkte:**
-  - [x] Entscheidung im Chat (14.12.2026, Andreas): zuerst selbst erzeugter Klavierklang; wenn er
-        zu künstlich klingt, später Samples prüfen (dann Audiodateien, mehrere MB, Lizenz klären);
-        ein gemeinsamer Tempo-Regler statt getrennter
-  - [x] Umgesetzt (14.12.2026, Claude Code, Branch `klavierklang`, PR #9): Umschalter „Gitarre |
-        Klavier“ in beiden Reitern (gespeichert, gilt für Antippen, Skala, Anschlag, Arpeggio; ein
-        Wechsel hält die Wiedergabe an); Tempo-Regler auch im Reiter „Akkorde“ rechts neben
-        „▶ Arpeggio“ (intern war es schon ein Wert, gespeicherter Wert bleibt); Klavier-Anschlag
-        alle Töne zugleich. **Klang entschieden:** additive Synthese, je Ton zwei um ca. ±1 Cent
-        verstimmte Saiten, bis 18 Teiltöne mit Inharmonizität, Stärke nach Hammer bei 1/8 der Saite
-        und Abfall 1/n^(1,6…2,3) (Grundton trägt, tiefe Töne obertonreicher), zweistufiges
-        Abklingen, 2 ms Anschlag, leises Hammergeräusch (12 ms); je Ton berechnet und
-        zwischengespeichert. In Edge geprüft (Tempo, Umschalter, Speichern, Anschlag gleichzeitig,
-        Teiltonstärken gemessen), keine Fehler
-  - [x] **Fehler beim ersten Test** (Andreas, 14.12.2026, Edge): Jeder Ton erklingt **doppelt**, mit
-        deutlichem zeitlichem Abstand. Klavier: die zwei leicht verstimmten Teiltöne kommen
-        nacheinander statt gleichzeitig. Gitarre: jetzt ebenfalls zwei Töne, mit noch größerem
-        Abstand (vorher nicht). Tritt bei „▶ Anschlag“ im Reiter „Akkorde“ und bei „▶ Skala“ auf;
-        **unabhängig vom Tempo-Regler**. Vermutung des Chats: doppelt ausgelöst (zwei Ereignisse je
-        Tipp) oder ein Versatz in falscher Einheit (ms als s); beides prüfen. Nachtrag: der
-        wiederholte Ton war höher
-  - [x] Kein Fehler der App (14.12.2026): Andreas hat die Ursache beim eigenen Test gefunden.
-        Gegenprobe Claude Code in Edge mit echten Klicks: jeder Ton startet genau einmal,
-        Abspielrate unverändert (Gitarre ca. 1,0, Klavier 1), Klavier-Anschlag alle Töne
-        gleichzeitig; nichts zu beheben, Code unverändert
-  - [x] Test Edge, Klang beurteilen (Andreas, 14.12.2026): passt; PR #9 gemergt (14.12.2026,
-        46c2d00), GitHub Pages geprüft (veröffentlichte Datei gleich `main`)
-  - [ ] Test iPad nach dem Merge (Andreas, Schritt 10)
-- **Nächster Handgriff:** Andreas: iPad-Test nach Schritt 10 der Testanleitung in PR #9
-- **Ungeprüft / unsicher:** Rechenzeit je Klavierton beim ersten Spielen auf dem iPad; `file://`
-- **Wartet auf Andreas:** iPad-Test (PR #9, Schritt 10)
-- **Wo:** `main` (PR #9 gemergt; Branch `klavierklang` besteht noch); `pentatonik/index.html`, `README.md`,
-  `pentatonik/README.md`
-- **Nicht gesichert:** –
 - **Auftrag:**
 - **Fragen an den Chat:**
