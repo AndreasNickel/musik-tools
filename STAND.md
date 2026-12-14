@@ -11,7 +11,7 @@ erledigte Aufgaben in `ARCHIV.md`.
 
 | Tool | Status | Nächster Schritt | Wo |
 |---|---|---|---|
-| Skalen & Akkorde – Griffbrett | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz; Akkordname und Griffliste gemergt (PR #1), iPad getestet; Erklär-Knöpfe gemergt (PR #2, 07.12.2026); Positionen-Text und Funktionstexte gemergt (PR #3, 09.12.2026); Skala erklärt gemergt (PR #4, 09.12.2026), iPad getestet; Töne abspielen gemergt (PR #5, 09.12.2026), iPad getestet; Skala über Akkord nach Position gemergt (PR #6, 14.12.2026), iPad getestet; Doppel- und Zwischendominanten gemergt (PR #7, 14.12.2026), iPad getestet; Dur-Dominante in Moll und Moll-Skalennamen gemergt (PR #8, 14.12.2026), iPad getestet; Klavierklang und gemeinsames Tempo in Arbeit | siehe Block | `pentatonik/` |
+| Skalen & Akkorde – Griffbrett | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz; Akkordname und Griffliste gemergt (PR #1), iPad getestet; Erklär-Knöpfe gemergt (PR #2, 07.12.2026); Positionen-Text und Funktionstexte gemergt (PR #3, 09.12.2026); Skala erklärt gemergt (PR #4, 09.12.2026), iPad getestet; Töne abspielen gemergt (PR #5, 09.12.2026), iPad getestet; Skala über Akkord nach Position gemergt (PR #6, 14.12.2026), iPad getestet; Doppel- und Zwischendominanten gemergt (PR #7, 14.12.2026), iPad getestet; Dur-Dominante in Moll und Moll-Skalennamen gemergt (PR #8, 14.12.2026), iPad getestet; Klavierklang und gemeinsames Tempo in PR #9 | siehe Block | `pentatonik/` |
 
 ## Unterbrochen
 
@@ -344,7 +344,7 @@ erledigte Aufgaben in `ARCHIV.md`.
 - **Fragen an den Chat:**
 
 ### Skalen & Akkorde – Klavierklang und gemeinsames Tempo
-- **Zustand:** geplant
+- **Zustand:** unterbrochen
 - **Tool:** Skalen & Akkorde – Griffbrett
 - **Seit:** 14.12.2026 · **Zuletzt:** 14.12.2026
 - **Schlagworte:** Ton, Klavier, Klang, Tempo, Arpeggio, Umschalter
@@ -368,14 +368,26 @@ erledigte Aufgaben in `ARCHIV.md`.
   - [x] Entscheidung im Chat (14.12.2026, Andreas): zuerst selbst erzeugter Klavierklang; wenn er
         zu künstlich klingt, später Samples prüfen (dann Audiodateien, mehrere MB, Lizenz klären);
         ein gemeinsamer Tempo-Regler statt getrennter
-  - [ ] Umsetzen (Claude Code)
-  - [ ] Test Edge und iPad, Klang beurteilen (Andreas)
-- **Nächster Handgriff:** erst nach dem Merge des PR mit aj) und ak) (Dur-Dominante in Moll,
-  Skalennamen) beginnen, neuer Branch von `main`
-- **Wartet auf Andreas:** –
-- **Wo:** `pentatonik/index.html`
+  - [x] Umgesetzt (14.12.2026, Claude Code, Branch `klavierklang`, PR #9): Umschalter „Gitarre |
+        Klavier“ in beiden Reitern (gespeichert, gilt für Antippen, Skala, Anschlag, Arpeggio; ein
+        Wechsel hält die Wiedergabe an); Tempo-Regler auch im Reiter „Akkorde“ rechts neben
+        „▶ Arpeggio“ (intern war es schon ein Wert, gespeicherter Wert bleibt); Klavier-Anschlag
+        alle Töne zugleich. **Klang entschieden:** additive Synthese, je Ton zwei um ca. ±1 Cent
+        verstimmte Saiten, bis 18 Teiltöne mit Inharmonizität, Stärke nach Hammer bei 1/8 der Saite
+        und Abfall 1/n^(1,6…2,3) (Grundton trägt, tiefe Töne obertonreicher), zweistufiges
+        Abklingen, 2 ms Anschlag, leises Hammergeräusch (12 ms); je Ton berechnet und
+        zwischengespeichert. In Edge geprüft (Tempo, Umschalter, Speichern, Anschlag gleichzeitig,
+        Teiltonstärken gemessen), keine Fehler
+  - [ ] Test Edge, Klang beurteilen (Andreas, Testanleitung PR #9), danach mergen (Claude Code)
+  - [ ] Test iPad nach dem Merge (Andreas, Schritt 10)
+- **Nächster Handgriff:** Andreas: PR #9 am Laptop testen und den Klang beurteilen (`pentatonik/index.html`
+  per Doppelklick, solange `klavierklang` ausgecheckt ist; Testanleitung im PR); Rückmeldung zum Klang
+  im Chat, dann Werte nachstimmen
+- **Ungeprüft / unsicher:** wie der Klavierklang klingt (nur gemessen, nicht gehört); Rechenzeit je Ton
+  beim ersten Spielen (headless nicht messbar; erster Anschlag eines Akkords evtl. kurz verzögert, vor
+  allem auf dem iPad); iPad, `file://`
+- **Wartet auf Andreas:** Test PR #9, Klang beurteilen
+- **Wo:** Branch `klavierklang` (gepusht, PR #9); `pentatonik/index.html`, `README.md`, `pentatonik/README.md`
 - **Nicht gesichert:** –
-- **Auftrag:** (Chat, 14.12.2026) Nach dem Merge des PR mit aj) und ak) umsetzen wie unter „Fertig,
-  wenn“; Klanggestaltung (Zahl und Stärke der Obertöne, Abklingzeiten, ggf. Hammergeräusch) und
-  Aussehen des Umschalters entscheidet die Umsetzung; PR mit Testanleitung, nicht mergen
+- **Auftrag:**
 - **Fragen an den Chat:**
