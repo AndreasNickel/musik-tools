@@ -11,7 +11,7 @@ erledigte Aufgaben in `ARCHIV.md`.
 
 | Tool | Status | Nächster Schritt | Wo |
 |---|---|---|---|
-| Skalen & Akkorde – Griffbrett | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz; Akkordname und Griffliste gemergt (PR #1), iPad getestet; Erklär-Knöpfe gemergt (PR #2, 07.12.2026); Positionen-Text und Funktionstexte gemergt (PR #3, 09.12.2026); Skala erklärt gemergt (PR #4, 09.12.2026), iPad getestet; Töne abspielen gemergt (PR #5, 09.12.2026), iPad getestet; Skala über Akkord nach Position gemergt (PR #6, 14.12.2026), iPad-Test offen; Doppel- und Zwischendominanten gemergt (PR #7, 14.12.2026), iPad-Test offen | siehe Block | `pentatonik/` |
+| Skalen & Akkorde – Griffbrett | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz; Akkordname und Griffliste gemergt (PR #1), iPad getestet; Erklär-Knöpfe gemergt (PR #2, 07.12.2026); Positionen-Text und Funktionstexte gemergt (PR #3, 09.12.2026); Skala erklärt gemergt (PR #4, 09.12.2026), iPad getestet; Töne abspielen gemergt (PR #5, 09.12.2026), iPad getestet; Skala über Akkord nach Position gemergt (PR #6, 14.12.2026), iPad-Test offen; Doppel- und Zwischendominanten gemergt (PR #7, 14.12.2026), iPad-Test offen; Dur-Dominante in Moll und Moll-Skalennamen in PR #8 | siehe Block | `pentatonik/` |
 
 ## Unterbrochen
 
@@ -315,28 +315,31 @@ erledigte Aufgaben in `ARCHIV.md`.
             Moll, führt stark zurück zum Grundton der Tonart)“, bei den
             leitereigenen Einträgen. Text: neuer Eintrag „### Moll, Dur-Dominante“ in
             `docs/akkordtypen.md` (Chat, 14.12.2026); erscheint auch in „Was bedeuten die Funktionen?“
-  - [ ] aj) umsetzen (Claude Code, siehe Auftrag)
+  - [x] aj) umgesetzt (14.12.2026, Claude Code, Branch `moll-dominante-skalennamen`, PR #8, zusammen
+        mit ak)): E, E7 → „a-Moll: V · Dur-Dominante (…)“, H7 in e-Moll, A7 in d-Moll; Em weiter
+        Moll-Dominante; Doppeldominante H7 in a-Moll unverändert; „Was bedeuten die Funktionen?“ mit
+        dem neuen Text. Regel: Dur-Dreiklang oder Dominantseptakkord auf der 5. Stufe einer
+        Moll-Tonart, alle Töne in Harmonisch Moll (deshalb auch z. B. C in f-Moll, G7 in c-Moll).
+        Übrige Einträge in 18 Akkorden gleich wie `main`
+  - [ ] Test PR #8 (Andreas, Testanleitung im PR), danach mergen (Claude Code)
   - [ ] Übrige Texte in `docs/akkordtypen.md` nach r) durchsehen (Chat)
   - [x] PR #2 gemergt (07.12.2026, auf Wunsch von Andreas über den Auftrag, Merge-Commit `dd645c1`);
         GitHub Pages neu gebaut, veröffentlichte `pentatonik/index.html` gleich `main`
   - [x] PR #1 gemergt (07.12.2026, auf Wunsch von Andreas, Merge-Commit `5795a15`)
-- **Nächster Handgriff:** Andreas: iPad-Test (PR #7, Schritt 9); Chat: übrige Texte durchsehen und
-  Frage zu E7 in a-Moll beantworten
+- **Nächster Handgriff:** Andreas: PR #8 am Laptop testen (`pentatonik/index.html` per Doppelklick,
+  solange `moll-dominante-skalennamen` ausgecheckt ist; Testanleitung im PR); iPad-Test PR #7;
+  Chat: übrige Texte durchsehen
 - **Ungeprüft / unsicher:** iPad-Safari (Touch, Breite der Griffliste); welche Griffe „die
   besten“ und welche „ungewohnt“ sind, ist eine Bewertung (Formel in `findGrips`); Daumen-Griffe
   nur grob begrenzt (Daumen höchstens 2 Bünde vom Zeigefinger entfernt); per Doppelklick
   (`file://`) nur geprüft, dass die App lädt und zeichnet (Tests liefen über einen lokalen Server)
-- **Wartet auf Andreas:** iPad-Test (PR #7, Schritt 9)
+- **Wartet auf Andreas:** Test PR #8; iPad-Test (PR #7, Schritt 9)
 - **Wo:** `main` (PR #1–#3 und #7 gemergt; Branch `dominanten` besteht noch; Branches `akkordname-griffe`, `akkord-erklaert`,
   `positionen-funktionen` bestehen noch); `pentatonik/index.html`, `pentatonik/README.md`,
   `README.md`, `docs/akkordtypen.md`, `werkzeuge/akkordtypen_einbauen.py`
 - **Nicht gesichert:** –
 - **Chats:** https://claude.ai/chat/f6239a54-6cce-4100-a2ce-972dac427489
-- **Auftrag:** (Chat, 14.12.2026) Neuer Branch von `main`, zusammen mit ak) aus dem Block „Skala über
-  Akkord nach Position“ in **einem** PR mit Testanleitung, nicht mergen: aj) umsetzen. Fertig, wenn:
-  E und E7 zeigen „a-Moll: V · Dur-Dominante (aus Harmonisch Moll, …)“; ebenso H7 in e-Moll, A7 in
-  d-Moll; Em zeigt weiter „a-Moll: V · Moll-Dominante“; „Was bedeuten die Funktionen?“ zeigt bei E7
-  den neuen Text; die Doppeldominante H7 in a-Moll bleibt wie bisher
+- **Auftrag:**
 - **Fragen an den Chat:**
 
 ### Skalen & Akkorde – Skala über Akkord nach Position
@@ -482,21 +485,20 @@ erledigte Aufgaben in `ARCHIV.md`.
             „A-Moll-Pentatonik“, „A-Moll-Blues“. In der Skalenauswahl (ohne Grundton) bleiben die
             Namen wie bisher. Großschreibung bleibt (nicht „a-Moll“), damit Akkord- und
             Skalennamen einheitlich sind; englisch unverändert
-  - [ ] ak) umsetzen (Claude Code, zusammen mit aj), siehe Auftrag im Block „Griffe nach Lage …“)
+  - [x] ak) umgesetzt (14.12.2026, Claude Code, PR #8 zusammen mit aj)): „natürliches A-Moll“,
+        „harmonisches A-Moll“, „melodisches A-Moll“ in Titel, „gleiche Töne wie“, Überschrift der
+        Überlagerung, Legende, „Akkorde von …“ und Tooltips; nach „von“ im Dativ („5. Modus von
+        harmonischem D-Moll“, „Akkorde von melodischem A-Moll“). Alle 14 Skalen auf A, „Deutsch“ an
+        und aus, in Edge geprüft; die übrigen 11 unverändert
+  - [ ] Test PR #8 (Andreas, Testanleitung im Block „Griffe nach Lage …“ bzw. im PR)
 - **Nächster Handgriff:** Andreas: iPad-Test (Testanleitung PR #6, Schritt 18; Home-Bildschirm-App
   einmal mit Internet starten, dann neu starten)
-- **Ungeprüft / unsicher:** Namen aus mehreren Wörtern mit Bindestrich wirken holprig:
-  „A-Natürliches Moll“, „A-Harmonisch Moll“, „D-Harmonisch Moll“ (in „5. Modus von …“); iPad
-  (Umbruch des Hinweises); `file://` nicht eigens geprüft
-- **Wartet auf Andreas:** iPad-Test (Schritt 18)
+- **Ungeprüft / unsicher:** iPad (Umbruch des Positionshinweises); `file://` nicht eigens geprüft
+- **Wartet auf Andreas:** Test PR #8; iPad-Test (PR #6, Schritt 18)
 - **Wo:** `main` (PR #6 gemergt; Branch `skala-ueber-akkord` besteht noch); `pentatonik/index.html`,
   `README.md`, `pentatonik/README.md`
 - **Nicht gesichert:** –
-- **Auftrag:** (Chat, 14.12.2026) ak) umsetzen, im selben Branch und PR wie aj) (siehe Block „Griffe
-  nach Lage …“). Fertig, wenn: überall, wo Grundton und Skalenname zusammenstehen (Kopfzeile
-  Reiter „Skalen“, Überschrift der Überlagerung, „Skala erklärt“, Links, Legende), „natürliches
-  A-Moll“, „harmonisches A-Moll“, „melodisches A-Moll“ steht; alle übrigen 11 Skalen unverändert;
-  Testanleitung durchklickt alle 14 Skalen auf A
+- **Auftrag:**
 - **Fragen an den Chat:**
 
 ### Skalen & Akkorde – Klavierklang und gemeinsames Tempo
