@@ -11,7 +11,7 @@ erledigte Aufgaben in `ARCHIV.md`.
 
 | Tool | Status | Nächster Schritt | Wo |
 |---|---|---|---|
-| Skalen & Akkorde – Griffbrett | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz; Akkordname und Griffliste gemergt (PR #1), iPad getestet; Erklär-Knöpfe gemergt (PR #2, 07.12.2026); Positionen-Text und Funktionstexte gemergt (PR #3, 09.12.2026); Skala erklärt gemergt (PR #4, 09.12.2026), iPad getestet; Töne abspielen gemergt (PR #5, 09.12.2026), iPad getestet; Skala über Akkord nach Position in PR #6 | siehe Block | `pentatonik/` |
+| Skalen & Akkorde – Griffbrett | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz; Akkordname und Griffliste gemergt (PR #1), iPad getestet; Erklär-Knöpfe gemergt (PR #2, 07.12.2026); Positionen-Text und Funktionstexte gemergt (PR #3, 09.12.2026); Skala erklärt gemergt (PR #4, 09.12.2026), iPad getestet; Töne abspielen gemergt (PR #5, 09.12.2026), iPad getestet; Skala über Akkord nach Position gemergt (PR #6, 14.12.2026), iPad-Test offen | siehe Block | `pentatonik/` |
 
 ## Unterbrochen
 
@@ -298,8 +298,8 @@ erledigte Aufgaben in `ARCHIV.md`.
   - [x] PR #2 gemergt (07.12.2026, auf Wunsch von Andreas über den Auftrag, Merge-Commit `dd645c1`);
         GitHub Pages neu gebaut, veröffentlichte `pentatonik/index.html` gleich `main`
   - [x] PR #1 gemergt (07.12.2026, auf Wunsch von Andreas, Merge-Commit `5795a15`)
-- **Nächster Handgriff:** Claude Code: nach dem Merge von PR #6 ae) bis ag) umsetzen (siehe
-  Auftrag); Chat: übrige Texte durchsehen
+- **Nächster Handgriff:** Claude Code: ae) bis ag) umsetzen (siehe Auftrag; PR #6 ist seit
+  14.12.2026 gemergt); Chat: übrige Texte durchsehen
 - **Ungeprüft / unsicher:** iPad-Safari (Touch, Breite der Griffliste); welche Griffe „die
   besten“ und welche „ungewohnt“ sind, ist eine Bewertung (Formel in `findGrips`); Daumen-Griffe
   nur grob begrenzt (Daumen höchstens 2 Bünde vom Zeigefinger entfernt); per Doppelklick
@@ -457,17 +457,18 @@ erledigte Aufgaben in `ARCHIV.md`.
         gespeicherten Werte bleiben gleich (in Edge mit altem gespeichertem Zustand geprüft, ohne
         Fehler); Texte in App und README angepasst. Testanleitung PR #6 neu: jeder Schritt nennt
         die Skala im Reiter „Skalen“, neuer Schritt 17 (Umbenennung), iPad jetzt Schritt 18
-  - [ ] Nachtest der Umbenennung (Andreas, Testanleitung PR #6, Schritt 17), danach PR #6 mergen
-        (Claude Code)
+  - [x] Nachtest der Umbenennung (Andreas, 14.12.2026): passt
+  - [x] PR #6 gemergt (14.12.2026, auf Wunsch von Andreas, Merge-Commit `e5ad5b6`); GitHub Pages
+        neu gebaut, veröffentlichte `pentatonik/index.html` gleich `main`
   - [ ] Test iPad nach dem Merge (Andreas, Schritt 18)
-- **Nächster Handgriff:** Andreas: Nachtest (Schritt 17, bei Bedarf 1–16 mit den genannten
-  Skalen); danach Claude Code: PR #6 mergen
+- **Nächster Handgriff:** Andreas: iPad-Test (Testanleitung PR #6, Schritt 18; Home-Bildschirm-App
+  einmal mit Internet starten, dann neu starten)
 - **Ungeprüft / unsicher:** Namen aus mehreren Wörtern mit Bindestrich wirken holprig:
   „A-Natürliches Moll“, „A-Harmonisch Moll“, „D-Harmonisch Moll“ (in „5. Modus von …“); iPad
   (Umbruch des Hinweises); `file://` nicht eigens geprüft
-- **Wartet auf Andreas:** Nachtest der Umbenennung (Schritt 17)
-- **Wo:** Branch `skala-ueber-akkord` (gepusht, PR #6); `pentatonik/index.html`, `README.md`,
-  `pentatonik/README.md`
+- **Wartet auf Andreas:** iPad-Test (Schritt 18)
+- **Wo:** `main` (PR #6 gemergt; Branch `skala-ueber-akkord` besteht noch); `pentatonik/index.html`,
+  `README.md`, `pentatonik/README.md`
 - **Nicht gesichert:** –
 - **Auftrag:**
 - **Fragen an den Chat:** Sollen Skalennamen aus mehreren Wörtern anders geschrieben werden (z. B.
