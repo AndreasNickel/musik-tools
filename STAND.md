@@ -378,6 +378,13 @@ erledigte Aufgaben in `ARCHIV.md`.
         Abklingen, 2 ms Anschlag, leises Hammergeräusch (12 ms); je Ton berechnet und
         zwischengespeichert. In Edge geprüft (Tempo, Umschalter, Speichern, Anschlag gleichzeitig,
         Teiltonstärken gemessen), keine Fehler
+  - [x] **Fehler beim ersten Test** (Andreas, 14.12.2026, Edge): Jeder Ton erklingt **doppelt**, mit
+        deutlichem zeitlichem Abstand. Klavier: die zwei leicht verstimmten Teiltöne kommen
+        nacheinander statt gleichzeitig. Gitarre: jetzt ebenfalls zwei Töne, mit noch größerem
+        Abstand (vorher nicht). Tritt bei „▶ Anschlag“ im Reiter „Akkorde“ und bei „▶ Skala“ auf;
+        **unabhängig vom Tempo-Regler**. Vermutung des Chats: doppelt ausgelöst (zwei Ereignisse je
+        Tipp) oder ein Versatz in falscher Einheit (ms als s); beides prüfen
+  - [ ] Fehler beheben (Claude Code, siehe Auftrag)
   - [ ] Test Edge, Klang beurteilen (Andreas, Testanleitung PR #9), danach mergen (Claude Code)
   - [ ] Test iPad nach dem Merge (Andreas, Schritt 10)
 - **Nächster Handgriff:** Andreas: PR #9 am Laptop testen und den Klang beurteilen (`pentatonik/index.html`
@@ -386,8 +393,11 @@ erledigte Aufgaben in `ARCHIV.md`.
 - **Ungeprüft / unsicher:** wie der Klavierklang klingt (nur gemessen, nicht gehört); Rechenzeit je Ton
   beim ersten Spielen (headless nicht messbar; erster Anschlag eines Akkords evtl. kurz verzögert, vor
   allem auf dem iPad); iPad, `file://`
-- **Wartet auf Andreas:** Test PR #9, Klang beurteilen
+- **Wartet auf Andreas:** Nachtest nach der Fehlerbehebung
 - **Wo:** Branch `klavierklang` (gepusht, PR #9); `pentatonik/index.html`, `README.md`, `pentatonik/README.md`
 - **Nicht gesichert:** –
-- **Auftrag:**
+- **Auftrag:** (Chat, 14.12.2026, Ergänzung zum umgesetzten Auftrag) Auf Branch `klavierklang` (PR #9),
+  nicht mergen: Doppelton-Fehler beheben (siehe Punkte). Fertig, wenn: Gitarre und Klavier spielen bei
+  „▶ Anschlag“, „▶ Arpeggio“, „▶ Skala“ und beim Antippen jeden Ton genau einmal; die verstimmten
+  Teiltöne des Klaviers beginnen gleichzeitig; Gitarre klingt wie auf `main`; Ursache im PR benannt
 - **Fragen an den Chat:**
