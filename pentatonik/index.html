@@ -263,7 +263,7 @@
         <button id="cStar" class="rate" aria-label="Griff als gut markieren" title="gut: Griff steht vorn">★</button><button id="cHide" class="rate" aria-label="Griff ausblenden" title="ausblenden">✕</button>
       </div>
       <div class="nav play" id="cPlay">
-        <button id="cStrum" title="Griff anschlagen (Abschlag); bei „ganzer Hals“ eng in Grundstellung">▶ Anschlag</button><button id="cArp" title="Saiten einzeln nacheinander; nochmal tippen hält an">▶ Arpeggio</button>
+        <button id="cStrum" title="Griff anschlagen (Abschlag); bei „alle Akkordtöne“ eng in Grundstellung">▶ Anschlag</button><button id="cArp" title="Saiten einzeln nacheinander; nochmal tippen hält an">▶ Arpeggio</button>
       </div>
       <div class="notes" id="cNotes"></div>
     </div>
@@ -271,7 +271,7 @@
     <div class="gfilter" id="cFilter">
       <div class="ctl" id="cBassWrap"><span>Basston</span><div class="seg" id="cBassSel"></div></div>
       <div class="ctl"><span>Lage</span><div class="seg" id="cLageSel">
-        <button data-v="">alle</button><button data-v="o">offen–4.</button><button data-v="m">5.–8.</button><button data-v="h">9.–11.</button><button data-v="x">ab 12.</button><button id="cHals" title="alle Akkordtöne auf dem ganzen Hals, kein Griff gewählt">ganzer Hals</button>
+        <button data-v="">alle Lagen</button><button data-v="o">offen–4.</button><button data-v="m">5.–8.</button><button data-v="h">9.–11.</button><button data-v="x">ab 12.</button><button id="cHals" title="alle Akkordtöne auf dem ganzen Hals, kein Griff gewählt">alle Akkordtöne</button>
       </div></div>
     </div>
     <div class="cands grips" id="cGrips"></div>
@@ -308,7 +308,7 @@
     Kein Ton doppelt im Einklang (Oktaven ja). „Basston“: welche Akkordtöne im Bass liegen dürfen (z. B. Terz → C/E · 1. Umkehrung),
     mehrere wählbar. „Lage“: nur Griffe aus den gewählten Bereichen (jeder Griff gehört zu genau einem); beides wird gespeichert.
     Bei jedem neuen Akkord sind „offen–4.“ (bzw. der erste Bereich mit einem Griff) und der erste Griff gewählt;
-    „ganzer Hals“ zeigt alle Akkordtöne ohne gewählten Griff.
+    „alle Akkordtöne“ zeigt alle Akkordtöne auf dem ganzen Hals ohne gewählten Griff.
     Eigene Bewertung für den gewählten Griff: ★ = gut (steht vorn), ✕ = ausblenden; nochmal tippen hebt sie auf.
     Gilt für diesen Akkord in dieser Stimmung und wird nur auf diesem Gerät gespeichert.
   </p>
@@ -1877,7 +1877,7 @@ function boxForm(k, scale) {
 }
 
 // Skala aus dem Reiter „Skalen“ für die Überlagerung im Reiter „Akkorde“: Tonhöhenklassen (mit Blue Note, wenn
-// ergänzt) und Test, ob ein Punkt in der gewählten Box bzw. Position liegt (bei „Alle“ der ganze Hals) –
+// ergänzt) und Test, ob ein Punkt in der gewählten Box bzw. Position liegt (bei „ganze Skala“ der ganze Hals) –
 // dieselbe Regel wie beim Zeichnen im Reiter „Skalen“
 function ueberlagerung() {
   const { scale, tones } = currentScaleTones();
@@ -2177,7 +2177,7 @@ function renderChords() {
     // Kopplung (Entscheidung z): Box bzw. Position im Reiter „Akkorde“ gewählt → Griff des Akkords in dieser Box,
     // die Lage springt mit. Bei Pentatonik und Blues zuerst die CAGED-Form der Box, sonst der erste passende Griff
     // in der Reihenfolge der Liste. „In der Box“: alle gegriffenen Bünde im Bundbereich (Leersaiten zählen nicht).
-    // Kein passender Griff oder „Alle“: Griff und Lage bleiben.
+    // Kein passender Griff oder „ganze Skala“: Griff und Lage bleiben.
     if (koppeln && state.box) {
       const { ranges } = computeBox(state.box - 1, SCALE[state.scale], open);
       const inBox = g => { const fr = g.frets.filter(f => f); return fr.length > 0 && ranges.some(([a, b]) => fr.every(f => f >= a && f <= b)); };
@@ -2228,7 +2228,7 @@ function renderChords() {
     });
     document.querySelectorAll('#cLageSel button[data-v]').forEach(b =>
       b.classList.toggle('on', b.dataset.v ? state.cLage.includes(b.dataset.v) : !state.cLage.length));
-    // „ganzer Hals“: alle Akkordtöne, kein Griff gewählt (früher „alle Töne“ in der Griffliste)
+    // „alle Akkordtöne“ (früher „ganzer Hals“): ganzer Hals, kein Griff gewählt (früher „alle Töne“ in der Griffliste)
     $('cHals').classList.toggle('on', !voice);
   }
 
@@ -2844,7 +2844,7 @@ function spieleEinzelton(s, f) {
   ton(TUNING[state.tuning].open[s] + f, 0, s, f);
 }
 // Skala: mit Position bzw. Box deren Töne von der tiefen zur hohen Saite (nur der erste Bundbereich,
-// falls sich die Box weiter oben wiederholt); bei „alle“ eine Oktave ab dem tiefsten Grundton.
+// falls sich die Box weiter oben wiederholt); bei „ganze Skala“ eine Oktave ab dem tiefsten Grundton.
 // Auf- und abwärts, ein Ton je Achtel
 function skalenFolge() {
   const open = TUNING[state.tuning].open, st = skalenStand;
@@ -2867,7 +2867,7 @@ function skalenFolge() {
   return folge.map((n, i) => ({ ...n, t: i * achtel() }));
 }
 // Akkord: gewählter Griff (Griffliste bzw. „Griff eingeben“) von der tiefen zur hohen Saite; ohne Griff
-// („ganzer Hals“) eng in Grundstellung, Grundton zwischen C3 und H3, Optionstöne eine Oktave höher,
+// („alle Akkordtöne“) eng in Grundstellung, Grundton zwischen C3 und H3, Optionstöne eine Oktave höher,
 // ein abweichender Bass darunter
 function akkordToene() {
   const d = erklDaten, open = TUNING[state.tuning].open;
@@ -2943,7 +2943,7 @@ function fillDynamic() {
     for (let i = 0; i <= base.length; i++) {
       const b = document.createElement('button'); b.dataset.v = i;
       const form = i ? boxForm(i - 1, SCALE[state.scale]) : '';
-      if (!i) b.textContent = 'Alle';
+      if (!i) b.textContent = 'ganze Skala';   // Entscheidung ah)
       else { b.textContent = i; if (form) { b.insertAdjacentHTML('beforeend', `<small>${form}</small>`); b.title = boxText(i); } }
       b.onclick = () => { state.box = i; boxKopplung = koppeln; render(); };
       bx.appendChild(b);
@@ -3028,7 +3028,7 @@ on('cTextIn', 'input', e => { state.cText = e.target.value; state.cPick = 0; });
 on('cNameIn', 'input', e => { state.cName = e.target.value; state.cPick = 0; });
 on('gripClear', 'click', () => { state.grip = [null, null, null, null, null, null]; state.cPick = 0; });
 
-// Blättern durch die sichtbaren Griffe: „ganzer Hals“, dann die Griffe der Liste. Kein Umlauf: am Anfang
+// Blättern durch die sichtbaren Griffe: „alle Akkordtöne“, dann die Griffe der Liste. Kein Umlauf: am Anfang
 // bzw. Ende ist der Knopf ausgegraut und die Pfeiltaste tut nichts.
 function blaettern(d) {
   const keys = [''].concat(sichtbareGriffe);
@@ -3039,7 +3039,7 @@ function blaettern(d) {
 }
 $('cPrev').addEventListener('click', () => blaettern(-1));
 $('cNext').addEventListener('click', () => blaettern(1));
-// Lage-Filter: „alle“ schließt die Bereiche aus; ist kein Bereich mehr gewählt, gilt wieder „alle“
+// Lage-Filter: „alle Lagen“ schließt die Bereiche aus; ist kein Bereich mehr gewählt, gilt wieder „alle Lagen“
 $('cHals').onclick = () => { state.cVoice = ''; render(); };
 document.querySelectorAll('#cLageSel button[data-v]').forEach(b => b.onclick = () => {
   const v = b.dataset.v;

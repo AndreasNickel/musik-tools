@@ -21,15 +21,15 @@ Bibliothek, offline. Die Tonhöhe ergibt sich aus Stimmung und Bund.
   „Griff eingeben“ setzt ein Tipp wie bisher den Ton und spielt ihn; Entfernen bleibt still.
 - **Reiter „Skalen“:** „▶ Skala“ spielt auf- und abwärts, ein Ton je Achtel, Tempo-Regler 60–200
   bpm (gespeichert). Mit gewählter Position bzw. Box deren Töne von der tiefen zur hohen Saite
-  (nur der erste Bundbereich, falls sich die Box weiter oben wiederholt), bei „Alle“ eine Oktave ab
+  (nur der erste Bundbereich, falls sich die Box weiter oben wiederholt), bei „ganze Skala“ eine Oktave ab
   dem tiefsten Grundton auf dem Griffbrett. Nochmal tippen („■ Stopp“) hält an, ein Reiterwechsel
   ebenso.
 - **Reiter „Akkorde“:** „▶ Anschlag“ spielt den gewählten Griff (Griffliste oder „Griff eingeben“)
   als Abschlag, die Saiten 35 ms versetzt; „▶ Arpeggio“ die Saiten einzeln im Tempo des Reglers.
-  Gedämpfte Saiten bleiben stumm. Bei „ganzer Hals“ erklingt der Akkord eng in Grundstellung
+  Gedämpfte Saiten bleiben stumm. Bei „alle Akkordtöne“ erklingt der Akkord eng in Grundstellung
   (Grundton zwischen C3 und H3, Optionstöne eine Oktave höher, ein Slash-Bass darunter).
 - **Mitleuchten:** Der klingende Ton bekommt auf dem Griffbrett kurz einen gelben Ring; ohne
-  Saitenangabe (Skala bei „Alle“, Akkord bei „ganzer Hals“) leuchten alle Punkte dieser Tonhöhe.
+  Saitenangabe (Skala bei „ganze Skala“, Akkord bei „alle Akkordtöne“) leuchten alle Punkte dieser Tonhöhe.
 - **iPad:** Safari gibt Ton erst nach der ersten Berührung frei. **Im Stumm-Modus (Stummschalter
   bzw. Glocke im Kontrollzentrum) bleibt die App still** (getestet 09.12.2026); zum Üben den
   Stumm-Modus ausschalten.
@@ -76,7 +76,7 @@ Eingabe auf vier Arten: **Baukasten**, **Akkordname**, **Töne eingeben**, **Gri
 - **Skala über dem Akkord (Überlagerung):** Schalter „Skala aus Reiter ‚Skalen‘ einblenden“ neben
   der Eingabe, wirkt in allen vier Eingabearten und mit gewähltem Griff (gespeichert).
   - Die Skala aus dem Reiter „Skalen“ (Grundton, Skala, Blue Note wie dort) erscheint als Ringe,
-    nur in der gewählten **Box bzw. Position** („Alle“ = ganzer Hals) und nur, wo kein Akkordton
+    nur in der gewählten **Box bzw. Position** („ganze Skala“ = ganzer Hals) und nur, wo kein Akkordton
     steht. Mit gewähltem Griff: Griff kräftig, übrige Akkordtöne blass, Skala als Ringe.
   - Bei aktiver Überlagerung stehen die Box- bzw. Positionsknöpfe auch hier, mit der Überschrift
     „Skala A-Moll-Pentatonik (aus Reiter ‚Skalen‘) · Box“ bzw. „… · Position“; derselbe Zustand wie
@@ -86,7 +86,7 @@ Eingabe auf vier Arten: **Baukasten**, **Akkordname**, **Töne eingeben**, **Gri
     Lage springt mit. Bei Pentatonik und Blues zuerst die CAGED-Form der Box (A-Moll-Pentatonik
     Box 1 → Am „5. Bund · E-Form“), sonst der erste passende sichtbare Griff der Liste (★ zuerst).
     Danach eine andere Lage oder einen anderen Griff wählen ändert die Box nicht („Griff hier, Skala
-    dort“). Liegt kein Griff in der Box, oder bei „Alle“, bleiben Griff und Lage. Eine Box im Reiter
+    dort“). Liegt kein Griff in der Box, oder bei „ganze Skala“, bleiben Griff und Lage. Eine Box im Reiter
     „Skalen“ koppelt nicht.
   - **Akkordtöne außerhalb der Skala** (kräftig gezeichnete) bekommen einen gestrichelten violetten
     Ring, Legende „nicht in der Skala“ (E7 über A-Moll-Pentatonik: Gis und H).
@@ -101,15 +101,15 @@ Eingabe auf vier Arten: **Baukasten**, **Akkordname**, **Töne eingeben**, **Gri
   deren Schreibweise (z. B. `C-7` → Cm7). Was nicht verstanden wird, gibt eine Meldung.
 - **Griffe:** Unter dem Akkord (außer bei „Griff eingeben“) stehen spielbare Griffe, nach Lage
   sortiert („offen“, „1. Bund“ …). Ein Klick zeigt nur diesen Griff, die übrigen Akkordtöne
-  bleiben blass sichtbar; „ganzer Hals“ (rechts neben den Lage-Knöpfen) oder ein zweiter Klick
+  bleiben blass sichtbar; „alle Akkordtöne“ (rechts neben den Lage-Knöpfen) oder ein zweiter Klick
   zeigt wieder alle Akkordtöne. **Neuer Akkord** (andere Töne oder anderer Bass, aus jeder Eingabe
   außer „Griff eingeben“, auch über Links): Lage „offen–4.“ und der erste Griff sind gewählt; gibt
   es dort keinen Griff, der erste Bereich mit einem Griff. Die ungewohnten
   Griffe (siehe unten) sind eingeklappt hinter „weitere Griffe (n)“; der Zustand wird gespeichert.
   **Blättern:** ◀ ▶ neben dem Akkordnamen, am Laptop auch die Pfeiltasten ← → (nicht, solange ein
-  Eingabe- oder Auswahlfeld aktiv ist). Reihenfolge: „ganzer Hals“, dann die sichtbaren Griffe der
+  Eingabe- oder Auswahlfeld aktiv ist). Reihenfolge: „alle Akkordtöne“, dann die sichtbaren Griffe der
   Liste; kein Umlauf, am Anfang bzw. Ende ist der Knopf ausgegraut. Wird beim Zuklappen ein
-  ungewohnter Griff unsichtbar, springt die Anzeige auf „ganzer Hals“.
+  ungewohnter Griff unsichtbar, springt die Anzeige auf „alle Akkordtöne“.
   **Filter** (beide gespeichert, gelten auch für ★-Griffe und für ◀ ▶; die Lage setzt ein neuer
   Akkord zurück, siehe oben):
   - **Basston:** Knöpfe Grundton, Terz (bei sus „Vorhalt“), Quinte, Septime und die Optionstöne
@@ -118,8 +118,8 @@ Eingabe auf vier Arten: **Baukasten**, **Akkordname**, **Töne eingeben**, **Gri
     abwählen. Griffe mit anderem Bass heißen mit Bass, z. B. „C/E · 1. Umkehrung“ (Terz 1.,
     Quinte 2., Septime 3.; bei 9, 11, 13 im Bass nur der Slash-Name). Bei einem vorgegebenen Bass
     (`C/E`, Fremdbass im Baukasten) gibt es die Knöpfe nicht.
-  - **Lage:** alle, offen–4., 5.–8., 9.–11., ab 12. Bund, mehrfach wählbar; „alle“ hebt die
-    Bereiche auf, ohne Bereich gilt „alle“. Jeder Griff gehört zu genau einem Bereich (ab dem
+  - **Lage:** alle Lagen, offen–4., 5.–8., 9.–11., ab 12. Bund, mehrfach wählbar; „alle Lagen“ hebt die
+    Bereiche auf, ohne Bereich gilt „alle Lagen“. Jeder Griff gehört zu genau einem Bereich (ab dem
     12. Bund wiederholen sich die offenen Griffe).
   **Eigene Bewertung:** Für den gewählten Griff ★ (gut, steht vorn und ist immer sichtbar) oder ✕
   (ausblenden; „ausgeblendet (n)“ zeigt sie wieder, ✕ holt einen zurück). Nochmal tippen hebt die
