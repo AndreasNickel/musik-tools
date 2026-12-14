@@ -436,18 +436,39 @@ erledigte Aufgaben in `ARCHIV.md`.
         Kirchentonarten, dort Aufzählung, bleibt). „Englisch“ verstanden als Schalter „Deutsch“ aus
         (die Oberfläche ist nur deutsch): auch dort mit Bindestrich, „F♯-Moll-Pentatonik“.
         `main` in den Branch gemergt (Merge-Commit `8b58087`), PR #6 ohne Konflikt
-  - [ ] Test Edge und iPad (Andreas, Testanleitung PR #6, Schritte 1–16, iPad Schritt 17)
-- **Nächster Handgriff:** Andreas: PR #6 am Laptop testen (`pentatonik/index.html` per
-  Doppelklick, solange `skala-ueber-akkord` ausgecheckt ist; Testanleitung im PR), mergen;
-  danach iPad (Schritt 17)
+  - [x] Test durch Andreas am Laptop (14.12.2026, Testanleitung PR #6, Schritte 1–16): passt,
+        sobald im Reiter „Skalen“ die passende Skala eingestellt ist (3–9 A-Moll-Pentatonik, 10
+        C-Dur-Pentatonik, 13 A-Dur). Teilweise sichtbare Position, Überschrift und Bindestriche
+        (ab)–ad)) im Test gesehen. Befunde:
+        - Schritte 6 und 7 schienen zu scheitern, weil die Testanleitung die Skala nicht nennt
+          (A-Dur statt A-Moll-Pentatonik eingestellt) und weil die Lage „alle“ mit dem Skalenknopf
+          „Alle“ verwechselt wurde
+        - Am mit Skala A-Dur: C gepunktet – korrekt, zeigt aber, dass man zum Wechseln der Skala
+          den Reiter wechseln muss (→ Idee „Passende Skala zum Akkord“ in `IDEEN.md`)
+  - [x] Entscheidungen im Chat (14.12.2026, Andreas):
+        ah) **Eindeutige Knopfnamen:** Reihe „Lage“: „alle“ → **„alle Lagen“**, „ganzer Hals“ →
+            **„alle Akkordtöne“**; Reihe „Skala … · Position/Box“ im Reiter „Akkorde“ und die
+            Positions-/Boxreihe im Reiter „Skalen“: „Alle“ → **„ganze Skala“**
+        ai) **Testanleitung PR #6:** bei jedem Schritt angeben, welche Skala (Grundton, Skala,
+            Position) im Reiter „Skalen“ eingestellt sein muss (3–9 A-Moll-Pentatonik, 10
+            C-Dur-Pentatonik „ganze Skala“, 13 A-Dur Position 4 …)
+  - [ ] ah) und ai) umsetzen (Claude Code, siehe Auftrag)
+  - [ ] Nachtest der Umbenennung (Andreas), danach PR #6 mergen (Claude Code)
+  - [ ] Test iPad nach dem Merge (Andreas, Schritt 17)
+- **Nächster Handgriff:** Claude Code: ah) und ai) umsetzen; danach Andreas: Nachtest, dann Merge
 - **Ungeprüft / unsicher:** Namen aus mehreren Wörtern mit Bindestrich wirken holprig:
   „A-Natürliches Moll“, „A-Harmonisch Moll“, „D-Harmonisch Moll“ (in „5. Modus von …“); iPad
   (Umbruch des Hinweises); `file://` nicht eigens geprüft
-- **Wartet auf Andreas:** Test PR #6
+- **Wartet auf Andreas:** Nachtest der Umbenennung (nach ah))
 - **Wo:** Branch `skala-ueber-akkord` (gepusht, PR #6); `pentatonik/index.html`, `README.md`,
   `pentatonik/README.md`
 - **Nicht gesichert:** –
-- **Auftrag:**
+- **Auftrag:** (Chat, 14.12.2026) Auf Branch `skala-ueber-akkord` (PR #6), nicht mergen:
+  Entscheidungen ah) und ai) umsetzen. Fertig, wenn: in der Reihe „Lage“ „alle Lagen“ und „alle
+  Akkordtöne“, in den Positions-/Boxreihen beider Reiter „ganze Skala“; gespeicherte Einstellungen
+  bleiben gültig; Testanleitung in PR #6 nennt bei jedem Schritt die nötige Skala und ist um die
+  Umbenennung ergänzt. ab)–ad) hat Andreas im Test gesehen; falls sie im Block noch nicht als
+  umgesetzt vermerkt sind, bitte nachtragen
 - **Fragen an den Chat:** Sollen Skalennamen aus mehreren Wörtern anders geschrieben werden (z. B.
   „A-Moll natürlich“, „A-Moll harmonisch“ oder „A-Harmonisch-Moll“ statt „A-Natürliches Moll“,
   „A-Harmonisch Moll“)?
