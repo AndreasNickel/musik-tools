@@ -11,7 +11,7 @@ erledigte Aufgaben in `ARCHIV.md`.
 
 | Tool | Status | Nächster Schritt | Wo |
 |---|---|---|---|
-| Skalen & Akkorde – Griffbrett | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz; Akkordname und Griffliste gemergt (PR #1), iPad getestet; Erklär-Knöpfe gemergt (PR #2, 07.12.2026); Positionen-Text und Funktionstexte gemergt (PR #3, 09.12.2026); Skala erklärt gemergt (PR #4, 09.12.2026), iPad getestet; Töne abspielen gemergt (PR #5, 09.12.2026), iPad getestet; Skala über Akkord nach Position gemergt (PR #6, 14.12.2026), iPad getestet; Doppel- und Zwischendominanten gemergt (PR #7, 14.12.2026), iPad getestet; Dur-Dominante in Moll und Moll-Skalennamen gemergt (PR #8, 14.12.2026), iPad getestet; Klavierklang und gemeinsames Tempo gemergt (PR #9, 14.12.2026), iPad getestet | siehe Block | `pentatonik/` |
+| Skalen & Akkorde – Griffbrett | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz; Akkordname und Griffliste gemergt (PR #1), iPad getestet; Erklär-Knöpfe gemergt (PR #2, 07.12.2026); Positionen-Text und Funktionstexte gemergt (PR #3, 09.12.2026); Skala erklärt gemergt (PR #4, 09.12.2026), iPad getestet; Töne abspielen gemergt (PR #5, 09.12.2026), iPad getestet; Skala über Akkord nach Position gemergt (PR #6, 14.12.2026), iPad getestet; Doppel- und Zwischendominanten gemergt (PR #7, 14.12.2026), iPad getestet; Dur-Dominante in Moll und Moll-Skalennamen gemergt (PR #8, 14.12.2026), iPad getestet; Klavierklang und gemeinsames Tempo gemergt (PR #9, 14.12.2026), iPad getestet; Akkordfolge in PR #10 | siehe Block | `pentatonik/` |
 
 ## Unterbrochen
 
@@ -344,7 +344,7 @@ erledigte Aufgaben in `ARCHIV.md`.
 - **Fragen an den Chat:**
 
 ### Skalen & Akkorde – Akkordfolge (Backing Tracks, Stufe 1)
-- **Zustand:** geplant
+- **Zustand:** unterbrochen
 - **Tool:** Skalen & Akkorde – Griffbrett
 - **Seit:** 14.12.2026 · **Zuletzt:** 14.12.2026
 - **Schlagworte:** Akkordfolge, Progression, Backing Track, Üben, Vorlagen, Blues
@@ -385,17 +385,24 @@ erledigte Aufgaben in `ARCHIV.md`.
         und Code so, dass ein späterer Umzug ohne Umbau geht. Grund: Andreas will sich eine
         spätere kommerzielle Nutzung und die Weitergabe an Anfänger nicht verbauen, aber keinen
         überdimensionierten Reiter, falls es bei Stufe 1 bleibt
-  - [ ] Umsetzen (Claude Code)
-  - [ ] Test Edge und iPad (Andreas)
-- **Nächster Handgriff:** Claude Code: neuer Branch von `main`, umsetzen (PR #8 und #9 sind gemergt)
-- **Wartet auf Andreas:** –
-- **Wo:** `pentatonik/index.html`
+  - [x] Umgesetzt (14.12.2026, Claude Code, Branch `akkordfolge`, PR #10): Bereich „Akkordfolge ▸“
+        oben im Reiter „Akkorde“; Texteingabe mit Takten, „Nicht erkannt: …“ und durchgestrichene
+        Namen; Vorlagen auf wählbarem Grundton (Schreibweise nach Tonart, Moll-Vorlagen auf dem
+        Moll-Grundton, Name z. B. „12-Takt-Blues in A“); ◀ ▶ und Antippen; Griffwahl Box bzw.
+        nächstgelegene Lage, erster Akkord nach w); Abspielen von vorn mit „Wiederholen“; Speichern,
+        Laden (setzt Tempo), Umbenennen, Löschen. **Entschieden:** Datenformat
+        `{ format, version, name, grundton, taktart, tempo, takte }` unter `akkordfolgen-v1`;
+        Baustein `Akkordfolge` mit eigenen Bedienelementen, an die App nur über das Objekt in
+        `einbauen()` gebunden; Jazz-Vorlage IIm7 V7 Imaj7 Imaj7 (4 Takte); Anhalten auch durch
+        Antippen, ◀ ▶, Textänderung, Reiterwechsel, „▶ Skala“/„▶ Arpeggio“. Alle Testfälle des
+        Auftrags in Edge bestanden, Box-Kopplung gegen `main` unverändert (260 Fälle)
+  - [ ] Test Edge (Andreas, Testanleitung PR #10), danach mergen (Claude Code)
+  - [ ] Test iPad nach dem Merge (Andreas, Schritt 11)
+- **Nächster Handgriff:** Andreas: PR #10 am Laptop testen (`pentatonik/index.html` per Doppelklick, solange
+  `akkordfolge` ausgecheckt ist; Testanleitung im PR)
+- **Ungeprüft / unsicher:** wie sich das Abspielen anhört; iPad (Bildschirmtastatur, `|`); `file://`
+- **Wartet auf Andreas:** Test PR #10
+- **Wo:** Branch `akkordfolge` (gepusht, PR #10); `pentatonik/index.html`, `README.md`, `pentatonik/README.md`
 - **Nicht gesichert:** –
-- **Auftrag:** (Chat, 14.12.2026) Umsetzen wie unter „Fertig, wenn“; Aussehen des Bereichs, der
-  Akkordreihe und des Speicherns entscheidet die Umsetzung (iPad-tauglich, Knöpfe mindestens
-  36 px); Testfälle in der Testanleitung u. a.: `Am | F | C G | E7` (vier Takte, C und G je halber
-  Takt), Tippfehler `Xm` gekennzeichnet, Vorlage 12-Takt-Blues auf A (A7 D7 E7 …), mit
-  A-Moll-Pentatonik Box 1 bleiben alle Griffe in Box 1, Abspielen bei 100 bpm wechselt alle 2,4 s,
-  Speichern/Laden nach Neuladen der Seite. Zusätzlich die beim Archivieren mitzunehmenden Chat-Dateien
-  sichern (`IDEEN.md`, `docs/wissen/README.md`). PR mit Testanleitung, nicht mergen
+- **Auftrag:**
 - **Fragen an den Chat:**
