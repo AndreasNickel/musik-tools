@@ -11,7 +11,7 @@ erledigte Aufgaben in `ARCHIV.md`.
 
 | Tool | Status | Nächster Schritt | Wo |
 |---|---|---|---|
-| Skalen & Akkorde – Griffbrett | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz; Akkordname und Griffliste gemergt (PR #1), iPad getestet; Erklär-Knöpfe gemergt (PR #2, 07.12.2026); Positionen-Text und Funktionstexte gemergt (PR #3, 09.12.2026); Skala erklärt gemergt (PR #4, 09.12.2026), iPad getestet; Töne abspielen gemergt (PR #5, 09.12.2026), iPad getestet; Skala über Akkord nach Position gemergt (PR #6, 14.12.2026), iPad-Test offen; Doppel- und Zwischendominanten in PR #7 | siehe Block | `pentatonik/` |
+| Skalen & Akkorde – Griffbrett | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz; Akkordname und Griffliste gemergt (PR #1), iPad getestet; Erklär-Knöpfe gemergt (PR #2, 07.12.2026); Positionen-Text und Funktionstexte gemergt (PR #3, 09.12.2026); Skala erklärt gemergt (PR #4, 09.12.2026), iPad getestet; Töne abspielen gemergt (PR #5, 09.12.2026), iPad getestet; Skala über Akkord nach Position gemergt (PR #6, 14.12.2026), iPad-Test offen; Doppel- und Zwischendominanten gemergt (PR #7, 14.12.2026), iPad-Test offen | siehe Block | `pentatonik/` |
 
 ## Unterbrochen
 
@@ -304,19 +304,22 @@ erledigte Aufgaben in `ARCHIV.md`.
         Dur-Dreiklängen (D → „c-Moll: Doppeldominante“) und z. B. „E-Dur: Zwischendominante zu A“
         bei E7. Nebenbei: Klasse `.teil` aus PR #6 doppelt vergeben, Griff-Abschnitt in „Akkord
         erklärt“ war seit PR #6 grau und schmal – in PR #7 behoben (`.teilhinweis`)
-  - [ ] Test PR #7 (Andreas, Testanleitung im PR), danach mergen (Claude Code)
+  - [x] Test PR #7 durch Andreas am Laptop (14.12.2026): passt
+  - [x] PR #7 gemergt (14.12.2026, auf Wunsch von Andreas, Merge-Commit `e229977`); GitHub Pages
+        neu gebaut, veröffentlichte `pentatonik/index.html` gleich `main`
+  - [ ] Test iPad (Andreas, Testanleitung PR #7, Schritt 9)
   - [ ] Übrige Texte in `docs/akkordtypen.md` nach r) durchsehen (Chat)
   - [x] PR #2 gemergt (07.12.2026, auf Wunsch von Andreas über den Auftrag, Merge-Commit `dd645c1`);
         GitHub Pages neu gebaut, veröffentlichte `pentatonik/index.html` gleich `main`
   - [x] PR #1 gemergt (07.12.2026, auf Wunsch von Andreas, Merge-Commit `5795a15`)
-- **Nächster Handgriff:** Andreas: PR #7 am Laptop testen (`pentatonik/index.html` per Doppelklick,
-  solange `dominanten` ausgecheckt ist; Testanleitung im PR); Chat: übrige Texte durchsehen
+- **Nächster Handgriff:** Andreas: iPad-Test (PR #7, Schritt 9); Chat: übrige Texte durchsehen und
+  Frage zu E7 in a-Moll beantworten
 - **Ungeprüft / unsicher:** iPad-Safari (Touch, Breite der Griffliste); welche Griffe „die
   besten“ und welche „ungewohnt“ sind, ist eine Bewertung (Formel in `findGrips`); Daumen-Griffe
   nur grob begrenzt (Daumen höchstens 2 Bünde vom Zeigefinger entfernt); per Doppelklick
   (`file://`) nur geprüft, dass die App lädt und zeichnet (Tests liefen über einen lokalen Server)
-- **Wartet auf Andreas:** Test PR #7
-- **Wo:** Branch `dominanten` (gepusht, PR #7); sonst `main` (PR #1–#3 gemergt; Branches `akkordname-griffe`, `akkord-erklaert`,
+- **Wartet auf Andreas:** iPad-Test (PR #7, Schritt 9)
+- **Wo:** `main` (PR #1–#3 und #7 gemergt; Branch `dominanten` besteht noch; Branches `akkordname-griffe`, `akkord-erklaert`,
   `positionen-funktionen` bestehen noch); `pentatonik/index.html`, `pentatonik/README.md`,
   `README.md`, `docs/akkordtypen.md`, `werkzeuge/akkordtypen_einbauen.py`
 - **Nicht gesichert:** –
