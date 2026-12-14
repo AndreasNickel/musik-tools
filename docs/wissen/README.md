@@ -1,0 +1,45 @@
+# Nachschlagewerk Musiktheorie
+
+Artikel zum Nachlesen, geschrieben im Chat, für Andreas und für andere mit wenig Vorwissen. Ein
+Thema je Datei. Die eigene Seite mit Suche und Links in die App folgt später (Idee in
+`IDEEN.md`). Bis dahin liest man die Artikel auf GitHub oder in VS Code (Vorschau mit
+Strg+Umschalt+V).
+
+## Arbeitsweise (festgelegt 14.12.2026)
+
+- Der Chat schreibt Artikel nebenbei und legt sie hier ab, ohne Git; Claude Code sichert sie beim
+  nächsten `/weiter`.
+- **Keine Pflicht zum Gegenlesen.** Damit Andreas trotzdem weiß, worauf er sich verlassen kann,
+  steht oben in jedem Artikel ein **Stand**:
+  - *ungeprüft* – vom Chat geschrieben, Fakten aus allgemeinem Lehrbuchwissen
+  - *mit Quellen* – Geschichte, Namen, Jahreszahlen und alles Strittige vom Chat recherchiert und
+    am Ende belegt
+  - *gegengelesen* – Andreas hat den Artikel gelesen
+- Geschichte, Personen und Jahreszahlen schreibt der Chat nie aus dem Gedächtnis, sondern nur
+  recherchiert und mit Quelle.
+- Fragen aus dem Alltag sammelt weiterhin `docs/theorie.md` („Theorie:“); was sich bewährt, wandert
+  in einen Artikel.
+- Der Chat schlägt zwischendurch das nächste Thema aus der Liste unten vor.
+
+## Inhalt
+
+| Nr. | Artikel | Stand |
+|---|---|---|
+| 1 | [Wie Akkorde zusammenspielen](wie-akkorde-zusammenspielen.md) | mit Quellen |
+
+## Geplante Themen (logische Reihenfolge)
+
+Zuerst die Themen, die zur Akkordfolge und den Backing Tracks passen, dann die Grundlagen für
+Einsteiger, dann Vertiefung.
+
+| Nr. | Thema | Warum jetzt |
+|---|---|---|
+| 2 | **Typische Akkordfolgen** – Pop (I–V–VI–IV), Blues, Jazz (II–V–I), Moll und Flamenco, Kreisquinte; woran man sie hört | passt direkt zu den Vorlagen der Akkordfolge |
+| 3 | **Der Blues** – 12-Takt-Schema, Shuffle, Blue Notes, Dur- und Moll-Pentatonik darüber | Grundlage für Blues-Begleitung und Solospiel |
+| 4 | **Intervalle** – Namen, Abstände in Bünden, Klang, Eselsbrücken mit Liedanfängen | Basis für alles; wichtig für Einsteiger |
+| 5 | **Tonleitern und Tonarten** – Dur/Moll, Vorzeichen, Quintenzirkel, Paralleltonarten | erklärt, warum die App bestimmte Töne zeigt |
+| 6 | **Wie ein Akkord gebaut ist** – Dreiklänge, Septakkorde, Erweiterungen, Umkehrungen, Akkordsymbole lesen | ergänzt „Akkordlehre“ in der App |
+| 7 | **Rhythmus, Takt und Groove** – Taktarten, gerade und Shuffle, Synkopen | Grundlage für Stilmuster der Backing Tracks |
+| 8 | **Kirchentonarten in der Praxis** – wann Dorisch, Mixolydisch, Lydisch klingen | vertieft „Skala erklärt“ |
+| 9 | **Geliehene Akkorde und Modulation** – Fm in C-Dur, ♭VII, Tonartwechsel | häufig im Pop, oft unverstanden |
+| 10 | **Stimmung und Klang** – Obertöne, gleichstufige Stimmung, warum Gitarren nie ganz rein stimmen | Hintergrund, auch für den Klavierklang |

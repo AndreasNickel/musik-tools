@@ -37,6 +37,26 @@ Die beiden Ideen vom 06.12.2026 sind seit 07.12.2026 eine Aufgabe in `STAND.md`
   demselben Grundton (bei Am: Moll-Pentatonik, Natürliches Moll, Dorisch …), die die Skala direkt
   umstellen. Nach dem Merge von PR #6 im Chat festlegen (welche Skalen zu welchem Akkord, wo der
   Hinweis steht), dann geplante Aufgabe.
+- **14.12.2026 – Backing Tracks zum Üben.** Anlass: Gespräch über Samples; Andreas: „wenn das die
+  Basis wäre, um einfache Backing Tracks zum Üben erstellen zu können, fängt es an, interessant zu
+  werden“. Begleitung in Stil-Schubladen, z. B. verträumtes Klavier (gebrochene Akkorde, langsam,
+  Haltepedal), Rock'n'Roll-Piano (Boogie-Bass links, Akkordschläge rechts, Shuffle),
+  Standard-Blues-Gitarre (Shuffle auf den tiefen Saiten, 12-Takt-Blues), gezupfte Akkordfolge
+  (Wechselbass, Fingerpicking). Jeder Stil ist ein Muster (welche Akkordtöne wann im Takt, gerade
+  oder Shuffle, Lautstärke), das der Chat schreibt und nach Gehör mit Andreas nachbessert. Stufen,
+  jede für sich nutzbar: (1) Akkordfolge eingeben und durchschalten (siehe Idee vom 07.12.),
+  (2) Taktgeber/Abspieler, (3) erste Stile mit dem vorhandenen Klang, (4) Samples für Klavier und
+  Gitarre (Auslöser für „mehrere Dateien“), (5) einfaches Schlagzeug. Besonderheit: Während die
+  Begleitung läuft, wechselt auf dem Griffbrett der Akkord mit, und die Überlagerung zeigt die
+  passenden Skalentöne. Grenze: klingt wie Keyboard-Begleitautomatik, nicht wie eine Band; zum
+  Üben ausreichend. Andreas will das angehen (14.12.2026).
+- **14.12.2026 – Ansichtsstufen (Anfänger / Fortgeschritten / Experte).** Anlass: Die Seite ist
+  ziemlich voll; die App soll auch Bekannten helfen, die eher Anfänger sind, und Andreas selbst
+  braucht oft nur den Standard. Skizze: eine Einstellung für den Umfang der Oberfläche. Anfänger:
+  nur das Nötigste (Akkord wählen, Griff sehen, anhören, Skala sehen); Fortgeschritten: dazu
+  Positionen, Überlagerung, Erklärungen; Experte: alles (Baukasten mit Optionstönen, Basston,
+  Griffeingabe, Regeln …). Welche Funktion in welche Stufe gehört, im Chat festlegen. Auch im Blick
+  auf eine mögliche spätere kommerzielle Nutzung (Andreas will sich den Weg nicht verbauen).
 
 ## Nachschlagewerk Musiktheorie
 

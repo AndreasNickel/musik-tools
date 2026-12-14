@@ -1,6 +1,6 @@
 # Wie Akkorde zusammenspielen
 
-*Nachschlagewerk Musiktheorie · Artikel 1 · geschrieben im Chat am 14.12.2026*
+*Nachschlagewerk Musiktheorie · Artikel 1 · geschrieben im Chat am 14.12.2026 · Stand: mit Quellen*
 
 **Vorher hilfreich:** Was Dur und Moll, Ganz- und Halbton und Stufen sind (Grundbegriffe in
 „Skala erklärt“ bzw. `docs/skalen.md`).

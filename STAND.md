@@ -342,3 +342,60 @@ erledigte Aufgaben in `ARCHIV.md`.
 - **Chats:** https://claude.ai/chat/f6239a54-6cce-4100-a2ce-972dac427489
 - **Auftrag:**
 - **Fragen an den Chat:**
+
+### Skalen & Akkorde – Akkordfolge (Backing Tracks, Stufe 1)
+- **Zustand:** geplant
+- **Tool:** Skalen & Akkorde – Griffbrett
+- **Seit:** 14.12.2026 · **Zuletzt:** 14.12.2026
+- **Schlagworte:** Akkordfolge, Progression, Backing Track, Üben, Vorlagen, Blues
+- **Ziel:** Eine Akkordfolge eingeben oder aus Vorlagen wählen, Akkord für Akkord durchschalten oder
+  im Tempo abspielen; Griffbrett, Griff und Überlagerung wechseln mit. Erste Stufe der Idee
+  „Backing Tracks“ (`IDEEN.md`), für sich allein nützlich (auch für Anfänger)
+- **Fertig, wenn:**
+  - **Ort:** aufklappbarer Bereich „Akkordfolge“ im Reiter „Akkorde“ über dem Griffbrett,
+    zugeklappt nur eine Zeile („Akkordfolge ▸“); Zustand gespeichert
+  - **Eingabe als Text**, z. B. `Am | F | C G | E7`: `|` trennt Takte, mehrere Akkorde in einem Takt
+    teilen ihn gleichmäßig; Namen über die vorhandene Namenserkennung; unbekannte Namen werden
+    gekennzeichnet, nicht stillschweigend übergangen. Danach erscheint die Folge als Reihe
+    antippbarer Akkorde, nach Takten gruppiert
+  - **Vorlagen** zum Antippen, auf dem gewählten Grundton: 12-Takt-Blues (I7 IV7 I7 I7 | IV7 IV7 I7
+    I7 | V7 IV7 I7 V7), Pop I – V – VI – IV, Jazz II – V – I, Moll-Kadenz I – IV – V7 – I,
+    Flamenco (Andalusische Kadenz) Am – G – F – E (in Moll-Tonarten entsprechend)
+  - **Durchschalten** mit ◀ ▶ oder Antippen eines Akkords; der gewählte Akkord wird zum aktuellen
+    Akkord (Griff, Überlagerung, „Akkord erklärt“); der aktive Akkord ist in der Reihe hervorgehoben
+  - **Griffwahl beim Wechsel:** Ist die Überlagerung an und eine Box/Position gewählt, nimmt die App
+    für jeden Akkord den Griff in dieser Box (wie die Kopplung z)); sonst den Griff, der dem
+    vorigen am nächsten liegt (geringster Abstand der Lage); beim ersten Akkord gilt w)
+  - **„▶ Folge abspielen“:** ein Anschlag pro Takt bzw. pro Akkord im gemeinsamen Tempo (Schläge pro
+    Minute, 4/4: ein Akkord pro Takt = 4 Schläge), Instrument laut Umschalter; Akkord, Griffbrett und
+    Hervorhebung wechseln mit; Wiederholen am Ende (Schalter „Wiederholen“); erneuter Tipp hält an
+  - **Speichern:** mehrere Folgen unter einem Namen (z. B. „Blues in A“), mit Grundton und Tempo;
+    laden, umbenennen, löschen
+  - **Zukunftssicher (ausdrücklich verlangt):** Die Akkordfolge ist ein **eigenständiges
+    Datenformat** (Name, Tonart/Grundton, Taktart, Tempo, Takte mit Akkorden), getrennt gespeichert
+    und so beschrieben (README), dass ein späterer Reiter „Begleitung“, ein Export oder eine
+    Teilen-Funktion es ohne Umbau lesen kann. Eingabe, Speichern und Abspielen sind ein **eigener
+    Code-Baustein**, der ohne Umbau in einen eigenen Reiter umziehen kann
+  - Funktioniert in Edge und iPad-Safari, offline; README beschreibt die Funktion
+- **Grenzen:** eine Datei ohne Bibliotheken; Reiter „Akkorde“ ohne geöffnete Akkordfolge unverändert;
+  noch keine Stile, kein Schlagzeug (Stufen 2–5 der Idee)
+- **Punkte:**
+  - [x] Entscheidung im Chat (14.12.2026, Andreas): Akkordfolge als aufklappbarer Bereich im Reiter
+        „Akkorde“, kein eigener Reiter (der kommt frühestens bei Stufe 3 mit Stilen); Datenformat
+        und Code so, dass ein späterer Umzug ohne Umbau geht. Grund: Andreas will sich eine
+        spätere kommerzielle Nutzung und die Weitergabe an Anfänger nicht verbauen, aber keinen
+        überdimensionierten Reiter, falls es bei Stufe 1 bleibt
+  - [ ] Umsetzen (Claude Code)
+  - [ ] Test Edge und iPad (Andreas)
+- **Nächster Handgriff:** Claude Code: neuer Branch von `main`, umsetzen (PR #8 und #9 sind gemergt)
+- **Wartet auf Andreas:** –
+- **Wo:** `pentatonik/index.html`
+- **Nicht gesichert:** –
+- **Auftrag:** (Chat, 14.12.2026) Umsetzen wie unter „Fertig, wenn“; Aussehen des Bereichs, der
+  Akkordreihe und des Speicherns entscheidet die Umsetzung (iPad-tauglich, Knöpfe mindestens
+  36 px); Testfälle in der Testanleitung u. a.: `Am | F | C G | E7` (vier Takte, C und G je halber
+  Takt), Tippfehler `Xm` gekennzeichnet, Vorlage 12-Takt-Blues auf A (A7 D7 E7 …), mit
+  A-Moll-Pentatonik Box 1 bleiben alle Griffe in Box 1, Abspielen bei 100 bpm wechselt alle 2,4 s,
+  Speichern/Laden nach Neuladen der Seite. Zusätzlich die beim Archivieren mitzunehmenden Chat-Dateien
+  sichern (`IDEEN.md`, `docs/wissen/README.md`). PR mit Testanleitung, nicht mergen
+- **Fragen an den Chat:**
