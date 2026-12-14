@@ -198,6 +198,52 @@ Eingabe auf vier Arten: **Baukasten**, **Akkordname**, **Töne eingeben**, **Gri
   Eis, His) stehen in der Tonliste und in „Akkord erklärt“ mit dem klingenden Ton, z. B. bei E7♯9
   „Fisis (klingend G)“; auf dem Griffbrett nur der Name (zu wenig Platz im Kreis).
 
+### Akkordfolge (Reiter „Akkorde“)
+
+Aufklappbarer Bereich ganz oben im Reiter „Akkorde“; zugeklappt nur die Zeile „Akkordfolge ▸“
+(mit dem Namen der Folge). Erste Stufe der Idee „Backing Tracks“ (`IDEEN.md`).
+
+- **Eingabe als Text,** z. B. `Am | F | C G | E7`: `|` trennt Takte (4/4), mehrere Akkorde in
+  einem Takt teilen ihn gleichmäßig (hier C und G je zwei Schläge). Die Namen gelten wie bei
+  „Akkordname“ (auch „Deutsch“: H, B, Fis …). Unbekannte Namen stehen unter dem Feld („Nicht
+  erkannt: Xm“) und sind in der Reihe durchgestrichen. Darunter die Folge als Reihe antippbarer
+  Akkorde, nach Takten gruppiert.
+- **Vorlagen** auf dem Grundton „Vorlagen auf“: 12-Takt-Blues (I7 IV7 I7 I7 | IV7 IV7 I7 I7 |
+  V7 IV7 I7 V7), Pop I–V–VI–IV, Jazz II–V–I (IIm7 V7 Imaj7 Imaj7), Moll-Kadenz (Im IVm V7 Im) und
+  Flamenco/Andalusische Kadenz (Im ♭VII ♭VI V); die beiden letzten in Moll (auf A: Am Dm E7 Am bzw.
+  Am G F E). Schreibweise nach der Tonart (Pop auf A: A E Fism D). Eine Vorlage setzt auch den
+  Namen, z. B. „12-Takt-Blues in A“.
+- **Durchschalten** mit ◀ ▶ oder Antippen: Der Akkord wird zum aktuellen Akkord (Modus
+  „Akkordname“: Griff, Überlagerung, „Akkord erklärt“) und ist in der Reihe hervorgehoben.
+  **Griffwahl:** Mit Überlagerung und gewählter Box bzw. Position der Griff in dieser Box (wie beim
+  Antippen einer Box); sonst der Griff, dessen Lage der des vorigen Griffs am nächsten liegt (bei
+  Gleichstand der vordere der Liste); der erste Akkord der Folge (und jeder ohne vorigen Griff)
+  wie ein neuer Akkord (Lage „offen–4.“ bzw. der erste Bereich mit Griff).
+- **„▶ Folge abspielen“:** von vorn, ein Anschlag je Akkord im gemeinsamen Tempo (ein Takt = 4
+  Schläge; bei 100 bpm wechselt ein Akkord je Takt alle 2,4 s), Instrument laut „Gitarre | Klavier“.
+  Akkord, Griffbrett und Hervorhebung wechseln mit. „Wiederholen“ beginnt am Ende von vorn.
+  Nochmal tippen („■ Stopp“) hält an, ebenso Antippen, ◀ ▶, eine Änderung der Folge, Reiterwechsel,
+  „Ton an“ aus, „▶ Skala“ und „▶ Arpeggio“. Das Tempo kann während des Abspielens geändert werden.
+- **Speichern:** Name eingeben, „Speichern“ (gleicher Name: Rückfrage vor dem Überschreiben); mit
+  Grundton und Tempo. „Gespeichert“ wählt eine Folge: „Laden“ (setzt auch das Tempo),
+  „Umbenennen“ (neuer Name ins Feld „Name“), „Löschen“ (mit Rückfrage).
+- **Datenformat** (für einen späteren Reiter „Begleitung“, Export oder Teilen), getrennt vom übrigen
+  Zustand im Speicher des Browsers unter `akkordfolgen-v1`:
+
+  ```json
+  { "format": "akkordfolge", "version": 1, "name": "Blues in A", "grundton": 9,
+    "taktart": "4/4", "tempo": 100, "takte": [["A7"], ["D7"], ["A7"], ["A7"], ["C", "G"]] }
+  ```
+
+  `grundton` 0–11 (C = 0), `tempo` in Schlägen pro Minute, `takte` je Takt die Akkordnamen.
+  Der Eintrag `akkordfolgen-v1` enthält dazu den Arbeitsstand (`offen`, `text`, `grundton`, `name`,
+  `wiederholen`, `index`) und `gespeichert` (Liste solcher Folgen). Namen werden beim Lesen mit
+  der aktuellen Einstellung „Deutsch“ gedeutet (`B` ist dort B♭, sonst H).
+- **Code:** eigener Baustein `Akkordfolge` im Skript (Eingabe, Vorlagen, Abspielen, Speichern,
+  eigene Bedienelemente). Er berührt die App nur über das Objekt, das `Akkordfolge.einbauen()`
+  bekommt (Akkord wählen, anschlagen, Tempo, Ton an, Namen prüfen, Tonnamen); für einen eigenen
+  Reiter genügt ein anderer Behälter.
+
 ### iPad einrichten
 
 1. Den App-Link in **Safari** öffnen.
