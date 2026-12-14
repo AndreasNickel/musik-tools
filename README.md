@@ -17,6 +17,16 @@ Schalter **„Ton an“** in den gemeinsamen Einstellungen (gespeichert). Die Ap
 selbst: gezupfte Saite nach Karplus-Strong über die Web Audio API, keine Audiodateien, keine
 Bibliothek, offline. Die Tonhöhe ergibt sich aus Stimmung und Bund.
 
+- **Klang „Gitarre | Klavier“:** Umschalter in beiden Reitern rechts neben dem Tempo-Regler
+  (derselbe Zustand, gespeichert); gilt für alles, was klingt (Antippen, Skala, Anschlag,
+  Arpeggio). Ein Wechsel hält eine laufende Wiedergabe an. Der Klavierklang ist ebenfalls selbst
+  erzeugt (additive Synthese): je Ton zwei leicht verstimmte Saiten, Teiltöne mit
+  Inharmonizität wie bei Klaviersaiten, Stärke nach dem Anschlagpunkt des Hammers, zweistufiges
+  Abklingen (hohe Teiltöne und hohe Töne schneller), kurzer Anschlag mit leisem Hammergeräusch.
+  Jeder Ton wird beim ersten Spielen berechnet und dann zwischengespeichert.
+- **Ein Tempo:** Der Tempo-Regler (60–200 bpm, ein Ton je Achtel) gilt für „▶ Skala“ und
+  „▶ Arpeggio“ und steht in beiden Reitern; eine Änderung in einem Reiter gilt auch im anderen.
+
 - **Antippen:** Ein Tipp auf einen angezeigten Punkt spielt diesen Ton, in beiden Reitern. Bei
   „Griff eingeben“ setzt ein Tipp wie bisher den Ton und spielt ihn; Entfernen bleibt still.
 - **Reiter „Skalen“:** „▶ Skala“ spielt auf- und abwärts, ein Ton je Achtel, Tempo-Regler 60–200
@@ -25,7 +35,8 @@ Bibliothek, offline. Die Tonhöhe ergibt sich aus Stimmung und Bund.
   dem tiefsten Grundton auf dem Griffbrett. Nochmal tippen („■ Stopp“) hält an, ein Reiterwechsel
   ebenso.
 - **Reiter „Akkorde“:** „▶ Anschlag“ spielt den gewählten Griff (Griffliste oder „Griff eingeben“)
-  als Abschlag, die Saiten 35 ms versetzt; „▶ Arpeggio“ die Saiten einzeln im Tempo des Reglers.
+  als Abschlag, die Saiten 35 ms versetzt (mit Klavier: alle Töne zugleich); „▶ Arpeggio“ die
+  Saiten einzeln im Tempo des Reglers (rechts neben „▶ Arpeggio“).
   Gedämpfte Saiten bleiben stumm. Bei „alle Akkordtöne“ erklingt der Akkord eng in Grundstellung
   (Grundton zwischen C3 und H3, Optionstöne eine Oktave höher, ein Slash-Bass darunter).
 - **Mitleuchten:** Der klingende Ton bekommt auf dem Griffbrett kurz einen gelben Ring; ohne

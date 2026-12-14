@@ -94,6 +94,8 @@
   .tempo { display: flex; align-items: center; gap: 8px; }
   .tempo input[type=range] { width: 140px; min-height: 36px; accent-color: var(--root); }
   .tempo output { min-width: 3.5em; color: var(--muted); font-size: 13px; }
+  .tempo { flex-wrap: wrap; }
+  .seg.klang button { min-height: 36px; }
   svg circle.punkt.spielbar { cursor: pointer; }
   svg circle.klingt { stroke: var(--klingt); stroke-width: 5px; }   /* Mitleuchten beim Abspielen */
   .nav button.on { border-color: var(--root); box-shadow: inset 0 0 0 1px var(--root); color: var(--root); }
@@ -188,6 +190,7 @@
         <div class="tempo">
           <div class="nav play"><button id="sPlay" title="Skala auf- und abwärts spielen (gewählte Position bzw. eine Oktave); nochmal tippen hält an">▶ Skala</button></div>
           <input type="range" id="tempo" min="60" max="200" step="5" aria-label="Tempo in Schlägen pro Minute"><output id="tempoOut"></output>
+          <div class="seg klang" id="sKlang" role="group" aria-label="Klang"><button data-v="gitarre">Gitarre</button><button data-v="klavier">Klavier</button></div>
         </div>
       </div>
     </div>
@@ -263,8 +266,12 @@
         <button id="cPrev" aria-label="vorheriger Griff">◀</button><button id="cNext" aria-label="nächster Griff">▶</button>
         <button id="cStar" class="rate" aria-label="Griff als gut markieren" title="gut: Griff steht vorn">★</button><button id="cHide" class="rate" aria-label="Griff ausblenden" title="ausblenden">✕</button>
       </div>
-      <div class="nav play" id="cPlay">
-        <button id="cStrum" title="Griff anschlagen (Abschlag); bei „alle Akkordtöne“ eng in Grundstellung">▶ Anschlag</button><button id="cArp" title="Saiten einzeln nacheinander; nochmal tippen hält an">▶ Arpeggio</button>
+      <div class="tempo" id="cPlay">
+        <div class="nav play">
+          <button id="cStrum" title="Griff anschlagen (Gitarre: Abschlag, Klavier: alle Töne zugleich); bei „alle Akkordtöne“ eng in Grundstellung">▶ Anschlag</button><button id="cArp" title="Saiten einzeln nacheinander; nochmal tippen hält an">▶ Arpeggio</button>
+        </div>
+        <input type="range" id="cTempo" min="60" max="200" step="5" aria-label="Tempo in Schlägen pro Minute (gilt auch für die Skala)"><output id="cTempoOut"></output>
+        <div class="seg klang" id="cKlang" role="group" aria-label="Klang"><button data-v="gitarre">Gitarre</button><button data-v="klavier">Klavier</button></div>
       </div>
       <div class="notes" id="cNotes"></div>
     </div>
@@ -1427,6 +1434,7 @@ const state = {
   cLage: [],                       // Lage-Filter: leer = alle; o = offen–4., m = 5.–8., h = 9.–11., x = ab 12.
   cAkk: '',                        // zuletzt angezeigter Akkord (Grundton|Töne|Bass); ein neuer setzt Lage und Griff zurück
   ton: true, tempo: 100,           // Töne abspielen an/aus; Tempo für Skala und Arpeggio (Schläge/min, ein Ton je Achtel)
+  klang: 'gitarre',                // Klang beim Abspielen: gitarre | klavier
   cRate: {},                       // eigene Bewertung: { Akkordschlüssel: { Griff: 1 (★) | -1 (✕) } }
   offen: []                        // aufgeklappte Bereiche unter dem Griffbrett: erkl, lehre, regeln, pos
 };
@@ -1442,6 +1450,7 @@ if (!Array.isArray(state.cBassWahl) || !state.cBassWahl.length) state.cBassWahl 
 if (!Array.isArray(state.cLage)) state.cLage = [];
 if (!Array.isArray(state.offen)) state.offen = [];
 if (!(state.tempo >= 60 && state.tempo <= 200)) state.tempo = 100;
+if (!['gitarre', 'klavier'].includes(state.klang)) state.klang = 'gitarre';
 state.ton = state.ton !== false;
 const AKK_BEREICHE = ['erkl', 'lehre', 'regeln'];   // im Reiter „Akkorde“ ist höchstens einer davon offen
 const SKL_BEREICHE = ['pos', 'skl'];                // im Reiter „Skalen“ ebenso
@@ -2991,16 +3000,67 @@ function saitenPuffer(ctx, midi) {
   buf.copyToChannel ? buf.copyToChannel(y, 0) : buf.getChannelData(0).set(y);
   return (tonPuffer[midi] = { buf, rate: f / echt });
 }
+// Klavier, selbst erzeugt (additive Synthese, keine Audiodateien): je Ton zwei leicht gegeneinander verstimmte
+// Saiten (Schwebung) aus Teiltönen mit Inharmonizität (f_n = n·f·√(1+B·n²), wie bei steifen Klaviersaiten),
+// Stärke nach dem Anschlagpunkt des Hammers (bei 1/8 der Saite), zweistufiges Abklingen (erst rasch, dann
+// lang; hohe Teiltöne und hohe Töne schneller), sehr kurzer Anschlag und ein leises Hammergeräusch.
+// Ergebnis je MIDI-Ton als Puffer zwischengespeichert, auf Spitze 0,9 normiert.
+const klavierPuffer = {};
+function klavierPufferFuer(ctx, midi) {
+  if (klavierPuffer[midi]) return klavierPuffer[midi];
+  const sr = ctx.sampleRate, f0 = 440 * Math.pow(2, (midi - 69) / 12);
+  const lage = Math.max(0, Math.min(1, (midi - 33) / 60));          // 0 tief … 1 hoch
+  const dauer = 3.2 - 1.6 * lage, len = Math.floor(sr * dauer), y = new Float32Array(len);
+  const B = 0.00008 * Math.pow(2, (midi - 48) / 24);                // Inharmonizität, nach oben größer
+  const tauLang = 2.6 - 1.8 * lage, tauKurz = 0.22 - 0.12 * lage;   // Sekunden
+  const verstimmung = [-0.0006, 0.0007];                            // zwei Saiten, ca. ±1 Cent
+  const dt = 1 / sr;
+  for (let n = 1; n <= 18; n++) {
+    const fn = n * f0 * Math.sqrt(1 + B * n * n);
+    if (fn > Math.min(9000, sr / 2 - 500)) break;
+    const a = Math.abs(Math.sin(Math.PI * n / 8)) / Math.pow(n, 1.6 + 0.7 * lage);   // Grundton trägt, tiefe Töne obertonreicher
+    const kLang = (1 + 0.35 * (n - 1)) / tauLang, kKurz = (1 + 0.5 * (n - 1)) / tauKurz;
+    for (const d of verstimmung) {
+      const w = 2 * Math.PI * fn * (1 + d), ph = Math.random() * 0.3;
+      // Sinus über Drehung berechnen (schneller als Math.sin je Abtastwert)
+      let c = Math.cos(ph), sn = Math.sin(ph);
+      const cw = Math.cos(w * dt), sw = Math.sin(w * dt);
+      let eL = 1, eK = 1;
+      const fL = Math.exp(-kLang * dt), fK = Math.exp(-kKurz * dt);
+      for (let i = 0; i < len; i++) {
+        y[i] += a * sn * (0.45 * eL + 0.55 * eK);
+        const c2 = c * cw - sn * sw; sn = sn * cw + c * sw; c = c2;
+        eL *= fL; eK *= fK;
+      }
+    }
+  }
+  // Hammergeräusch: sehr kurzes, tiefpassgefiltertes Rauschen
+  let vor = 0;
+  const hammer = Math.floor(sr * 0.012);
+  for (let i = 0; i < hammer; i++) { vor = vor * 0.7 + (Math.random() * 2 - 1) * 0.3; y[i] += vor * 0.25 * (1 - i / hammer); }
+  // Anschlag (2 ms) und Ausblenden am Ende (kein Knacken), dann normieren
+  const an = Math.floor(sr * 0.002), aus = Math.floor(sr * 0.3);
+  for (let i = 0; i < an; i++) y[i] *= i / an;
+  for (let i = 0; i < aus; i++) y[len - 1 - i] *= i / aus;
+  let spitze = 0;
+  for (let i = 0; i < len; i++) spitze = Math.max(spitze, Math.abs(y[i]));
+  if (spitze > 0) for (let i = 0; i < len; i++) y[i] *= 0.9 / spitze;
+  const buf = ctx.createBuffer(1, len, sr);
+  buf.copyToChannel ? buf.copyToChannel(y, 0) : buf.getChannelData(0).set(y);
+  return (klavierPuffer[midi] = { buf, rate: 1 });
+}
 // Einen Ton zum Zeitpunkt „wann“ (Sekunden ab jetzt) spielen; leuchtet auf dem Griffbrett mit.
 // s/f: Saite und Bund des Punkts; fehlen sie, leuchten alle Punkte mit genau dieser Tonhöhe
 function ton(midi, wann = 0, s = null, f = null, laut = 0.32) {
-  tonProtokoll.push({ midi, t: +wann.toFixed(3), s, f });
+  tonProtokoll.push({ midi, t: +wann.toFixed(3), s, f, klang: state.klang });
   if (tonProtokoll.length > 300) tonProtokoll.shift();
   const ctx = audio();
   const timer = setTimeout(() => leuchte(midi, s, f), Math.max(0, wann * 1000));
   if (wiedergabe) wiedergabe.timer.push(timer);
   if (!ctx) return;
-  const { buf, rate } = saitenPuffer(ctx, midi);
+  const klavier = state.klang === 'klavier';
+  const { buf, rate } = klavier ? klavierPufferFuer(ctx, midi) : saitenPuffer(ctx, midi);
+  if (klavier) laut *= 0.85;
   const q = ctx.createBufferSource(), g = ctx.createGain();
   q.buffer = buf; q.playbackRate.value = rate; g.gain.value = laut;
   q.connect(g); g.connect(ctx.destination);
@@ -3086,7 +3146,9 @@ function anschlag() {
   const t = akkordToene();
   if (!state.ton || !t.length) return;
   stoppe();
-  t.forEach((n, i) => ton(n.midi, i * 0.035, n.s, n.f, 0.26));   // Abschlag: Saiten leicht versetzt
+  // Gitarre: Abschlag, Saiten leicht versetzt; Klavier: alle Töne zugleich, leiser je mehr Töne
+  if (state.klang === 'klavier') t.forEach(n => ton(n.midi, 0, n.s, n.f, Math.min(0.26, 0.7 / t.length)));
+  else t.forEach((n, i) => ton(n.midi, i * 0.035, n.s, n.f, 0.26));
 }
 function arpeggio() {
   spieleFolge('arpeggio', akkordToene().map((n, i) => ({ ...n, t: i * achtel() })));
@@ -3167,7 +3229,10 @@ function render() {
   $('blue').checked = state.blue; $('char').checked = state.char; $('german').checked = state.german;
   $('cBase').value = state.cBase; $('cFifth').value = state.cFifth; $('cSeventh').value = state.cSeventh;
   $('cOverlay').checked = state.cOverlay;
-  $('ton').checked = state.ton; $('tempo').value = state.tempo; $('tempoOut').textContent = state.tempo + ' bpm';
+  $('ton').checked = state.ton;
+  // ein Tempo für Skala und Arpeggio, in beiden Reitern angezeigt; Klang-Umschalter in beiden Reitern
+  ['tempo', 'cTempo'].forEach(id => { $(id).value = state.tempo; $(id + 'Out').textContent = state.tempo + ' bpm'; });
+  syncSeg('sKlang', state.klang); syncSeg('cKlang', state.klang);
   ['sPlay', 'cStrum', 'cArp'].forEach(id => $(id).disabled = !state.ton);
   if (state.tab !== letzterReiter) { letzterReiter = state.tab; stoppe(); }   // Reiterwechsel hält die Wiedergabe an
   if (document.activeElement !== $('cTextIn')) $('cTextIn').value = state.cText;
@@ -3216,6 +3281,11 @@ on('char', 'change', e => state.char = e.target.checked);
 on('german', 'change', e => state.german = e.target.checked);
 on('ton', 'change', e => { state.ton = e.target.checked; if (!state.ton) stoppe(); });
 on('tempo', 'input', e => state.tempo = +e.target.value);
+on('cTempo', 'input', e => state.tempo = +e.target.value);
+document.querySelectorAll('.seg.klang button').forEach(b => b.addEventListener('click', () => {
+  if (state.klang !== b.dataset.v) { stoppe(); state.klang = b.dataset.v; }
+  render();
+}));
 $('sPlay').addEventListener('click', () => spieleFolge('skala', skalenFolge()));
 $('cStrum').addEventListener('click', anschlag);
 $('cArp').addEventListener('click', arpeggio);
