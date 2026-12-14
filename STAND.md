@@ -11,7 +11,7 @@ erledigte Aufgaben in `ARCHIV.md`.
 
 | Tool | Status | Nächster Schritt | Wo |
 |---|---|---|---|
-| Skalen & Akkorde – Griffbrett | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz; Akkordname und Griffliste gemergt (PR #1), iPad getestet; Erklär-Knöpfe gemergt (PR #2, 07.12.2026); Positionen-Text und Funktionstexte gemergt (PR #3, 09.12.2026); Skala erklärt gemergt (PR #4, 09.12.2026), iPad getestet; Töne abspielen gemergt (PR #5, 09.12.2026), iPad getestet | siehe Block | `pentatonik/` |
+| Skalen & Akkorde – Griffbrett | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz; Akkordname und Griffliste gemergt (PR #1), iPad getestet; Erklär-Knöpfe gemergt (PR #2, 07.12.2026); Positionen-Text und Funktionstexte gemergt (PR #3, 09.12.2026); Skala erklärt gemergt (PR #4, 09.12.2026), iPad getestet; Töne abspielen gemergt (PR #5, 09.12.2026), iPad getestet; Skala über Akkord nach Position in PR #6 | siehe Block | `pentatonik/` |
 
 ## Unterbrochen
 
@@ -266,13 +266,37 @@ erledigte Aufgaben in `ARCHIV.md`.
         Branch für „Skala erklärt“ sie schon enthält
   - [x] Frage von Claude Code beantwortet (Chat, 09.12.2026): Einleitung zu „## Akkordlehre“ in
         `docs/akkordtypen.md` auf das Verhalten nach o) angepasst (nur Doku, keine Anzeige)
-  - [ ] Funktionstexte ausführlicher schreiben (Chat, danach); anschließend die übrigen Texte in
-        `docs/akkordtypen.md` nach r) durchsehen (Chat)
+  - [x] Funktionstexte ausführlicher geschrieben (Chat, 14.12.2026): Abschnitt „Funktionen“ in
+        `docs/akkordtypen.md`, je Stufe neues Feld **Ausführlich** (Einsteiger, feste Beispiele in
+        C-Dur bzw. a-Moll); Feld `Erklärung` bleibt als Kurztext für die Zeile „Tonarten“; neu am
+        Ende „### Grundbegriffe der Funktionen“ (Stufe, Funktion, Hauptfunktionen, Parallele,
+        Kadenz, Leitton). Kurztexte unverändert
+  - [x] Ergänzt (Chat, 14.12.2026, Wunsch von Andreas: „In C-Dur wird gerne D-Dur als
+        Übergangsakkord nach G-Dur verwendet“): Einträge „### Doppeldominante“ und
+        „### Zwischendominante“ (mit Herkunft der Namen und englischen Bezeichnungen) sowie
+        Grundbegriff „Funktionstheorie und Stufentheorie“
+  - [x] Entscheidungen im Chat (14.12.2026, Andreas):
+        ae) **„T“ ausgeschrieben:** In den Kurztexten steht jetzt „Grundton der Tonart“ statt des
+            Platzhalters T (Wunsch von Andreas, obwohl die App dort bisher den Ton zeigte; Chat hat
+            darauf hingewiesen). Die App zeigt den Text, wie er in der Datei steht
+        af) **Ausführliche Texte** in „Akkord erklärt“: unter der Zeile „Tonarten“ aufklappbar „Was
+            bedeuten die Funktionen?“ mit den ausführlichen Texten der Funktionen, die in der Zeile
+            vorkommen (je Funktion einmal), darunter „Grundbegriffe der Funktionen“
+        ag) **Doppeldominante und Zwischendominanten** erscheinen in der Zeile „Tonarten“, nach den
+            leitereigenen Einträgen, nur bei Dur-Dreiklängen und Septakkorden und nur in Tonarten,
+            in denen der Akkord **nicht** leitereigen ist. In Dur-Tonarten als Dominante zur II., IV.,
+            V. und VI. Stufe (V/V heißt „Doppeldominante“, die übrigen „Zwischendominante zu …“);
+            in Moll-Tonarten nur die Doppeldominante (H7 in a-Moll). Beispiele: D → „C-Dur:
+            Doppeldominante (führt zur Dominante G)“, „F-Dur: Zwischendominante zu Gm“, „B-Dur:
+            Zwischendominante zu Gm“; E7 → „C-Dur: Zwischendominante zu Am“; C7 → „C-Dur:
+            Zwischendominante zu F“, C (ohne 7) dort nicht
+  - [ ] ae) bis ag) umsetzen (Claude Code, nach dem Merge von PR #6, siehe Auftrag)
+  - [ ] Übrige Texte in `docs/akkordtypen.md` nach r) durchsehen (Chat)
   - [x] PR #2 gemergt (07.12.2026, auf Wunsch von Andreas über den Auftrag, Merge-Commit `dd645c1`);
         GitHub Pages neu gebaut, veröffentlichte `pentatonik/index.html` gleich `main`
   - [x] PR #1 gemergt (07.12.2026, auf Wunsch von Andreas, Merge-Commit `5795a15`)
-- **Nächster Handgriff:** Chat: Funktionstexte in `docs/akkordtypen.md` (Abschnitt „Funktionen“)
-  ausführlicher schreiben
+- **Nächster Handgriff:** Claude Code: nach dem Merge von PR #6 ae) bis ag) umsetzen (siehe
+  Auftrag); Chat: übrige Texte durchsehen
 - **Ungeprüft / unsicher:** iPad-Safari (Touch, Breite der Griffliste); welche Griffe „die
   besten“ und welche „ungewohnt“ sind, ist eine Bewertung (Formel in `findGrips`); Daumen-Griffe
   nur grob begrenzt (Daumen höchstens 2 Bünde vom Zeigefinger entfernt); per Doppelklick
@@ -283,11 +307,27 @@ erledigte Aufgaben in `ARCHIV.md`.
   `README.md`, `docs/akkordtypen.md`, `werkzeuge/akkordtypen_einbauen.py`
 - **Nicht gesichert:** –
 - **Chats:** https://claude.ai/chat/f6239a54-6cce-4100-a2ce-972dac427489
-- **Auftrag:**
+- **Auftrag:** (Chat, 14.12.2026, auf Wunsch von Andreas) **Zuerst, vor allem anderen:** die
+  Chat-Texte direkt auf `main` sichern und pushen, unabhängig von PR #6: `docs/wissen/` (neu,
+  Artikel „Wie Akkorde zusammenspielen“), `docs/akkordtypen.md` (nur Abschnitt „Funktionen“
+  geändert, die App bleibt unverändert, bis ae)–ag) eingebaut sind), `IDEEN.md`. Andreas will den
+  Artikel im Browser auf GitHub lesen. Danach mit PR #6 weiter (Block „Skala über Akkord nach
+  Position“).
+  **Erst nach dem Merge von PR #6**, neuer Branch von `main`:
+  Entscheidungen ae) bis ag) umsetzen; Texte aus `docs/akkordtypen.md`, Abschnitt „Funktionen“
+  (neues Feld `Ausführlich`, neue Einträge „### Doppeldominante“ und „### Zwischendominante“ ohne
+  Stufen-Überschrift, „### Grundbegriffe der Funktionen“ als Liste), Einbau per Skript. Fertig, wenn:
+  C zeigt in „Tonarten“ die Kurztexte mit „Grundton der Tonart“; „Was bedeuten die Funktionen?“
+  aufklappbar mit Tonika, Dominante, Subdominante … (je einmal) und den Grundbegriffen; D zeigt
+  zusätzlich „C-Dur: Doppeldominante …“, „F-Dur: Zwischendominante zu Gm“, „B-Dur:
+  Zwischendominante zu Gm“, und im aufgeklappten Bereich die Texte zu Doppeldominante und
+  Zwischendominante; E7 zeigt „C-Dur: Zwischendominante zu Am“ (und „a-Moll“-Einträge wie
+  bisher); C7 zeigt „C-Dur: Zwischendominante zu F“, C nicht; H7 zeigt „a-Moll: Doppeldominante“;
+  Cmaj7 und Moll-Akkorde zeigen keine Zwischendominanten; PR mit Testanleitung, nicht mergen
 - **Fragen an den Chat:**
 
 ### Skalen & Akkorde – Skala über Akkord nach Position
-- **Zustand:** geplant
+- **Zustand:** unterbrochen
 - **Tool:** Skalen & Akkorde – Griffbrett
 - **Seit:** 07.12.2026 · **Zuletzt:** 10.12.2026
 - **Schlagworte:** Skalen, Überlagerung, Positionen, Boxen, CAGED, Solospiel
@@ -338,17 +378,63 @@ erledigte Aufgaben in `ARCHIV.md`.
            Lage unverändert. Grund: Ohne Kopplung stünden im häufigsten Fall Griff (offen–4.) und
            Skala (5. Bund) getrennt – genau das soll der Block verhindern
         aa) **Kein „▶ Skala“ im Reiter „Akkorde“** (nicht beschlossen)
-  - [ ] Umsetzen (Claude Code)
-  - [ ] Test Edge und iPad (Andreas)
-- **Nächster Handgriff:** Claude Code: neuer Branch von `main`, Auftrag umsetzen
-- **Wartet auf Andreas:** –
-- **Wo:** `pentatonik/index.html`
+  - [x] Auftrag des Chats (07.12.2026, ergänzt 10.12.2026): umsetzen wie unter „Fertig, wenn“ mit
+        y), z), aa); Testfälle zu z) (Am + A-Moll-Pentatonik Box 1, Lage danach ändern, Box ohne
+        Griff); Kennzeichnung und Anordnung der Knopfreihen entscheidet die Umsetzung. Klärung vor
+        dem Start (Andreas bestätigt, 10.12.2026): „in der Box“ = alle gegriffenen Bünde im
+        Bundbereich, Leersaiten zählen nicht; Reihenfolge CAGED-Form der Box, sonst erster
+        passender Griff der Liste; „Alle“ koppelt nicht
+  - [x] Umgesetzt und in Edge getestet (10.12.2026, Claude Code, Branch `skala-ueber-akkord`,
+        PR #6). Box-Formen berechnet: E–D–C–A–G für alle 12 Grundtöne, Dur wie Moll, Pentatonik wie
+        Blues, je Box eindeutig (Einschätzung des Chats bestätigt). 45 neue Prüfungen, 106 bisherige
+        grün, Griffbrett und Griffliste in 52 Fällen gleich wie `main`. **Umsetzung entschieden:**
+        Schalter „Überlagerung“ neben „Eingabe“ (nicht mehr im Baukasten), darunter die Box-Knöpfe
+        mit Überschrift „Box · A Moll-Pentatonik“; Formname klein unter der Nummer (Knöpfe 46 px),
+        Tooltip „Box 1 · E-Form“; Kennzeichnung als gestrichelter violetter Ring nur an kräftig
+        gezeichneten Akkordtönen; Ringe nur, wo kein Akkordton steht; die Überlagerung übernimmt
+        die Blue Note, wenn sie im Reiter „Skalen“ ergänzt ist; Kopplung nur über die Box-Knöpfe im
+        Reiter „Akkorde“, unter sichtbaren Griffen (★ zuerst); kommt eine Box zweimal auf dem Hals
+        vor, gewinnt der Griff, der in der Liste zuerst steht. **Hinweis:** E7 über A-Moll-Pentatonik
+        kennzeichnet Gis und auch H (Quinte, ebenfalls nicht in der Skala)
+  - [x] Fehler gefunden (Andreas, 10.12.2026, auf `main`): A-Dur, Position 4, 15 Bünde → keine
+        Position markiert, alle Töne grau „außerhalb der gewählten Position“, kein Hinweis. Ursache
+        (Chat): `computeBox` übernimmt eine Position nur, wenn sie ganz in 0 … N Bünde passt;
+        Position 4 reicht bis Bund 16, eine Oktave tiefer bis Bund −2. Betrifft auch die
+        Überlagerung im Reiter „Akkorde“ (gleiche Regel)
+  - [x] Entscheidung im Chat (10.12.2026, Andreas bestätigt):
+        ab) **Teilweise sichtbare Position:** Passt eine Position nicht ganz auf das sichtbare
+            Griffbrett, zeigt die App den sichtbaren Teil (statt nichts) und dazu einen Hinweis,
+            z. B. „Position 4 reicht bis Bund 16 – für die ganze Position mehr Bünde einstellen“.
+            Gibt es mehrere Lagen (Oktaven), zählt die mit den meisten sichtbaren Tönen; passt
+            eine ganz, gilt wie bisher nur diese. Knöpfe werden nicht ausgegraut. Gilt im Reiter
+            „Skalen“ und für die Überlagerung im Reiter „Akkorde“; die Kopplung Box → Griff (z))
+            sucht den Griff im sichtbaren Teil
+  - [ ] ab) umsetzen (Claude Code, siehe Auftrag)
+  - [x] Frage von Andreas im Chat (10.12.2026): warum über den Box-/Positionsknöpfen im Reiter
+        „Akkorde“ „Position · A Dur“ steht, obwohl der Akkord Am ist. Erklärung: Die Überlagerung
+        zeigt die Skala aus dem Reiter „Skalen“ (dort A-Dur, Position 4); kein Fehler, aber
+        missverständlich. Entscheidung (14.12.2026, Andreas bestätigt):
+        ac) **Überschrift eindeutig:** „Skala A-Dur (aus Reiter ‚Skalen‘) · Position“, bei
+            Pentatonik und Blues „· Box“; Skalenname und Grundton wie in der Auswahl
+        ad) **Bindestrich zwischen Grundton und Skalenname überall in der App** (A-Dur,
+            A-Moll-Pentatonik, Fis-Phrygisch-Dominant), auch in der Kopfzeile des Reiters „Skalen“
+            („A Dur“ → „A-Dur“), in „Skala erklärt“, in Links und Hinweisen; deutsch wie englisch
+            prüfen (im Englischen ohne Bindestrich üblich: „A Major“)
+        Skalenauswahl direkt im Reiter „Akkorde“ bewusst nicht jetzt
+  - [ ] ac) und ad) umsetzen (Claude Code, zusammen mit ab), siehe Auftrag)
+  - [ ] Test Edge und iPad (Andreas, Testanleitung PR #6)
+- **Nächster Handgriff:** Claude Code: ab), ac), ad) umsetzen; danach Andreas: PR #6 am Laptop testen (`pentatonik/index.html` per Doppelklick,
+  solange `skala-ueber-akkord` ausgecheckt ist; Testanleitung im PR), mergen; danach iPad (Punkt 13)
+- **Wartet auf Andreas:** Test PR #6 (nach ab), ac), ad))
+- **Wo:** Branch `skala-ueber-akkord` (gepusht, PR #6); `pentatonik/index.html`, `README.md`,
+  `pentatonik/README.md`
 - **Nicht gesichert:** –
-- **Auftrag:** (Chat, 07.12.2026, ergänzt 10.12.2026 auf Wunsch von Andreas) Umsetzen wie unter
-  „Fertig, wenn“ mit den Entscheidungen y), z), aa); neuer Branch von `main`, am Ende PR mit
-  Testanleitung, nicht mergen. Zusätzliche Testfälle zu z): A-Moll-Pentatonik, Akkord Am,
-  Überlagerung an → Box 1 antippen: Griff „5. Bund · E-Form“ ausgewählt, Lage „5.–8.“; danach Lage
-  „offen–4.“ antippen: Box 1 bleibt; Box wählen, in der kein Am-Griff liegt (falls es eine gibt):
-  Griff bleibt. Darstellung der Kennzeichnung „nicht in der Skala“ und die Anordnung der
-  Knopfreihen entscheidet die Umsetzung (iPad-tauglich, Knöpfe mindestens 36 px)
+- **Auftrag:** (Chat, 10.12.2026, ergänzt 14.12.2026) Entscheidungen ab), ac) und ad) auf Branch
+  `skala-ueber-akkord` (PR #6) umsetzen, nicht mergen. Fertig, wenn zu ab): A-Dur, Position 4, 15 Bünde → Bünde 10–15 der Position
+  markiert, Hinweis nennt Bund 16; mit 24 Bünden ganze Position ohne Hinweis; Pentatonik-Boxen
+  und Positionen, die bisher ganz passten, unverändert (Vergleich mit `main`); Überlagerung im
+  Reiter „Akkorde“ zeigt denselben Teil. Zu ac): Akkord Am, Skala A-Dur Position 4 → Überschrift
+  „Skala A-Dur (aus Reiter ‚Skalen‘) · Position“; A-Moll-Pentatonik → „… · Box“. Zu ad): keine
+  Stelle mehr mit „A Dur“, „A Moll-Pentatonik“ o. Ä. ohne Bindestrich (deutsch; Suche im Code und
+  Durchklicken aller 14 Skalen). Testanleitung in PR #6 um alle Fälle ergänzt
 - **Fragen an den Chat:**

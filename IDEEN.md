@@ -33,7 +33,9 @@ Die beiden Ideen vom 06.12.2026 sind seit 07.12.2026 eine Aufgabe in `STAND.md`
 
 ## Nachschlagewerk Musiktheorie
 
-- **07.12.2026 – Offline-Nachschlagewerk.** Anlass: Theorie (Akkorde, Harmonielehre, weitere
+- **07.12.2026 – Offline-Nachschlagewerk.** *Begonnen 14.12.2026: erster Artikel
+  `docs/wissen/wie-akkorde-zusammenspielen.md` (Inhalte zuerst als Markdown, die eigene Seite mit
+  Suche und Links in die App folgt später als Aufgabe).* Anlass: Theorie (Akkorde, Harmonielehre, weitere
   Themen) an einer Stelle finden statt online suchen; für Andreas und für andere mit weniger
   Grundwissen. Skizze aus dem Chat: Quelle `docs/wissen/`, eine Markdown-Datei je Thema
   (Intervalle, Tonleitern, Akkordaufbau, Stufen und Funktionen, Kadenzen, Modi, Rhythmus …),

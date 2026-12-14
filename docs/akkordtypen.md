@@ -385,64 +385,181 @@ ganzen Hals ab. Eine Form ist keine Umkehrung: Der Grundton bleibt im Bass, nur 
 
 ## Funktionen
 
-Kurztexte für „Akkord erklärt“, Zeile „Tonarten“: je Stufe in Dur und natürlichem Moll der Name
-der Funktion und eine kurze Erklärung. Die App zeigt „Funktion (Erklärung)“, z. B. „F-Dur: V ·
-Dominante (führt zurück zum F)“. **T** steht für den Grundton der Tonart, die App setzt ihn ein.
-Überschrift immer „Dur, Stufe …“ bzw. „Moll, Stufe …“ mit römischer Zahl (Entscheidung s),
-07.12.2026; Texte vorerst unverändert aus der App übernommen).
+Texte für „Akkord erklärt“, Zeile „Tonarten“: je Stufe in Dur und natürlichem Moll der Name der
+Funktion, eine kurze Erklärung und eine ausführliche. Die App zeigt in der Zeile „Funktion (Erklärung)“,
+z. B. „F-Dur: V · Dominante (führt zurück zum Grundton der Tonart)“. Früher stand hier der
+Platzhalter T, den die App durch den Ton ersetzte; seit 14.12.2026 ausgeschrieben (Wunsch von
+Andreas). Überschrift immer „Dur, Stufe …“ bzw. „Moll, Stufe …“ mit römischer Zahl
+(Entscheidung s), 07.12.2026). Dazu zwei Einträge für Akkorde, die nicht zur Tonart gehören:
+„Doppeldominante“ und „Zwischendominante“ (14.12.2026, Wunsch von Andreas: D-Dur als
+Übergangsakkord in C-Dur). Feld **Ausführlich** neu (14.12.2026, Zielgruppe nach r)): für
+Einsteiger, mit festen Beispielen in C-Dur bzw. a-Moll wie in `docs/skalen.md`; wie die App es
+zeigt, steht im Block in `STAND.md`. Die Grundbegriffe am Ende des Abschnitts erklären die Wörter,
+die in allen Einträgen vorkommen.
 
 ### Dur, Stufe I
 - **Funktion:** Tonika
 - **Erklärung:** Grundakkord, Zuhause
+- **Ausführlich:** Die Tonika ist der Akkord auf dem Grundton der Tonart, in C-Dur also C. Er
+  klingt nach Ruhe und Ankommen: Die meisten Lieder beginnen und enden mit ihm. Alle anderen
+  Akkorde der Tonart werden danach eingeteilt, ob sie sich von der Tonika entfernen oder zu ihr
+  zurückführen.
 
 ### Dur, Stufe II
 - **Funktion:** Subdominantparallele
 - **Erklärung:** vertritt die Subdominante, oft vor der Dominante
+- **Ausführlich:** Der Moll-Akkord auf der 2. Stufe, in C-Dur Dm. Er hat zwei Töne mit der
+  Subdominante F gemeinsam (F und A) und kann sie deshalb vertreten: Er klingt ähnlich „auf dem Weg
+  weg vom Zuhause“, nur weicher. Besonders häufig steht er direkt vor der Dominante. Die Folge
+  II – V – I (Dm – G – C) ist die wichtigste Akkordfolge im Jazz und kommt auch im Pop ständig vor.
 
 ### Dur, Stufe III
 - **Funktion:** Dominantparallele
 - **Erklärung:** vertritt die Dominante, eher selten
+- **Ausführlich:** Der Moll-Akkord auf der 3. Stufe, in C-Dur Em. Er teilt zwei Töne mit der
+  Dominante G (G und H) und zwei mit der Tonika C (E und G) und steht damit zwischen beiden. Er wird
+  seltener gebraucht als die anderen Akkorde; oft dient er als sanfter Übergang, etwa C – Em – F.
 
 ### Dur, Stufe IV
 - **Funktion:** Subdominante
-- **Erklärung:** entfernt sich vom T
+- **Erklärung:** entfernt sich vom Grundton der Tonart
+- **Ausführlich:** Der Dur-Akkord auf der 4. Stufe, in C-Dur F. Er führt vom Zuhause weg, klingt
+  dabei aber freundlich und offen, nicht angespannt. Zusammen mit Tonika und Dominante bildet er
+  die drei Hauptakkorde einer Tonart: Mit C, F und G lassen sich unzählige Lieder in C-Dur
+  begleiten. Der Schritt IV – I (F – C) heißt auch „Amen-Schluss“, weil er am Ende vieler
+  Kirchenlieder steht.
 
 ### Dur, Stufe V
 - **Funktion:** Dominante
-- **Erklärung:** führt zurück zum T
+- **Erklärung:** führt zurück zum Grundton der Tonart
+- **Ausführlich:** Der Dur-Akkord auf der 5. Stufe, in C-Dur G, oft als Septakkord G7. Er
+  erzeugt Spannung, die sich in der Tonika auflösen will: Nach G7 erwartet das Ohr C. Der Grund ist
+  der Leitton H, der einen Halbton unter dem Grundton C liegt und zu ihm hinzieht. Die Folge
+  V – I (G – C) ist der stärkste Schluss, den es in Dur gibt.
 
 ### Dur, Stufe VI
 - **Funktion:** Tonikaparallele
 - **Erklärung:** vertritt die Tonika, weicher
+- **Ausführlich:** Der Moll-Akkord auf der 6. Stufe, in C-Dur Am. Am und C haben zwei Töne
+  gemeinsam (C und E); deshalb kann Am die Tonika vertreten, klingt aber nachdenklicher. a-Moll ist
+  zugleich die Paralleltonart von C-Dur (dieselben Töne). Bekannt ist der Trugschluss: Statt nach
+  der Dominante G zur Tonika C zu gehen, geht man zu Am – das Ohr wird überrascht. Die Folge
+  I – VI – IV – V (C – Am – F – G) trägt unzählige Popsongs.
 
 ### Dur, Stufe VII
 - **Funktion:** verkürzte Dominante
-- **Erklärung:** wie ein Dominantseptakkord ohne Grundton, drängt zum T
+- **Erklärung:** wie ein Dominantseptakkord ohne Grundton, drängt zum Grundton der Tonart
+- **Ausführlich:** Der verminderte Akkord auf der 7. Stufe, in C-Dur H° (H – D – F). Er besteht
+  aus genau den drei oberen Tönen von G7 (G – H – D – F) und wirkt deshalb wie eine Dominante ohne
+  Grundton: angespannt, mit starkem Zug zur Tonika. Im Pop selten als eigener Akkord, in Klassik
+  und Jazz als Durchgang häufiger.
 
 ### Moll, Stufe I
 - **Funktion:** Tonika
 - **Erklärung:** Grundakkord, Zuhause
+- **Ausführlich:** Der Moll-Akkord auf dem Grundton, in a-Moll also Am. Wie in Dur ist er das
+  Zuhause: Hier beginnt und endet das Stück, hier kommt die Musik zur Ruhe – nur mit dem dunkleren
+  Moll-Klang.
 
 ### Moll, Stufe II
 - **Funktion:** verminderter Akkord mit Subdominantfunktion
 - **Erklärung:** oft vor der Dominante
+- **Ausführlich:** Der verminderte Akkord auf der 2. Stufe, in a-Moll H° (H – D – F), oft als
+  halbverminderter Septakkord Hm7♭5. Er teilt zwei Töne mit der Subdominante Dm (D und F) und
+  übernimmt ihre Rolle: Er führt weg vom Zuhause, mit leicht düsterer Spannung. Wie in Dur steht er
+  gern direkt vor der Dominante: II – V – I in Moll (Hm7♭5 – E7 – Am) ist im Jazz ein Standard.
 
 ### Moll, Stufe III
 - **Funktion:** Durparallele
 - **Erklärung:** Dur-Tonart mit denselben Tönen
+- **Ausführlich:** Der Dur-Akkord auf der 3. Stufe, in a-Moll C. C-Dur ist die Paralleltonart
+  von a-Moll: beide bestehen aus denselben Tönen, nur das Zuhause ist ein anderes. Der Akkord
+  bringt Licht in ein Moll-Stück, und viele Moll-Lieder wechseln im Refrain kurz in die
+  Durparallele.
 
 ### Moll, Stufe IV
 - **Funktion:** Subdominante
-- **Erklärung:** entfernt sich vom T
+- **Erklärung:** entfernt sich vom Grundton der Tonart
+- **Ausführlich:** Der Moll-Akkord auf der 4. Stufe, in a-Moll Dm. Wie in Dur führt er vom
+  Zuhause weg, klingt in Moll aber eher wehmütig als offen. Zusammen mit Tonika und Dominante gehört
+  er zu den drei Hauptakkorden der Tonart (Am, Dm, E bzw. Em).
 
 ### Moll, Stufe V
 - **Funktion:** Moll-Dominante
-- **Erklärung:** im natürlichen Moll: zieht schwächer zurück zum T als eine Dur-Dominante
+- **Erklärung:** im natürlichen Moll: zieht schwächer zurück zum Grundton der Tonart als eine Dur-Dominante
+- **Ausführlich:** Im natürlichen Moll ist der Akkord auf der 5. Stufe ein Moll-Akkord, in a-Moll
+  Em. Ihm fehlt der Leitton (Gis), der zum Grundton A hinzieht; deshalb führt er nur schwach zurück.
+  Darum ersetzen die meisten Moll-Stücke ihn durch E bzw. E7 (Dur): Das Gis entsteht durch die
+  erhöhte Septime aus Harmonisch Moll, und der Schluss E7 – Am klingt so zwingend wie G7 – C in Dur.
+  Die Moll-Dominante Em findet man vor allem in Rock, Folk und älterer Musik.
 
 ### Moll, Stufe VI
 - **Funktion:** Subdominantparallele
 - **Erklärung:** vertritt die Subdominante
+- **Ausführlich:** Der Dur-Akkord auf der 6. Stufe, in a-Moll F. Er teilt zwei Töne mit der
+  Subdominante Dm (F und A) und kann sie vertreten, klingt aber warm und weit statt düster. Die
+  Folge Am – F – G – Am oder Am – G – F – E gehört zu den häufigsten in Rock und Pop.
 
 ### Moll, Stufe VII
 - **Funktion:** Dominantparallele
 - **Erklärung:** Durakkord einen Ganzton unter der Tonika
+- **Ausführlich:** Der Dur-Akkord auf der 7. Stufe, in a-Moll G. Er ist die Parallele der
+  Moll-Dominante Em (gemeinsame Töne G und H) und führt ebenfalls zur Tonika zurück, aber ohne
+  Leitton – weich und „modal“ statt zwingend. Der Schritt G – Am (VII – I) ist typisch für Rock,
+  Folk und keltische Musik.
+
+### Doppeldominante
+- **Funktion:** Doppeldominante
+- **Erklärung:** Dominante der Dominante, führt zur V
+- **Ausführlich:** In C-Dur der Akkord D bzw. D7. Er gehört nicht zur Tonart, denn sein Fis kommt
+  in C-Dur nicht vor. D ist die Dominante von G, so wie G die Dominante von C ist – daher der Name
+  „Doppeldominante“. Das Fis liegt einen Halbton unter G und zieht als Leitton dorthin; deshalb
+  klingt D – G – C so zwingend. Sehr beliebt als Übergang zur Dominante: C – D – G – C, oder D7
+  vor dem Schluss G7 – C. Statt des leitereigenen Dm auf der 2. Stufe klingt D heller und drängender.
+  In Moll ist es entsprechend der Dur-Akkord auf der 2. Stufe, der zur Dur-Dominante führt (in
+  a-Moll H bzw. H7 → E).
+  Woher der Name kommt: „Doppeldominante“ ist ein Begriff der deutschen Funktionstheorie (siehe
+  Grundbegriffe) und wird vor allem im Musikunterricht im deutschsprachigen Raum benutzt. Im
+  Englischen heißt der Akkord „secondary dominant“ oder kurz „V of V“ (Dominante der Dominante),
+  geschrieben V/V. Unter Gitarristen und in Songbüchern hat er meist gar keinen Namen – dort steht
+  einfach „D“ in einem Lied in C-Dur.
+
+### Zwischendominante
+- **Funktion:** Zwischendominante
+- **Erklärung:** Dominante zu einem anderen Akkord der Tonart
+- **Ausführlich:** Nicht nur die Tonika, sondern fast jeder Akkord der Tonart kann seine eigene
+  Dominante bekommen: einen Dur- bzw. Septakkord, dessen Grundton eine Quinte über dem Ziel liegt.
+  In C-Dur: A7 → Dm, H7 → Em, C7 → F, D7 → G (die Doppeldominante) und E7 → Am. Jede bringt einen
+  Ton von außerhalb der Tonart mit (A7 das Cis, E7 das Gis …), der als Leitton zum Ziel zieht. Für
+  einen kurzen Moment klingt das Ziel dadurch wie eine eigene kleine Tonika. Häufig sind E7 – Am
+  in einem C-Dur-Stück und Folgen wie C – A7 – Dm – G7 – C.
+  Andere Namen: im Englischen „secondary dominant“, geschrieben V/ und die Stufe des Ziels (E7 in
+  C-Dur = V/VI, „Dominante der sechsten Stufe“). Die Doppeldominante ist die bekannteste
+  Zwischendominante.
+
+### Grundbegriffe der Funktionen
+
+- **Stufe:** Jeder Ton einer Tonleiter trägt eine Nummer, meist als römische Zahl geschrieben: I
+  für den Grundton, II für den zweiten Ton usw. Auf jeder Stufe lässt sich ein Akkord aus den Tönen
+  der Tonleiter bilden; in C-Dur: I = C, II = Dm, III = Em, IV = F, V = G, VI = Am, VII = H°.
+- **Funktion:** die Rolle, die ein Akkord in einer Tonart spielt: zu Hause sein (Tonika),
+  weggehen (Subdominante) oder Spannung aufbauen und zurückführen (Dominante). Derselbe Akkord hat
+  in verschiedenen Tonarten verschiedene Rollen: G ist in C-Dur Dominante, in G-Dur Tonika.
+- **Hauptfunktionen:** Tonika (I), Subdominante (IV) und Dominante (V). Mit diesen drei Akkorden
+  lassen sich viele Lieder vollständig begleiten.
+- **Parallele:** Zu jedem Dur-Akkord gehört ein Moll-Akkord, dessen Grundton eine kleine Terz
+  tiefer liegt und der zwei Töne mit ihm teilt (C ↔ Am, F ↔ Dm, G ↔ Em). Er kann den Dur-Akkord
+  vertreten. Ebenso haben C-Dur und a-Moll als Tonarten dieselben Töne: Sie sind Paralleltonarten.
+- **Funktionstheorie und Stufentheorie:** zwei Arten, Akkorde in einer Tonart zu beschreiben.
+  Die **Stufentheorie** nummeriert die Akkorde nach ihrem Grundton (I, II, III …); sie ist im
+  englischsprachigen Raum, im Jazz und in der Popmusik üblich. Die **Funktionstheorie** fragt nach
+  der Rolle des Akkords (Tonika, Subdominante, Dominante) und benennt alle anderen Akkorde als
+  Verwandte dieser drei (Parallele, Doppeldominante …). Sie geht auf den deutschen
+  Musiktheoretiker Hugo Riemann zurück (Ende des 19. Jahrhunderts) und wird vor allem im
+  Musikunterricht in Deutschland gelehrt – daher stammen Wörter wie „Doppeldominante“, die man
+  in englischen Quellen nicht findet. Die App nennt beides: die Stufe und die Funktion.
+- **Kadenz:** eine Akkordfolge, die eine Tonart deutlich macht und zur Tonika zurückkehrt, am
+  bekanntesten I – IV – V – I (C – F – G – C).
+- **Leitton:** der Ton einen Halbton unter dem Grundton der Tonart, in C-Dur H. Er zieht hörbar
+  zum Grundton und gibt der Dominante ihre Kraft. Natürliches Moll hat keinen; in a-Moll entsteht
+  er (Gis) erst durch die erhöhte Septime aus Harmonisch Moll.
