@@ -308,6 +308,14 @@ erledigte Aufgaben in `ARCHIV.md`.
   - [x] PR #7 gemergt (14.12.2026, auf Wunsch von Andreas, Merge-Commit `e229977`); GitHub Pages
         neu gebaut, veröffentlichte `pentatonik/index.html` gleich `main`
   - [ ] Test iPad (Andreas, Testanleitung PR #7, Schritt 9)
+  - [x] Frage von Claude Code beantwortet (Chat, 14.12.2026, Andreas bestätigt): Der Hinweis
+        „a-Moll-Einträge wie bisher“ bei E7 im Auftrag war falsch (E7 hatte nie einen).
+        aj) **Dur-Dominante in Moll:** Die Zeile „Tonarten“ zeigt bei E und E7 (allgemein: Dur-Dreiklang
+            und Septakkord auf der 5. Stufe einer Moll-Tonart) „a-Moll: V · Dur-Dominante (aus Harmonisch
+            Moll, führt stark zurück zum Grundton der Tonart)“, bei den
+            leitereigenen Einträgen. Text: neuer Eintrag „### Moll, Dur-Dominante“ in
+            `docs/akkordtypen.md` (Chat, 14.12.2026); erscheint auch in „Was bedeuten die Funktionen?“
+  - [ ] aj) umsetzen (Claude Code, siehe Auftrag)
   - [ ] Übrige Texte in `docs/akkordtypen.md` nach r) durchsehen (Chat)
   - [x] PR #2 gemergt (07.12.2026, auf Wunsch von Andreas über den Auftrag, Merge-Commit `dd645c1`);
         GitHub Pages neu gebaut, veröffentlichte `pentatonik/index.html` gleich `main`
@@ -324,10 +332,12 @@ erledigte Aufgaben in `ARCHIV.md`.
   `README.md`, `docs/akkordtypen.md`, `werkzeuge/akkordtypen_einbauen.py`
 - **Nicht gesichert:** –
 - **Chats:** https://claude.ai/chat/f6239a54-6cce-4100-a2ce-972dac427489
-- **Auftrag:**
-- **Fragen an den Chat:** Der Auftrag nennt bei E7 „a-Moll-Einträge wie bisher“; E7 hatte nie einen
-  a-Moll-Eintrag, weil Gis im natürlichen Moll nicht vorkommt. Soll die Zeile „Tonarten“ die Dur-Dominante
-  in Moll (E bzw. E7 in a-Moll, aus Harmonisch Moll) eigens zeigen?
+- **Auftrag:** (Chat, 14.12.2026) Neuer Branch von `main`, zusammen mit ak) aus dem Block „Skala über
+  Akkord nach Position“ in **einem** PR mit Testanleitung, nicht mergen: aj) umsetzen. Fertig, wenn:
+  E und E7 zeigen „a-Moll: V · Dur-Dominante (aus Harmonisch Moll, …)“; ebenso H7 in e-Moll, A7 in
+  d-Moll; Em zeigt weiter „a-Moll: V · Moll-Dominante“; „Was bedeuten die Funktionen?“ zeigt bei E7
+  den neuen Text; die Doppeldominante H7 in a-Moll bleibt wie bisher
+- **Fragen an den Chat:**
 
 ### Skalen & Akkorde – Skala über Akkord nach Position
 - **Zustand:** unterbrochen
@@ -465,6 +475,14 @@ erledigte Aufgaben in `ARCHIV.md`.
   - [x] PR #6 gemergt (14.12.2026, auf Wunsch von Andreas, Merge-Commit `e5ad5b6`); GitHub Pages
         neu gebaut, veröffentlichte `pentatonik/index.html` gleich `main`
   - [ ] Test iPad nach dem Merge (Andreas, Schritt 18)
+  - [x] Frage von Claude Code beantwortet (Chat, 14.12.2026, Andreas bestätigt):
+        ak) **Skalennamen mit Grundton bei mehrteiligen Moll-Namen:** Adjektiv vorne –
+            „natürliches A-Moll“, „harmonisches A-Moll“, „melodisches A-Moll“ (statt
+            „A-Natürliches Moll“ usw.). Unverändert: „A-Dur“, „A-Dorisch“, „E-Phrygisch-Dominant“,
+            „A-Moll-Pentatonik“, „A-Moll-Blues“. In der Skalenauswahl (ohne Grundton) bleiben die
+            Namen wie bisher. Großschreibung bleibt (nicht „a-Moll“), damit Akkord- und
+            Skalennamen einheitlich sind; englisch unverändert
+  - [ ] ak) umsetzen (Claude Code, zusammen mit aj), siehe Auftrag im Block „Griffe nach Lage …“)
 - **Nächster Handgriff:** Andreas: iPad-Test (Testanleitung PR #6, Schritt 18; Home-Bildschirm-App
   einmal mit Internet starten, dann neu starten)
 - **Ungeprüft / unsicher:** Namen aus mehreren Wörtern mit Bindestrich wirken holprig:
@@ -474,7 +492,46 @@ erledigte Aufgaben in `ARCHIV.md`.
 - **Wo:** `main` (PR #6 gemergt; Branch `skala-ueber-akkord` besteht noch); `pentatonik/index.html`,
   `README.md`, `pentatonik/README.md`
 - **Nicht gesichert:** –
-- **Auftrag:**
-- **Fragen an den Chat:** Sollen Skalennamen aus mehreren Wörtern anders geschrieben werden (z. B.
-  „A-Moll natürlich“, „A-Moll harmonisch“ oder „A-Harmonisch-Moll“ statt „A-Natürliches Moll“,
-  „A-Harmonisch Moll“)?
+- **Auftrag:** (Chat, 14.12.2026) ak) umsetzen, im selben Branch und PR wie aj) (siehe Block „Griffe
+  nach Lage …“). Fertig, wenn: überall, wo Grundton und Skalenname zusammenstehen (Kopfzeile
+  Reiter „Skalen“, Überschrift der Überlagerung, „Skala erklärt“, Links, Legende), „natürliches
+  A-Moll“, „harmonisches A-Moll“, „melodisches A-Moll“ steht; alle übrigen 11 Skalen unverändert;
+  Testanleitung durchklickt alle 14 Skalen auf A
+- **Fragen an den Chat:**
+
+### Skalen & Akkorde – Klavierklang und gemeinsames Tempo
+- **Zustand:** geplant
+- **Tool:** Skalen & Akkorde – Griffbrett
+- **Seit:** 14.12.2026 · **Zuletzt:** 14.12.2026
+- **Schlagworte:** Ton, Klavier, Klang, Tempo, Arpeggio, Umschalter
+- **Ziel:** Akkorde und Skalen auch mit Klavierklang hören (Andreas hat ein Klavier im Haus) und das
+  Arpeggio im eigenen Tempo üben
+- **Fertig, wenn:**
+  - **Klavierklang selbst erzeugt** (Web Audio, ohne Audiodateien, offline): mehrere Obertöne,
+    schneller Anschlag, natürliches Ausklingen, leichte Verstimmung der Obertöne wie bei
+    Klaviersaiten; soll erkennbar nach Klavier klingen (Digitalpiano-Niveau genügt)
+  - **Umschalter „Gitarre | Klavier“** in beiden Reitern rechts neben dem Tempo-Regler; gilt für
+    alles, was klingt (Anschlag, Arpeggio, Skala, Antippen); gespeichert
+  - **Klavier bei „▶ Anschlag“:** alle Töne gleichzeitig statt versetzt; Tonhöhen wie im
+    gewählten Griff (bzw. Grundstellung bei „alle Akkordtöne“)
+  - **Gemeinsamer Tempo-Regler:** ein Wert für Skala (Reiter „Skalen“) und Arpeggio (Reiter
+    „Akkorde“), in beiden Reitern angezeigt (im Reiter „Akkorde“ rechts neben „▶ Arpeggio“),
+    Bereich wie bisher (60–200 Schläge pro Minute, ein Ton pro Achtel); ändern in einem Reiter
+    ändert ihn im anderen; gespeichert, bisheriger gespeicherter Skalen-Tempowert wird übernommen
+  - Funktioniert in Edge und iPad-Safari; README beschreibt beides
+- **Grenzen:** eine Datei ohne Bibliotheken; Gitarrenklang unverändert
+- **Punkte:**
+  - [x] Entscheidung im Chat (14.12.2026, Andreas): zuerst selbst erzeugter Klavierklang; wenn er
+        zu künstlich klingt, später Samples prüfen (dann Audiodateien, mehrere MB, Lizenz klären);
+        ein gemeinsamer Tempo-Regler statt getrennter
+  - [ ] Umsetzen (Claude Code)
+  - [ ] Test Edge und iPad, Klang beurteilen (Andreas)
+- **Nächster Handgriff:** erst nach dem Merge des PR mit aj) und ak) (Dur-Dominante in Moll,
+  Skalennamen) beginnen, neuer Branch von `main`
+- **Wartet auf Andreas:** –
+- **Wo:** `pentatonik/index.html`
+- **Nicht gesichert:** –
+- **Auftrag:** (Chat, 14.12.2026) Nach dem Merge des PR mit aj) und ak) umsetzen wie unter „Fertig,
+  wenn“; Klanggestaltung (Zahl und Stärke der Obertöne, Abklingzeiten, ggf. Hammergeräusch) und
+  Aussehen des Umschalters entscheidet die Umsetzung; PR mit Testanleitung, nicht mergen
+- **Fragen an den Chat:**

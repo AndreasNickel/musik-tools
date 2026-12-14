@@ -493,6 +493,16 @@ die in allen Einträgen vorkommen.
   erhöhte Septime aus Harmonisch Moll, und der Schluss E7 – Am klingt so zwingend wie G7 – C in Dur.
   Die Moll-Dominante Em findet man vor allem in Rock, Folk und älterer Musik.
 
+### Moll, Dur-Dominante
+- **Funktion:** Dur-Dominante
+- **Erklärung:** aus Harmonisch Moll, führt stark zurück zum Grundton der Tonart
+- **Ausführlich:** In a-Moll der Akkord E bzw. E7, also Dur statt Em. Sein Gis gehört nicht zum
+  natürlichen Moll, sondern stammt aus Harmonisch Moll, das genau dafür entstanden ist: Gis liegt
+  einen Halbton unter A und zieht als Leitton dorthin. Deshalb klingt E7 – Am so zwingend wie
+  G7 – C in Dur. Fast alle Moll-Stücke in Klassik, Pop und Rock benutzen diese Dominante; die
+  Moll-Dominante Em findet man eher in Folk und älterer Musik. Die Moll-Kadenz lautet damit
+  Am – Dm – E7 – Am.
+
 ### Moll, Stufe VI
 - **Funktion:** Subdominantparallele
 - **Erklärung:** vertritt die Subdominante
