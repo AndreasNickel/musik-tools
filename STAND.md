@@ -11,14 +11,14 @@ erledigte Aufgaben in `ARCHIV.md`.
 
 | Tool | Status | Nächster Schritt | Wo |
 |---|---|---|---|
-| Skalen & Akkorde – Griffbrett | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz; Akkordname und Griffliste gemergt (PR #1), iPad getestet; Erklär-Knöpfe gemergt (PR #2, 07.12.2026); Positionen-Text und Funktionstexte gemergt (PR #3, 09.12.2026); Skala erklärt gemergt (PR #4, 09.12.2026), iPad getestet; Töne abspielen gemergt (PR #5, 09.12.2026), iPad getestet; Skala über Akkord nach Position gemergt (PR #6, 14.12.2026), iPad-Test offen | siehe Block | `pentatonik/` |
+| Skalen & Akkorde – Griffbrett | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz; Akkordname und Griffliste gemergt (PR #1), iPad getestet; Erklär-Knöpfe gemergt (PR #2, 07.12.2026); Positionen-Text und Funktionstexte gemergt (PR #3, 09.12.2026); Skala erklärt gemergt (PR #4, 09.12.2026), iPad getestet; Töne abspielen gemergt (PR #5, 09.12.2026), iPad getestet; Skala über Akkord nach Position gemergt (PR #6, 14.12.2026), iPad-Test offen; Doppel- und Zwischendominanten in PR #7 | siehe Block | `pentatonik/` |
 
 ## Unterbrochen
 
 ### Skalen & Akkorde – Griffe nach Lage und Eingabe per Akkordname
 - **Zustand:** unterbrochen
 - **Tool:** Skalen & Akkorde – Griffbrett
-- **Seit:** 07.12.2026 · **Zuletzt:** 09.12.2026
+- **Seit:** 07.12.2026 · **Zuletzt:** 14.12.2026
 - **Schlagworte:** Akkorde, Griffe, Lagen, Voicings, Akkordsymbol
 - **Ziel:** Im Reiter „Akkorde“ sieht man spielbare Griffe eines Akkords nach Lage statt aller
   Akkordtöne auf einmal, und man kann einen Akkord direkt über seinen Namen eingeben
@@ -293,37 +293,38 @@ erledigte Aufgaben in `ARCHIV.md`.
   - [x] Chat-Texte auf `main` gesichert und gepusht (14.12.2026, Claude Code, Commit `e0b93aa`):
         `docs/wissen/wie-akkorde-zusammenspielen.md` (neu, auf GitHub lesbar),
         `docs/akkordtypen.md` (Abschnitt „Funktionen“), `IDEEN.md`, `STAND.md`
-  - [ ] ae) bis ag) umsetzen (Claude Code, nach dem Merge von PR #6, siehe Auftrag)
+  - [x] ae) bis ag) umgesetzt (14.12.2026, Claude Code, Branch `dominanten`, PR #7): Kurztexte wie
+        in der Datei; Doppeldominante und Zwischendominanten nach den leitereigenen Einträgen unter
+        „Außerhalb der Tonart, als Dominante zu einem ihrer Akkorde:“; „Was bedeuten die
+        Funktionen?“ aufklappbar mit den ausführlichen Texten (je Funktion einmal) und den
+        Grundbegriffen. Alle Fälle aus dem Auftrag in Edge bestanden (D, E7, C7, C, H7, Cmaj7,
+        Moll-Akkorde); leitereigene Einträge in 18 Akkorden gleich wie `main`. **Umsetzung
+        entschieden:** Reihenfolge Doppeldominante zuerst (Dur vor Moll), dann Zwischendominanten
+        zur II., IV., VI. Stufe; nach der Regel ag) erscheinen auch Moll-Doppeldominanten bei
+        Dur-Dreiklängen (D → „c-Moll: Doppeldominante“) und z. B. „E-Dur: Zwischendominante zu A“
+        bei E7. Nebenbei: Klasse `.teil` aus PR #6 doppelt vergeben, Griff-Abschnitt in „Akkord
+        erklärt“ war seit PR #6 grau und schmal – in PR #7 behoben (`.teilhinweis`)
+  - [ ] Test PR #7 (Andreas, Testanleitung im PR), danach mergen (Claude Code)
   - [ ] Übrige Texte in `docs/akkordtypen.md` nach r) durchsehen (Chat)
   - [x] PR #2 gemergt (07.12.2026, auf Wunsch von Andreas über den Auftrag, Merge-Commit `dd645c1`);
         GitHub Pages neu gebaut, veröffentlichte `pentatonik/index.html` gleich `main`
   - [x] PR #1 gemergt (07.12.2026, auf Wunsch von Andreas, Merge-Commit `5795a15`)
-- **Nächster Handgriff:** Claude Code: ae) bis ag) umsetzen (siehe Auftrag; PR #6 ist seit
-  14.12.2026 gemergt); Chat: übrige Texte durchsehen
+- **Nächster Handgriff:** Andreas: PR #7 am Laptop testen (`pentatonik/index.html` per Doppelklick,
+  solange `dominanten` ausgecheckt ist; Testanleitung im PR); Chat: übrige Texte durchsehen
 - **Ungeprüft / unsicher:** iPad-Safari (Touch, Breite der Griffliste); welche Griffe „die
   besten“ und welche „ungewohnt“ sind, ist eine Bewertung (Formel in `findGrips`); Daumen-Griffe
   nur grob begrenzt (Daumen höchstens 2 Bünde vom Zeigefinger entfernt); per Doppelklick
   (`file://`) nur geprüft, dass die App lädt und zeichnet (Tests liefen über einen lokalen Server)
-- **Wartet auf Andreas:** –
-- **Wo:** `main` (PR #1–#3 gemergt; Branches `akkordname-griffe`, `akkord-erklaert`,
+- **Wartet auf Andreas:** Test PR #7
+- **Wo:** Branch `dominanten` (gepusht, PR #7); sonst `main` (PR #1–#3 gemergt; Branches `akkordname-griffe`, `akkord-erklaert`,
   `positionen-funktionen` bestehen noch); `pentatonik/index.html`, `pentatonik/README.md`,
   `README.md`, `docs/akkordtypen.md`, `werkzeuge/akkordtypen_einbauen.py`
 - **Nicht gesichert:** –
 - **Chats:** https://claude.ai/chat/f6239a54-6cce-4100-a2ce-972dac427489
-- **Auftrag:** (Chat, 14.12.2026, auf Wunsch von Andreas; der erste Teil, Chat-Texte auf `main`
-  sichern, ist erledigt, siehe Punkte)
-  **Erst nach dem Merge von PR #6**, neuer Branch von `main`:
-  Entscheidungen ae) bis ag) umsetzen; Texte aus `docs/akkordtypen.md`, Abschnitt „Funktionen“
-  (neues Feld `Ausführlich`, neue Einträge „### Doppeldominante“ und „### Zwischendominante“ ohne
-  Stufen-Überschrift, „### Grundbegriffe der Funktionen“ als Liste), Einbau per Skript. Fertig, wenn:
-  C zeigt in „Tonarten“ die Kurztexte mit „Grundton der Tonart“; „Was bedeuten die Funktionen?“
-  aufklappbar mit Tonika, Dominante, Subdominante … (je einmal) und den Grundbegriffen; D zeigt
-  zusätzlich „C-Dur: Doppeldominante …“, „F-Dur: Zwischendominante zu Gm“, „B-Dur:
-  Zwischendominante zu Gm“, und im aufgeklappten Bereich die Texte zu Doppeldominante und
-  Zwischendominante; E7 zeigt „C-Dur: Zwischendominante zu Am“ (und „a-Moll“-Einträge wie
-  bisher); C7 zeigt „C-Dur: Zwischendominante zu F“, C nicht; H7 zeigt „a-Moll: Doppeldominante“;
-  Cmaj7 und Moll-Akkorde zeigen keine Zwischendominanten; PR mit Testanleitung, nicht mergen
-- **Fragen an den Chat:**
+- **Auftrag:**
+- **Fragen an den Chat:** Der Auftrag nennt bei E7 „a-Moll-Einträge wie bisher“; E7 hatte nie einen
+  a-Moll-Eintrag, weil Gis im natürlichen Moll nicht vorkommt. Soll die Zeile „Tonarten“ die Dur-Dominante
+  in Moll (E bzw. E7 in a-Moll, aus Harmonisch Moll) eigens zeigen?
 
 ### Skalen & Akkorde – Skala über Akkord nach Position
 - **Zustand:** unterbrochen
