@@ -11,7 +11,7 @@ erledigte Aufgaben in `ARCHIV.md`.
 
 | Tool | Status | Nächster Schritt | Wo |
 |---|---|---|---|
-| Skalen & Akkorde – Griffbrett | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz; Akkordname und Griffliste gemergt (PR #1), iPad getestet; Erklär-Knöpfe gemergt (PR #2, 07.12.2026); Positionen-Text und Funktionstexte gemergt (PR #3, 09.12.2026); Skala erklärt gemergt (PR #4, 09.12.2026), iPad getestet; Töne abspielen gemergt (PR #5, 09.12.2026), iPad getestet; Skala über Akkord nach Position gemergt (PR #6, 14.12.2026), iPad getestet; Doppel- und Zwischendominanten gemergt (PR #7, 14.12.2026), iPad getestet; Dur-Dominante in Moll und Moll-Skalennamen gemergt (PR #8, 14.12.2026), iPad getestet; Klavierklang und gemeinsames Tempo in PR #9 | siehe Block | `pentatonik/` |
+| Skalen & Akkorde – Griffbrett | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz; Akkordname und Griffliste gemergt (PR #1), iPad getestet; Erklär-Knöpfe gemergt (PR #2, 07.12.2026); Positionen-Text und Funktionstexte gemergt (PR #3, 09.12.2026); Skala erklärt gemergt (PR #4, 09.12.2026), iPad getestet; Töne abspielen gemergt (PR #5, 09.12.2026), iPad getestet; Skala über Akkord nach Position gemergt (PR #6, 14.12.2026), iPad getestet; Doppel- und Zwischendominanten gemergt (PR #7, 14.12.2026), iPad getestet; Dur-Dominante in Moll und Moll-Skalennamen gemergt (PR #8, 14.12.2026), iPad getestet; Klavierklang und gemeinsames Tempo gemergt (PR #9, 14.12.2026), iPad-Test offen | siehe Block | `pentatonik/` |
 
 ## Unterbrochen
 
@@ -389,16 +389,14 @@ erledigte Aufgaben in `ARCHIV.md`.
         Gegenprobe Claude Code in Edge mit echten Klicks: jeder Ton startet genau einmal,
         Abspielrate unverändert (Gitarre ca. 1,0, Klavier 1), Klavier-Anschlag alle Töne
         gleichzeitig; nichts zu beheben, Code unverändert
-  - [ ] Test Edge, Klang beurteilen (Andreas, Testanleitung PR #9), danach mergen (Claude Code)
+  - [x] Test Edge, Klang beurteilen (Andreas, 14.12.2026): passt; PR #9 gemergt (14.12.2026,
+        46c2d00), GitHub Pages geprüft (veröffentlichte Datei gleich `main`)
   - [ ] Test iPad nach dem Merge (Andreas, Schritt 10)
-- **Nächster Handgriff:** Andreas: PR #9 am Laptop testen und den Klang beurteilen (`pentatonik/index.html`
-  per Doppelklick, solange `klavierklang` ausgecheckt ist; Testanleitung im PR); Rückmeldung zum Klang
-  im Chat, dann Werte nachstimmen
-- **Ungeprüft / unsicher:** wie der Klavierklang klingt (nur gemessen, nicht gehört); Rechenzeit je Ton
-  beim ersten Spielen (headless nicht messbar; erster Anschlag eines Akkords evtl. kurz verzögert, vor
-  allem auf dem iPad); iPad, `file://`
-- **Wartet auf Andreas:** Test PR #9, Klang beurteilen
-- **Wo:** Branch `klavierklang` (gepusht, PR #9); `pentatonik/index.html`, `README.md`, `pentatonik/README.md`
+- **Nächster Handgriff:** Andreas: iPad-Test nach Schritt 10 der Testanleitung in PR #9
+- **Ungeprüft / unsicher:** Rechenzeit je Klavierton beim ersten Spielen auf dem iPad; `file://`
+- **Wartet auf Andreas:** iPad-Test (PR #9, Schritt 10)
+- **Wo:** `main` (PR #9 gemergt; Branch `klavierklang` besteht noch); `pentatonik/index.html`, `README.md`,
+  `pentatonik/README.md`
 - **Nicht gesichert:** –
 - **Auftrag:**
 - **Fragen an den Chat:**
