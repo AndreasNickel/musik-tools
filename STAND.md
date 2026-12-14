@@ -290,6 +290,9 @@ erledigte Aufgaben in `ARCHIV.md`.
             Doppeldominante (führt zur Dominante G)“, „F-Dur: Zwischendominante zu Gm“, „B-Dur:
             Zwischendominante zu Gm“; E7 → „C-Dur: Zwischendominante zu Am“; C7 → „C-Dur:
             Zwischendominante zu F“, C (ohne 7) dort nicht
+  - [x] Chat-Texte auf `main` gesichert und gepusht (14.12.2026, Claude Code, Commit `e0b93aa`):
+        `docs/wissen/wie-akkorde-zusammenspielen.md` (neu, auf GitHub lesbar),
+        `docs/akkordtypen.md` (Abschnitt „Funktionen“), `IDEEN.md`, `STAND.md`
   - [ ] ae) bis ag) umsetzen (Claude Code, nach dem Merge von PR #6, siehe Auftrag)
   - [ ] Übrige Texte in `docs/akkordtypen.md` nach r) durchsehen (Chat)
   - [x] PR #2 gemergt (07.12.2026, auf Wunsch von Andreas über den Auftrag, Merge-Commit `dd645c1`);
@@ -307,12 +310,8 @@ erledigte Aufgaben in `ARCHIV.md`.
   `README.md`, `docs/akkordtypen.md`, `werkzeuge/akkordtypen_einbauen.py`
 - **Nicht gesichert:** –
 - **Chats:** https://claude.ai/chat/f6239a54-6cce-4100-a2ce-972dac427489
-- **Auftrag:** (Chat, 14.12.2026, auf Wunsch von Andreas) **Zuerst, vor allem anderen:** die
-  Chat-Texte direkt auf `main` sichern und pushen, unabhängig von PR #6: `docs/wissen/` (neu,
-  Artikel „Wie Akkorde zusammenspielen“), `docs/akkordtypen.md` (nur Abschnitt „Funktionen“
-  geändert, die App bleibt unverändert, bis ae)–ag) eingebaut sind), `IDEEN.md`. Andreas will den
-  Artikel im Browser auf GitHub lesen. Danach mit PR #6 weiter (Block „Skala über Akkord nach
-  Position“).
+- **Auftrag:** (Chat, 14.12.2026, auf Wunsch von Andreas; der erste Teil, Chat-Texte auf `main`
+  sichern, ist erledigt, siehe Punkte)
   **Erst nach dem Merge von PR #6**, neuer Branch von `main`:
   Entscheidungen ae) bis ag) umsetzen; Texte aus `docs/akkordtypen.md`, Abschnitt „Funktionen“
   (neues Feld `Ausführlich`, neue Einträge „### Doppeldominante“ und „### Zwischendominante“ ohne
@@ -329,7 +328,7 @@ erledigte Aufgaben in `ARCHIV.md`.
 ### Skalen & Akkorde – Skala über Akkord nach Position
 - **Zustand:** unterbrochen
 - **Tool:** Skalen & Akkorde – Griffbrett
-- **Seit:** 07.12.2026 · **Zuletzt:** 10.12.2026
+- **Seit:** 07.12.2026 · **Zuletzt:** 14.12.2026
 - **Schlagworte:** Skalen, Überlagerung, Positionen, Boxen, CAGED, Solospiel
 - **Ziel:** Solospiel über Akkorde überall auf dem Hals üben: zu einem Akkord bzw. einem gewählten
   Griff die Skala nur in der passenden Position sehen, mit erkennbaren Zieltönen und Akkordtönen
@@ -409,7 +408,15 @@ erledigte Aufgaben in `ARCHIV.md`.
             eine ganz, gilt wie bisher nur diese. Knöpfe werden nicht ausgegraut. Gilt im Reiter
             „Skalen“ und für die Überlagerung im Reiter „Akkorde“; die Kopplung Box → Griff (z))
             sucht den Griff im sichtbaren Teil
-  - [ ] ab) umsetzen (Claude Code, siehe Auftrag)
+  - [x] ab) umgesetzt (14.12.2026, Claude Code, PR #6): A-Dur, Position 4, 15 Bünde → Bünde
+        10–15 markiert, Hinweis „Position 4 reicht bis Bund 16 – für die ganze Position mehr Bünde
+        einstellen“ unter den Positionsknöpfen (auch im Reiter „Akkorde“); 24 Bünde → ganze
+        Position, kein Hinweis. Vergleich mit dem Stand vorher über alle Stimmungen, Bündezahlen,
+        Skalen, Grundtöne und Boxen: 52 181 Fälle, die ganz passten, unverändert; 7 219 bisher leere
+        zeigen jetzt einen Teil, keiner bleibt leer. Kopplung: Positionsknopf 4 wählt Am
+        `x 0 14 14 13 12`. Nebenbei behoben: „▶ Skala“ lief bei einer solchen Position in einen
+        Fehler. Bei Gleichstand der sichtbaren Töne gilt die tiefere Oktave; bei 12 Bünden zeigt
+        Position 4 deshalb den Teil am Sattel (0.–4. Bund), der Hinweis nennt trotzdem Bund 16
   - [x] Frage von Andreas im Chat (10.12.2026): warum über den Box-/Positionsknöpfen im Reiter
         „Akkorde“ „Position · A Dur“ steht, obwohl der Akkord Am ist. Erklärung: Die Überlagerung
         zeigt die Skala aus dem Reiter „Skalen“ (dort A-Dur, Position 4); kein Fehler, aber
@@ -421,20 +428,47 @@ erledigte Aufgaben in `ARCHIV.md`.
             („A Dur“ → „A-Dur“), in „Skala erklärt“, in Links und Hinweisen; deutsch wie englisch
             prüfen (im Englischen ohne Bindestrich üblich: „A Major“)
         Skalenauswahl direkt im Reiter „Akkorde“ bewusst nicht jetzt
-  - [ ] ac) und ad) umsetzen (Claude Code, zusammen mit ab), siehe Auftrag)
-  - [ ] Test Edge und iPad (Andreas, Testanleitung PR #6)
-- **Nächster Handgriff:** Claude Code: ab), ac), ad) umsetzen; danach Andreas: PR #6 am Laptop testen (`pentatonik/index.html` per Doppelklick,
-  solange `skala-ueber-akkord` ausgecheckt ist; Testanleitung im PR), mergen; danach iPad (Punkt 13)
-- **Wartet auf Andreas:** Test PR #6 (nach ab), ac), ad))
+  - [x] ac) und ad) umgesetzt (14.12.2026, Claude Code, PR #6): Überschrift „Skala A-Dur (aus
+        Reiter ‚Skalen‘) · Position“ bzw. „… · Box“; Bindestrich über eine Funktion `skalaName` im
+        Titel, in „gleiche Töne wie“ / „… Modus von“, in Tooltips der Skalen-Links, in „Akkorde
+        von …“ und in der Legende. Alle 14 Skalen × 12 Grundtöne, „Deutsch“ an und aus, automatisch
+        durchsucht: keine Stelle ohne Bindestrich (einzig „ab D Dorisch, ab E Phrygisch …“ im Text zu
+        Kirchentonarten, dort Aufzählung, bleibt). „Englisch“ verstanden als Schalter „Deutsch“ aus
+        (die Oberfläche ist nur deutsch): auch dort mit Bindestrich, „F♯-Moll-Pentatonik“.
+        `main` in den Branch gemergt (Merge-Commit `8b58087`), PR #6 ohne Konflikt
+  - [x] Test durch Andreas am Laptop (14.12.2026, Testanleitung PR #6, Schritte 1–16): passt,
+        sobald im Reiter „Skalen“ die passende Skala eingestellt ist (3–9 A-Moll-Pentatonik, 10
+        C-Dur-Pentatonik, 13 A-Dur). Teilweise sichtbare Position, Überschrift und Bindestriche
+        (ab)–ad)) im Test gesehen. Befunde:
+        - Schritte 6 und 7 schienen zu scheitern, weil die Testanleitung die Skala nicht nennt
+          (A-Dur statt A-Moll-Pentatonik eingestellt) und weil die Lage „alle“ mit dem Skalenknopf
+          „Alle“ verwechselt wurde
+        - Am mit Skala A-Dur: C gepunktet – korrekt, zeigt aber, dass man zum Wechseln der Skala
+          den Reiter wechseln muss (→ Idee „Passende Skala zum Akkord“ in `IDEEN.md`)
+  - [x] Entscheidungen im Chat (14.12.2026, Andreas):
+        ah) **Eindeutige Knopfnamen:** Reihe „Lage“: „alle“ → **„alle Lagen“**, „ganzer Hals“ →
+            **„alle Akkordtöne“**; Reihe „Skala … · Position/Box“ im Reiter „Akkorde“ und die
+            Positions-/Boxreihe im Reiter „Skalen“: „Alle“ → **„ganze Skala“**
+        ai) **Testanleitung PR #6:** bei jedem Schritt angeben, welche Skala (Grundton, Skala,
+            Position) im Reiter „Skalen“ eingestellt sein muss (3–9 A-Moll-Pentatonik, 10
+            C-Dur-Pentatonik „ganze Skala“, 13 A-Dur Position 4 …)
+  - [ ] ah) und ai) umsetzen (Claude Code, siehe Auftrag)
+  - [ ] Nachtest der Umbenennung (Andreas), danach PR #6 mergen (Claude Code)
+  - [ ] Test iPad nach dem Merge (Andreas, Schritt 17)
+- **Nächster Handgriff:** Claude Code: ah) und ai) umsetzen; danach Andreas: Nachtest, dann Merge
+- **Ungeprüft / unsicher:** Namen aus mehreren Wörtern mit Bindestrich wirken holprig:
+  „A-Natürliches Moll“, „A-Harmonisch Moll“, „D-Harmonisch Moll“ (in „5. Modus von …“); iPad
+  (Umbruch des Hinweises); `file://` nicht eigens geprüft
+- **Wartet auf Andreas:** Nachtest der Umbenennung (nach ah))
 - **Wo:** Branch `skala-ueber-akkord` (gepusht, PR #6); `pentatonik/index.html`, `README.md`,
   `pentatonik/README.md`
 - **Nicht gesichert:** –
-- **Auftrag:** (Chat, 10.12.2026, ergänzt 14.12.2026) Entscheidungen ab), ac) und ad) auf Branch
-  `skala-ueber-akkord` (PR #6) umsetzen, nicht mergen. Fertig, wenn zu ab): A-Dur, Position 4, 15 Bünde → Bünde 10–15 der Position
-  markiert, Hinweis nennt Bund 16; mit 24 Bünden ganze Position ohne Hinweis; Pentatonik-Boxen
-  und Positionen, die bisher ganz passten, unverändert (Vergleich mit `main`); Überlagerung im
-  Reiter „Akkorde“ zeigt denselben Teil. Zu ac): Akkord Am, Skala A-Dur Position 4 → Überschrift
-  „Skala A-Dur (aus Reiter ‚Skalen‘) · Position“; A-Moll-Pentatonik → „… · Box“. Zu ad): keine
-  Stelle mehr mit „A Dur“, „A Moll-Pentatonik“ o. Ä. ohne Bindestrich (deutsch; Suche im Code und
-  Durchklicken aller 14 Skalen). Testanleitung in PR #6 um alle Fälle ergänzt
-- **Fragen an den Chat:**
+- **Auftrag:** (Chat, 14.12.2026) Auf Branch `skala-ueber-akkord` (PR #6), nicht mergen:
+  Entscheidungen ah) und ai) umsetzen. Fertig, wenn: in der Reihe „Lage“ „alle Lagen“ und „alle
+  Akkordtöne“, in den Positions-/Boxreihen beider Reiter „ganze Skala“; gespeicherte Einstellungen
+  bleiben gültig; Testanleitung in PR #6 nennt bei jedem Schritt die nötige Skala und ist um die
+  Umbenennung ergänzt. ab)–ad) hat Andreas im Test gesehen; falls sie im Block noch nicht als
+  umgesetzt vermerkt sind, bitte nachtragen
+- **Fragen an den Chat:** Sollen Skalennamen aus mehreren Wörtern anders geschrieben werden (z. B.
+  „A-Moll natürlich“, „A-Moll harmonisch“ oder „A-Harmonisch-Moll“ statt „A-Natürliches Moll“,
+  „A-Harmonisch Moll“)?

@@ -30,6 +30,13 @@ Die beiden Ideen vom 06.12.2026 sind seit 07.12.2026 eine Aufgabe in `STAND.md`
   (leicht versetzt, ab-/aufwärts) oder Arpeggio; Tipp auf einen Ton spielt ihn; im Reiter
   „Skalen“ die Tonleiter auf- und abwärts. Auf dem iPad prüfen, ob Stummschalter bzw.
   Stumm-Modus den Ton unterdrückt.
+- **14.12.2026 – Passende Skala zum Akkord.** Anlass: Test PR #6 – bei Am mit Skala A-Dur im
+  Reiter „Skalen“ ist das C gepunktet, und um die Skala zu wechseln, muss man den Reiter wechseln.
+  Skizze aus dem Chat: Passt die eingeblendete Skala nicht zum Akkord, zeigt der Reiter „Akkorde“
+  einen Hinweis (z. B. „C liegt nicht in A-Dur“) und Schnellknöpfe für passende Skalen auf
+  demselben Grundton (bei Am: Moll-Pentatonik, Natürliches Moll, Dorisch …), die die Skala direkt
+  umstellen. Nach dem Merge von PR #6 im Chat festlegen (welche Skalen zu welchem Akkord, wo der
+  Hinweis steht), dann geplante Aufgabe.
 
 ## Nachschlagewerk Musiktheorie
 
