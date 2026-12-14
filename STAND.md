@@ -11,7 +11,7 @@ erledigte Aufgaben in `ARCHIV.md`.
 
 | Tool | Status | Nächster Schritt | Wo |
 |---|---|---|---|
-| Skalen & Akkorde – Griffbrett | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz; Akkordname und Griffliste gemergt (PR #1), iPad getestet; Erklär-Knöpfe gemergt (PR #2, 07.12.2026); Positionen-Text und Funktionstexte gemergt (PR #3, 09.12.2026); Skala erklärt gemergt (PR #4, 09.12.2026), iPad getestet; Töne abspielen gemergt (PR #5, 09.12.2026), iPad getestet; Skala über Akkord nach Position gemergt (PR #6, 14.12.2026), iPad-Test offen; Doppel- und Zwischendominanten gemergt (PR #7, 14.12.2026), iPad-Test offen; Dur-Dominante in Moll und Moll-Skalennamen gemergt (PR #8, 14.12.2026), iPad-Test offen | siehe Block | `pentatonik/` |
+| Skalen & Akkorde – Griffbrett | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz; Akkordname und Griffliste gemergt (PR #1), iPad getestet; Erklär-Knöpfe gemergt (PR #2, 07.12.2026); Positionen-Text und Funktionstexte gemergt (PR #3, 09.12.2026); Skala erklärt gemergt (PR #4, 09.12.2026), iPad getestet; Töne abspielen gemergt (PR #5, 09.12.2026), iPad getestet; Skala über Akkord nach Position gemergt (PR #6, 14.12.2026), iPad getestet; Doppel- und Zwischendominanten gemergt (PR #7, 14.12.2026), iPad getestet; Dur-Dominante in Moll und Moll-Skalennamen gemergt (PR #8, 14.12.2026), iPad getestet; Klavierklang und gemeinsames Tempo in Arbeit | siehe Block | `pentatonik/` |
 
 ## Unterbrochen
 
@@ -307,7 +307,7 @@ erledigte Aufgaben in `ARCHIV.md`.
   - [x] Test PR #7 durch Andreas am Laptop (14.12.2026): passt
   - [x] PR #7 gemergt (14.12.2026, auf Wunsch von Andreas, Merge-Commit `e229977`); GitHub Pages
         neu gebaut, veröffentlichte `pentatonik/index.html` gleich `main`
-  - [ ] Test iPad (Andreas, Testanleitung PR #7, Schritt 9)
+  - [x] Test iPad (Andreas, 14.12.2026, Testanleitung PR #7, Schritt 9): passt
   - [x] Frage von Claude Code beantwortet (Chat, 14.12.2026, Andreas bestätigt): Der Hinweis
         „a-Moll-Einträge wie bisher“ bei E7 im Auftrag war falsch (E7 hatte nie einen).
         aj) **Dur-Dominante in Moll:** Die Zeile „Tonarten“ zeigt bei E und E7 (allgemein: Dur-Dreiklang
@@ -324,182 +324,22 @@ erledigte Aufgaben in `ARCHIV.md`.
   - [x] Test PR #8 durch Andreas am Laptop (14.12.2026): passt
   - [x] PR #8 gemergt (14.12.2026, auf Wunsch von Andreas, Merge-Commit `cede196`); GitHub Pages
         neu gebaut, veröffentlichte `pentatonik/index.html` gleich `main`
-  - [ ] Test iPad (Andreas, Testanleitung PR #8, Schritt 11)
+  - [x] Test iPad (Andreas, 14.12.2026, Testanleitung PR #8, Schritt 11): passt
   - [ ] Übrige Texte in `docs/akkordtypen.md` nach r) durchsehen (Chat)
   - [x] PR #2 gemergt (07.12.2026, auf Wunsch von Andreas über den Auftrag, Merge-Commit `dd645c1`);
         GitHub Pages neu gebaut, veröffentlichte `pentatonik/index.html` gleich `main`
   - [x] PR #1 gemergt (07.12.2026, auf Wunsch von Andreas, Merge-Commit `5795a15`)
-- **Nächster Handgriff:** Andreas: iPad-Tests PR #7 (Schritt 9) und PR #8 (Schritt 11); Chat: übrige
-  Texte durchsehen
+- **Nächster Handgriff:** Chat: übrige Texte in `docs/akkordtypen.md` durchsehen
 - **Ungeprüft / unsicher:** iPad-Safari (Touch, Breite der Griffliste); welche Griffe „die
   besten“ und welche „ungewohnt“ sind, ist eine Bewertung (Formel in `findGrips`); Daumen-Griffe
   nur grob begrenzt (Daumen höchstens 2 Bünde vom Zeigefinger entfernt); per Doppelklick
   (`file://`) nur geprüft, dass die App lädt und zeichnet (Tests liefen über einen lokalen Server)
-- **Wartet auf Andreas:** iPad-Tests (PR #7, Schritt 9; PR #8, Schritt 11)
+- **Wartet auf Andreas:** –
 - **Wo:** `main` (PR #1–#3, #7 und #8 gemergt; Branches `dominanten`, `moll-dominante-skalennamen` bestehen noch; Branches `akkordname-griffe`, `akkord-erklaert`,
   `positionen-funktionen` bestehen noch); `pentatonik/index.html`, `pentatonik/README.md`,
   `README.md`, `docs/akkordtypen.md`, `werkzeuge/akkordtypen_einbauen.py`
 - **Nicht gesichert:** –
 - **Chats:** https://claude.ai/chat/f6239a54-6cce-4100-a2ce-972dac427489
-- **Auftrag:**
-- **Fragen an den Chat:**
-
-### Skalen & Akkorde – Skala über Akkord nach Position
-- **Zustand:** unterbrochen
-- **Tool:** Skalen & Akkorde – Griffbrett
-- **Seit:** 07.12.2026 · **Zuletzt:** 14.12.2026
-- **Schlagworte:** Skalen, Überlagerung, Positionen, Boxen, CAGED, Solospiel
-- **Ziel:** Solospiel über Akkorde überall auf dem Hals üben: zu einem Akkord bzw. einem gewählten
-  Griff die Skala nur in der passenden Position sehen, mit erkennbaren Zieltönen und Akkordtönen
-  außerhalb der Skala; Pentatonik-Boxen und CAGED-Griffe sprechen dieselbe Sprache
-- **Fertig, wenn:**
-  - **Überlagerung in allen Eingabemodi:** Der Schalter „Skala aus Reiter ‚Skalen‘ einblenden“ wirkt
-    nicht nur im Baukasten, sondern auch bei Akkordname, Töne eingeben, Griff eingeben und bei
-    einem gewählten Griff aus der Griffliste
-  - **Überlagerung nach Position:** Die Überlagerung zeigt die Skala im Bereich der Position bzw.
-    Box, die im Reiter „Skalen“ gewählt ist („alle“ = ganzer Hals). Ist die Überlagerung an, stehen
-    die Positionsknöpfe auch im Reiter „Akkorde“ (derselbe Zustand wie im Reiter „Skalen“, damit
-    man auf dem iPad nicht wechseln muss)
-  - **Akkordtöne außerhalb der Skala** sind bei aktiver Überlagerung eigens gekennzeichnet
-    (Griffbrett und Legende, z. B. „nicht in der Skala“). Testfall: E7 mit A-Moll-Pentatonik → Gis
-    gekennzeichnet
-  - **Boxen mit CAGED-Namen:** In Standardstimmung tragen die 5 Boxen von Pentatonik und Blues den
-    Namen der CAGED-Form des Grundton-Akkords, die in der Box liegt (Dur-Akkord bei Dur-Pentatonik
-    und Dur-Blues, Moll-Akkord bei Moll-Pentatonik und Moll-Blues), z. B. „Box 1 · E-Form“. Nach
-    Einschätzung des Chats ist die Reihenfolge ab Box 1 E–D–C–A–G; **nicht übernehmen, sondern
-    berechnen bzw. prüfen** (die Form liegt im Bundbereich der Box, Formvorlagen wie im Reiter
-    „Akkorde“). Andere Stimmungen und 7-Ton-Skalen: keine Formnamen
-  - Testfälle: Am als Griff „5. Bund · E-Form“ + A-Moll-Pentatonik Box 1 → Skalentöne nur im
-    Bereich der Box; C mit C-Dur-Pentatonik „alle“ → ganze Skala wie bisher; Baukasten verhält
-    sich ohne Überlagerung wie bisher
-  - Funktioniert in Edge und iPad-Safari; Offline-Betrieb bleibt; README beschreibt die Funktionen
-- **Grenzen:** eine Datei ohne Bibliotheken; Reiter „Skalen“ zeichnet unverändert (bis auf die
-  Boxnamen); gespeicherte Einstellungen bleiben erhalten
-- **Punkte:**
-  - [x] Entscheidung im Chat (07.12.2026): Lücken 1–4 aus der Durchsicht des Skalen-Reiters
-        werden eine Aufgabe; Akkordfolge durchschalten und 3NPS-Pentatonik/CAGED für 7-Ton-Skalen
-        sind Ideen (`IDEEN.md`), „nicht zu viel auf einmal“
-  - [x] Rückfrage von Claude Code (09.12.2026, wie der Auftrag vom 07.12. mit w) vom 09.12.
-        zusammenpasst) beantwortet im Chat (10.12.2026, von Andreas bestätigt):
-        y) **Darstellung mit gewähltem Griff** (seit w) der Normalfall) wie von Claude Code
-           vorgeschlagen: Griff kräftig, übrige Akkordtöne blass, Skalentöne als Ringe wie bisher
-           im Baukasten, aber nur im Bereich der gewählten Box bzw. Position; Grifftöne außerhalb
-           der Skala gekennzeichnet
-        z) **Zwei Knopfreihen im Reiter „Akkorde“** wie vorgeschlagen: „Lage“ filtert die
-           Griffliste; „Position“ bzw. „Box“ gilt für die Skala, erscheint nur bei aktiver
-           Überlagerung und hat denselben Zustand wie im Reiter „Skalen“. **Aber Kopplung in eine
-           Richtung:** Wählt man eine Box bzw. Position, wählt die App den Griff des Akkords, der
-           in dieser Box liegt (bei Pentatonik und Blues die CAGED-Form aus Punkt 4, z. B. Box 1
-           A-Moll-Pentatonik → Am in E-Form, 5. Bund), und die Lage springt mit. Wählt man danach
-           eine andere Lage oder einen anderen Griff, bleibt die Box unverändert („Griff hier,
-           Skala dort“ bleibt möglich). Liegt in der Box kein Griff des Akkords, bleiben Griff und
-           Lage unverändert. Grund: Ohne Kopplung stünden im häufigsten Fall Griff (offen–4.) und
-           Skala (5. Bund) getrennt – genau das soll der Block verhindern
-        aa) **Kein „▶ Skala“ im Reiter „Akkorde“** (nicht beschlossen)
-  - [x] Auftrag des Chats (07.12.2026, ergänzt 10.12.2026): umsetzen wie unter „Fertig, wenn“ mit
-        y), z), aa); Testfälle zu z) (Am + A-Moll-Pentatonik Box 1, Lage danach ändern, Box ohne
-        Griff); Kennzeichnung und Anordnung der Knopfreihen entscheidet die Umsetzung. Klärung vor
-        dem Start (Andreas bestätigt, 10.12.2026): „in der Box“ = alle gegriffenen Bünde im
-        Bundbereich, Leersaiten zählen nicht; Reihenfolge CAGED-Form der Box, sonst erster
-        passender Griff der Liste; „Alle“ koppelt nicht
-  - [x] Umgesetzt und in Edge getestet (10.12.2026, Claude Code, Branch `skala-ueber-akkord`,
-        PR #6). Box-Formen berechnet: E–D–C–A–G für alle 12 Grundtöne, Dur wie Moll, Pentatonik wie
-        Blues, je Box eindeutig (Einschätzung des Chats bestätigt). 45 neue Prüfungen, 106 bisherige
-        grün, Griffbrett und Griffliste in 52 Fällen gleich wie `main`. **Umsetzung entschieden:**
-        Schalter „Überlagerung“ neben „Eingabe“ (nicht mehr im Baukasten), darunter die Box-Knöpfe
-        mit Überschrift „Box · A Moll-Pentatonik“; Formname klein unter der Nummer (Knöpfe 46 px),
-        Tooltip „Box 1 · E-Form“; Kennzeichnung als gestrichelter violetter Ring nur an kräftig
-        gezeichneten Akkordtönen; Ringe nur, wo kein Akkordton steht; die Überlagerung übernimmt
-        die Blue Note, wenn sie im Reiter „Skalen“ ergänzt ist; Kopplung nur über die Box-Knöpfe im
-        Reiter „Akkorde“, unter sichtbaren Griffen (★ zuerst); kommt eine Box zweimal auf dem Hals
-        vor, gewinnt der Griff, der in der Liste zuerst steht. **Hinweis:** E7 über A-Moll-Pentatonik
-        kennzeichnet Gis und auch H (Quinte, ebenfalls nicht in der Skala)
-  - [x] Fehler gefunden (Andreas, 10.12.2026, auf `main`): A-Dur, Position 4, 15 Bünde → keine
-        Position markiert, alle Töne grau „außerhalb der gewählten Position“, kein Hinweis. Ursache
-        (Chat): `computeBox` übernimmt eine Position nur, wenn sie ganz in 0 … N Bünde passt;
-        Position 4 reicht bis Bund 16, eine Oktave tiefer bis Bund −2. Betrifft auch die
-        Überlagerung im Reiter „Akkorde“ (gleiche Regel)
-  - [x] Entscheidung im Chat (10.12.2026, Andreas bestätigt):
-        ab) **Teilweise sichtbare Position:** Passt eine Position nicht ganz auf das sichtbare
-            Griffbrett, zeigt die App den sichtbaren Teil (statt nichts) und dazu einen Hinweis,
-            z. B. „Position 4 reicht bis Bund 16 – für die ganze Position mehr Bünde einstellen“.
-            Gibt es mehrere Lagen (Oktaven), zählt die mit den meisten sichtbaren Tönen; passt
-            eine ganz, gilt wie bisher nur diese. Knöpfe werden nicht ausgegraut. Gilt im Reiter
-            „Skalen“ und für die Überlagerung im Reiter „Akkorde“; die Kopplung Box → Griff (z))
-            sucht den Griff im sichtbaren Teil
-  - [x] ab) umgesetzt (14.12.2026, Claude Code, PR #6): A-Dur, Position 4, 15 Bünde → Bünde
-        10–15 markiert, Hinweis „Position 4 reicht bis Bund 16 – für die ganze Position mehr Bünde
-        einstellen“ unter den Positionsknöpfen (auch im Reiter „Akkorde“); 24 Bünde → ganze
-        Position, kein Hinweis. Vergleich mit dem Stand vorher über alle Stimmungen, Bündezahlen,
-        Skalen, Grundtöne und Boxen: 52 181 Fälle, die ganz passten, unverändert; 7 219 bisher leere
-        zeigen jetzt einen Teil, keiner bleibt leer. Kopplung: Positionsknopf 4 wählt Am
-        `x 0 14 14 13 12`. Nebenbei behoben: „▶ Skala“ lief bei einer solchen Position in einen
-        Fehler. Bei Gleichstand der sichtbaren Töne gilt die tiefere Oktave; bei 12 Bünden zeigt
-        Position 4 deshalb den Teil am Sattel (0.–4. Bund), der Hinweis nennt trotzdem Bund 16
-  - [x] Frage von Andreas im Chat (10.12.2026): warum über den Box-/Positionsknöpfen im Reiter
-        „Akkorde“ „Position · A Dur“ steht, obwohl der Akkord Am ist. Erklärung: Die Überlagerung
-        zeigt die Skala aus dem Reiter „Skalen“ (dort A-Dur, Position 4); kein Fehler, aber
-        missverständlich. Entscheidung (14.12.2026, Andreas bestätigt):
-        ac) **Überschrift eindeutig:** „Skala A-Dur (aus Reiter ‚Skalen‘) · Position“, bei
-            Pentatonik und Blues „· Box“; Skalenname und Grundton wie in der Auswahl
-        ad) **Bindestrich zwischen Grundton und Skalenname überall in der App** (A-Dur,
-            A-Moll-Pentatonik, Fis-Phrygisch-Dominant), auch in der Kopfzeile des Reiters „Skalen“
-            („A Dur“ → „A-Dur“), in „Skala erklärt“, in Links und Hinweisen; deutsch wie englisch
-            prüfen (im Englischen ohne Bindestrich üblich: „A Major“)
-        Skalenauswahl direkt im Reiter „Akkorde“ bewusst nicht jetzt
-  - [x] ac) und ad) umgesetzt (14.12.2026, Claude Code, PR #6): Überschrift „Skala A-Dur (aus
-        Reiter ‚Skalen‘) · Position“ bzw. „… · Box“; Bindestrich über eine Funktion `skalaName` im
-        Titel, in „gleiche Töne wie“ / „… Modus von“, in Tooltips der Skalen-Links, in „Akkorde
-        von …“ und in der Legende. Alle 14 Skalen × 12 Grundtöne, „Deutsch“ an und aus, automatisch
-        durchsucht: keine Stelle ohne Bindestrich (einzig „ab D Dorisch, ab E Phrygisch …“ im Text zu
-        Kirchentonarten, dort Aufzählung, bleibt). „Englisch“ verstanden als Schalter „Deutsch“ aus
-        (die Oberfläche ist nur deutsch): auch dort mit Bindestrich, „F♯-Moll-Pentatonik“.
-        `main` in den Branch gemergt (Merge-Commit `8b58087`), PR #6 ohne Konflikt
-  - [x] Test durch Andreas am Laptop (14.12.2026, Testanleitung PR #6, Schritte 1–16): passt,
-        sobald im Reiter „Skalen“ die passende Skala eingestellt ist (3–9 A-Moll-Pentatonik, 10
-        C-Dur-Pentatonik, 13 A-Dur). Teilweise sichtbare Position, Überschrift und Bindestriche
-        (ab)–ad)) im Test gesehen. Befunde:
-        - Schritte 6 und 7 schienen zu scheitern, weil die Testanleitung die Skala nicht nennt
-          (A-Dur statt A-Moll-Pentatonik eingestellt) und weil die Lage „alle“ mit dem Skalenknopf
-          „Alle“ verwechselt wurde
-        - Am mit Skala A-Dur: C gepunktet – korrekt, zeigt aber, dass man zum Wechseln der Skala
-          den Reiter wechseln muss (→ Idee „Passende Skala zum Akkord“ in `IDEEN.md`)
-  - [x] Entscheidungen im Chat (14.12.2026, Andreas):
-        ah) **Eindeutige Knopfnamen:** Reihe „Lage“: „alle“ → **„alle Lagen“**, „ganzer Hals“ →
-            **„alle Akkordtöne“**; Reihe „Skala … · Position/Box“ im Reiter „Akkorde“ und die
-            Positions-/Boxreihe im Reiter „Skalen“: „Alle“ → **„ganze Skala“**
-        ai) **Testanleitung PR #6:** bei jedem Schritt angeben, welche Skala (Grundton, Skala,
-            Position) im Reiter „Skalen“ eingestellt sein muss (3–9 A-Moll-Pentatonik, 10
-            C-Dur-Pentatonik „ganze Skala“, 13 A-Dur Position 4 …)
-  - [x] ah) und ai) umgesetzt (14.12.2026, Claude Code, PR #6): Knöpfe „alle Lagen“, „alle
-        Akkordtöne“ und in beiden Box-/Positionsreihen „ganze Skala“; nur die Beschriftung, die
-        gespeicherten Werte bleiben gleich (in Edge mit altem gespeichertem Zustand geprüft, ohne
-        Fehler); Texte in App und README angepasst. Testanleitung PR #6 neu: jeder Schritt nennt
-        die Skala im Reiter „Skalen“, neuer Schritt 17 (Umbenennung), iPad jetzt Schritt 18
-  - [x] Nachtest der Umbenennung (Andreas, 14.12.2026): passt
-  - [x] PR #6 gemergt (14.12.2026, auf Wunsch von Andreas, Merge-Commit `e5ad5b6`); GitHub Pages
-        neu gebaut, veröffentlichte `pentatonik/index.html` gleich `main`
-  - [ ] Test iPad nach dem Merge (Andreas, Schritt 18)
-  - [x] Frage von Claude Code beantwortet (Chat, 14.12.2026, Andreas bestätigt):
-        ak) **Skalennamen mit Grundton bei mehrteiligen Moll-Namen:** Adjektiv vorne –
-            „natürliches A-Moll“, „harmonisches A-Moll“, „melodisches A-Moll“ (statt
-            „A-Natürliches Moll“ usw.). Unverändert: „A-Dur“, „A-Dorisch“, „E-Phrygisch-Dominant“,
-            „A-Moll-Pentatonik“, „A-Moll-Blues“. In der Skalenauswahl (ohne Grundton) bleiben die
-            Namen wie bisher. Großschreibung bleibt (nicht „a-Moll“), damit Akkord- und
-            Skalennamen einheitlich sind; englisch unverändert
-  - [x] ak) umgesetzt (14.12.2026, Claude Code, PR #8 zusammen mit aj)): „natürliches A-Moll“,
-        „harmonisches A-Moll“, „melodisches A-Moll“ in Titel, „gleiche Töne wie“, Überschrift der
-        Überlagerung, Legende, „Akkorde von …“ und Tooltips; nach „von“ im Dativ („5. Modus von
-        harmonischem D-Moll“, „Akkorde von melodischem A-Moll“). Alle 14 Skalen auf A, „Deutsch“ an
-        und aus, in Edge geprüft; die übrigen 11 unverändert
-  - [x] Test PR #8 durch Andreas am Laptop (14.12.2026): passt; PR #8 gemergt (Merge-Commit `cede196`)
-- **Nächster Handgriff:** Andreas: iPad-Test (Testanleitung PR #6, Schritt 18; Home-Bildschirm-App
-  einmal mit Internet starten, dann neu starten)
-- **Ungeprüft / unsicher:** iPad (Umbruch des Positionshinweises); `file://` nicht eigens geprüft
-- **Wartet auf Andreas:** iPad-Test (PR #6, Schritt 18)
-- **Wo:** `main` (PR #6 gemergt; Branch `skala-ueber-akkord` besteht noch); `pentatonik/index.html`,
-  `README.md`, `pentatonik/README.md`
-- **Nicht gesichert:** –
 - **Auftrag:**
 - **Fragen an den Chat:**
 
