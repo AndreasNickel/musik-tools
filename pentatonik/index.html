@@ -826,6 +826,16 @@ die in allen Einträgen vorkommen.
   erhöhte Septime aus Harmonisch Moll, und der Schluss E7 – Am klingt so zwingend wie G7 – C in Dur.
   Die Moll-Dominante Em findet man vor allem in Rock, Folk und älterer Musik.
 
+### Moll, Dur-Dominante
+- **Funktion:** Dur-Dominante
+- **Erklärung:** aus Harmonisch Moll, führt stark zurück zum Grundton der Tonart
+- **Ausführlich:** In a-Moll der Akkord E bzw. E7, also Dur statt Em. Sein Gis gehört nicht zum
+  natürlichen Moll, sondern stammt aus Harmonisch Moll, das genau dafür entstanden ist: Gis liegt
+  einen Halbton unter A und zieht als Leitton dorthin. Deshalb klingt E7 – Am so zwingend wie
+  G7 – C in Dur. Fast alle Moll-Stücke in Klassik, Pop und Rock benutzen diese Dominante; die
+  Moll-Dominante Em findet man eher in Folk und älterer Musik. Die Moll-Kadenz lautet damit
+  Am – Dm – E7 – Am.
+
 ### Moll, Stufe VI
 - **Funktion:** Subdominantparallele
 - **Erklärung:** vertritt die Subdominante
@@ -1377,8 +1387,12 @@ const SCALES = [
     ints: [0, 1, 4, 5, 7, 8, 10], labels: ['1', '♭2', '3', '4', '5', '♭6', '♭7'], char: 4, rel: ['harm-minor', 5, '5. Modus von'] }
 ];
 const SCALE = Object.fromEntries(SCALES.map(s => [s.id, s]));
-// Grundton und Skalenname mit Bindestrich (Entscheidung ad): A-Dur, A-Moll-Pentatonik, Fis-Phrygisch-Dominant
-const skalaName = (grundton, scale) => grundton + '-' + scale.name;
+// Grundton und Skalenname mit Bindestrich (Entscheidung ad): A-Dur, A-Moll-Pentatonik, Fis-Phrygisch-Dominant;
+// bei den mehrteiligen Moll-Namen das Adjektiv vorne (Entscheidung ak): natürliches A-Moll, harmonisches A-Moll,
+// melodisches A-Moll; nach „von“ im Dativ (dativ = true): natürlichem A-Moll
+const MOLL_ADJEKTIV = { minor: 'natürlich', 'harm-minor': 'harmonisch', 'mel-minor': 'melodisch' };
+const skalaName = (grundton, scale, dativ = false) => MOLL_ADJEKTIV[scale.id]
+  ? `${MOLL_ADJEKTIV[scale.id]}${dativ ? 'em' : 'es'} ${grundton}-Moll` : grundton + '-' + scale.name;
 // Skalennamen für Links in Texten: Anzeigename und frühere Namen (docs/akkordtypen.md nutzt z. B. noch
 // „Dur (Ionisch)“), längste zuerst, damit „Dur (Ionisch)“ vor „Dur“ greift
 const SKALEN_NAMEN = SCALES.flatMap(s => [s.name].concat(s.alt || []).map(n => [n, s.id])).sort((a, b) => b[0].length - a[0].length);
@@ -2128,7 +2142,7 @@ function renderScales() {
   if (scale.rel) {
     const [relId, shift, text] = scale.rel;
     const rs = SCALE[relId], rpc = mod12(state.root + shift), rr = spellRoot(rpc, rs);
-    $('rel').textContent = `${text} ${skalaName(fmt(rr.letter, rr.acc), rs)}`;
+    $('rel').textContent = `${text} ${skalaName(fmt(rr.letter, rr.acc), rs, / von$/.test(text))}`;
   } else $('rel').textContent = '';
   $('blueWrap').style.display = scale.addBlue ? '' : 'none';
   $('charWrap').style.display = scale.char !== undefined ? '' : 'none';
@@ -2482,7 +2496,7 @@ const AKKORDTEXTE = (() => {
     if (teil === 'funktion' && /^### Grundbegriffe der Funktionen\s*$/.test(zeile)) { teil = 'fbegriffe'; akt = null; continue; }
     if (teil === 'fbegriffe') { if (/^#{1,2} /.test(zeile)) teil = ''; else funktionBegriffe.push(zeile); continue; }
     if (teil === 'funktion' && (m = zeile.match(/^### (Dur|Moll), Stufe ([IV]+)\s*$/))) { akt = { art: m[1], stufe: m[2], felder: {} }; funktionen.push(akt); feld = null; continue; }
-    if (teil === 'funktion' && (m = zeile.match(/^### (Doppeldominante|Zwischendominante)\s*$/))) { akt = { art: '', titel: m[1], felder: {} }; funktionen.push(akt); feld = null; continue; }
+    if (teil === 'funktion' && (m = zeile.match(/^### (Doppeldominante|Zwischendominante|Moll, Dur-Dominante)\s*$/))) { akt = { art: '', titel: m[1], felder: {} }; funktionen.push(akt); feld = null; continue; }
     if (teil === 'funktion' && akt && feld && /^ {2,}\S/.test(zeile)) { akt.felder[feld] += ' ' + zeile.trim(); continue; }
     if (teil === 'typen' && (m = zeile.match(/^### (.+?) – `([^`]+)`/))) { akt = { titel: m[1], symbol: m[2], felder: {} }; typen.push(akt); continue; }
     if (teil === 'lehre' && (m = zeile.match(/^### (.+?)(?: \(([^)]*)\))?\s*$/))) { akt = { titel: m[1], wann: m[2] || '', zeilen: [] }; lehre.push(akt); continue; }
@@ -2709,6 +2723,18 @@ function renderErklaert() {
       ton.push({ st, art, eintrag: FUNKTION_EINTRAG[art][st], html: `<b>${esc(name)}-${art}:</b> ${ROEM[st]}${FUNKTION[art][st] ? ' · ' + esc(FUNKTION[art][st]) : ''}` });
     }
   }
+  // Dur-Dominante in Moll (Entscheidung aj): Dur-Dreiklang bzw. Dominantseptakkord auf der 5. Stufe einer
+  // Moll-Tonart, alle Töne in Harmonisch Moll (Leitton aus der erhöhten Septime)
+  const LD = new Set(pick.tones.map(t => t.label));
+  const durDom = FUNKTION_EXTRA['Moll, Dur-Dominante'];
+  if (durDom && LD.has('3') && [...LD].every(l => ['1', '3', '5', '♭7'].includes(l))) {
+    const k = mod12(pick.root - 7), harm = SCALE['harm-minor'].ints.map(i => mod12(k + i));
+    if (pcs.every(p => harm.includes(p))) {
+      const tn = tonartName(k, 4, SCALE.minor), name = state.german ? tn[0].toLowerCase() + tn.slice(1) : tn, f = durDom.felder;
+      ton.push({ st: 4, art: 'Moll', eintrag: durDom,
+        html: `<b>${esc(name)}-Moll:</b> V · ${esc(f.Funktion + (f['Erklärung'] ? ` (${f['Erklärung']})` : ''))}` });
+    }
+  }
   // Reihenfolge: Tonika zuerst, dann Dur vor Moll, innerhalb nach Gewicht der Funktion (I, V, IV, VI, II, III, VII)
   const RANG = [0, 4, 3, 5, 1, 2, 6];
   ton.sort((a, b) => (a.st ? 1 : 0) - (b.st ? 1 : 0) || (a.art === b.art ? 0 : a.art === 'Dur' ? -1 : 1) || RANG.indexOf(a.st) - RANG.indexOf(b.st));
@@ -2912,7 +2938,7 @@ function renderSkalaErklaert() {
   if (f['Über ganze Stücke'] || e) {
     const { basis, akkorde } = tonartAkkorde(scale, rootPc, r);
     const moll = basis.id === 'minor', dur = basis.id === 'major';
-    const ton = dur || moll ? `${moll && state.german ? rName[0].toLowerCase() + rName.slice(1) : rName}-${dur ? 'Dur' : 'Moll'}` : skalaName(rName, basis);
+    const ton = dur || moll ? `${moll && state.german ? rName[0].toLowerCase() + rName.slice(1) : rName}-${dur ? 'Dur' : 'Moll'}` : skalaName(rName, basis, true);
     const liste = akkorde.map(a => `${akkordLink(a.name)} <span class="muted">${a.stufe}</span>`).join(' · ');
     html += zeile('Über ganze Stücke', txt(f['Über ganze Stücke'])
       + `<p>Akkorde von ${esc(ton)}${basis !== scale ? ` (${esc(basis.name)} auf ${esc(rName)})` : ''}: ${liste}</p>`);

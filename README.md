@@ -67,7 +67,9 @@ Hinweis, z. B. „Position 4 reicht bis Bund 16 – für die ganze Position mehr
 Anzeigenamen „Dur“, „Natürliches Moll“, „Melodisch Moll“, „Phrygisch-Dominant“ (früher mit
 Zusatz in Klammern); die Skalen-Links in `docs/akkordtypen.md` dürfen noch die alten Namen nutzen.
 Grundton und Skalenname stehen überall mit Bindestrich: A-Dur, A-Moll-Pentatonik,
-Fis-Phrygisch-Dominant.
+Fis-Phrygisch-Dominant. Bei den drei Moll-Arten steht das Adjektiv vorne: natürliches A-Moll,
+harmonisches A-Moll, melodisches A-Moll (nach „von“ im Dativ: „5. Modus von harmonischem
+D-Moll“); in der Skalenauswahl ohne Grundton bleiben die Namen wie bisher.
 
 ### Reiter „Akkorde“
 
@@ -157,7 +159,10 @@ Eingabe auf vier Arten: **Baukasten**, **Akkordname**, **Töne eingeben**, **Gri
     Namen; jeder Name ist ein Link und öffnet den Akkord im Modus „Akkordname“), Tonarten, in denen
     er leitereigen ist, mit Stufe und Funktion (z. B. „F-Dur: V · Dominante“; Dur und natürliches
     Moll; die Tonart, in der er Tonika ist, zuerst; Funktionstexte aus `docs/akkordtypen.md`,
-    Abschnitt „Funktionen“, so wie sie dort stehen). Danach bei Dur-Dreiklängen und
+    Abschnitt „Funktionen“, so wie sie dort stehen). Dazu bei Dur-Dreiklängen und
+    Dominantseptakkorden die Moll-Tonart, in der sie Dur-Dominante sind (alle Töne in Harmonisch
+    Moll), z. B. E7: „a-Moll: V · Dur-Dominante (aus Harmonisch Moll, …)“; Text aus dem Eintrag
+    „Moll, Dur-Dominante“. Danach bei Dur-Dreiklängen und
     Dominantseptakkorden die Tonarten, in denen der Akkord nicht leitereigen ist, aber als
     **Doppeldominante** oder **Zwischendominante** vorkommt: in Dur als Dominante zur II., IV., V.
     und VI. Stufe, in Moll nur als Doppeldominante (z. B. D: „C-Dur: Doppeldominante (führt zur
