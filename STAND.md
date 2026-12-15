@@ -176,28 +176,30 @@ erledigte Aufgaben in `ARCHIV.md`.
           vereinbarte Schreibweise
         - Start neuer Nutzer: vorerst „Alles“ lassen. Mit Stufe 2 (wenn „Einfach“ wirklich etwas
           ausblendet) im Chat entscheiden; Empfehlung des Chats: dann „Einfach“
-  - [ ] Befund 4 umsetzen, Texte einbauen (Claude Code); kurzer Test durch Andreas, dann mergen
+  - [x] Befund 4 umgesetzt und Texte eingebaut (15.12.2026, Claude Code, PR #11): Vorlage
+        „Moll-Blues“ nach „12-Takt-Blues“ (Name „Moll-Blues in Am“; bei Tonart „C-Dur“ → C-Moll wie
+        die Moll-Kadenz); Artikel und Kopfzeilen per `werkzeuge/akkordtypen_einbauen.py` (ein Skript
+        für alles). Geprüft in Edge: Moll-Blues in A-Moll, verschoben, international; keine „Reiter“
+        mehr im Artikel; Kern und bisherige Tests unverändert
+  - [ ] Kurzer Test durch Andreas (Schritte 8.7 und 11.3 der Testanleitung im PR), dann mergen
   - [ ] Test auf dem iPad (nach dem Merge)
-- **Nächster Handgriff:** Claude Code: Befund 4 (Moll-Blues) umsetzen und die geänderten Texte
-  einbauen; Andreas kurz testen lassen; dann mergen, danach iPad-Test
+- **Nächster Handgriff:** Andreas: PR #11 kurz testen (Moll-Blues, Abschnitt 9 im Artikel); dann
+  mergen (Claude Code), danach iPad-Test
 - **Ungeprüft / unsicher:** iPad (Fußleiste unten im Hoch- und Querformat, Bildschirmtastatur im Lied);
   wie sich die Ordnung im Alltag anfühlt
-- **Wartet auf Andreas:** –
+- **Wartet auf Andreas:** kurzer Test PR #11 (Moll-Blues)
 - **Wo:** Branch `umbau-stufe1` (gepusht, PR #11); `pentatonik/index.html`, `README.md`,
   `pentatonik/README.md`, `werkzeuge/akkordtypen_einbauen.py`
 - **Nicht gesichert:** –
-- **Auftrag:** (Chat, 15.12.2026) Befund 4 und die Texte wie unter „Punkte“; danach Test durch
-  Andreas, dann mergen
-- **Fragen an den Chat:** (beantwortet, siehe Punkte)
-  - Die Artikel nennen in „In der App ausprobieren“ noch die alten Reiter
-    (`docs/wissen/wie-akkorde-zusammenspielen.md` Z. 244 „Reiter „Akkorde““,
-    `docs/wissen/typische-akkordfolgen.md` Z. 225); ebenso die Kopfzeilen von `docs/akkordtypen.md`
-    und `docs/skalen.md` (dort nicht in der App sichtbar). Bitte auf die Einstiege umstellen, danach
-    `python werkzeuge/akkordtypen_einbauen.py`
-  - Die Knöpfe der Vorlagen schreiben die Stufen jetzt wie das Nachschlagewerk mit „m“
-    („Pop I–V–VIm–IV“, „Jazz IIm–V–I“, „Moll-Kadenz Im–IVm–V7–Im“). Passt das?
-  - Neue Nutzer starten im Einstieg „Akkord“ mit Ansichtsstufe „Alles“. Soll der Start später
-    „Einfach“ sein (wenn die Stufen etwas ausblenden)?
+- **Auftrag:**
+- **Fragen an den Chat:** (die vorigen sind beantwortet, siehe Punkte)
+  - `docs/wissen/typische-akkordfolgen.md`, Abschnitt 9: Punkt 2 zählt die Vorlagen auf, der
+    neue „Moll-Blues“ fehlt dort. Punkt 3 sagt „die A-Moll-Pentatonik aus „Griffbrett lernen“
+    einblenden“; über einem Akkord blendet man die Skala aber im Einstieg „Akkord“ mit
+    „Überlagerung“ ein (die Box-Kopplung kommt laut Anforderungen erst in Stufe 6 nach
+    „Griffbrett lernen“). Bitte anpassen, danach `python werkzeuge/akkordtypen_einbauen.py`
+  - Moll-Blues in Es-Moll schreibt die App `Esm7 | Asm7 | … | Ces7 | B7` (♭VI von es-Moll ist Ces,
+    richtig, aber ungewohnt). Passt das, oder lieber die übliche Schreibweise des Tons (H7)?
 
 ### Skalen & Akkorde – Griffe nach Lage und Eingabe per Akkordname
 - **Zustand:** unterbrochen
