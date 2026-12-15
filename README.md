@@ -246,7 +246,10 @@ aufklappbarer Bereich im Reiter „Akkorde“.
   Griffliste und Griffbrett des aktuellen Akkords, derselbe Code wie im Einstieg „Akkord“. Der
   Akkord der Folge ist **getrennt** vom Einstieg „Akkord“: Durchschalten überschreibt den dort
   nachgeschlagenen Akkord nicht. Bewertungen ★/✕, Basston-Auswahl und „weitere Griffe“ gelten für
-  beide. Keine Eingabearten, keine Überlagerung, keine Erklär-Knöpfe. Solange kein Akkord gewählt
+  beide. Hat der Akkordname einen ungewohnten Grund- oder Basston (Ces, Fes, Eis, His,
+  Doppelvorzeichen), steht der klingende Name klein daneben, z. B. beim Moll-Blues in Es-Moll
+  „Ces7 (klingend H7)“; in der Akkordreihe der Folge nur `Ces7` (zu wenig Platz). Keine
+  Eingabearten, keine Überlagerung, keine Erklär-Knöpfe. Solange kein Akkord gewählt
   ist, steht unter der Folge ein Hinweis statt des Griffbretts.
 - **Durchschalten** mit ◀ ▶ oder Antippen: Der Akkord wird zum aktuellen Akkord der Folge und ist in
   der Reihe hervorgehoben. **Griffwahl nah am vorigen Griff:** der Griff, dessen Lage der des
@@ -441,7 +444,8 @@ Edge (Windows), automatisch über eine Testseite, und iPad-Safari (Andreas). Erk
 automatisch (Griffe, Griffbrett und Skalen in allen Stimmungen unverändert gegenüber vorher,
 8 800 Fälle), Laptop (Andreas); Schreibweise und Tonart der Akkordfolge, Weiche „Klang“,
 Moll-Blues (15.12.2026): Edge, automatisch (Klang mit aufgezeichneter Audio-Schnittstelle gleich wie vorher);
-iPad-Safari (Andreas, 15.12.2026). Umbau Stufe 2 „Akkord Einfach“ (15.12.2026): Edge, automatisch
+iPad-Safari (Andreas, 15.12.2026). Klingender Name im Lied (15.12.2026): Edge, automatisch.
+Umbau Stufe 2 „Akkord Einfach“ (15.12.2026): Edge, automatisch
 (alle 38 Griffe der Tabelle als Lagerfeuer-Griff, Finger/Ton, Barré, Bundangabe, leichte Form,
 Stufen ohne Zustandsverlust, Lied unverändert, Mitleuchten; Griffe und Griffbrett mit „Standard“
 und „Alles“ unverändert, 8 800 Fälle); Laptop und iPad-Safari offen.

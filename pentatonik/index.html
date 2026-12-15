@@ -98,6 +98,7 @@
   .info { display: flex; flex-wrap: wrap; gap: 6px 28px; margin: 10px 0 14px; align-items: baseline; }
   .title { font-size: 20px; font-weight: 650; }
   .bigname { font-size: 30px; font-weight: 700; letter-spacing: -.01em; }
+  .bigname .klingend { font-size: 17px; font-weight: 400; letter-spacing: 0; }
   .notes { font-size: 16px; }
   .notes .r { color: var(--root); font-weight: 650; }
   .notes .b { color: var(--blue); font-weight: 650; }
@@ -2231,7 +2232,7 @@ const TEXTE = {
             sdim7: '°7 (verminderte Septime)', optionstoene: 'Optionstöne', bass: 'Bass', bassGrundton: 'Grundton',
             toene: 'Töne (der erste ist der Basston)', toenePh: 'z. B. E G C  oder  C E G B D',
             toeneHinweis: 'Trennung mit Leerzeichen, Komma oder Bindestrich. Schreibweisen: C#, Db, Cis, Des, Es, As, H, B …',
-            griff: 'Griff', griffLoeschen: 'Griff löschen', griffTitel: 'Griff eingeben',
+            griff: 'Griff', griffLoeschen: 'Griff löschen', griffTitel: 'Griff eingeben', klingend: n => `(klingend ${n})`,
             // Umbau Stufe 2: gängige Akkorde, Griffstil, senkrechtes Griffbild
             gaengig: 'Gängige Akkorde:', stil: 'Griffstil', lagerfeuer: 'Lagerfeuer', standard: 'Standard',
             stilTitel: 'Lagerfeuer: die üblichen Griffe mit Fingersatz; Standard: alle berechneten Griffe',
@@ -2431,6 +2432,15 @@ function mitKlingend(t) {
   if (!n) return t.name;
   const g = glatt(n.letter, n.acc);
   return g.letter === n.letter && g.acc === n.acc ? t.name : `${t.name} <span class="muted">(klingend ${plainName(t.pc)})</span>`;
+}
+// Ungewohnter Grund- oder Basston im großen Akkordnamen (Einstieg „Lied“), z. B. Ces7 im Moll-Blues in
+// es-Moll: klingenden Namen dazu, „Ces7 (klingend H7)“. In der Akkordreihe der Folge nur der Name
+function klingendAkkord(name) {
+  const t = akkordTeile(name);
+  if (!t) return null;
+  const schief = n => { const g = glatt(n.letter, n.acc); return g.letter !== n.letter || g.acc !== n.acc; };
+  if (!schief(t.root) && !(t.bass && schief(t.bass))) return null;
+  return plainName(t.root.pc) + t.rest + (t.bass ? '/' + plainName(t.bass.pc) : '');
 }
 // verminderter Septakkord: Tonmenge aus kleinen Terzen, symmetrisch (D°7 = F°7 = As°7 = H°7)
 const istDim7 = pcs => pcs.size === 4 && [...pcs].every(p => pcs.has(mod12(p + 3)));
@@ -3374,6 +3384,8 @@ function renderChords() {
 
   // Texte
   $('cName').textContent = pick ? pick.name : (modus() === 'grip' ? T('akkord.griffTitel') : '–');
+  const klingend = pick && state.tab === 'lied' ? klingendAkkord(pick.name) : null;
+  if (klingend) $('cName').insertAdjacentHTML('beforeend', ` <span class="muted klingend">${esc(T('akkord.klingend')(klingend))}</span>`);
   $('cNotes').innerHTML = (error ? `<span class="err">${error}</span> &nbsp; ` : '') + (pick ? pick.tones.map(t =>
     `<span class="${t.iv === 0 ? 'r' : chordMarkKind(t) === 'char' ? 'c' : ''}">${mitKlingend(t)}</span><small>${t.label}</small>`).join(' &nbsp; ') : '');
   const cc = $('cCands'); cc.innerHTML = '';
