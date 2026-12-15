@@ -224,10 +224,11 @@ E-Phrygisch-Dominant (gleiche Töne wie harmonisches A-Moll) mit dem Gis besonde
 
 1. **Einstieg „Lied / Akkordfolge“:** `C | G | Am | F` eintippen und abspielen, dann dieselben
    Akkorde als `Am | F | C | G`. Gleiche Akkorde, anderer Charakter.
-2. **Vorlagen im selben Einstieg:** 12-Takt-Blues, Pop, Jazz, Moll-Kadenz und Flamenco stehen als
+2. **Vorlagen im selben Einstieg:** 12-Takt-Blues, Moll-Blues, Pop, Jazz, Moll-Kadenz und Flamenco stehen als
    Vorlagen bereit, „Tonart“ und „− / +“ verschieben sie in jede Tonart.
-3. **12-Takt-Blues mit Skala:** Im Einstieg „Akkord“ nacheinander A7, D7, E7 eingeben und die
-   A-Moll-Pentatonik aus „Griffbrett lernen“ einblenden. Wo sind die Töne gepunktet umkreist?
+3. **12-Takt-Blues mit Skala:** In „Griffbrett lernen“ die A-Moll-Pentatonik wählen. Dann im
+   Einstieg „Akkord“ die „Überlagerung“ einschalten und nacheinander A7, D7, E7 eingeben. Wo sind
+   die Töne gepunktet umkreist?
 4. **Andalusische Kadenz:** Am – G – F – E, beim E die Skala auf E-Phrygisch-Dominant umstellen.
 
 ---

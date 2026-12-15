@@ -370,3 +370,13 @@ Skizze, erster Entwurf (15.12.2026): https://claude.ai/artifact/6RtvUEwqQXit24FZ
 Bildschirme (Akkord · Einfach, Lied / Akkordfolge · Einfach, Griffbrett lernen · Mehr); Durchsicht
 durch Andreas offen.
 
+### Ansichtsstufen im Einstieg „Akkord“ (entschieden 15.12.2026)
+
+| Ansicht | zeigt |
+|---|---|
+| Einfach | Namen eintippen, Liste der gängigen Akkorde, Griffstil (Lagerfeuer / Standard), senkrechtes Griffbild mit Finger/Ton, leichte Form, andere Fingersätze, Anhören, weitere Griffe |
+| Mehr | dazu Griffbrett, Griffliste mit Lage-Filter, ★/✕, Überlagerung, Akkord erklärt |
+| Alles | dazu Baukasten, Töne eingeben, Griff eingeben, Basston-Filter, Akkordlehre, Regeln |
+
+Fingersatz fest hinterlegt in `docs/griffe-gaengig.md` (nicht berechnet). Neue Nutzer starten in
+„Einfach“.

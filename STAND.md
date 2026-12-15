@@ -11,9 +11,105 @@ erledigte Aufgaben in `ARCHIV.md`.
 
 | Tool | Status | Nächster Schritt | Wo |
 |---|---|---|---|
-| Skalen & Akkorde – Griffbrett | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz; Akkordname und Griffliste gemergt (PR #1), iPad getestet; Erklär-Knöpfe gemergt (PR #2, 07.12.2026); Positionen-Text und Funktionstexte gemergt (PR #3, 09.12.2026); Skala erklärt gemergt (PR #4, 09.12.2026), iPad getestet; Töne abspielen gemergt (PR #5, 09.12.2026), iPad getestet; Skala über Akkord nach Position gemergt (PR #6, 14.12.2026), iPad getestet; Doppel- und Zwischendominanten gemergt (PR #7, 14.12.2026), iPad getestet; Dur-Dominante in Moll und Moll-Skalennamen gemergt (PR #8, 14.12.2026), iPad getestet; Klavierklang und gemeinsames Tempo gemergt (PR #9, 14.12.2026), iPad getestet; Umbau Stufe 1 „Neuer Rahmen“ mit Akkordfolge, Tonart/Transponieren und Moll-Blues gemergt (PR #11, enthält PR #10, 15.12.2026), Laptop und iPad getestet | Umbau Stufe 2 „Akkord Einfach“ im Chat planen; zwei offene Fragen an den Chat im archivierten Block „Umbau Stufe 1“ (`ARCHIV.md`) | `pentatonik/` |
+| Skalen & Akkorde – Griffbrett | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz; Akkordname und Griffliste gemergt (PR #1), iPad getestet; Erklär-Knöpfe gemergt (PR #2, 07.12.2026); Positionen-Text und Funktionstexte gemergt (PR #3, 09.12.2026); Skala erklärt gemergt (PR #4, 09.12.2026), iPad getestet; Töne abspielen gemergt (PR #5, 09.12.2026), iPad getestet; Skala über Akkord nach Position gemergt (PR #6, 14.12.2026), iPad getestet; Doppel- und Zwischendominanten gemergt (PR #7, 14.12.2026), iPad getestet; Dur-Dominante in Moll und Moll-Skalennamen gemergt (PR #8, 14.12.2026), iPad getestet; Klavierklang und gemeinsames Tempo gemergt (PR #9, 14.12.2026), iPad getestet; Umbau Stufe 1 „Neuer Rahmen“ mit Akkordfolge, Tonart/Transponieren und Moll-Blues gemergt (PR #11, enthält PR #10, 15.12.2026), Laptop und iPad getestet | Umbau Stufe 2 „Akkord Einfach“ (siehe Block); Nacharbeit Stufe 1 | `pentatonik/` |
 
 ## Geplant
+
+### Skalen & Akkorde – Nacharbeit Umbau Stufe 1
+- **Zustand:** geplant
+- **Tool:** Skalen & Akkorde – Griffbrett
+- **Seit:** 15.12.2026 · **Zuletzt:** 15.12.2026
+- **Schlagworte:** Nachschlagewerk, Texte, Moll-Blues, Schreibweise
+- **Ziel:** Die beiden offenen Fragen an den Chat aus dem archivierten Block „Umbau Stufe 1“
+  (`ARCHIV.md`) sind beantwortet und eingebaut
+- **Punkte:**
+  - [x] Antworten des Chats (15.12.2026):
+        1. `docs/wissen/typische-akkordfolgen.md`, Abschnitt 9: „Moll-Blues“ in der Aufzählung der
+           Vorlagen ergänzt; Punkt 3 beschreibt jetzt den richtigen Weg (Skala in „Griffbrett
+           lernen“ wählen, im Einstieg „Akkord“ die Überlagerung einschalten)
+        2. **Moll-Blues in Es-Moll mit `Ces7`:** bleibt so. Ces ist als ♭VI von es-Moll richtig und
+           passt zu den Stufen; gilt wie Entscheidung q) (ungewohnte Namen bleiben, mit klingendem
+           Ton). Wo der Akkordname groß steht (Einstieg „Lied“ unter der Folge), wie in „Akkord
+           erklärt“ den klingenden Namen dazuschreiben: „Ces7 (klingend H7)“; in der Akkordreihe
+           selbst nur `Ces7` (zu wenig Platz)
+  - [ ] Text einbauen (`python werkzeuge/akkordtypen_einbauen.py`) und „klingend“ beim Akkordnamen im
+        Lied (Claude Code); kleiner PR, Andreas testet kurz
+- **Nächster Handgriff:** Claude Code: die beiden Punkte umsetzen
+- **Wartet auf Andreas:** –
+- **Wo:** `pentatonik/index.html`, `docs/wissen/typische-akkordfolgen.md`
+- **Nicht gesichert:** –
+- **Auftrag:** (Chat, 15.12.2026) Text einbauen; „klingend“ beim großen Akkordnamen im Lied wie
+  beschrieben; Testanleitung kurz
+- **Fragen an den Chat:**
+
+### Skalen & Akkorde – Umbau Stufe 2 – Akkord Einfach
+- **Zustand:** geplant
+- **Tool:** Skalen & Akkorde – Griffbrett
+- **Seit:** 15.12.2026 · **Zuletzt:** 15.12.2026
+- **Schlagworte:** Umbau, Anfänger, Fingersatz, senkrechtes Griffbild, Ansichtsstufe, Griffstil, Lagerfeuer
+- **Ziel:** Der Einstieg „Akkord“ ist für Anfänger (P2) brauchbar: Akkord antippen oder eintippen,
+  senkrechtes Griffbild wie im Liederbuch mit Fingersatz, leichtere Form, anhören. Die
+  Ansichtsstufe blendet erstmals wirklich etwas aus. Anforderungen B-01 bis B-06 und B-11 aus
+  `docs/anforderungen.md`; Skizze https://claude.ai/artifact/6RtvUEwqQXit24FZnwotMS (Bildschirm 1)
+- **Fertig, wenn:**
+  - **Daten:** `docs/griffe-gaengig.md` (vom Chat geschrieben, von Andreas bestätigt) wird wie die
+    anderen Texte per Skript in die App eingebettet (Griff, Finger, Leichter, Liste ★, Hinweis).
+    Die App berechnet hier nichts, sie zeigt, was in der Datei steht. Bei der Einbettung prüfen:
+    jeder Griff ergibt die Töne seines Akkords, jede Fingerzahl passt zu einem gegriffenen Bund
+    (Meldung statt stillem Übergehen)
+  - **Senkrechtes Griffbild** (Saiten senkrecht, tiefe E-Saite links, Sattel oben, 4–5 Bünde, ab
+    dem 2. Bund mit Bundangabe „3.“ usw. neben dem Bild; `x` und `○` über den Saiten), eigene
+    Zeichenfunktion über die Weiche `koord()` bzw. eine entsprechende für die senkrechte Ansicht
+  - **Umschalter „Im Griffbild zeigen: Finger | Ton“** (gespeichert):
+    - Finger: Fingerzahl im Punkt; Barré als Balken mit der Zahl; Legende 1 Zeigefinger … 4 kleiner
+      Finger, ○ leer anschlagen, × nicht anschlagen. Ohne Fingersatz (Griff nicht in der Tabelle):
+      leere Punkte und der Hinweis „Fingersatz nur für gängige Griffe“
+    - Ton: Punkt nach der Rolle des Tons gefärbt und mit der Zahl beschriftet: 1 Grundton orange,
+      3 Terz blau, 5 Quinte grün, 7 Septime violett; übrige Töne (2, 4, 6, 9, 11, 13) dunkelgrau
+      mit ihrer Zahl. Leersaiten als Ring in der Farbe mit Zahl. Farben deutlich verschieden hell
+      (Farbschwäche). Dieselben Farben gelten künftig überall für Akkordtöne (Entscheidung in
+      `docs/anforderungen.md`, Abschnitt 6)
+  - **Leichte Form** neben der vollen Form (beide senkrecht), Überschriften „Leichte Form“ /
+    „Volle Form“, je eine kurze Zeile aus dem Hinweis. Leichte Formen mit anderem tiefstem Ton heißen
+    „leichte Form von C“, nicht C/E
+  - **Andere Fingersätze** aus dem Hinweis als Text unter dem Griffbild
+  - **Liste „gängige Akkorde“** zum Antippen: die 18 mit ★, als große Knöpfe (mind. 44 px), in der
+    Reihenfolge der Datei; Schreibweise nach „Deutsch“
+  - **Griffstil** „Lagerfeuer | Standard“ (gespeichert, Start „Lagerfeuer“): Lagerfeuer zeigt nur die
+    Griffe aus der Tabelle; Standard die heute berechneten Griffe (mit senkrechtem Griffbild, ohne
+    Fingersatz). Steht ein Akkord nicht in der Tabelle, zeigt „Lagerfeuer“ den ersten Standard-Griff
+    mit dem Hinweis. „Band“ und „Dreiklänge“ kommen später (nicht als Knopf zeigen)
+  - **Anhören:** „Anschlag“ und „Ton für Ton“ für den gezeigten Griff (vorhandene Funktion über die
+    Weiche „Instrument“), Mitleuchten im senkrechten Griffbild
+  - **Ansichtsstufen im Einstieg „Akkord“** (erstmals wirksam, über die Kennzeichnung `data-ab`):
+    - **Einfach:** Namen eintippen, Liste gängiger Akkorde, Griffstil, senkrechtes Griffbild mit
+      Finger/Ton, leichte Form, andere Fingersätze, Anhören, „weitere Griffe“ (blättert durch die
+      Griffe des Griffstils)
+    - **Mehr:** dazu Griffbrett, Griffliste mit Lage-Filter, ★/✕, Überlagerung, „Akkord erklärt“
+    - **Alles:** dazu Baukasten, Töne eingeben, Griff eingeben, Basston-Filter, Akkordlehre, Regeln
+    - Die anderen Einstiege bleiben in jeder Stufe wie bisher (kommt in späteren Stufen)
+    - Wechsel der Stufe verliert keinen Zustand (gewählter Akkord, Griff, Filter bleiben)
+  - **Start:** Neue Nutzer starten im Einstieg „Akkord“ mit „Einfach“; wer schon eine Stufe
+    gespeichert hat, behält sie
+  - Funktioniert in Edge und iPad-Safari (iPad quer und hoch), offline; README ergänzt
+- **Grenzen:** kein berechneter Fingersatz (nur Tabelle), keine Griffstile „Band“/„Dreiklänge“,
+  kein Kapo, keine Änderungen an „Lied“ und „Griffbrett lernen“ außer gemeinsamen Teilen
+- **Punkte:**
+  - [x] Entscheidungen im Chat (15.12.2026, Andreas): Fingersatz fest hinterlegt (Variante A) statt
+        berechnet; Tabelle `docs/griffe-gaengig.md` mit 38 Griffen, 18 in der kurzen Liste; A mit
+        2 1 3; andere Fingersätze werden erwähnt; leichte Formen heißen „leichte Form von …“;
+        Aufteilung der Ansichtsstufen wie unter „Fertig, wenn“; Griffstile zunächst Lagerfeuer und
+        Standard; Start neuer Nutzer in „Einfach“; Umschalter Finger/Ton mit Farben je Rolle
+  - [ ] Umsetzen (Claude Code), am besten nach der Nacharbeit Stufe 1
+  - [ ] Test durch Andreas am Laptop und auf dem iPad, danach mergen
+- **Nächster Handgriff:** Claude Code: Stufe 2 umsetzen, Fragen zur Umsetzung unten eintragen
+- **Wartet auf Andreas:** –
+- **Wo:** `pentatonik/index.html`, `docs/griffe-gaengig.md`, `werkzeuge/akkordtypen_einbauen.py`, `README.md`
+- **Nicht gesichert:** –
+- **Auftrag:** (Chat, 15.12.2026) Stufe 2 wie unter „Fertig, wenn“ umsetzen; vorher
+  `docs/griffe-gaengig.md` und `docs/anforderungen.md` (Abschnitt 6) lesen. Fehler in der Tabelle
+  (Griff passt nicht zum Akkord) nicht still korrigieren, sondern unten melden
+- **Fragen an den Chat:**
 
 ## Unterbrochen
 
