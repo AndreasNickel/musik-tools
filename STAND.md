@@ -89,7 +89,7 @@ erledigte Aufgaben in `ARCHIV.md`.
 - **Nächster Handgriff:** Andreas: PR #13 nach der Testanleitung am Laptop und auf dem iPad testen
   (nach PR #12); Chat: Fragen unten beantworten
 - **Wartet auf Andreas:** Test PR #13 (Laptop, iPad quer und hoch)
-- **Wo:** Branch `akkord-einfach` (PR #13), `pentatonik/index.html`, `docs/griffe-gaengig.md`,
+- **Wo:** Branch `akkord-einfach` (PR #13, enthält PR #12; Konflikte gelöst, Tests danach gleich), `pentatonik/index.html`, `docs/griffe-gaengig.md`,
   `werkzeuge/akkordtypen_einbauen.py`, `werkzeuge/griffe_pruefen.py`, `README.md`
 - **Nicht gesichert:** –
 - **Auftrag:**
