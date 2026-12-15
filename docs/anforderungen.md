@@ -380,3 +380,15 @@ durch Andreas offen.
 
 Fingersatz fest hinterlegt in `docs/griffe-gaengig.md` (nicht berechnet). Neue Nutzer starten in
 „Einfach“.
+
+### Einstieg „Lied“ (entschieden 15.12.2026, Umbau Stufe 3)
+
+- Kapo nach Variante A: Eingegeben wird, was klingt; die App zeigt mit Kapo die Griffe, die man
+  greift, und schlägt eine Kapo-Lage mit möglichst vielen gängigen Griffen vor. „Kapo 2: C F G“ am
+  Anfang der Eingabe rechnet Liederbuch-Angaben in klingende Akkorde um.
+- Zieltöne: Akkordtöne in den Rollenfarben, die übrigen Töne der Skala als Ring, im Lage-Bereich des
+  Griffs. Skala automatisch: Pentatonik der Tonart, beim Blues Moll-Pentatonik mit Blue Note;
+  Skalenname nur in „Alles“.
+- Schlagmuster (B-10) kommt mit der Umbau-Stufe „Klang“.
+- Ansichtsstufen: Einfach = Eingabe, Vorlagen, Tonart, Kapo, Griffbilder, Abspielen, Speichern;
+  Mehr = dazu Griffbrett, Zieltöne, Tonart korrigieren; Alles = dazu Griffliste, Filter, Skalenname.

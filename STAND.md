@@ -11,9 +11,78 @@ erledigte Aufgaben in `ARCHIV.md`.
 
 | Tool | Status | Nächster Schritt | Wo |
 |---|---|---|---|
-| Skalen & Akkorde – Griffbrett | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz; Akkordname und Griffliste gemergt (PR #1), iPad getestet; Erklär-Knöpfe gemergt (PR #2, 07.12.2026); Positionen-Text und Funktionstexte gemergt (PR #3, 09.12.2026); Skala erklärt gemergt (PR #4, 09.12.2026), iPad getestet; Töne abspielen gemergt (PR #5, 09.12.2026), iPad getestet; Skala über Akkord nach Position gemergt (PR #6, 14.12.2026), iPad getestet; Doppel- und Zwischendominanten gemergt (PR #7, 14.12.2026), iPad getestet; Dur-Dominante in Moll und Moll-Skalennamen gemergt (PR #8, 14.12.2026), iPad getestet; Klavierklang und gemeinsames Tempo gemergt (PR #9, 14.12.2026), iPad getestet; Umbau Stufe 1 „Neuer Rahmen“ mit Akkordfolge, Tonart/Transponieren und Moll-Blues gemergt (PR #11, enthält PR #10, 15.12.2026), Laptop und iPad getestet; Nacharbeit Stufe 1 und Umbau Stufe 2 „Akkord Einfach“ (gängige Akkorde, senkrechtes Griffbild, Fingersatz, Ansichtsstufen) gemergt (PR #12, #13, 15.12.2026), Laptop und iPad getestet | Umbau Stufe 3 im Chat planen | `pentatonik/` |
+| Skalen & Akkorde – Griffbrett | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz; Akkordname und Griffliste gemergt (PR #1), iPad getestet; Erklär-Knöpfe gemergt (PR #2, 07.12.2026); Positionen-Text und Funktionstexte gemergt (PR #3, 09.12.2026); Skala erklärt gemergt (PR #4, 09.12.2026), iPad getestet; Töne abspielen gemergt (PR #5, 09.12.2026), iPad getestet; Skala über Akkord nach Position gemergt (PR #6, 14.12.2026), iPad getestet; Doppel- und Zwischendominanten gemergt (PR #7, 14.12.2026), iPad getestet; Dur-Dominante in Moll und Moll-Skalennamen gemergt (PR #8, 14.12.2026), iPad getestet; Klavierklang und gemeinsames Tempo gemergt (PR #9, 14.12.2026), iPad getestet; Umbau Stufe 1 „Neuer Rahmen“ mit Akkordfolge, Tonart/Transponieren und Moll-Blues gemergt (PR #11, enthält PR #10, 15.12.2026), Laptop und iPad getestet; Nacharbeit Stufe 1 und Umbau Stufe 2 „Akkord Einfach“ (gängige Akkorde, senkrechtes Griffbild, Fingersatz, Ansichtsstufen) gemergt (PR #12, #13, 15.12.2026), Laptop und iPad getestet | Umbau Stufe 3 „Lied“ (siehe Block) | `pentatonik/` |
 
 ## Geplant
+
+### Skalen & Akkorde – Umbau Stufe 3 – Lied
+- **Zustand:** geplant
+- **Tool:** Skalen & Akkorde – Griffbrett
+- **Seit:** 15.12.2026 · **Zuletzt:** 15.12.2026
+- **Schlagworte:** Umbau, Lied, Akkordfolge, Kapo, Zieltöne, Griffbilder, Tonart, Ansichtsstufe
+- **Ziel:** Der Einstieg „Lied / Akkordfolge“ dient Anfänger (Lied begleiten, Kapo), Bandgitarrist
+  und Umsteiger (Zieltöne beim Solieren). Anforderungen B-07, B-08, C-05, C-07, D-05 aus
+  `docs/anforderungen.md`; Skizze https://claude.ai/artifact/6RtvUEwqQXit24FZnwotMS (Bildschirm 2)
+- **Fertig, wenn:**
+  - **Griffbilder nebeneinander:** unter der Folge je vorkommendem Akkord (einmal, in der Reihenfolge
+    des ersten Auftretens) ein senkrechtes Griffbild wie im Einstieg „Akkord“ (Griffstil, Finger/Ton,
+    Fingersatz aus der Tabelle, sonst Hinweis); darunter der Name. Der aktuelle Akkord ist
+    hervorgehoben (auch beim Abspielen); ein Tipp macht ihn zum aktuellen Akkord. Bei wenig Platz
+    umbrechen. Griffstil und Finger/Ton gelten gemeinsam mit dem Einstieg „Akkord“
+  - **Kapo (Variante A, entschieden 15.12.2026):** Eingegeben wird, **was klingt**. Auswahl „Kapo“
+    (kein, 1.–9. Bund, „− / +“), gespeichert mit der Folge (Datenformat um `kapo` ergänzen,
+    README). Mit Kapo zeigen Griffbilder und Griffliste die **Griffe, die man greift** (klingender
+    Akkord um die Kapo-Halbtöne tiefer), Name groß als Griff, klein der klingende Akkord: „C (klingt
+    D)“. Das Griffbrett zeichnet den Kapo als Balken im Bund; Griffe und Zieltöne liegen darüber an
+    ihrer wirklichen Stelle. Abspielen klingt in der klingenden Tonart
+  - **Kapo-Vorschlag:** Die App prüft Kapo 0 bis 7: Bei wie vielen Akkorden der Folge ist der Griff
+    ein gängiger Griff aus `docs/griffe-gaengig.md` (Standardstimmung, Grundstellung)? Gibt es eine
+    Kapo-Lage mit mehr gängigen Griffen als die eingestellte, steht ein antippbarer Hinweis da, z. B.
+    „Mit Kapo im 2. Bund greifst du nur gängige Griffe: C, F, G“. Bei Gleichstand die niedrigste
+    Lage. Ein Tipp stellt den Kapo ein
+  - **Eingabe „Kapo n: …“:** Beginnt die Eingabe mit „Kapo 2:“ (auch „Capo 2:“), gelten die folgenden
+    Akkorde als **Griffe**: Die App stellt Kapo 2 ein, rechnet die Folge in klingende Akkorde um
+    (zwei Halbtöne höher), schreibt sie so ins Eingabefeld und zeigt kurz „umgerechnet: Kapo 2,
+    klingend D | G | A“
+  - **Zieltöne:** Schalter „Zieltöne“ (gespeichert). Auf dem Griffbrett für den aktuellen Akkord:
+    Akkordtöne gefüllt in den Rollenfarben (1 orange, 3 blau, 5 grün, 7 violett, übrige dunkelgrau,
+    mit Zahl), dazu die übrigen Töne der passenden Skala als Ring. Nur im Lage-Bereich des gezeigten
+    Griffs (offen–4., 5.–8., 9.–11., ab 12.), Legende „gefüllt: Akkordton, landet sicher · Ring: passt
+    dazwischen“. **Skala wählt die App:** Tonart in Dur → Dur-Pentatonik, in Moll →
+    Moll-Pentatonik; **Blues** (Dur-Tonart und der Akkord auf der I. Stufe ist ein Septakkord, z. B. A7
+    in A-Dur; oder Moll-Blues) → Moll-Pentatonik mit Blue Note auf dem Grundton der Tonart. Der
+    Skalenname steht nur in „Alles“ („Zieltöne aus A-Moll-Pentatonik mit Blue Note“). Wechselt der
+    Akkord, wechseln die Akkordtöne, die Skala bleibt (gilt für die ganze Folge)
+  - **Tonart korrigieren, ohne zu verschieben:** neben „Tonart“ ein Knopf „Tonart stimmt nicht?“; er
+    öffnet eine Auswahl aller 24 Tonarten, die Wahl ändert nur die Tonart (Beschriftung, Stufen,
+    Zieltöne), nicht die Akkorde. Gespeichert mit der Folge. Danach verschieben Tonart-Liste und
+    „− / +“ wie bisher, ausgehend von der korrigierten Tonart
+  - **Ansichtsstufen im Einstieg „Lied“** (`data-ab`):
+    - **Einfach:** Eingabe, Vorlagen, Tonart mit „− / +“, Kapo mit Vorschlag, Griffbilder,
+      Durchschalten, Abspielen, Speichern/Laden
+    - **Mehr:** dazu Griffbrett und Zieltöne, „Tonart stimmt nicht?“
+    - **Alles:** dazu Griffliste mit Filtern, ★/✕, Skalenname bei den Zieltönen
+  - Wechsel der Stufe verliert keinen Zustand; gespeicherte Folgen von vorher laden ohne Kapo
+  - Funktioniert in Edge und iPad-Safari (quer und hoch), offline; README ergänzt
+- **Grenzen:** kein Schlagmuster (kommt mit der Stufe „Klang“), keine Begleitfiguren/Tab, keine
+  Skalenwahl von Hand bei den Zieltönen im Lied (dafür gibt es die Überlagerung im Einstieg
+  „Akkord“), keine eigene Skala je Akkord
+- **Punkte:**
+  - [x] Entscheidungen im Chat (15.12.2026, Andreas): Umfang wie unter „Fertig, wenn“; Kapo nach
+        Variante A (Eingabe klingend, App zeigt Griffe, Kapo-Vorschlag; „Kapo n:“ als Hilfe für
+        Liederbuch-Angaben); Zieltöne mit automatischer Skala; Schlagmuster in die Stufe „Klang“
+  - [ ] Umsetzen (Claude Code)
+  - [ ] Test durch Andreas am Laptop und auf dem iPad, danach mergen
+- **Nächster Handgriff:** Claude Code: Stufe 3 umsetzen, Branch zum Testen ausgecheckt lassen,
+  Fragen zur Umsetzung unten eintragen
+- **Wartet auf Andreas:** –
+- **Wo:** `pentatonik/index.html`, `README.md`
+- **Nicht gesichert:** –
+- **Auftrag:** (Chat, 15.12.2026) Stufe 3 wie unter „Fertig, wenn“ umsetzen; vorher
+  `docs/anforderungen.md` (Abschnitt 6) lesen. Testanleitung mit Schritt 0 (Branch, sichtbares
+  Merkmal). Bei Zweifeln an der Musiktheorie (Skala, Blues-Erkennung, Schreibweise der Griffe mit
+  Kapo) unten fragen statt selbst festlegen
+- **Fragen an den Chat:**
 
 ## Unterbrochen
 
