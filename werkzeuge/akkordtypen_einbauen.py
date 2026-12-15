@@ -5,6 +5,9 @@ Die App bleibt eine einzelne Datei ohne Nachladen. Die Texte stehen deshalb als 
 
     docs/akkordtypen.md -> Block mdAkkordtypen („Akkord erklärt“, „Akkordlehre“, Funktionen)
     docs/skalen.md      -> Block mdSkalen      („Skala erklärt“)
+    docs/griffe-gaengig.md -> Block mdGriffe   (gängige Griffe mit Fingersatz, Einstieg „Akkord“); vorher prüft
+                           griffe_pruefen.py die Tabelle (Töne, Finger). Meldungen werden ausgegeben, nichts wird
+                           still korrigiert; eingebettet wird trotzdem, der Exitcode ist dann 1
     docs/wissen/*.md    -> je Artikel ein Block class="mdWissen" (Einstieg „Nachschlagen“), zwischen
                            <!-- mdWissen-Anfang --> und <!-- mdWissen-Ende -->, in der Reihenfolge der
                            Tabelle „Inhalt“ in docs/wissen/README.md (dort fehlende Artikel dahinter,
@@ -21,11 +24,16 @@ import pathlib
 import re
 import sys
 
+sys.dont_write_bytecode = True   # kein __pycache__ neben den Skripten
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import griffe_pruefen  # noqa: E402
+
 WURZEL = pathlib.Path(__file__).resolve().parent.parent
 APP = WURZEL / "pentatonik" / "index.html"
 BLOECKE = [
     (WURZEL / "docs" / "akkordtypen.md", "mdAkkordtypen"),
     (WURZEL / "docs" / "skalen.md", "mdSkalen"),
+    (WURZEL / "docs" / "griffe-gaengig.md", "mdGriffe"),
 ]
 WISSEN = WURZEL / "docs" / "wissen"
 WISSEN_ANFANG = "<!-- mdWissen-Anfang -->"
@@ -74,6 +82,8 @@ def wissen_einsetzen(html: str) -> str:
 
 
 def main() -> int:
+    # gängige Griffe zuerst prüfen (Meldung statt stillem Übergehen)
+    griffe_fehler = griffe_pruefen.main() != 0
     roh = APP.read_bytes().decode("utf-8")
     crlf = "\r\n" in roh
     html = roh.replace("\r\n", "\n")
@@ -87,8 +97,9 @@ def main() -> int:
         return 2
     if "--pruefen" in sys.argv:
         if neu == html:
-            print("aktuell: Blöcke in index.html entsprechen docs/akkordtypen.md, docs/skalen.md und docs/wissen/")
-            return 0
+            print("aktuell: Blöcke in index.html entsprechen docs/akkordtypen.md, docs/skalen.md, "
+                  "docs/griffe-gaengig.md und docs/wissen/")
+            return 1 if griffe_fehler else 0
         print("veraltet: python werkzeuge/akkordtypen_einbauen.py ausführen")
         return 1
     if crlf:
@@ -96,6 +107,9 @@ def main() -> int:
     APP.write_bytes(neu.encode("utf-8"))   # UTF-8 ohne BOM
     namen = [q.name for q, _ in BLOECKE] + ["wissen/" + d for d in wissen_artikel()]
     print("eingebaut:", ", ".join(namen), "->", APP.relative_to(WURZEL))
+    if griffe_fehler:
+        print("Achtung: docs/griffe-gaengig.md hat Meldungen (siehe oben); eingebettet wie in der Datei")
+        return 1
     return 0
 
 
