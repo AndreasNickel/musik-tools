@@ -6,7 +6,7 @@ Arbeitsdokument für die Neuordnung der App nach Anforderungen statt nach Funkti
 **Vorgehen:** (1) Personen → (2) Anforderungen „Ich möchte …, damit …“ → (3) Abgleich mit dem
 Ist-Stand → (4) neue Ordnung als Skizze → (5) Umbau in Schritten, die App bleibt benutzbar.
 
-**Stand:** Schritt 1 (Personen) und Rahmen bestätigt am 15.12.2026; Schritt 2 abgeschlossen (P1, P2, P3 bestätigt); Schritt 3 (Abgleich mit dem Ist-Stand) abgeschlossen (von Andreas bestätigt 15.12.2026); Schritt 4 (Skizze der neuen Ordnung) als Nächstes.
+**Stand:** Schritt 1 (Personen) und Rahmen bestätigt am 15.12.2026; Schritt 2 abgeschlossen (P1, P2, P3 bestätigt); Schritt 3 (Abgleich mit dem Ist-Stand) abgeschlossen (von Andreas bestätigt 15.12.2026); Schritt 4 (Skizze) abgeschlossen; Schritt 5 (Umbau in Stufen) läuft, siehe `STAND.md`.
 
 ---
 
@@ -60,6 +60,7 @@ A-01 (Abschnitt 4).
 | **Sprache** | Deutsch; Englisch erst bei Bedarf | Alle Oberflächentexte (Knöpfe, Überschriften, Hinweise) stehen an einer Stelle (Texttabelle), nicht verstreut im Code; Inhalte liegen schon in `docs/*.md` |
 | **Geräte** | Laptop und iPad; Handy später für schnelles Nachschlagen eines Akkords | Die Skizze der neuen Ordnung berücksichtigt schmale Bildschirme mindestens für das Nachschlagen; keine eigene Handy-App, dieselbe Web-App |
 | **Linkshänder** | vorsehen, noch nicht umsetzen (Andreas kann es selbst nicht im Gebrauch testen) | Das Griffbrett wird über **eine** Umrechnung „Bund/Saite → Bildschirmposition“ gezeichnet, ohne feste Annahme „links ist der Sattel“; dann ist die Spiegelung später eine Einstellung. Ob die Spiegelung *richtig aussieht*, kann jeder prüfen; ob sie *gut zu bedienen* ist, nur ein Linkshänder |
+| **Klang** | heute synthetisch (Karplus-Strong, Klavier selbst erzeugt); Samples für Gitarre und Klavier in einer eigenen Umbau-Stufe (entschieden 15.12.2026). Samples sind mehrere MB groß, dafür wird die App auf mehrere Dateien umgestellt (getrennt entwickeln, mit Samples ausliefern, offline über den Service Worker); freie Lizenz mit Namensnennung in der App; synthetischer Klang bleibt als Rückfall | Die gesamte Klangerzeugung läuft über **eine** Stelle (ein „Instrument“, das Töne mit Zeitpunkt, Dauer und Lautstärke spielt); Abspielen, Mitleuchten, Tempo, Akkordfolge und später Metronom und Begleitung sprechen nur mit ihr. Ob dahinter der synthetische Klang oder Samples stecken, merkt der Rest der App nicht |
 | **P4 Erklärer** | vorsehen, nicht ausarbeiten | (1) Der Zustand der Ansicht (Akkord, Griff, Skala, Position, Akkordfolge, Ansichtsstufe) lässt sich als kurze Beschreibung speichern und wiederherstellen – Grundlage für einen späteren Link zum Weitergeben; nützt sofort, weil die App nach dem Neuladen dort weitermacht. (2) Die Oberfläche trennt Bedienung und Anzeige, damit ein späterer Vorführmodus die Bedienung einfach ausblenden kann |
 
 Begründung der Weichen: Später nachziehen ist billig, wenn diese drei Dinge beim Umbau der
@@ -88,6 +89,8 @@ festen Text und jeder festen „6“ im Code, Layout ein zweites Mal umbauen).
 - **A-03 Ein Tempo für alles (Muss).** Ich möchte, dass der vorhandene gemeinsame Tempo-Regler für
   alles gilt, was im Takt läuft – Skala, Arpeggio, Akkordfolge, Backing Tracks, Begleitfiguren
   und Metronom –, damit ich mein Übungstempo nur einmal einstelle. (Andreas, 15.12.2026)
+- **A-04 Natürlicher Klang (Soll).** Ich möchte, dass Gitarre und Klavier natürlich klingen, damit
+  Üben mit Begleitung Spaß macht. (Andreas, 15.12.2026; Umsetzung mit Samples, siehe Rahmen „Klang“)
 
 ### Je Person
 

@@ -11,12 +11,14 @@ erledigte Aufgaben in `ARCHIV.md`.
 
 | Tool | Status | Nächster Schritt | Wo |
 |---|---|---|---|
-| Skalen & Akkorde – Griffbrett | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz; Akkordname und Griffliste gemergt (PR #1), iPad getestet; Erklär-Knöpfe gemergt (PR #2, 07.12.2026); Positionen-Text und Funktionstexte gemergt (PR #3, 09.12.2026); Skala erklärt gemergt (PR #4, 09.12.2026), iPad getestet; Töne abspielen gemergt (PR #5, 09.12.2026), iPad getestet; Skala über Akkord nach Position gemergt (PR #6, 14.12.2026), iPad getestet; Doppel- und Zwischendominanten gemergt (PR #7, 14.12.2026), iPad getestet; Dur-Dominante in Moll und Moll-Skalennamen gemergt (PR #8, 14.12.2026), iPad getestet; Klavierklang und gemeinsames Tempo gemergt (PR #9, 14.12.2026), iPad getestet | Umbau nach Anforderungen, Stufe 1 „Neuer Rahmen“ (siehe Block) | `pentatonik/` |
+| Skalen & Akkorde – Griffbrett | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz; Akkordname und Griffliste gemergt (PR #1), iPad getestet; Erklär-Knöpfe gemergt (PR #2, 07.12.2026); Positionen-Text und Funktionstexte gemergt (PR #3, 09.12.2026); Skala erklärt gemergt (PR #4, 09.12.2026), iPad getestet; Töne abspielen gemergt (PR #5, 09.12.2026), iPad getestet; Skala über Akkord nach Position gemergt (PR #6, 14.12.2026), iPad getestet; Doppel- und Zwischendominanten gemergt (PR #7, 14.12.2026), iPad getestet; Dur-Dominante in Moll und Moll-Skalennamen gemergt (PR #8, 14.12.2026), iPad getestet; Klavierklang und gemeinsames Tempo gemergt (PR #9, 14.12.2026), iPad getestet; Umbau Stufe 1 „Neuer Rahmen“ (mit der Akkordfolge) in PR #11 | Andreas: PR #11 testen (siehe Block „Umbau Stufe 1“) | `pentatonik/` |
 
 ## Geplant
 
+## Unterbrochen
+
 ### Skalen & Akkorde – Umbau Stufe 1 – Neuer Rahmen
-- **Zustand:** geplant
+- **Zustand:** unterbrochen
 - **Tool:** Skalen & Akkorde – Griffbrett
 - **Seit:** 15.12.2026 · **Zuletzt:** 15.12.2026
 - **Schlagworte:** Umbau, Neuordnung, Anforderungen, Einstiege, Ansichtsstufe, Einstellungen, Akkordfolge
@@ -77,19 +79,100 @@ erledigte Aufgaben in `ARCHIV.md`.
         (senkrechtes Griffbild, Finger/Ton, Fingersatz, gängige Akkorde, Griffstil Lagerfeuer) ·
         3 Lied (Griffwahl, Kapo, Transponieren, Zieltöne) · 4 Metronom · 5 Griffbrett lernen
         (Dreiklänge, Töne finden, Licks mit Tab) · 6 Nachschlagewerk ausbauen
-  - [ ] Umsetzen (Claude Code)
-  - [ ] Test durch Andreas am Laptop und auf dem iPad
-- **Nächster Handgriff:** Claude Code: Stufe 1 umsetzen, Fragen zur Umsetzung unten eintragen
+  - [x] Umgesetzt (15.12.2026, Claude Code, Branch `umbau-stufe1`, PR #11; enthält die Akkordfolge
+        aus PR #10, auf den Stand von `main` gebracht): Kopfzeile mit vier Einstiegen, Ansichtsstufe
+        (gespeichert, zeigt überall alles; Kennzeichnung `data-ab`) und Zahnrad; Fußleiste mit
+        Abspielen je Einstieg, Tempo, Gitarre/Klavier, „Ton an“ (auch der fehlte im Auftrag, gehört
+        zum Abspielen) und Platz für das Metronom; „Lied / Akkordfolge“ mit eigenem Akkord-Zustand
+        (`state.lied`, überschreibt den Einstieg „Akkord“ nicht), ohne Box-Kopplung und Überlagerung,
+        Griff nah am vorigen; Befund „offen–4.“: ein Lage-Knopf wählt immer einen Griff (bisheriger,
+        sonst erster der Liste; in beiden Einstiegen); „Nachschlagen“ mit den Artikeln aus
+        `docs/wissen/` (eingebettet per `werkzeuge/akkordtypen_einbauen.py`, Reihenfolge nach
+        `docs/wissen/README.md`); Weichen: `saiten()`, `koord()`, `TEXTE`, `anzeigeZustand()`,
+        Klassen `bedienung`/`anzeige`, umbrechendes Layout; README nach Einstiegen. **Entschieden
+        (Auslegung, von Andreas bestätigt 15.12.2026):** Abspielknöpfe des jeweiligen Einstiegs in
+        der Fußleiste (im Lied auch Anschlag und Arpeggio); im Lied Name, Lage, Griffliste, ★/✕ und
+        Griffbrett, keine Eingabearten und Erklär-Knöpfe; Erklärtexte gelten als Inhalt (nicht in
+        `TEXTE`). Geprüft in Edge: Kern gegen vorher unverändert (8 800 Fälle), Einstiege, Lied,
+        Abspielen, Migration gespeicherter Daten, Nachschlagen, `file://`, Bilder 1280/820 px
+  - [x] Test durch Andreas am Laptop (15.12.2026): alles funktioniert bis auf zwei Befunde:
+        1. **Schalter „Deutsch“ wirkt in „Lied / Akkordfolge“ nicht:** Bei ausgeschaltetem „Deutsch“
+           erzeugt die Vorlage 12-Takt-Blues auf B die Folge `H7 | E7 | … | Fis7`, der Akkordname
+           darunter heißt aber B7 (D♯, F♯). Die Folge (Eingabefeld, Akkordreihe, Vorlagen-Grundton)
+           muss sich nach dem Schalter richten wie der Rest der App; beim Umschalten stellt sich eine
+           schon eingegebene Folge mit um
+        2. **Grundton der Vorlage wirkt erst nach erneutem Tipp auf die Vorlage** – wenig intuitiv
+  - [x] Entscheidung im Chat (15.12.2026, Andreas) zu Befund 2: **Transponieren wird aus Stufe 3 in
+        Stufe 1 vorgezogen.** Das Auswahlfeld „Vorlagen auf“ wird zur **Tonart der Folge**: ein
+        Wechsel verschiebt die ganze Folge (auch eine selbst eingetippte) sofort um das Intervall,
+        Akkordtypen und Bass (`C/E`) bleiben erhalten; Vorlagen erscheinen auf der eingestellten
+        Tonart. Dazu zwei Knöpfe „− / +“ (Halbton tiefer/höher) wie in der Skizze. Schreibweise der
+        neuen Grundtöne nach dem Schalter „Deutsch“ und so, wie die App sie sonst wählt (keine
+        Doppelvorzeichen). Die Tonart wird mit der Folge gespeichert (Datenformat hat schon
+        Tonart/Grundton). Kapo bleibt in Stufe 3
+  - [x] Befunde 1 und 2 umgesetzt (15.12.2026, Claude Code, Branch `umbau-stufe1`, PR #11): Folge
+        immer in der Schreibweise des Schalters „Deutsch“, beim Umschalten umgeschrieben (samt
+        Vorlagen-Name und gezeigtem Akkord); Auswahlfeld „Tonart“ mit „− / +“ verschiebt die ganze
+        Folge (Akkordtypen, Bass bleiben; Unlesbares bleibt stehen; Vorlagen-Name und gezeigter Akkord
+        gehen mit; während des Abspielens hält ein Wechsel an). Gespeichert werden zusätzlich `moll`
+        und `deutsch`. **Entschieden (Auslegung, von Andreas bestätigt 15.12.2026):** auf demselben
+        Branch/PR; die Tonart einer eingetippten Folge wird nicht geraten (Feld = Bezug); Folgen ohne
+        Angabe der Schreibweise (von vorher) gelten als in der Schreibweise der App und werden einmal
+        sauber geschrieben (`H7` → `B7` ohne „Deutsch“). **Selbst entschieden:** Schreibweise beim
+        Verschieben nach der Stufe in der Tonart, Moll-Tonart nur für eine unveränderte Moll-Vorlage
+        (eine Änderung von Hand schaltet auf Dur, sonst stünde in Des z. B. `Cis/Eis`). Geprüft in
+        Edge: Befund-Fall, Verschieben in viele Tonarten, Speichern/Laden, Kern unverändert
+  - [x] Zweiter Test durch Andreas am Laptop (15.12.2026): passt bis auf Befund 3:
+        3. **Tonart der Folge stimmt nicht:** Die Liste hat nur Dur-Tonarten, und beim Eintippen
+           bleibt sie auf der zuletzt eingestellten Tonart (`Am | F | C G | E7` zeigte „G“).
+           Ein Wechsel verschiebt dann von einer falschen Tonart aus. Entscheidung (Chat,
+           15.12.2026, Andreas):
+           - Die Liste enthält **Dur- und Moll-Tonarten**, angezeigt mit Tongeschlecht
+             („C-Dur“, „A-Moll“; Schreibweise nach „Deutsch“)
+           - **Beim Eintippen** leitet die App die Tonart aus dem **ersten Akkord** ab: Moll-Akkord
+             (Akkordtyp mit kleiner Terz, z. B. m, m7, m7♭5) → Moll auf seinem Grundton, sonst Dur.
+             Sofort angezeigt. Bei Vorlagen gilt die Tonart der Vorlage
+           - **Die Liste bleibt im Tongeschlecht der Folge:** eine Moll-Folge bietet nur
+             Moll-Tonarten an, eine Dur-Folge nur Dur-Tonarten. Wechsel in der Liste und „− / +“
+             verschieben die Folge wie bisher
+           - **Tonart korrigieren, ohne zu verschieben** (für Lieder, die nicht auf dem
+             Grundakkord beginnen): erst in Stufe 3, wenn die Zieltöne die richtige Tonart brauchen
+  - [x] Entscheidung im Chat (15.12.2026, Andreas): **Samples bekommen eine eigene Umbau-Stufe
+        „Klang“** (mehrere Dateien, Samples für Gitarre und Klavier, offline über den Service
+        Worker, synthetischer Klang als Rückfall), neue Reihenfolge: 1 Neuer Rahmen · 2 Akkord
+        Einfach · 3 Lied · 4 Metronom · **5 Klang** · 6 Griffbrett lernen · 7 Nachschlagewerk.
+        Dazu jetzt in Stufe 1 eine **weitere Weiche:** die gesamte Klangerzeugung läuft über eine
+        Stelle („Instrument“: spielt Töne mit Zeitpunkt, Dauer, Lautstärke; heute Gitarre und
+        Klavier synthetisch). Abspielen, Mitleuchten, Tempo, Akkordfolge und später Metronom und
+        Begleitung sprechen nur mit dieser Stelle; ein späteres Sample-Instrument ersetzt sie, ohne
+        dass der Rest der App geändert wird. Anforderung A-04 und Rahmen „Klang“ in
+        `docs/anforderungen.md`
+  - [ ] Befund 3 und die Weiche „Klang“ umsetzen (Claude Code)
+  - [ ] Test durch Andreas am Laptop und auf dem iPad, danach mergen
+- **Nächster Handgriff:** Claude Code: Befund 3 und die Weiche „Klang“ umsetzen (siehe Punkte), dann
+  Andreas testen lassen
+- **Ungeprüft / unsicher:** iPad (Fußleiste unten im Hoch- und Querformat, Bildschirmtastatur im Lied);
+  wie sich die Ordnung im Alltag anfühlt
 - **Wartet auf Andreas:** –
-- **Wo:** `pentatonik/index.html`, `README.md`, Branch der Akkordfolge
+- **Wo:** Branch `umbau-stufe1` (gepusht, PR #11); `pentatonik/index.html`, `README.md`,
+  `pentatonik/README.md`, `werkzeuge/akkordtypen_einbauen.py`
 - **Nicht gesichert:** –
-- **Auftrag:** (Chat, 15.12.2026) Stufe 1 wie unter „Fertig, wenn“ umsetzen. Vor dem Bauen
-  `docs/anforderungen.md` lesen (Rahmen, Abschnitte 5 und 6). Was in den bisherigen Entscheidungen
-  a)–ak) steht, gilt weiter, außer der Box-Kopplung in der Akkordfolge. Bei Zweifeln, ob etwas
-  eine „neue Funktion“ ist: weglassen und unten fragen
+- **Auftrag:** (Chat, 15.12.2026) Befund 3 und die Weiche „Klang“ wie unter „Punkte“ umsetzen (die
+  Weiche ändert nichts Hörbares; Klang, Tempo und Mitleuchten müssen danach genau wie vorher
+  funktionieren), README ergänzen; dann Test durch Andreas, erst danach mergen. Hinweis: Der Chat
+  hatte Befunde 1 und 2 schon einmal in diesen Block geschrieben; in der aktuellen Datei fehlte der
+  Eintrag wieder (vermutlich Branchwechsel oder Überschreiben). Bitte prüfen, dass Änderungen des
+  Chats an `STAND.md` nicht verloren gehen
 - **Fragen an den Chat:**
-
-## Unterbrochen
+  - Die Artikel nennen in „In der App ausprobieren“ noch die alten Reiter
+    (`docs/wissen/wie-akkorde-zusammenspielen.md` Z. 244 „Reiter „Akkorde““,
+    `docs/wissen/typische-akkordfolgen.md` Z. 225); ebenso die Kopfzeilen von `docs/akkordtypen.md`
+    und `docs/skalen.md` (dort nicht in der App sichtbar). Bitte auf die Einstiege umstellen, danach
+    `python werkzeuge/akkordtypen_einbauen.py`
+  - Die Knöpfe der Vorlagen schreiben die Stufen jetzt wie das Nachschlagewerk mit „m“
+    („Pop I–V–VIm–IV“, „Jazz IIm–V–I“, „Moll-Kadenz Im–IVm–V7–Im“). Passt das?
+  - Neue Nutzer starten im Einstieg „Akkord“ mit Ansichtsstufe „Alles“. Soll der Start später
+    „Einfach“ sein (wenn die Stufen etwas ausblenden)?
 
 ### Skalen & Akkorde – Griffe nach Lage und Eingabe per Akkordname
 - **Zustand:** unterbrochen
@@ -479,10 +562,10 @@ erledigte Aufgaben in `ARCHIV.md`.
         (15.12.2026, Andreas): Der PR wird im Umbau Stufe 1 „Neuer Rahmen“ gemergt, die
         Akkordfolge wird zum Einstieg „Lied / Akkordfolge“, **ohne Box-Kopplung**; Griffwahl „nah am
         vorigen Griff“. Weiter im Block „Umbau Stufe 1 – Neuer Rahmen“
-- **Nächster Handgriff:** Claude Code: im Block „Umbau Stufe 1 – Neuer Rahmen“ weiter; dieser Block
-  wird mit dessen Abschluss archiviert
+- **Nächster Handgriff:** im Block „Umbau Stufe 1 – Neuer Rahmen“ weiter (PR #11 enthält diesen PR);
+  dieser Block wird mit dessen Abschluss archiviert
 - **Wartet auf Andreas:** –
 - **Wo:** `pentatonik/index.html`
 - **Nicht gesichert:** –
-- **Auftrag:** (Chat, 15.12.2026) siehe Block „Umbau Stufe 1 – Neuer Rahmen“
+- **Auftrag:**
 - **Fragen an den Chat:**
