@@ -147,22 +147,29 @@ erledigte Aufgaben in `ARCHIV.md`.
         Begleitung sprechen nur mit dieser Stelle; ein späteres Sample-Instrument ersetzt sie, ohne
         dass der Rest der App geändert wird. Anforderung A-04 und Rahmen „Klang“ in
         `docs/anforderungen.md`
-  - [ ] Befund 3 und die Weiche „Klang“ umsetzen (Claude Code)
+  - [x] Befund 3 und die Weiche „Klang“ umgesetzt (15.12.2026, Claude Code, Branch `umbau-stufe1`,
+        PR #11): Liste „Tonart“ mit Tongeschlecht („C-Dur“, „A-Moll“), Tonart beim Eintippen aus
+        dem ersten Akkord, Liste mit Akkorden nur im Tongeschlecht der Folge; Klang nur noch über
+        `INSTRUMENTE` (`spiele(midi, wann, laut, dauer)`, `anschlag(n)`), Mitleuchten steuert die
+        App. **Entschieden (Auslegung, von Andreas bestätigt 15.12.2026):** ohne Akkorde zeigt die
+        Liste alle 24 Tonarten (Wahl setzt nur die Tonart); Vorlagen auf dem Grundton der
+        eingestellten Tonart (Moll-Kadenz bei „C-Dur“ → C-Moll); erster Akkord unlesbar → Tonart
+        bleibt; gespeicherte Folgen ohne `moll` bekommen die Tonart beim Laden aus dem ersten Akkord.
+        Geprüft in Edge: Befund-Fall und Varianten; Klang mit aufgezeichneter Audio-Schnittstelle
+        vor/nach gleich (154 Töne, Stopps, Mitleuchten); Kern unverändert (8 800 Fälle). Verlorene
+        Chat-Einträge: Ursache war die alte `STAND.md` auf dem Branch (der Chat liest die
+        ausgecheckte Datei); `main` ist jetzt in den Branch gemergt und wird nach jeder Änderung an
+        `STAND.md` wieder gemergt
   - [ ] Test durch Andreas am Laptop und auf dem iPad, danach mergen
-- **Nächster Handgriff:** Claude Code: Befund 3 und die Weiche „Klang“ umsetzen (siehe Punkte), dann
-  Andreas testen lassen
+- **Nächster Handgriff:** Andreas: PR #11 am Laptop testen, vor allem Schritt 8.6 (Tonart) und 8.7
+  (Klang) der Testanleitung im PR; danach mergen (Claude Code), dann iPad
 - **Ungeprüft / unsicher:** iPad (Fußleiste unten im Hoch- und Querformat, Bildschirmtastatur im Lied);
   wie sich die Ordnung im Alltag anfühlt
-- **Wartet auf Andreas:** –
+- **Wartet auf Andreas:** Test PR #11 (Tonart, Klang)
 - **Wo:** Branch `umbau-stufe1` (gepusht, PR #11); `pentatonik/index.html`, `README.md`,
   `pentatonik/README.md`, `werkzeuge/akkordtypen_einbauen.py`
 - **Nicht gesichert:** –
-- **Auftrag:** (Chat, 15.12.2026) Befund 3 und die Weiche „Klang“ wie unter „Punkte“ umsetzen (die
-  Weiche ändert nichts Hörbares; Klang, Tempo und Mitleuchten müssen danach genau wie vorher
-  funktionieren), README ergänzen; dann Test durch Andreas, erst danach mergen. Hinweis: Der Chat
-  hatte Befunde 1 und 2 schon einmal in diesen Block geschrieben; in der aktuellen Datei fehlte der
-  Eintrag wieder (vermutlich Branchwechsel oder Überschreiben). Bitte prüfen, dass Änderungen des
-  Chats an `STAND.md` nicht verloren gehen
+- **Auftrag:**
 - **Fragen an den Chat:**
   - Die Artikel nennen in „In der App ausprobieren“ noch die alten Reiter
     (`docs/wissen/wie-akkorde-zusammenspielen.md` Z. 244 „Reiter „Akkorde““,
