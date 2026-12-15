@@ -165,8 +165,11 @@ Durparallele von Am, F die von Dm, G die von Em.
 ### Die Stufentheorie: Zahlen
 
 Man nummeriert die Akkorde nach dem Ton der Tonleiter, auf dem sie stehen, mit römischen Ziffern:
-in C-Dur I = C, II = Dm, III = Em, IV = F, V = G, VI = Am, VII = H°. Oft schreibt man Moll-Akkorde
-mit kleinen Ziffern (ii, iii, vi). Diese Schreibweise ist international üblich, im Jazz („II – V –
+in C-Dur I = C, IIm = Dm, IIIm = Em, IV = F, V = G, VIm = Am, VII° = H°. Das **m** hinter der
+Zahl heißt Moll, ohne m ist der Akkord Dur. **Beispiel:** „I – VIm – IIm – V“ ist in C-Dur
+C – Am – Dm – G, in G-Dur G – Em – Am – D. In vielen Büchern schreibt man Moll-Akkorde stattdessen
+mit kleinen Ziffern (ii, iii, vi) – gemeint ist dasselbe. Die Stufenschreibweise ist international
+üblich, im Jazz („IIm – V –
 I“), in der Popmusik und in fast allen englischsprachigen Büchern.
 
 ### Die Funktionstheorie: Rollen
@@ -182,12 +185,12 @@ im Musikunterricht im deutschsprachigen Raum verbreitet. Daher kommt es, dass ma
 | Akkord | Stufe | Funktionstheorie | englisch |
 |---|---|---|---|
 | C | I | Tonika (T) | tonic |
-| Dm | II | Subdominantparallele (Sp) | supertonic |
-| Em | III | Dominantparallele (Dp) | mediant |
+| Dm | IIm | Subdominantparallele (Sp) | supertonic |
+| Em | IIIm | Dominantparallele (Dp) | mediant |
 | F | IV | Subdominante (S) | subdominant |
 | G | V | Dominante (D) | dominant |
-| Am | VI | Tonikaparallele (Tp) | submediant |
-| H° | VII | verkürzter Dominantseptakkord | leading-tone chord |
+| Am | VIm | Tonikaparallele (Tp) | submediant |
+| H° | VII° | verkürzter Dominantseptakkord | leading-tone chord |
 | D, D7 | V/V | Doppeldominante (DD) | secondary dominant, „V of V“ |
 
 Beide Systeme beschreiben dieselbe Musik. Die App nennt deshalb in „Akkord erklärt“ beides: die
@@ -227,7 +230,7 @@ vereinfachten Riemanns Theorie und machten die Funktionstheorie zum Standard im
 deutschsprachigen Musikunterricht; aus dieser Tradition stammen Kürzel wie DD für die
 Doppeldominante. In den USA und England setzte sich dagegen die Stufenschreibweise durch, und
 der Jazz entwickelte daraus seine eigene Praxis mit Akkordsymbolen (Dm7 – G7 – Cmaj7) und
-Stufenfolgen (II – V – I).
+Stufenfolgen (IIm – V – I).
 
 Ganz unumstritten ist die Funktionstheorie nicht: Kritiker werfen ihr vor, sie gebe Regeln als
 Naturgesetze aus, die eigentlich aus dem Geschmack einer bestimmten Epoche stammen. Als

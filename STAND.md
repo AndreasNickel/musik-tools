@@ -1,6 +1,6 @@
 # Stand musik-tools
 
-Stand: 09.12.2026
+Stand: 15.12.2026
 
 Arbeitsstand des Repos: was fertig ist, was als Nächstes kommt, was zurückgestellt ist.
 Aufbau und Regeln wie in `cad_tools` (siehe `cad_tools/docs/sitzungsende.md`). Ideen, die noch
@@ -11,7 +11,83 @@ erledigte Aufgaben in `ARCHIV.md`.
 
 | Tool | Status | Nächster Schritt | Wo |
 |---|---|---|---|
-| Skalen & Akkorde – Griffbrett | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz; Akkordname und Griffliste gemergt (PR #1), iPad getestet; Erklär-Knöpfe gemergt (PR #2, 07.12.2026); Positionen-Text und Funktionstexte gemergt (PR #3, 09.12.2026); Skala erklärt gemergt (PR #4, 09.12.2026), iPad getestet; Töne abspielen gemergt (PR #5, 09.12.2026), iPad getestet; Skala über Akkord nach Position gemergt (PR #6, 14.12.2026), iPad getestet; Doppel- und Zwischendominanten gemergt (PR #7, 14.12.2026), iPad getestet; Dur-Dominante in Moll und Moll-Skalennamen gemergt (PR #8, 14.12.2026), iPad getestet; Klavierklang und gemeinsames Tempo gemergt (PR #9, 14.12.2026), iPad getestet; Akkordfolge in PR #10 | siehe Block | `pentatonik/` |
+| Skalen & Akkorde – Griffbrett | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz; Akkordname und Griffliste gemergt (PR #1), iPad getestet; Erklär-Knöpfe gemergt (PR #2, 07.12.2026); Positionen-Text und Funktionstexte gemergt (PR #3, 09.12.2026); Skala erklärt gemergt (PR #4, 09.12.2026), iPad getestet; Töne abspielen gemergt (PR #5, 09.12.2026), iPad getestet; Skala über Akkord nach Position gemergt (PR #6, 14.12.2026), iPad getestet; Doppel- und Zwischendominanten gemergt (PR #7, 14.12.2026), iPad getestet; Dur-Dominante in Moll und Moll-Skalennamen gemergt (PR #8, 14.12.2026), iPad getestet; Klavierklang und gemeinsames Tempo gemergt (PR #9, 14.12.2026), iPad getestet | Umbau nach Anforderungen, Stufe 1 „Neuer Rahmen“ (siehe Block) | `pentatonik/` |
+
+## Geplant
+
+### Skalen & Akkorde – Umbau Stufe 1 – Neuer Rahmen
+- **Zustand:** geplant
+- **Tool:** Skalen & Akkorde – Griffbrett
+- **Seit:** 15.12.2026 · **Zuletzt:** 15.12.2026
+- **Schlagworte:** Umbau, Neuordnung, Anforderungen, Einstiege, Ansichtsstufe, Einstellungen, Akkordfolge
+- **Ziel:** Die App bekommt die neue Ordnung aus `docs/anforderungen.md` (Abschnitt 6, Grundgerüst),
+  **ohne neue Funktionen**: Sie kann danach alles wie bisher, ist aber nach Aufgaben geordnet und hat
+  die Weichen für die späteren Stufen. Skizze: https://claude.ai/artifact/6RtvUEwqQXit24FZnwotMS
+  (zeigt schon spätere Stufen; für Stufe 1 gilt nur die Ordnung, nicht die neuen Inhalte)
+- **Fertig, wenn:**
+  - **Vorher:** PR der Akkordfolge auf den aktuellen Stand bringen und mit diesem Umbau mergen
+    (ein PR oder zwei nacheinander, wie es für Claude Code einfacher ist)
+  - **Kopfzeile** auf jedem Bildschirm: App-Name, vier Einstiege „Akkord“, „Lied / Akkordfolge“,
+    „Griffbrett lernen“, „Nachschlagen“, rechts die **Ansichtsstufe** „Einfach | Mehr | Alles“ und das
+    **Zahnrad** (Einstellungen). Gewählter Einstieg und Stufe werden gespeichert
+  - **Akkord** = heutiger Reiter „Akkorde“ mit allem, was er hat (Eingabearten, Griffe, Filter,
+    Bewertung, Überlagerung, Erklär-Knöpfe), aber **ohne** den Bereich „Akkordfolge“
+  - **Lied / Akkordfolge** = die Akkordfolge aus dem PR als eigener Einstieg: Eingabe, Vorlagen,
+    Speichern, Durchschalten, Abspielen oben; darunter Akkordname, Griffbrett und Griff des aktuellen
+    Akkords wie im Einstieg „Akkord“ (derselbe Code, nicht kopiert). Änderungen gegenüber dem PR:
+    - **keine Box-Kopplung**: Griffwahl beim Wechsel immer „nah am vorigen Griff“ (geringster
+      Abstand der Lage), beim ersten Akkord gilt w); keine Überlagerung in diesem Einstieg
+    - Befund aus dem Test: Ein Tipp auf „offen–4.“ zeigt alle Akkordtöne statt des ersten Griffs –
+      richten, so dass w) gilt
+    - Datenformat und Code-Baustein der Akkordfolge bleiben wie im PR beschrieben
+  - **Griffbrett lernen** = heutiger Reiter „Skalen“ mit allem, was er hat (inkl. Skala erklärt,
+    Positionen, CAGED-Namen). Die Kopplung Box → Griff bleibt, wo sie heute ist (Überlagerung im
+    Einstieg „Akkord“); sie gehört laut Anforderungen künftig nach „Griffbrett lernen“, das kommt
+    in Stufe 5
+  - **Nachschlagen**: zeigt die Artikel aus `docs/wissen/` (heute zwei) lesbar in der App, offline,
+    eingebettet per Skript wie `docs/akkordtypen.md`; Übersicht mit den Titeln, Tipp öffnet den
+    Artikel. Der Stand-Vermerk des Artikels („mit Quellen“) darf sichtbar sein
+  - **Fußleiste** auf jedem Bildschirm: Abspielen (spielt, was im Einstieg gerade abspielbar ist:
+    Akkord, Skala bzw. Folge), der heutige Temporegler, Umschalter Gitarre/Klavier. Platz für das
+    spätere Metronom vorsehen (Stufe 4), noch nicht bauen
+  - **Zahnrad** öffnet die Einstellungen: Stimmung, Bundzahl, deutsche Tonnamen, Beschriftung
+    Töne/Intervalle (alles, was heute als Einstellung über die Reiter verteilt ist)
+  - **Ansichtsstufe**: Schalter funktioniert und wird gespeichert, **zeigt aber in Stufe 1 überall
+    alles**. Technisch so angelegt, dass spätere Stufen einzelne Bedienelemente per Kennzeichnung
+    (z. B. „ab Mehr“, „nur Alles“) ein- und ausblenden, ohne Umbau
+  - **Weichen** (aus `docs/anforderungen.md`, Rahmen; nur anlegen, nicht nutzen):
+    - Saiten und Stimmung als Daten, nirgends fest 6 Saiten im Code
+    - Oberflächentexte an einer Stelle gesammelt (spätere Übersetzung)
+    - eine einzige Funktion rechnet Saite/Bund in Bildschirm-Koordinaten (später Linkshänder)
+    - der Anzeigezustand (Einstieg, Akkord, Skala, Folge, Stufe) ist als Daten lesbar und
+      schreibbar (später Teilen per Link)
+    - Bedienung und Anzeige getrennt (später Vorführmodus)
+    - Layout so, dass es sich für schmale Bildschirme zusammenschieben lässt (Handy später; kein
+      Handy-Layout bauen)
+  - Gespeicherte Daten (Bewertungen ★/✕, gespeicherte Folgen, Einstellungen) gehen beim Update
+    nicht verloren
+  - Funktioniert in Edge und iPad-Safari, offline; README neu nach Einstiegen gegliedert
+- **Grenzen:** keine neuen Funktionen (kein senkrechtes Griffbild, kein Fingersatz, kein Metronom,
+  kein Kapo, keine Zieltöne, keine Tab) – die kommen in Stufe 2–6. Eine Datei ohne Bibliotheken.
+  Optik darf sich an der Skizze orientieren, muss aber nicht
+- **Punkte:**
+  - [x] Personen, Anforderungen, Abgleich und Grundgerüst im Chat mit Andreas geklärt
+        (15.12.2026, `docs/anforderungen.md`)
+  - [x] Reihenfolge des Umbaus entschieden (Chat, 15.12.2026): 1 Neuer Rahmen · 2 Akkord Einfach
+        (senkrechtes Griffbild, Finger/Ton, Fingersatz, gängige Akkorde, Griffstil Lagerfeuer) ·
+        3 Lied (Griffwahl, Kapo, Transponieren, Zieltöne) · 4 Metronom · 5 Griffbrett lernen
+        (Dreiklänge, Töne finden, Licks mit Tab) · 6 Nachschlagewerk ausbauen
+  - [ ] Umsetzen (Claude Code)
+  - [ ] Test durch Andreas am Laptop und auf dem iPad
+- **Nächster Handgriff:** Claude Code: Stufe 1 umsetzen, Fragen zur Umsetzung unten eintragen
+- **Wartet auf Andreas:** –
+- **Wo:** `pentatonik/index.html`, `README.md`, Branch der Akkordfolge
+- **Nicht gesichert:** –
+- **Auftrag:** (Chat, 15.12.2026) Stufe 1 wie unter „Fertig, wenn“ umsetzen. Vor dem Bauen
+  `docs/anforderungen.md` lesen (Rahmen, Abschnitte 5 und 6). Was in den bisherigen Entscheidungen
+  a)–ak) steht, gilt weiter, außer der Box-Kopplung in der Akkordfolge. Bei Zweifeln, ob etwas
+  eine „neue Funktion“ ist: weglassen und unten fragen
+- **Fragen an den Chat:**
 
 ## Unterbrochen
 
@@ -346,7 +422,7 @@ erledigte Aufgaben in `ARCHIV.md`.
 ### Skalen & Akkorde – Akkordfolge (Backing Tracks, Stufe 1)
 - **Zustand:** unterbrochen
 - **Tool:** Skalen & Akkorde – Griffbrett
-- **Seit:** 14.12.2026 · **Zuletzt:** 14.12.2026
+- **Seit:** 14.12.2026 · **Zuletzt:** 15.12.2026
 - **Schlagworte:** Akkordfolge, Progression, Backing Track, Üben, Vorlagen, Blues
 - **Ziel:** Eine Akkordfolge eingeben oder aus Vorlagen wählen, Akkord für Akkord durchschalten oder
   im Tempo abspielen; Griffbrett, Griff und Überlagerung wechseln mit. Erste Stufe der Idee
@@ -385,24 +461,28 @@ erledigte Aufgaben in `ARCHIV.md`.
         und Code so, dass ein späterer Umzug ohne Umbau geht. Grund: Andreas will sich eine
         spätere kommerzielle Nutzung und die Weitergabe an Anfänger nicht verbauen, aber keinen
         überdimensionierten Reiter, falls es bei Stufe 1 bleibt
-  - [x] Umgesetzt (14.12.2026, Claude Code, Branch `akkordfolge`, PR #10): Bereich „Akkordfolge ▸“
-        oben im Reiter „Akkorde“; Texteingabe mit Takten, „Nicht erkannt: …“ und durchgestrichene
-        Namen; Vorlagen auf wählbarem Grundton (Schreibweise nach Tonart, Moll-Vorlagen auf dem
-        Moll-Grundton, Name z. B. „12-Takt-Blues in A“); ◀ ▶ und Antippen; Griffwahl Box bzw.
-        nächstgelegene Lage, erster Akkord nach w); Abspielen von vorn mit „Wiederholen“; Speichern,
-        Laden (setzt Tempo), Umbenennen, Löschen. **Entschieden:** Datenformat
-        `{ format, version, name, grundton, taktart, tempo, takte }` unter `akkordfolgen-v1`;
-        Baustein `Akkordfolge` mit eigenen Bedienelementen, an die App nur über das Objekt in
-        `einbauen()` gebunden; Jazz-Vorlage IIm7 V7 Imaj7 Imaj7 (4 Takte); Anhalten auch durch
-        Antippen, ◀ ▶, Textänderung, Reiterwechsel, „▶ Skala“/„▶ Arpeggio“. Alle Testfälle des
-        Auftrags in Edge bestanden, Box-Kopplung gegen `main` unverändert (260 Fälle)
-  - [ ] Test Edge (Andreas, Testanleitung PR #10), danach mergen (Claude Code)
-  - [ ] Test iPad nach dem Merge (Andreas, Schritt 11)
-- **Nächster Handgriff:** Andreas: PR #10 am Laptop testen (`pentatonik/index.html` per Doppelklick, solange
-  `akkordfolge` ausgecheckt ist; Testanleitung im PR)
-- **Ungeprüft / unsicher:** wie sich das Abspielen anhört; iPad (Bildschirmtastatur, `|`); `file://`
-- **Wartet auf Andreas:** Test PR #10
-- **Wo:** Branch `akkordfolge` (gepusht, PR #10); `pentatonik/index.html`, `README.md`, `pentatonik/README.md`
+  - [x] Umgesetzt (Claude Code, PR der Akkordfolge; Einzelheiten im PR)
+  - [x] Test durch Andreas am Laptop (14./15.12.2026), Befunde:
+        - Optik: die Schaltfläche „Akkordfolge“ sitzt oben ungünstig (später)
+        - Beim Durchschalten stehen alle Griffe im 5.–8. Bund: Ursache ist die vom Chat
+          festgelegte Regel „Überlagerung an + Box gewählt → Griff in der Box“ (Box 1
+          A-Moll-Pentatonik, E-Form); für reines Durchschalten nicht, was man erwartet (Denkfehler
+          im Auftrag, nicht in der Umsetzung)
+        - Klick auf „offen–4.“ zeigt alle Akkordtöne statt des ersten Griffs – widerspricht w)
+  - [x] Entscheidung im Chat (15.12.2026, Andreas): **PR nicht mergen, liegen lassen.** Andreas will
+        weg vom Denken in Funktionen hin zum Denken in Anforderungen (z. B. „Wie greife ich F2?“ ≠
+        „Die Band spielt F2, was kann ich solieren?“; Lagerfeuer-Akustik ≠ Funk-Band mit Strat;
+        Backing Tracks zeigen die üblichen Griffe je Niveau). Erst die Anforderungen klären (Idee
+        „Neuordnung nach Anforderungen“ in `IDEEN.md`), dann entscheiden, wie die Griffwahl der
+        Akkordfolge aussieht und was aus dem PR übernommen wird
+  - [x] Anforderungen geklärt (`docs/anforderungen.md`, 15.12.2026). Entscheidung im Chat
+        (15.12.2026, Andreas): Der PR wird im Umbau Stufe 1 „Neuer Rahmen“ gemergt, die
+        Akkordfolge wird zum Einstieg „Lied / Akkordfolge“, **ohne Box-Kopplung**; Griffwahl „nah am
+        vorigen Griff“. Weiter im Block „Umbau Stufe 1 – Neuer Rahmen“
+- **Nächster Handgriff:** Claude Code: im Block „Umbau Stufe 1 – Neuer Rahmen“ weiter; dieser Block
+  wird mit dessen Abschluss archiviert
+- **Wartet auf Andreas:** –
+- **Wo:** `pentatonik/index.html`
 - **Nicht gesichert:** –
-- **Auftrag:**
+- **Auftrag:** (Chat, 15.12.2026) siehe Block „Umbau Stufe 1 – Neuer Rahmen“
 - **Fragen an den Chat:**
