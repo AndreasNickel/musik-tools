@@ -49,7 +49,9 @@ Die beiden Ideen vom 06.12.2026 sind seit 07.12.2026 eine Aufgabe in `STAND.md`
   Gitarre (Auslöser für „mehrere Dateien“), (5) einfaches Schlagzeug. Besonderheit: Während die
   Begleitung läuft, wechselt auf dem Griffbrett der Akkord mit, und die Überlagerung zeigt die
   passenden Skalentöne. Grenze: klingt wie Keyboard-Begleitautomatik, nicht wie eine Band; zum
-  Üben ausreichend. Andreas will das angehen (14.12.2026).
+  Üben ausreichend. Andreas will das angehen (14.12.2026). Stand 15.12.2026: Stufe (1) ist als
+  Einstieg „Lied / Akkordfolge“ im Umbau, Stufe (4) Samples ist eigene Umbau-Stufe „Klang“
+  (`STAND.md`, `docs/anforderungen.md`).
 - **14.12.2026 – Ansichtsstufen (Anfänger / Fortgeschritten / Experte).** Anlass: Die Seite ist
   ziemlich voll; die App soll auch Bekannten helfen, die eher Anfänger sind, und Andreas selbst
   braucht oft nur den Standard. Skizze: eine Einstellung für den Umfang der Oberfläche. Anfänger:

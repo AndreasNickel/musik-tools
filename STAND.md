@@ -122,16 +122,47 @@ erledigte Aufgaben in `ARCHIV.md`.
         Verschieben nach der Stufe in der Tonart, Moll-Tonart nur für eine unveränderte Moll-Vorlage
         (eine Änderung von Hand schaltet auf Dur, sonst stünde in Des z. B. `Cis/Eis`). Geprüft in
         Edge: Befund-Fall, Verschieben in viele Tonarten, Speichern/Laden, Kern unverändert
+  - [x] Zweiter Test durch Andreas am Laptop (15.12.2026): passt bis auf Befund 3:
+        3. **Tonart der Folge stimmt nicht:** Die Liste hat nur Dur-Tonarten, und beim Eintippen
+           bleibt sie auf der zuletzt eingestellten Tonart (`Am | F | C G | E7` zeigte „G“).
+           Ein Wechsel verschiebt dann von einer falschen Tonart aus. Entscheidung (Chat,
+           15.12.2026, Andreas):
+           - Die Liste enthält **Dur- und Moll-Tonarten**, angezeigt mit Tongeschlecht
+             („C-Dur“, „A-Moll“; Schreibweise nach „Deutsch“)
+           - **Beim Eintippen** leitet die App die Tonart aus dem **ersten Akkord** ab: Moll-Akkord
+             (Akkordtyp mit kleiner Terz, z. B. m, m7, m7♭5) → Moll auf seinem Grundton, sonst Dur.
+             Sofort angezeigt. Bei Vorlagen gilt die Tonart der Vorlage
+           - **Die Liste bleibt im Tongeschlecht der Folge:** eine Moll-Folge bietet nur
+             Moll-Tonarten an, eine Dur-Folge nur Dur-Tonarten. Wechsel in der Liste und „− / +“
+             verschieben die Folge wie bisher
+           - **Tonart korrigieren, ohne zu verschieben** (für Lieder, die nicht auf dem
+             Grundakkord beginnen): erst in Stufe 3, wenn die Zieltöne die richtige Tonart brauchen
+  - [x] Entscheidung im Chat (15.12.2026, Andreas): **Samples bekommen eine eigene Umbau-Stufe
+        „Klang“** (mehrere Dateien, Samples für Gitarre und Klavier, offline über den Service
+        Worker, synthetischer Klang als Rückfall), neue Reihenfolge: 1 Neuer Rahmen · 2 Akkord
+        Einfach · 3 Lied · 4 Metronom · **5 Klang** · 6 Griffbrett lernen · 7 Nachschlagewerk.
+        Dazu jetzt in Stufe 1 eine **weitere Weiche:** die gesamte Klangerzeugung läuft über eine
+        Stelle („Instrument“: spielt Töne mit Zeitpunkt, Dauer, Lautstärke; heute Gitarre und
+        Klavier synthetisch). Abspielen, Mitleuchten, Tempo, Akkordfolge und später Metronom und
+        Begleitung sprechen nur mit dieser Stelle; ein späteres Sample-Instrument ersetzt sie, ohne
+        dass der Rest der App geändert wird. Anforderung A-04 und Rahmen „Klang“ in
+        `docs/anforderungen.md`
+  - [ ] Befund 3 und die Weiche „Klang“ umsetzen (Claude Code)
   - [ ] Test durch Andreas am Laptop und auf dem iPad, danach mergen
-- **Nächster Handgriff:** Andreas: PR #11 am Laptop testen, vor allem Schritt 8 „Schreibweise und
-  Tonart“ der Testanleitung im PR; danach mergen (Claude Code), dann iPad
+- **Nächster Handgriff:** Claude Code: Befund 3 und die Weiche „Klang“ umsetzen (siehe Punkte), dann
+  Andreas testen lassen
 - **Ungeprüft / unsicher:** iPad (Fußleiste unten im Hoch- und Querformat, Bildschirmtastatur im Lied);
   wie sich die Ordnung im Alltag anfühlt
-- **Wartet auf Andreas:** Test PR #11 (Schreibweise und Tonart)
+- **Wartet auf Andreas:** –
 - **Wo:** Branch `umbau-stufe1` (gepusht, PR #11); `pentatonik/index.html`, `README.md`,
   `pentatonik/README.md`, `werkzeuge/akkordtypen_einbauen.py`
 - **Nicht gesichert:** –
-- **Auftrag:**
+- **Auftrag:** (Chat, 15.12.2026) Befund 3 und die Weiche „Klang“ wie unter „Punkte“ umsetzen (die
+  Weiche ändert nichts Hörbares; Klang, Tempo und Mitleuchten müssen danach genau wie vorher
+  funktionieren), README ergänzen; dann Test durch Andreas, erst danach mergen. Hinweis: Der Chat
+  hatte Befunde 1 und 2 schon einmal in diesen Block geschrieben; in der aktuellen Datei fehlte der
+  Eintrag wieder (vermutlich Branchwechsel oder Überschreiben). Bitte prüfen, dass Änderungen des
+  Chats an `STAND.md` nicht verloren gehen
 - **Fragen an den Chat:**
   - Die Artikel nennen in „In der App ausprobieren“ noch die alten Reiter
     (`docs/wissen/wie-akkorde-zusammenspielen.md` Z. 244 „Reiter „Akkorde““,
