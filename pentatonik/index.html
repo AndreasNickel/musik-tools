@@ -2119,6 +2119,7 @@ const TEXTE = {
   folge: { akkorde: 'Akkorde', textPh: 'z. B. Am | F | C G | E7', textAria: 'Akkordfolge',
            textHinweis: '„|“ trennt Takte (4/4); zwei Akkorde in einem Takt teilen ihn. Namen wie bei „Akkordname“.',
            tonart: 'Tonart', grundtonAria: 'Tonart der Folge (ein Wechsel verschiebt die ganze Folge)',
+           tonartName: (ton, moll) => `${ton}-${moll ? 'Moll' : 'Dur'}`,
            tieferAria: 'ganze Folge einen Halbton tiefer', hoeherAria: 'ganze Folge einen Halbton höher',
            // Vorlagen: [Knopf, Kurzname für den Namen der Folge]
            vorlagen: { blues: ['12-Takt-Blues', '12-Takt-Blues'], pop: ['Pop I–V–VIm–IV', 'Pop'], jazz: ['Jazz IIm–V–I', 'Jazz'],
@@ -3750,13 +3751,17 @@ function renderSkalaErklaert() {
 }
 
 // ================= Töne abspielen =================
-// Gezupfte Saite nach Karplus-Strong, selbst erzeugt über die Web Audio API (keine Audiodateien, offline).
-// Tonhöhen als MIDI-Nummern (E2 = 40, wie TUNINGS.open). Der AudioContext entsteht beim ersten Antippen
-// (Safari erlaubt Ton erst nach einer Berührung).
+// Aufbau (Weiche „Klang“, Umbau Stufe 1): Nur die Instrumente (INSTRUMENTE, weiter unten) erzeugen Klang. Der Rest
+// der App – Abspielen, Mitleuchten, Tempo, Akkordfolge, später Metronom und Begleitung – spielt Töne nur über
+// ton() bzw. instrument() und weiß nicht, wie der Klang entsteht. Ein späteres Sample-Instrument ersetzt einen
+// Eintrag in INSTRUMENTE, ohne dass sich der Rest ändert.
+// Heute: Gezupfte Saite nach Karplus-Strong und Klavier per additiver Synthese, selbst erzeugt über die Web Audio
+// API (keine Audiodateien, offline). Tonhöhen als MIDI-Nummern (E2 = 40, wie TUNINGS.open). Der AudioContext
+// entsteht beim ersten Antippen (Safari erlaubt Ton erst nach einer Berührung).
 let audioCtx = null, skalenStand = null, letzterReiter = null;
 const tonPuffer = {};                       // MIDI -> { buf, rate }
 const tonProtokoll = [];                    // die letzten gespielten Töne { midi, t, s, f } (für Tests)
-let wiedergabe = null;                      // laufende Folge: { art, quellen, timer }
+let wiedergabe = null;                      // laufende Folge: { art, quellen (Töne mit stopp()), timer }
 function audio() {
   if (!audioCtx) {
     const AC = window.AudioContext || window.webkitAudioContext;
@@ -3832,23 +3837,44 @@ function klavierPufferFuer(ctx, midi) {
   buf.copyToChannel ? buf.copyToChannel(y, 0) : buf.getChannelData(0).set(y);
   return (klavierPuffer[midi] = { buf, rate: 1 });
 }
-// Einen Ton zum Zeitpunkt „wann“ (Sekunden ab jetzt) spielen; leuchtet auf dem Griffbrett mit.
-// s/f: Saite und Bund des Punkts; fehlen sie, leuchten alle Punkte mit genau dieser Tonhöhe
-function ton(midi, wann = 0, s = null, f = null, laut = 0.32) {
-  tonProtokoll.push({ midi, t: +wann.toFixed(3), s, f, klang: state.klang });
-  if (tonProtokoll.length > 300) tonProtokoll.shift();
-  const ctx = audio();
-  const timer = setTimeout(() => leuchte(midi, s, f), Math.max(0, wann * 1000));
-  if (wiedergabe) wiedergabe.timer.push(timer);
-  if (!ctx) return;
-  const klavier = state.klang === 'klavier';
-  const { buf, rate } = klavier ? klavierPufferFuer(ctx, midi) : saitenPuffer(ctx, midi);
-  if (klavier) laut *= 0.85;
+// ================= Instrument (Weiche „Klang“) =================
+// Ein Instrument hat:
+//   spiele(midi, wann, laut, dauer) – einen Ton spielen: wann in Sekunden ab jetzt, laut als Verstärkung (0–1,
+//     üblich 0,26–0,32), dauer in Sekunden oder null (ausklingen lassen). Liefert einen Ton mit stopp() oder
+//     null (kein Ton möglich). Die heutigen Klänge klingen immer aus und übergehen die Dauer.
+//   anschlag(n) – wie ein Akkord aus n Tönen angeschlagen wird: je Ton { wann, laut }.
+// Ausgewählt nach „Gitarre | Klavier“ (state.klang).
+function pufferTon(ctx, { buf, rate }, wann, laut) {
   const q = ctx.createBufferSource(), g = ctx.createGain();
   q.buffer = buf; q.playbackRate.value = rate; g.gain.value = laut;
   q.connect(g); g.connect(ctx.destination);
   q.start(ctx.currentTime + 0.02 + wann);
-  if (wiedergabe) wiedergabe.quellen.push(q);
+  return { stopp() { try { q.stop(); } catch (e) {} } };
+}
+const INSTRUMENTE = {
+  // Gitarre: Abschlag, Saiten leicht versetzt
+  gitarre: {
+    spiele(midi, wann, laut, dauer = null) { const ctx = audio(); return ctx && pufferTon(ctx, saitenPuffer(ctx, midi), wann, laut); },
+    anschlag: n => Array.from({ length: n }, (_, i) => ({ wann: i * 0.035, laut: 0.26 }))
+  },
+  // Klavier: alle Töne zugleich, leiser je mehr Töne; insgesamt etwas leiser als die Gitarre
+  klavier: {
+    spiele(midi, wann, laut, dauer = null) { const ctx = audio(); return ctx && pufferTon(ctx, klavierPufferFuer(ctx, midi), wann, laut * 0.85); },
+    anschlag: n => Array.from({ length: n }, () => ({ wann: 0, laut: Math.min(0.26, 0.7 / n) }))
+  }
+};
+const instrument = () => INSTRUMENTE[state.klang] || INSTRUMENTE.gitarre;
+
+// Einen Ton zum Zeitpunkt „wann“ (Sekunden ab jetzt) auf dem gewählten Instrument spielen; leuchtet auf dem
+// Griffbrett zur selben Zeit mit. s/f: Saite und Bund des Punkts; fehlen sie, leuchten alle Punkte mit genau
+// dieser Tonhöhe. Während einer Folge merkt sich „wiedergabe“ Ton und Zeitgeber, damit stoppe() alles anhält
+function ton(midi, wann = 0, s = null, f = null, laut = 0.32, dauer = null) {
+  tonProtokoll.push({ midi, t: +wann.toFixed(3), s, f, klang: state.klang });
+  if (tonProtokoll.length > 300) tonProtokoll.shift();
+  const klang = instrument().spiele(midi, wann, laut, dauer);
+  const timer = setTimeout(() => leuchte(midi, s, f), Math.max(0, wann * 1000));
+  if (wiedergabe) wiedergabe.timer.push(timer);
+  if (klang && wiedergabe) wiedergabe.quellen.push(klang);
 }
 function leuchte(midi, s, f) {
   const open = TUNING[state.tuning].open;
@@ -3859,7 +3885,7 @@ function leuchte(midi, s, f) {
 }
 function stoppe() {
   if (!wiedergabe) return;
-  wiedergabe.quellen.forEach(q => { try { q.stop(); } catch (e) {} });
+  wiedergabe.quellen.forEach(q => q.stopp());
   wiedergabe.timer.forEach(clearTimeout);
   wiedergabe = null;
   zeigeWiedergabe();
@@ -3930,9 +3956,9 @@ function anschlag() {
   const t = akkordToene();
   if (!state.ton || !t.length) return;
   stoppe();
-  // Gitarre: Abschlag, Saiten leicht versetzt; Klavier: alle Töne zugleich, leiser je mehr Töne
-  if (state.klang === 'klavier') t.forEach(n => ton(n.midi, 0, n.s, n.f, Math.min(0.26, 0.7 / t.length)));
-  else t.forEach((n, i) => ton(n.midi, i * 0.035, n.s, n.f, 0.26));
+  // wie angeschlagen wird (versetzt, Lautstärke), bestimmt das Instrument
+  const art = instrument().anschlag(t.length);
+  t.forEach((n, i) => ton(n.midi, art[i].wann, n.s, n.f, art[i].laut));
 }
 function arpeggio() {
   spieleFolge('arpeggio', akkordToene().map((n, i) => ({ ...n, t: i * achtel() })));
@@ -3943,11 +3969,13 @@ function arpeggio() {
 // Datenformat einer Folge (eigenständig, in der README beschrieben):
 //   { format: 'akkordfolge', version: 1, name, grundton: 0–11 (C = 0, Tonart der Folge), taktart: '4/4',
 //     tempo: Schläge/min, takte: [['Am'], ['F'], ['C', 'G'], ['E7']],  // je Takt die Akkordnamen; mehrere teilen den Takt
-//     moll: true/false (Tonart Moll; nur für die Schreibweise beim Verschieben),
+//     moll: true/false (Tongeschlecht der Tonart: Moll bzw. Dur),
 //     deutsch: true/false (Schreibweise der Namen: deutsch H/B/Fis oder international B/B♭/F♯) }
 // Gespeichert getrennt vom übrigen Zustand unter „akkordfolgen-v1“: { text, grundton, moll, deutsch, name,
 // wiederholen, index, gespeichert: [Folge …] }. Die Folge steht immer in der Schreibweise der App (Schalter
-// „Deutsch“): abgleichen() schreibt sie um, sobald die beiden auseinanderliegen. An die App gebunden nur über das Objekt „app“ (siehe einbauen); seit dem
+// „Deutsch“): abgleichen() schreibt sie um, sobald die beiden auseinanderliegen. Die Tonart (grundton, moll)
+// ergibt sich aus dem ersten Akkord (kleine Terz → Moll, sonst Dur; tonartBestimmen), bei Vorlagen aus der Vorlage;
+// Verschieben ändert sie mit der Folge. An die App gebunden nur über das Objekt „app“ (siehe einbauen); seit dem
 // Umbau Stufe 1 steht der Baustein im eigenen Einstieg „Lied / Akkordfolge“. Texte: app.texte (TEXTE.folge).
 const Akkordfolge = (() => {
   const SPEICHER = 'akkordfolgen-v1';
@@ -4011,6 +4039,14 @@ const Akkordfolge = (() => {
     // ohne Angabe (Folgen von vorher): als Schreibweise der App lesen und einmal sauber schreiben (H7 → B7 ohne „Deutsch“)
     if (typeof z.deutsch !== 'boolean') { z.deutsch = app.deutsch(); umschreiben(0); }
     else if (z.deutsch !== app.deutsch()) umschreiben(0);
+  }
+  // Tonart aus dem ersten Akkord der Folge (Eintippen, Laden, Start); ist er nicht lesbar, bleibt die bisherige
+  function tonartBestimmen() {
+    const erster = takteAus(z.text).flat()[0];
+    const ta = erster && app.tonartAus(erster);
+    if (!ta) return;
+    z.grundton = ta.grundton; z.moll = ta.moll;
+    sichern();
   }
   // ganze Folge in eine andere Tonart verschieben (Auswahlfeld „Tonart“, Knöpfe − / +)
   function verschiebe(ht) {
@@ -4093,6 +4129,7 @@ const Akkordfolge = (() => {
     sichern();
     if (d) { d.text.value = z.text; d.name.value = z.name; d.hinweis.textContent = ''; }
     abgleichen();
+    if (typeof f.moll !== 'boolean') tonartBestimmen();   // Folgen von vorher: Tonart aus dem ersten Akkord
   }
   function lade() {
     const f = gewaehlt();
@@ -4124,6 +4161,7 @@ const Akkordfolge = (() => {
   function einbauen(behaelter, a) {
     app = a; T = a.texte;
     abgleichen();
+    tonartBestimmen();
     const e = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
     behaelter.innerHTML = `
       <div class="folge-inhalt">
@@ -4162,10 +4200,15 @@ const Akkordfolge = (() => {
           name: q('folge-name'), liste: q('folge-liste'), hinweis: q('folge-hinweis') };
     if (!a.spielknopf) d.spielen.title = T.spielen;
     d.text.value = z.text; d.name.value = z.name;
-    // eigene Eingabe: die Folge gilt nicht mehr als Moll-Vorlage (Schreibweise beim Verschieben nach Dur)
-    d.text.addEventListener('input', () => { stopp(); z.text = d.text.value; z.moll = false; sichern(); zeige(); });
+    // eigene Eingabe: Tonart aus dem ersten Akkord
+    d.text.addEventListener('input', () => { stopp(); z.text = d.text.value; tonartBestimmen(); sichern(); zeige(); });
     d.name.addEventListener('input', () => { z.name = d.name.value; sichern(); });
-    d.grundton.onchange = () => verschiebe(+d.grundton.value - z.grundton);
+    // Wert „Grundton:m“ bzw. „Grundton:d“; ohne Akkorde setzt eine Wahl nur die Tonart, sonst wird verschoben
+    d.grundton.onchange = () => {
+      const [g, art] = d.grundton.value.split(':');
+      if (!akkorde().length) { z.grundton = +g; z.moll = art === 'm'; sichern(); zeige(); }
+      else verschiebe(+g - z.grundton);
+    };
     q('folge-tiefer').onclick = () => verschiebe(-1);
     q('folge-hoeher').onclick = () => verschiebe(1);
     VORLAGEN.forEach(v => {
@@ -4188,10 +4231,15 @@ const Akkordfolge = (() => {
     const l = akkorde();
     if (document.activeElement !== d.text) d.text.value = z.text;
     if (document.activeElement !== d.name) d.name.value = z.name;
-    // Grundton-Auswahl in der aktuellen Schreibweise (Deutsch an/aus)
+    // Tonart-Auswahl in der aktuellen Schreibweise (Deutsch an/aus): mit Akkorden nur das Tongeschlecht der Folge,
+    // ohne alle 24 (Dur zuerst)
     d.grundton.innerHTML = '';
-    for (let pc = 0; pc < 12; pc++) { const o = document.createElement('option'); o.value = pc; o.textContent = app.tonName(pc); d.grundton.appendChild(o); }
-    d.grundton.value = z.grundton;
+    const arten = l.length ? [z.moll] : [false, true];
+    arten.forEach(moll => { for (let pc = 0; pc < 12; pc++) {
+      const o = document.createElement('option'); o.value = pc + (moll ? ':m' : ':d');
+      o.textContent = T.tonartName(tonart(pc, moll).replace(/m$/, ''), moll); d.grundton.appendChild(o);
+    } });
+    d.grundton.value = z.grundton + (z.moll ? ':m' : ':d');
     // unbekannte Namen gekennzeichnet (in der Reihe durchgestrichen und hier aufgezählt)
     const falsch = [...new Set(l.filter(a => !a.ok).map(a => a.name))];
     d.fehler.textContent = falsch.length ? T.nichtErkannt + falsch.join(', ') : '';
@@ -4622,6 +4670,13 @@ Akkordfolge.einbauen($('folge'), {
   aktuellerName: () => state.lied.cName,
   tonName: pc => plainName(pc),
   deutsch: () => state.german,
+  // Tonart aus einem Akkordnamen: Grundton; Moll bei kleiner Terz ohne große (m, m7, m7♭5, °), sonst Dur
+  tonartAus(name) {
+    const p = parseChordName(name);
+    if (p.error !== undefined) return null;
+    const I = p.sets[0];
+    return { grundton: p.root.pc, moll: I.has(3) && !I.has(4) };
+  },
   mitDeutsch(wert, fn) { const g = state.german; state.german = wert; try { return fn(); } finally { state.german = g; } },
   benenne: name => { state.lied.cName = name; },
   neuZeichnen: () => render(),

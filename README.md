@@ -169,16 +169,23 @@ aufklappbarer Bereich im Reiter „Akkorde“.
   `B` ↔ `B♭`), samt einem von einer Vorlage gesetzten Namen („… in H“ ↔ „… in B“). Unbekannte Namen stehen unter dem Feld („Nicht
   erkannt: Xm“) und sind in der Reihe durchgestrichen. Darunter die Folge als Reihe antippbarer
   Akkorde, nach Takten gruppiert.
-- **Tonart** (Auswahlfeld, daneben „−“ / „+“ für einen Halbton tiefer/höher; Transponieren, aus
-  Stufe 3 vorgezogen): Ein Wechsel verschiebt die ganze Folge sofort, auch eine selbst eingetippte.
-  Akkordtypen und Bass bleiben (`C | C/E | Am7` in D: `D | D/Fis | Hm7`), Unlesbares bleibt stehen.
-  Die Tonart gilt als Bezug; die App rät sie nicht aus den Akkorden (eingetippte Folge in G, Feld
-  auf C: einfach den Abstand einstellen, z. B. C → D für einen Ganzton höher). Schreibweise: Jeder
-  Ton behält seine Stufe in der Tonart (Fis in A-Dur wird Gis in H-Dur, `Pop in Es`: Es B Cm As);
-  ergäbe das ein Doppelvorzeichen, gilt die übliche Schreibweise des Tons. Die Tonart einer
-  Moll-Vorlage wird dabei als Moll geschrieben (Moll-Kadenz in Am, + → `Bm Esm F7 Bm`), bis man die
-  Folge von Hand ändert. Ein von einer Vorlage gesetzter Name geht mit („Pop in D“). Während des
-  Abspielens hält ein Wechsel an. Kapo kommt in Stufe 3.
+- **Tonart** (Auswahlfeld mit Tongeschlecht, „C-Dur“, „A-Moll“, Schreibweise nach „Deutsch“;
+  daneben „−“ / „+“ für einen Halbton tiefer/höher; Transponieren, aus Stufe 3 vorgezogen):
+  - **Woher:** Beim Eintippen gilt die Tonart des **ersten Akkords**: Akkordtyp mit kleiner Terz
+    (m, m7, m7♭5, °) ergibt Moll auf seinem Grundton, sonst Dur (`Am | F | C G | E7` → A-Moll,
+    `Fmaj7 | G` → F-Dur, `Csus4` → C-Dur). Ist der erste Akkord nicht lesbar, bleibt die bisherige.
+    Vorlagen bringen ihre Tonart mit (Grundton der eingestellten Tonart; Moll-Kadenz bei „C-Dur“ →
+    C-Moll). Gespeicherte Folgen von vorher bekommen sie beim Laden aus dem ersten Akkord.
+  - **Liste:** mit Akkorden nur die 12 Tonarten im Tongeschlecht der Folge; ohne Akkorde alle 24
+    (Dur zuerst), eine Wahl setzt dann nur die Tonart für die nächste Vorlage.
+  - **Verschieben:** Ein Wechsel in der Liste oder „− / +“ verschiebt die ganze Folge sofort, auch
+    eine selbst eingetippte. Akkordtypen und Bass bleiben (`C | C/E | Am7` in D: `D | D/Fis | Hm7`),
+    Unlesbares bleibt stehen. Schreibweise: Jeder Ton behält seine Stufe in der Tonart (Fis in
+    A-Dur wird Gis in H-Dur, `Pop in Es`: Es B Cm As; Moll-Kadenz in a-Moll, + → `Bm Esm F7 Bm`);
+    ergäbe das ein Doppelvorzeichen, gilt die übliche Schreibweise des Tons. Ein von einer Vorlage
+    gesetzter Name geht mit („Pop in D“). Während des Abspielens hält ein Wechsel an.
+  - Die Tonart korrigieren, ohne zu verschieben (Lieder, die nicht auf dem Grundakkord beginnen),
+    und Kapo kommen in Stufe 3.
 - **Vorlagen** in der eingestellten Tonart: 12-Takt-Blues (I7 IV7 I7 I7 | IV7 IV7 I7 I7 |
   V7 IV7 I7 V7), Pop I–V–VIm–IV, Jazz IIm–V–I (IIm7 V7 Imaj7 Imaj7), Moll-Kadenz Im–IVm–V7–Im
   und Flamenco/Andalusische Kadenz (Im ♭VII ♭VI V); die beiden letzten in Moll (auf A: Am Dm E7
@@ -216,7 +223,7 @@ aufklappbarer Bereich im Reiter „Akkorde“.
   ```
 
   `grundton` 0–11 (C = 0, Tonart der Folge), `tempo` in Schlägen pro Minute, `takte` je Takt die
-  Akkordnamen, `moll` Tonart in Moll (nur für die Schreibweise beim Verschieben), `deutsch` die
+  Akkordnamen, `moll` Tongeschlecht der Tonart (Moll bzw. Dur; fehlt es, gilt der erste Akkord), `deutsch` die
   Schreibweise der Namen (`true`: H, B = B♭, Fis; `false`: B, B♭, F♯). Folgen ohne `deutsch` (von
   vor dieser Version) gelten als in der Schreibweise der App und werden beim Laden einmal sauber
   geschrieben. Der Eintrag `akkordfolgen-v1` enthält dazu den Arbeitsstand (`text`, `grundton`,
@@ -279,7 +286,8 @@ geöffnete Artikel wird gespeichert. Reihenfolge wie in der Tabelle „Inhalt“
 ### Töne abspielen (Fußleiste)
 
 Schalter **„Ton an“** in der Fußleiste (gespeichert). Die App erzeugt den Klang selbst: gezupfte
-Saite nach Karplus-Strong über die Web Audio API, keine Audiodateien, keine Bibliothek, offline.
+Saite nach Karplus-Strong über die Web Audio API, keine Audiodateien, keine Bibliothek, offline
+(alles über die Instrumente, siehe „Weichen“).
 Die Tonhöhe ergibt sich aus Stimmung und Bund.
 
 - **Klang „Gitarre | Klavier“:** Umschalter in der Fußleiste (gespeichert); gilt für alles, was
@@ -326,6 +334,15 @@ Im Umbau Stufe 1 angelegt, noch nicht genutzt (Rahmen in `docs/anforderungen.md`
   Namen und Artikel `anzeige` (später Vorführmodus).
 - **Schmale Bildschirme:** Kopfzeile, Fußleiste und Bedienreihen brechen um; ein eigenes
   Handy-Layout gibt es nicht.
+- **Klang über eine Stelle** (für Samples in der Umbau-Stufe „Klang“, Anforderung A-04): Nur die
+  Instrumente in `INSTRUMENTE` (heute `gitarre` und `klavier`, beide synthetisch) erzeugen Klang.
+  Ein Instrument hat `spiele(midi, wann, laut, dauer)` (liefert einen Ton mit `stopp()`) und
+  `anschlag(n)` (wie ein Akkord aus n Tönen angeschlagen wird: je Ton Zeitversatz und Lautstärke).
+  Abspielen, Mitleuchten, Tempo und Akkordfolge spielen nur über `ton()` bzw. `instrument()`; das
+  Mitleuchten steuert die App zur selben Zeit, das Instrument weiß nichts vom Griffbrett. Ein
+  Sample-Instrument ersetzt einen Eintrag, ohne dass sich der Rest ändert. Geprüft: Mit
+  aufgezeichneter Audio-Schnittstelle sind alle Töne (Puffer, Tonhöhe, Lautstärke, Zeitpunkt),
+  Stopps und das Mitleuchten vor und nach dem Umbau gleich.
 
 ### iPad einrichten
 
@@ -370,5 +387,6 @@ Getestet: Chromium-Browser (Windows) und iPad-Safari. Akkordname und Griffliste 
 Edge (Windows), automatisch über eine Testseite, und iPad-Safari (Andreas). Erklär-Knöpfe
 (07.12.2026): Edge, automatisch; iPad-Safari noch nicht. Umbau Stufe 1 (15.12.2026): Edge,
 automatisch (Griffe, Griffbrett und Skalen in allen Stimmungen unverändert gegenüber vorher,
-8 800 Fälle), Laptop (Andreas); Schreibweise und Tonart der Akkordfolge (15.12.2026): Edge,
-automatisch; iPad-Safari offen.
+8 800 Fälle), Laptop (Andreas); Schreibweise und Tonart der Akkordfolge, Weiche „Klang“
+(15.12.2026): Edge, automatisch (Klang mit aufgezeichneter Audio-Schnittstelle gleich wie vorher);
+iPad-Safari offen.

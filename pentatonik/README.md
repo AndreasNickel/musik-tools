@@ -15,6 +15,7 @@ stolperfallen:
   - Cache-Namen in sw.js müssen je App eindeutig sein (gemeinsamer Speicher unter andreasnickel.github.io)
   - Texte für „Akkord erklärt“ und „Akkordlehre“ in docs/akkordtypen.md, für „Skala erklärt“ in docs/skalen.md, Artikel in docs/wissen/ ändern, dann python werkzeuge/akkordtypen_einbauen.py
   - Texte der Bedienung stehen in TEXTE im Skript, im HTML nur Schlüssel (data-t …)
+  - Klang nur über INSTRUMENTE (spiele, anschlag) und ton(); kein AudioContext außerhalb davon (Weiche für Samples)
 ---
 # Skalen & Akkorde – Griffbrett
 
