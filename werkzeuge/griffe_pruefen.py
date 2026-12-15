@@ -9,6 +9,7 @@ Geprüft wird je Zeile (Griff und leichte Form), Standardstimmung E A D G H e:
   weggelassene reine Quinte ist erlaubt wie bei den Griffen der App und erscheint als Hinweis)
 - Finger und Griff passen zusammen: „x“ ↔ „x“, „0“ ↔ Leersaite, 1–4 ↔ gegriffener Bund
 - ein Finger liegt nur in einem Bund; liegt er auf mehreren Saiten (Barré), klingt darunter keine Leersaite
+- andere Fingersätze im Hinweis passen ebenso zum Griff
 - Spalte „Liste“ nur leer oder ★
 
 Gefundene Fehler werden gemeldet, nichts wird still korrigiert (Auftrag des Chats, 15.12.2026).
@@ -134,6 +135,17 @@ def pruefe(text: str):
             else:
                 f, h = pruefe_griff(t[0], t[1], teile[0], teile[1], wo + ", leichte Form")
                 meldungen += f; hinweise += h
+        # andere Fingersätze im Hinweis: derselbe Griff, andere Finger (je sechs Zahlen, Erläuterung in Klammern)
+        m = re.search(r"Andere Fingersätze:\s*(.*)$", hinweis)
+        if m:
+            for nr_v, teil in enumerate(re.split(r",\s*(?=[x0-4](?:\s+[x0-4]){5})", m.group(1)), 1):
+                v = re.match(r"^((?:[x0-4]\s+){5}[x0-4])\s*(?:\((.*)\))?\s*$", teil.strip())
+                if not v:
+                    meldungen.append(f"{wo}: anderer Fingersatz „{teil.strip()}“ nicht lesbar (sechs Werte 0–4 bzw. x, "
+                                     f"Erläuterung in Klammern)")
+                    continue
+                f, h = pruefe_griff(t[0], t[1], griff, v.group(1), f"{wo}, anderer Fingersatz {nr_v}")
+                meldungen += f; hinweise += [x for x in h if "ohne Quinte" not in x]
         if liste not in ("", "★"):
             meldungen.append(f"{wo}: Spalte „Liste“ enthält „{liste}“ (erlaubt: leer oder ★)")
         eintraege.append(name)

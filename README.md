@@ -80,10 +80,13 @@ gespeichert und gilt dort wieder.
     Leersaiten als Ring in der Farbe mit Zahl. Die Farben sind deutlich verschieden hell (relative
     Helligkeit 0,52 / 0,13 / 0,32 / 0,07 / 0,04) und stehen als `--r1` … `--rx` im CSS; sie gelten
     künftig überall für Akkordtöne. Legende nur mit den vorkommenden Rollen.
-- **Leichte Form** neben der vollen Form („Volle Form“ / „Leichte Form von C“, nie „C/E“), je mit
-  der Zeile aus dem Hinweis der Tabelle („volle Form: …; leichte Form: …“). Die leichte Form
-  leuchtet beim Abspielen nicht mit; ihre Punkte lassen sich antippen.
-- **Andere Fingersätze** aus dem Hinweis als Text unter dem Griffbild.
+- **Weitere Griffbilder** rechts neben der vollen Form, in dieser Reihenfolge (Andreas, 15.12.2026):
+  „Volle Form“, je ein „Anderer Fingersatz“ (derselbe Griff mit den Fingern aus dem Hinweis
+  „Andere Fingersätze: …“, darunter die Erläuterung aus der Klammer, z. B. bei G „praktisch, wenn
+  danach C kommt“), „Leichte Form von C“ (nie „C/E“). Unter der vollen und der leichten Form die
+  Zeile aus dem Hinweis („volle Form: …; leichte Form: …“). „Finger | Ton“ gilt für alle Bilder; bei
+  „Ton“ zeigen volle Form und andere Fingersätze dasselbe. Die Reihe bricht bei wenig Platz um. Nur
+  die volle Form leuchtet beim Abspielen mit; die Punkte aller Bilder lassen sich antippen.
 - **Weitere Griffe** (nur „Einfach“): ◀ „Griff 2 von 7“ ▶ blättert durch die Griffe des Griffstils
   (bei „Lagerfeuer“ mit Tabellengriff nur dieser, daher ausgeblendet; sonst die sichtbaren Griffe
   der Griffliste, ★ zuerst, über alle Lagen; die Lage springt mit). Am Laptop auch ← →.
@@ -420,7 +423,7 @@ Neue Versionen lädt die App bei Internetverbindung im Hintergrund und übernimm
 | `../docs/griffe-gaengig.md` | gängige Griffe mit Fingersatz, leichter Form und Liste ★ für den Einstieg „Akkord“ (im Chat gepflegt, von Andreas bestätigt) |
 | `../docs/anforderungen.md` | Personen, Anforderungen und Grundgerüst der Oberfläche (Umbau in Stufen) |
 | `../werkzeuge/akkordtypen_einbauen.py` | kopiert `docs/akkordtypen.md`, `docs/skalen.md`, `docs/griffe-gaengig.md` und `docs/wissen/*.md` unverändert in `index.html` (Blöcke `mdAkkordtypen`, `mdSkalen`, `mdGriffe`, `mdWissen`); `--pruefen` prüft nur |
-| `../werkzeuge/griffe_pruefen.py` | prüft `docs/griffe-gaengig.md` (jeder Griff ergibt die Töne seines Akkords, weggelassene reine Quinte erlaubt; Finger passen zu den Bünden; Barré ohne Leersaite darunter); läuft beim Einbauen mit, meldet statt still zu korrigieren (Exitcode 1) |
+| `../werkzeuge/griffe_pruefen.py` | prüft `docs/griffe-gaengig.md` (jeder Griff ergibt die Töne seines Akkords, weggelassene reine Quinte erlaubt; Finger passen zu den Bünden, auch bei den anderen Fingersätzen im Hinweis; Barré ohne Leersaite darunter); läuft beim Einbauen mit, meldet statt still zu korrigieren (Exitcode 1) |
 
 Neue Dateien der App müssen in `sw.js` (Liste `DATEIEN`) eingetragen werden. Die App lädt nichts
 nach: Texte aus `docs/` werden mit dem Skript eingebaut, nach jeder Änderung an
@@ -447,5 +450,6 @@ Moll-Blues (15.12.2026): Edge, automatisch (Klang mit aufgezeichneter Audio-Schn
 iPad-Safari (Andreas, 15.12.2026). Klingender Name im Lied (15.12.2026): Edge, automatisch.
 Umbau Stufe 2 „Akkord Einfach“ (15.12.2026): Edge, automatisch
 (alle 38 Griffe der Tabelle als Lagerfeuer-Griff, Finger/Ton, Barré, Bundangabe, leichte Form,
+andere Fingersätze als Griffbild,
 Stufen ohne Zustandsverlust, Lied unverändert, Mitleuchten; Griffe und Griffbrett mit „Standard“
 und „Alles“ unverändert, 8 800 Fälle); Laptop und iPad-Safari offen.

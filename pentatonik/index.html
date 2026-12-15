@@ -148,7 +148,7 @@
   .chip.r1 { background: var(--r1); color: #1d1a17; } .chip.r3 { background: var(--r3); color: #fff; }
   .chip.r5 { background: var(--r5); color: #1d1a17; } .chip.r7 { background: var(--r7); color: #fff; }
   .chip.rx { background: var(--rx); color: #fff; }
-  .senk-hinweis, .senk-andere { font-size: 13px; margin-top: 6px; }
+  .senk-hinweis { font-size: 13px; margin-top: 6px; }
   .senk-weitere { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
   .senk-weitere span { font-size: 14px; min-width: 96px; text-align: center; }
   .nav button.on { border-color: var(--root); box-shadow: inset 0 0 0 1px var(--root); color: var(--root); }
@@ -384,7 +384,6 @@
       <div class="senk-bilder anzeige" id="cBilder"></div>
       <div class="senk-legende anzeige" id="cSenkLegende"></div>
       <div class="muted senk-hinweis anzeige" id="cSenkHinweis"></div>
-      <div class="senk-andere anzeige" id="cAndere"></div>
       <div class="senk-weitere nav bedienung" id="cWeitere" data-nur="einfach">
         <span class="muted" style="min-width:0" data-t="akkord.weiterTitel"></span>
         <button id="cWeiterVor" data-t-aria="akkord.vorher">◀</button><span id="cWeiterText"></span><button id="cWeiterNach" data-t-aria="akkord.naechster">▶</button>
@@ -2238,7 +2237,7 @@ const TEXTE = {
             stilTitel: 'Lagerfeuer: die üblichen Griffe mit Fingersatz; Standard: alle berechneten Griffe',
             zeige: 'Im Griffbild zeigen', finger: 'Finger', ton: 'Ton',
             volleForm: 'Volle Form', leichteForm: n => `Leichte Form von ${n}`,
-            andere: 'Andere Fingersätze:', ohneFinger: 'Fingersatz nur für gängige Griffe.',
+            andere: 'Anderer Fingersatz', ohneFinger: 'Fingersatz nur für gängige Griffe.',
             nichtGaengig: 'Nicht unter den gängigen Griffen: gezeigt wird der erste Griff aus „Standard“.',
             nurStandard: 'Gängige Griffe mit Fingersatz gibt es nur in Standardstimmung.',
             keinGriff: 'Kein Griff gewählt.', weiterTitel: 'Weitere Griffe', weiterText: (i, n) => `Griff ${i} von ${n}`,
@@ -3459,7 +3458,7 @@ function renderChords() {
 // Block #mdGriffe (Kopie von docs/griffe-gaengig.md, beim Einbetten von werkzeuge/griffe_pruefen.py geprüft). Die App
 // rechnet hier nichts aus, sie zeigt, was in der Datei steht. Je Tabellenzeile ein Eintrag
 // { name (deutsch), root, rest, schluessel: 'Grundton|Intervalle', voll: { frets, finger, key, lage }, leicht: … | null,
-//   stern, vollText, leichtText, andere: [Text …] }. Gilt nur in Standardstimmung und für den Akkord in Grundstellung.
+//   stern, vollText, leichtText, andere: [{ finger, text }] }. Gilt nur in Standardstimmung und für den Akkord in Grundstellung.
 let gaengigListe = null;
 function gaengig() {
   if (gaengigListe) return gaengigListe;
@@ -3489,7 +3488,15 @@ function gaengig() {
       // Hinweis: „Andere Fingersätze: …“ für sich; „volle Form: …; leichte Form: …“ je zu ihrer Form, sonst zur vollen
       let rest = hinweis, andere = [];
       const a = rest.match(/Andere Fingersätze:\s*(.*)$/);
-      if (a) { andere = a[1].split(/,\s*(?=[x0-4](?:\s+[x0-4]){5})/).map(x => x.trim()); rest = rest.slice(0, a.index).trim(); }
+      if (a) {
+        // je Variante sechs Fingerzahlen, dahinter in Klammern die Erläuterung (z. B. „praktisch, wenn danach C kommt“)
+        andere = a[1].split(/,\s*(?=[x0-4](?:\s+[x0-4]){5})/).map(x => {
+          const m = x.trim().match(/^((?:[x0-4]\s+){5}[x0-4])\s*(?:\((.*)\))?\s*$/);
+          const fi = m && zahlen(m[1]);
+          return fi ? { finger: fi, text: (m[2] || '').trim() } : null;
+        }).filter(Boolean);
+        rest = rest.slice(0, a.index).trim();
+      }
       let vollText = rest.replace(/\.$/, ''), leichtText = '';
       const v = rest.match(/volle Form:\s*([^;]*)/i), l = rest.match(/leichte Form:\s*([^;]*)/i);
       if (v || l) { vollText = v ? v[1].trim() : ''; leichtText = l ? l[1].trim() : ''; }
@@ -3625,18 +3632,18 @@ function renderSenkrecht({ pick, voice, eintrag, reihe, tones }) {
     if (zeile) { const z = document.createElement('div'); z.className = 'zeile'; z.textContent = zeile; k.appendChild(z); }
     bilder.appendChild(k);
   };
-  let andere = [], finger = null;
+  let finger = null;
   if (pick && voice) {
     const ausTabelle = eintrag && voice.key === eintrag.voll.key;
     finger = ausTabelle ? eintrag.voll.finger : null;
-    const leicht = ausTabelle && eintrag.leicht;
-    karte(leicht ? T('akkord.volleForm') : '', voice.frets, finger, ausTabelle ? eintrag.vollText : '', false);
+    const leicht = ausTabelle && eintrag.leicht, andere = ausTabelle ? eintrag.andere : [];
+    // Reihenfolge (Andreas, 15.12.2026): volle Form, andere Fingersätze (derselbe Griff), leichte Form
+    karte(leicht || andere.length ? T('akkord.volleForm') : '', voice.frets, finger, ausTabelle ? eintrag.vollText : '', false);
+    andere.forEach(a => karte(T('akkord.andere'), voice.frets, a.finger, a.text, true));
     if (leicht) karte(T('akkord.leichteForm')(pick.name), eintrag.leicht.frets, eintrag.leicht.finger, eintrag.leichtText, true);
-    if (ausTabelle) andere = eintrag.andere;
     if (state.cStil === 'lagerfeuer' && !eintrag) hinweise.push(T(state.tuning === 'std' ? 'akkord.nichtGaengig' : 'akkord.nurStandard'));
     if (state.cZeige === 'finger' && !finger) hinweise.push(T('akkord.ohneFinger'));
   } else if (pick) hinweise.push(T('akkord.keinGriff'));
-  $('cAndere').textContent = andere.length ? `${T('akkord.andere')} ${andere.join(' · ')}` : '';
   $('cSenkHinweis').textContent = hinweise.join(' ');
   // Legende: Finger bzw. Rollen der gezeigten Töne
   const lg = $('cSenkLegende'); lg.innerHTML = '';
