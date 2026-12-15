@@ -110,18 +110,28 @@ erledigte Aufgaben in `ARCHIV.md`.
         neuen Grundtöne nach dem Schalter „Deutsch“ und so, wie die App sie sonst wählt (keine
         Doppelvorzeichen). Die Tonart wird mit der Folge gespeichert (Datenformat hat schon
         Tonart/Grundton). Kapo bleibt in Stufe 3
-  - [ ] Befunde 1 und 2 umsetzen (Claude Code)
+  - [x] Befunde 1 und 2 umgesetzt (15.12.2026, Claude Code, Branch `umbau-stufe1`, PR #11): Folge
+        immer in der Schreibweise des Schalters „Deutsch“, beim Umschalten umgeschrieben (samt
+        Vorlagen-Name und gezeigtem Akkord); Auswahlfeld „Tonart“ mit „− / +“ verschiebt die ganze
+        Folge (Akkordtypen, Bass bleiben; Unlesbares bleibt stehen; Vorlagen-Name und gezeigter Akkord
+        gehen mit; während des Abspielens hält ein Wechsel an). Gespeichert werden zusätzlich `moll`
+        und `deutsch`. **Entschieden (Auslegung, von Andreas bestätigt 15.12.2026):** auf demselben
+        Branch/PR; die Tonart einer eingetippten Folge wird nicht geraten (Feld = Bezug); Folgen ohne
+        Angabe der Schreibweise (von vorher) gelten als in der Schreibweise der App und werden einmal
+        sauber geschrieben (`H7` → `B7` ohne „Deutsch“). **Selbst entschieden:** Schreibweise beim
+        Verschieben nach der Stufe in der Tonart, Moll-Tonart nur für eine unveränderte Moll-Vorlage
+        (eine Änderung von Hand schaltet auf Dur, sonst stünde in Des z. B. `Cis/Eis`). Geprüft in
+        Edge: Befund-Fall, Verschieben in viele Tonarten, Speichern/Laden, Kern unverändert
   - [ ] Test durch Andreas am Laptop und auf dem iPad, danach mergen
-- **Nächster Handgriff:** Claude Code: Befunde 1 und 2 umsetzen (siehe Punkte), dann Andreas testen
-  lassen
+- **Nächster Handgriff:** Andreas: PR #11 am Laptop testen, vor allem Schritt 8 „Schreibweise und
+  Tonart“ der Testanleitung im PR; danach mergen (Claude Code), dann iPad
 - **Ungeprüft / unsicher:** iPad (Fußleiste unten im Hoch- und Querformat, Bildschirmtastatur im Lied);
   wie sich die Ordnung im Alltag anfühlt
-- **Wartet auf Andreas:** –
+- **Wartet auf Andreas:** Test PR #11 (Schreibweise und Tonart)
 - **Wo:** Branch `umbau-stufe1` (gepusht, PR #11); `pentatonik/index.html`, `README.md`,
   `pentatonik/README.md`, `werkzeuge/akkordtypen_einbauen.py`
 - **Nicht gesichert:** –
-- **Auftrag:** (Chat, 15.12.2026, nach dem Test) Befund 1 beheben und Transponieren wie unter
-  „Punkte“ beschrieben einbauen; README ergänzen. Dann Test durch Andreas, erst danach mergen
+- **Auftrag:**
 - **Fragen an den Chat:**
   - Die Artikel nennen in „In der App ausprobieren“ noch die alten Reiter
     (`docs/wissen/wie-akkorde-zusammenspielen.md` Z. 244 „Reiter „Akkorde““,
