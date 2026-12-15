@@ -1,6 +1,6 @@
 # Skalen – Inhalte für „Skala erklärt“
 
-Quelle für die Texte im Reiter „Skalen“ des Skalen-Programms (`pentatonik/index.html`).
+Quelle für die Texte im Einstieg „Griffbrett lernen“ des Skalen-Programms (`pentatonik/index.html`).
 Geschrieben im Chat (09.12.2026), gepflegt im Chat; Claude Code übernimmt die Texte per Skript in
 die App. Zielgruppe nach Entscheidung r): verständlich auch ohne Vorwissen, Fachbegriffe werden
 erklärt (siehe „Grundbegriffe“ am Ende).
@@ -22,7 +22,7 @@ und zeigt sie oben an; die Beispiele hier stehen auf einem festen Grundton.
 | **Klang** | Charakter in wenigen Worten |
 | **Verwendung** | Stile, typische Beispiele, Tipps für die Gitarre |
 | **Über ganze Stücke** | in welcher Tonart bzw. welcher Art von Stück man die Skala über alle Akkorde spielen kann (Denkweise „Skala zur Tonart“) |
-| **Über einzelne Akkorde** | über welchen Akkorden die Skala die passende Wahl ist, wenn man bei jedem Akkordwechsel neu wählt (Denkweise „Skala zum Akkord“); Akkordsymbole als Link in den Reiter „Akkorde“ |
+| **Über einzelne Akkorde** | über welchen Akkorden die Skala die passende Wahl ist, wenn man bei jedem Akkordwechsel neu wählt (Denkweise „Skala zum Akkord“); Akkordsymbole als Link in den Einstieg „Akkord“ |
 | **Verwandt** | verwandte Skalen mit Beziehung, als Link; „auf X“ relativ zum Grundton wie in `docs/akkordtypen.md` |
 
 Die Akkorde einer Tonart (welcher Dreiklang auf welcher Stufe entsteht) rechnet die App aus und

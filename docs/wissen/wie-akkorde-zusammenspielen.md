@@ -241,7 +241,7 @@ trotzdem sehr nützlich.
 
 ## 7. Zum Ausprobieren in der App
 
-1. **Reiter „Akkorde“, Akkordname `C`:** In „Akkord erklärt“ siehst du unter „Tonarten“ die
+1. **Einstieg „Akkord“, Akkordname `C`:** In „Akkord erklärt“ siehst du unter „Tonarten“ die
    Mehrdeutigkeit: C ist Tonika in C-Dur, Dominante in F-Dur, Subdominante in G-Dur.
 2. **G7 und dann C** mit „▶ Anschlag“ abspielen: Höre, wie sich die Spannung löst. Dann G7 und
    **Am** – der Trugschluss.

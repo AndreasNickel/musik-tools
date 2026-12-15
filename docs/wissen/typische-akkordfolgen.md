@@ -222,13 +222,13 @@ E-Phrygisch-Dominant (gleiche Töne wie harmonisches A-Moll) mit dem Gis besonde
 
 ## 9. Zum Ausprobieren in der App
 
-1. **Reiter „Akkorde“, mit „▶ Anschlag“:** C – G – Am – F nacheinander anschlagen, dann dieselben
-   Akkorde als Am – F – C – G. Gleiche Akkorde, anderer Charakter.
-2. **12-Takt-Blues in A:** A7 – D7 – E7 mit A-Moll-Pentatonik als Überlagerung. Wo sind die Töne
-   gepunktet umkreist?
-3. **Andalusische Kadenz:** Am – G – F – E, beim E die Skala auf E-Phrygisch-Dominant umstellen.
-4. Sobald die **Akkordfolge** in der App fertig ist, stehen diese Folgen als Vorlagen bereit und
-   laufen im Tempo durch.
+1. **Einstieg „Lied / Akkordfolge“:** `C | G | Am | F` eintippen und abspielen, dann dieselben
+   Akkorde als `Am | F | C | G`. Gleiche Akkorde, anderer Charakter.
+2. **Vorlagen im selben Einstieg:** 12-Takt-Blues, Pop, Jazz, Moll-Kadenz und Flamenco stehen als
+   Vorlagen bereit, „Tonart“ und „− / +“ verschieben sie in jede Tonart.
+3. **12-Takt-Blues mit Skala:** Im Einstieg „Akkord“ nacheinander A7, D7, E7 eingeben und die
+   A-Moll-Pentatonik aus „Griffbrett lernen“ einblenden. Wo sind die Töne gepunktet umkreist?
+4. **Andalusische Kadenz:** Am – G – F – E, beim E die Skala auf E-Phrygisch-Dominant umstellen.
 
 ---
 

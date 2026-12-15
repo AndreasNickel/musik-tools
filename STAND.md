@@ -160,17 +160,35 @@ erledigte Aufgaben in `ARCHIV.md`.
         Chat-Einträge: Ursache war die alte `STAND.md` auf dem Branch (der Chat liest die
         ausgecheckte Datei); `main` ist jetzt in den Branch gemergt und wird nach jeder Änderung an
         `STAND.md` wieder gemergt
-  - [ ] Test durch Andreas am Laptop und auf dem iPad, danach mergen
-- **Nächster Handgriff:** Andreas: PR #11 am Laptop testen, vor allem Schritt 8.6 (Tonart) und 8.7
-  (Klang) der Testanleitung im PR; danach mergen (Claude Code), dann iPad
+  - [x] Test PR #11 durch Andreas am Laptop (15.12.2026): alles in Ordnung bis auf Befund 4:
+        4. **Vorlage „Moll-Blues“ fehlt.** Entscheidung (Chat, 15.12.2026, Andreas): neue Vorlage
+           „Moll-Blues“, Schema `Im7 | IVm7 | Im7 | Im7 | IVm7 | IVm7 | Im7 | Im7 | ♭VI7 | V7 | Im7 | V7`
+           (in A-Moll: `Am7 | Dm7 | Am7 | Am7 | Dm7 | Dm7 | Am7 | Am7 | F7 | E7 | Am7 | E7`);
+           Knopf neben „12-Takt-Blues“; Grundton wie bei den anderen Vorlagen (Tonart der Folge,
+           Tongeschlecht Moll). README ergänzen
+  - [x] Fragen an den Chat beantwortet (Chat, 15.12.2026):
+        - Artikel und Kopfzeilen auf die Einstiege umgestellt: `docs/wissen/typische-akkordfolgen.md`
+          (Abschnitt 9 neu, nennt jetzt die Vorlagen und „Tonart“/„− / +“),
+          `docs/wissen/wie-akkorde-zusammenspielen.md`, `docs/akkordtypen.md`, `docs/skalen.md`.
+          Bitte `python werkzeuge/akkordtypen_einbauen.py` ausführen (und für die Artikel das
+          Einbau-Skript des Nachschlagewerks, falls getrennt)
+        - Stufen auf den Vorlagen-Knöpfen mit „m“ („Pop I–V–VIm–IV“ usw.): **passt**, ist die
+          vereinbarte Schreibweise
+        - Start neuer Nutzer: vorerst „Alles“ lassen. Mit Stufe 2 (wenn „Einfach“ wirklich etwas
+          ausblendet) im Chat entscheiden; Empfehlung des Chats: dann „Einfach“
+  - [ ] Befund 4 umsetzen, Texte einbauen (Claude Code); kurzer Test durch Andreas, dann mergen
+  - [ ] Test auf dem iPad (nach dem Merge)
+- **Nächster Handgriff:** Claude Code: Befund 4 (Moll-Blues) umsetzen und die geänderten Texte
+  einbauen; Andreas kurz testen lassen; dann mergen, danach iPad-Test
 - **Ungeprüft / unsicher:** iPad (Fußleiste unten im Hoch- und Querformat, Bildschirmtastatur im Lied);
   wie sich die Ordnung im Alltag anfühlt
-- **Wartet auf Andreas:** Test PR #11 (Tonart, Klang)
+- **Wartet auf Andreas:** –
 - **Wo:** Branch `umbau-stufe1` (gepusht, PR #11); `pentatonik/index.html`, `README.md`,
   `pentatonik/README.md`, `werkzeuge/akkordtypen_einbauen.py`
 - **Nicht gesichert:** –
-- **Auftrag:**
-- **Fragen an den Chat:**
+- **Auftrag:** (Chat, 15.12.2026) Befund 4 und die Texte wie unter „Punkte“; danach Test durch
+  Andreas, dann mergen
+- **Fragen an den Chat:** (beantwortet, siehe Punkte)
   - Die Artikel nennen in „In der App ausprobieren“ noch die alten Reiter
     (`docs/wissen/wie-akkorde-zusammenspielen.md` Z. 244 „Reiter „Akkorde““,
     `docs/wissen/typische-akkordfolgen.md` Z. 225); ebenso die Kopfzeilen von `docs/akkordtypen.md`
