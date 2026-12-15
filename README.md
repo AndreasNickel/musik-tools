@@ -187,9 +187,10 @@ aufklappbarer Bereich im Reiter „Akkorde“.
   - Die Tonart korrigieren, ohne zu verschieben (Lieder, die nicht auf dem Grundakkord beginnen),
     und Kapo kommen in Stufe 3.
 - **Vorlagen** in der eingestellten Tonart: 12-Takt-Blues (I7 IV7 I7 I7 | IV7 IV7 I7 I7 |
-  V7 IV7 I7 V7), Pop I–V–VIm–IV, Jazz IIm–V–I (IIm7 V7 Imaj7 Imaj7), Moll-Kadenz Im–IVm–V7–Im
-  und Flamenco/Andalusische Kadenz (Im ♭VII ♭VI V); die beiden letzten in Moll (auf A: Am Dm E7
-  Am bzw. Am G F E). Schreibweise nach der Tonart (Pop auf A: A E Fism D). Eine Vorlage setzt auch
+  V7 IV7 I7 V7), Moll-Blues (Im7 IVm7 Im7 Im7 | IVm7 IVm7 Im7 Im7 | ♭VI7 V7 Im7 V7; auf A: Am7 Dm7
+  … F7 E7 Am7 E7), Pop I–V–VIm–IV, Jazz IIm–V–I (IIm7 V7 Imaj7 Imaj7), Moll-Kadenz Im–IVm–V7–Im
+  und Flamenco/Andalusische Kadenz (Im ♭VII ♭VI V); Moll-Blues, Moll-Kadenz und Flamenco in Moll
+  (auf A: Am Dm E7 Am bzw. Am G F E; eine Moll-Vorlage bei Tonart „C-Dur“ ergibt C-Moll). Schreibweise nach der Tonart (Pop auf A: A E Fism D). Eine Vorlage setzt auch
   den Namen, z. B. „12-Takt-Blues in A“. Die Knöpfe schreiben die Stufen mit „m“ für Moll wie das
   Nachschlagewerk (VIm statt VI).
 - **Akkord der Folge:** Unter der Folge stehen Akkordname, ◀ ▶, ★/✕, Basston- und Lage-Filter,
@@ -387,6 +388,6 @@ Getestet: Chromium-Browser (Windows) und iPad-Safari. Akkordname und Griffliste 
 Edge (Windows), automatisch über eine Testseite, und iPad-Safari (Andreas). Erklär-Knöpfe
 (07.12.2026): Edge, automatisch; iPad-Safari noch nicht. Umbau Stufe 1 (15.12.2026): Edge,
 automatisch (Griffe, Griffbrett und Skalen in allen Stimmungen unverändert gegenüber vorher,
-8 800 Fälle), Laptop (Andreas); Schreibweise und Tonart der Akkordfolge, Weiche „Klang“
-(15.12.2026): Edge, automatisch (Klang mit aufgezeichneter Audio-Schnittstelle gleich wie vorher);
+8 800 Fälle), Laptop (Andreas); Schreibweise und Tonart der Akkordfolge, Weiche „Klang“,
+Moll-Blues (15.12.2026): Edge, automatisch (Klang mit aufgezeichneter Audio-Schnittstelle gleich wie vorher);
 iPad-Safari offen.
