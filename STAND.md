@@ -11,12 +11,14 @@ erledigte Aufgaben in `ARCHIV.md`.
 
 | Tool | Status | Nächster Schritt | Wo |
 |---|---|---|---|
-| Skalen & Akkorde – Griffbrett | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz; Akkordname und Griffliste gemergt (PR #1), iPad getestet; Erklär-Knöpfe gemergt (PR #2, 07.12.2026); Positionen-Text und Funktionstexte gemergt (PR #3, 09.12.2026); Skala erklärt gemergt (PR #4, 09.12.2026), iPad getestet; Töne abspielen gemergt (PR #5, 09.12.2026), iPad getestet; Skala über Akkord nach Position gemergt (PR #6, 14.12.2026), iPad getestet; Doppel- und Zwischendominanten gemergt (PR #7, 14.12.2026), iPad getestet; Dur-Dominante in Moll und Moll-Skalennamen gemergt (PR #8, 14.12.2026), iPad getestet; Klavierklang und gemeinsames Tempo gemergt (PR #9, 14.12.2026), iPad getestet; Umbau Stufe 1 „Neuer Rahmen“ mit Akkordfolge, Tonart/Transponieren und Moll-Blues gemergt (PR #11, enthält PR #10, 15.12.2026), Laptop und iPad getestet | Umbau Stufe 2 „Akkord Einfach“ (siehe Block); Nacharbeit Stufe 1 | `pentatonik/` |
+| Skalen & Akkorde – Griffbrett | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz; Akkordname und Griffliste gemergt (PR #1), iPad getestet; Erklär-Knöpfe gemergt (PR #2, 07.12.2026); Positionen-Text und Funktionstexte gemergt (PR #3, 09.12.2026); Skala erklärt gemergt (PR #4, 09.12.2026), iPad getestet; Töne abspielen gemergt (PR #5, 09.12.2026), iPad getestet; Skala über Akkord nach Position gemergt (PR #6, 14.12.2026), iPad getestet; Doppel- und Zwischendominanten gemergt (PR #7, 14.12.2026), iPad getestet; Dur-Dominante in Moll und Moll-Skalennamen gemergt (PR #8, 14.12.2026), iPad getestet; Klavierklang und gemeinsames Tempo gemergt (PR #9, 14.12.2026), iPad getestet; Umbau Stufe 1 „Neuer Rahmen“ mit Akkordfolge, Tonart/Transponieren und Moll-Blues gemergt (PR #11, enthält PR #10, 15.12.2026), Laptop und iPad getestet | Andreas: PR #12 (Nacharbeit Stufe 1) kurz testen, dann PR #13 (Umbau Stufe 2 „Akkord Einfach“) nach Testanleitung; Chat: fünf Fragen im Block Stufe 2 | `pentatonik/` |
 
 ## Geplant
 
+## Unterbrochen
+
 ### Skalen & Akkorde – Umbau Stufe 2 – Akkord Einfach
-- **Zustand:** geplant
+- **Zustand:** unterbrochen
 - **Tool:** Skalen & Akkorde – Griffbrett
 - **Seit:** 15.12.2026 · **Zuletzt:** 15.12.2026
 - **Schlagworte:** Umbau, Anfänger, Fingersatz, senkrechtes Griffbild, Ansichtsstufe, Griffstil, Lagerfeuer
@@ -73,18 +75,40 @@ erledigte Aufgaben in `ARCHIV.md`.
         2 1 3; andere Fingersätze werden erwähnt; leichte Formen heißen „leichte Form von …“;
         Aufteilung der Ansichtsstufen wie unter „Fertig, wenn“; Griffstile zunächst Lagerfeuer und
         Standard; Start neuer Nutzer in „Einfach“; Umschalter Finger/Ton mit Farben je Rolle
-  - [ ] Umsetzen (Claude Code), am besten nach der Nacharbeit Stufe 1
+  - [x] Umsetzen (Claude Code, 15.12.2026): PR #13, Branch `akkord-einfach`. Tabelle als Block
+        `mdGriffe` eingebettet, neues Prüfskript `werkzeuge/griffe_pruefen.py` läuft beim Einbetten
+        mit (38 Akkorde, 0 Meldungen; Hinweis: C7 ohne Quinte, erlaubt wie bei den Griffregeln der
+        App). Einstieg „Akkord“: Liste gängiger Akkorde, Griffstil Lagerfeuer/Standard, senkrechtes
+        Griffbild über `koordSenk()` mit Finger/Ton (Barré-Balken, Bundangabe, Farben `--r1` … `--rx`),
+        leichte Form, andere Fingersätze, „Weitere Griffe“, Mitleuchten. Ansichtsstufen wirken im
+        Einstieg „Akkord“ (`data-ab`, neu `data-ab-akkord` für gemeinsame Teile, `data-nur`); Lied
+        unverändert. Neue Nutzer starten in „Akkord“ mit „Einfach“ und C. Edge automatisch geprüft
+        (alle 38 Griffe, Stufen ohne Zustandsverlust, Kern mit „Standard“/„Alles“ unverändert,
+        8 803 Fälle), Bildschirmfotos 1280/1180/820 px. README und Steckbrief ergänzt
   - [ ] Test durch Andreas am Laptop und auf dem iPad, danach mergen
-- **Nächster Handgriff:** Claude Code: Stufe 2 umsetzen, Fragen zur Umsetzung unten eintragen
-- **Wartet auf Andreas:** –
-- **Wo:** `pentatonik/index.html`, `docs/griffe-gaengig.md`, `werkzeuge/akkordtypen_einbauen.py`, `README.md`
+- **Nächster Handgriff:** Andreas: PR #13 nach der Testanleitung am Laptop und auf dem iPad testen
+  (nach PR #12); Chat: Fragen unten beantworten
+- **Wartet auf Andreas:** Test PR #13 (Laptop, iPad quer und hoch)
+- **Wo:** Branch `akkord-einfach` (PR #13), `pentatonik/index.html`, `docs/griffe-gaengig.md`,
+  `werkzeuge/akkordtypen_einbauen.py`, `werkzeuge/griffe_pruefen.py`, `README.md`
 - **Nicht gesichert:** –
-- **Auftrag:** (Chat, 15.12.2026) Stufe 2 wie unter „Fertig, wenn“ umsetzen; vorher
-  `docs/griffe-gaengig.md` und `docs/anforderungen.md` (Abschnitt 6) lesen. Fehler in der Tabelle
-  (Griff passt nicht zum Akkord) nicht still korrigieren, sondern unten melden
+- **Auftrag:**
 - **Fragen an den Chat:**
-
-## Unterbrochen
+  1. **Liste ★: 17 statt 18.** In `docs/griffe-gaengig.md` tragen 17 Akkorde ein ★ (Dur C D E F G A,
+     Moll Am Dm Em Hm, 7 A7 H7 C7 D7 E7 G7, dazu Fmaj7); hier und in den Entscheidungen der Datei
+     steht 18. Die App zeigt die 17 aus der Datei. Fehlt einer, oder ist „18“ falsch?
+  2. **Lagerfeuer und Griffliste:** „Lagerfeuer zeigt nur die Griffe aus der Tabelle“ ist so umgesetzt:
+     Griffbild und „Weitere Griffe“ zeigen nur den Tabellengriff; ein neuer Akkord wählt ihn auch in
+     der Griffliste von „Mehr“, die Liste zeigt aber weiter alle berechneten Griffe (sonst wären
+     Lage-Filter und ★/✕ bei Lagerfeuer leer). Passt das?
+  3. **Nur Standardstimmung, nur Grundstellung:** Die Tabelle gilt nur in Standardstimmung und ohne
+     anderen Basston (C/E nimmt nicht den C-Griff); sonst zeigt „Lagerfeuer“ den ersten Standard-Griff
+     mit Hinweis. Passt das?
+  4. **Quinte weggelassen:** C7 `x 3 2 3 1 0` hat kein G. Das Prüfskript erlaubt eine weggelassene
+     reine Quinte (wie die Griffregeln der App) und zeigt sie als Hinweis. Passt das, oder soll die
+     Tabelle für jeden Griff alle Töne verlangen?
+  5. **„Ton für Ton“:** In „Einfach“ heißt „▶ Arpeggio“ im Einstieg „Akkord“ „▶ Ton für Ton“ (B-11,
+     keine Fachbegriffe); in „Mehr“, „Alles“ und im Lied weiter „Arpeggio“. Passt das?
 
 ### Skalen & Akkorde – Nacharbeit Umbau Stufe 1
 - **Zustand:** unterbrochen
