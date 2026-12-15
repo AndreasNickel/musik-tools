@@ -48,7 +48,7 @@ erledigte Aufgaben in `ARCHIV.md`.
     „Volle Form“, je eine kurze Zeile aus dem Hinweis. Leichte Formen mit anderem tiefstem Ton heißen
     „leichte Form von C“, nicht C/E
   - **Andere Fingersätze** aus dem Hinweis als Text unter dem Griffbild
-  - **Liste „gängige Akkorde“** zum Antippen: die 18 mit ★, als große Knöpfe (mind. 44 px), in der
+  - **Liste „gängige Akkorde“** zum Antippen: die 17 mit ★, als große Knöpfe (mind. 44 px), in der
     Reihenfolge der Datei; Schreibweise nach „Deutsch“
   - **Griffstil** „Lagerfeuer | Standard“ (gespeichert, Start „Lagerfeuer“): Lagerfeuer zeigt nur die
     Griffe aus der Tabelle; Standard die heute berechneten Griffe (mit senkrechtem Griffbild, ohne
@@ -71,7 +71,7 @@ erledigte Aufgaben in `ARCHIV.md`.
   kein Kapo, keine Änderungen an „Lied“ und „Griffbrett lernen“ außer gemeinsamen Teilen
 - **Punkte:**
   - [x] Entscheidungen im Chat (15.12.2026, Andreas): Fingersatz fest hinterlegt (Variante A) statt
-        berechnet; Tabelle `docs/griffe-gaengig.md` mit 38 Griffen, 18 in der kurzen Liste; A mit
+        berechnet; Tabelle `docs/griffe-gaengig.md` mit 38 Griffen, 17 in der kurzen Liste; A mit
         2 1 3; andere Fingersätze werden erwähnt; leichte Formen heißen „leichte Form von …“;
         Aufteilung der Ansichtsstufen wie unter „Fertig, wenn“; Griffstile zunächst Lagerfeuer und
         Standard; Start neuer Nutzer in „Einfach“; Umschalter Finger/Ton mit Farben je Rolle
@@ -97,18 +97,17 @@ erledigte Aufgaben in `ARCHIV.md`.
         3. Passt so: Tabelle nur in Standardstimmung und ohne anderen Basston
         4. Passt so: weggelassene reine Quinte erlaubt, als Hinweis im Prüfskript
         5. Passt so: „Ton für Ton“ in „Einfach“, sonst „Arpeggio“
+  - [x] Testbranch (Claude Code, 15.12.2026): `docs/griffe-gaengig.md` (17 ★) neu eingebettet,
+        Testanleitungen von PR #12 und #13 mit Schritt 0 (Branch und sichtbares Merkmal),
+        `akkord-einfach` lokal ausgecheckt und bleibt es bis zum Test
   - [ ] Test durch Andreas am Laptop und auf dem iPad, danach mergen
-- **Nächster Handgriff:** Claude Code: Branch `akkord-einfach` lokal auschecken (enthält PR #12),
-  damit Andreas über `file:///D:/Dev/musik-tools/pentatonik/index.html` testen kann; dann Andreas:
-  PR #13 (und PR #12) nach den Testanleitungen am Laptop testen, danach iPad
+- **Nächster Handgriff:** Andreas: am Laptop PR #13 (mit PR #12) nach den Testanleitungen testen,
+  Schritt 0 zuerst (Zeile „Gängige Akkorde:“ sichtbar); iPad erst nach dem Merge
 - **Wartet auf Andreas:** Test PR #13 (Laptop, iPad quer und hoch)
 - **Wo:** Branch `akkord-einfach` (PR #13, enthält PR #12; Konflikte gelöst, Tests danach gleich), `pentatonik/index.html`, `docs/griffe-gaengig.md`,
   `werkzeuge/akkordtypen_einbauen.py`, `werkzeuge/griffe_pruefen.py`, `README.md`
 - **Nicht gesichert:** –
-- **Auftrag:** (Chat, 15.12.2026) Branch `akkord-einfach` lokal auschecken und ausgecheckt lassen,
-  bis Andreas getestet hat. **Ab jetzt immer:** Nach dem Fertigstellen eines PRs den Branch zum
-  Testen ausgecheckt lassen und in der Testanleitung als Schritt 0 nennen, welcher Branch
-  ausgecheckt sein muss und wie man es prüft (z. B. ein sichtbares Merkmal der neuen Version)
+- **Auftrag:**
 - **Fragen an den Chat:** (beantwortet, siehe Punkte)
   1. **Liste ★: 17 statt 18.** In `docs/griffe-gaengig.md` tragen 17 Akkorde ein ★ (Dur C D E F G A,
      Moll Am Dm Em Hm, 7 A7 H7 C7 D7 E7 G7, dazu Fmaj7); hier und in den Entscheidungen der Datei
