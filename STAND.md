@@ -11,7 +11,7 @@ erledigte Aufgaben in `ARCHIV.md`.
 
 | Tool | Status | Nächster Schritt | Wo |
 |---|---|---|---|
-| Skalen & Akkorde – Griffbrett | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz; Akkordname und Griffliste gemergt (PR #1), iPad getestet; Erklär-Knöpfe gemergt (PR #2, 07.12.2026); Positionen-Text und Funktionstexte gemergt (PR #3, 09.12.2026); Skala erklärt gemergt (PR #4, 09.12.2026), iPad getestet; Töne abspielen gemergt (PR #5, 09.12.2026), iPad getestet; Skala über Akkord nach Position gemergt (PR #6, 14.12.2026), iPad getestet; Doppel- und Zwischendominanten gemergt (PR #7, 14.12.2026), iPad getestet; Dur-Dominante in Moll und Moll-Skalennamen gemergt (PR #8, 14.12.2026), iPad getestet; Klavierklang und gemeinsames Tempo gemergt (PR #9, 14.12.2026), iPad getestet; Umbau Stufe 1 „Neuer Rahmen“ (mit der Akkordfolge) in PR #11 | Andreas: PR #11 testen (siehe Block „Umbau Stufe 1“) | `pentatonik/` |
+| Skalen & Akkorde – Griffbrett | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz; Akkordname und Griffliste gemergt (PR #1), iPad getestet; Erklär-Knöpfe gemergt (PR #2, 07.12.2026); Positionen-Text und Funktionstexte gemergt (PR #3, 09.12.2026); Skala erklärt gemergt (PR #4, 09.12.2026), iPad getestet; Töne abspielen gemergt (PR #5, 09.12.2026), iPad getestet; Skala über Akkord nach Position gemergt (PR #6, 14.12.2026), iPad getestet; Doppel- und Zwischendominanten gemergt (PR #7, 14.12.2026), iPad getestet; Dur-Dominante in Moll und Moll-Skalennamen gemergt (PR #8, 14.12.2026), iPad getestet; Klavierklang und gemeinsames Tempo gemergt (PR #9, 14.12.2026), iPad getestet; Umbau Stufe 1 „Neuer Rahmen“ mit Akkordfolge, Tonart/Transponieren und Moll-Blues gemergt (PR #11, enthält PR #10, 15.12.2026), Laptop getestet | Andreas: iPad-Test Umbau Stufe 1 (siehe Block) | `pentatonik/` |
 
 ## Geplant
 
@@ -181,14 +181,17 @@ erledigte Aufgaben in `ARCHIV.md`.
         die Moll-Kadenz); Artikel und Kopfzeilen per `werkzeuge/akkordtypen_einbauen.py` (ein Skript
         für alles). Geprüft in Edge: Moll-Blues in A-Moll, verschoben, international; keine „Reiter“
         mehr im Artikel; Kern und bisherige Tests unverändert
-  - [ ] Kurzer Test durch Andreas (Schritte 8.7 und 11.3 der Testanleitung im PR), dann mergen
+  - [x] Kurzer Test durch Andreas am Laptop: passt (15.12.2026); PR #11 gemergt (15.12.2026,
+        Merge-Commit 40f71b2, enthält PR #10, den GitHub damit ebenfalls als gemergt zeigt);
+        GitHub Pages gebaut, veröffentlichte Datei gleich `main`
   - [ ] Test auf dem iPad (nach dem Merge)
-- **Nächster Handgriff:** Andreas: PR #11 kurz testen (Moll-Blues, Abschnitt 9 im Artikel); dann
-  mergen (Claude Code), danach iPad-Test
+- **Nächster Handgriff:** Andreas: iPad-Test (App einmal mit Internet starten, dann ein zweites Mal;
+  Schritte 1, 6, 7, 8 und 11 der Testanleitung in PR #11, Fußleiste im Hoch- und Querformat); danach
+  diesen Block und „Akkordfolge“ archivieren
 - **Ungeprüft / unsicher:** iPad (Fußleiste unten im Hoch- und Querformat, Bildschirmtastatur im Lied);
   wie sich die Ordnung im Alltag anfühlt
-- **Wartet auf Andreas:** kurzer Test PR #11 (Moll-Blues)
-- **Wo:** Branch `umbau-stufe1` (gepusht, PR #11); `pentatonik/index.html`, `README.md`,
+- **Wartet auf Andreas:** iPad-Test
+- **Wo:** `main` (PR #11 gemergt; Branch `umbau-stufe1` bleibt stehen); `pentatonik/index.html`, `README.md`,
   `pentatonik/README.md`, `werkzeuge/akkordtypen_einbauen.py`
 - **Nicht gesichert:** –
 - **Auftrag:**
@@ -589,7 +592,7 @@ erledigte Aufgaben in `ARCHIV.md`.
         (15.12.2026, Andreas): Der PR wird im Umbau Stufe 1 „Neuer Rahmen“ gemergt, die
         Akkordfolge wird zum Einstieg „Lied / Akkordfolge“, **ohne Box-Kopplung**; Griffwahl „nah am
         vorigen Griff“. Weiter im Block „Umbau Stufe 1 – Neuer Rahmen“
-- **Nächster Handgriff:** im Block „Umbau Stufe 1 – Neuer Rahmen“ weiter (PR #11 enthält diesen PR);
+- **Nächster Handgriff:** im Block „Umbau Stufe 1 – Neuer Rahmen“ weiter (PR #11 mit diesem PR gemergt 15.12.2026);
   dieser Block wird mit dessen Abschluss archiviert
 - **Wartet auf Andreas:** –
 - **Wo:** `pentatonik/index.html`
