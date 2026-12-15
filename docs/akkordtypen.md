@@ -1,6 +1,6 @@
 # Akkordtypen und Akkordlehre – Inhalte für „Akkord erklärt“ und „Akkordlehre“
 
-Quelle für die Texte im Reiter „Akkorde“ des Skalen-Programms (`pentatonik/index.html`).
+Quelle für die Texte im Einstieg „Akkord“ des Skalen-Programms (`pentatonik/index.html`).
 Geschrieben im Chat (07.12.2026), gepflegt im Chat; Claude Code übernimmt die Texte in die App.
 Die Einträge gelten je **Akkordtyp**, unabhängig vom Grundton: In den Texten steht **R** für den
 Grundton (von englisch *root* = Wurzel, Grundton; ein Buchstabe, der kein Tonname ist), die App
@@ -17,7 +17,7 @@ setzt den echten Ton ein (Beispiele hier immer auf C bzw. wie angegeben).
 | **Stil** | wo der Akkord typisch vorkommt |
 | **Gebräuchlichkeit** | **Alltag** (Grundwortschatz jeder Band) · **Stilmittel** (in bestimmten Stilen üblich, gezielt eingesetzt) · **Exot** (selten, besondere Farbe); dazu ein Satz, warum |
 | **Verwendung** | wann und wofür man ihn nimmt, wohin er sich auflöst |
-| **Skalen** | passende Skalen zum Solieren, als Link in den Reiter „Skalen“; Angabe „Skalenname auf X“ mit X relativ zum Grundton (R, Quinte, Halbton über R …); nur Skalen, die es in der App gibt |
+| **Skalen** | passende Skalen zum Solieren, als Link in den Einstieg „Griffbrett lernen“; Angabe „Skalenname auf X“ mit X relativ zum Grundton (R, Quinte, Halbton über R …); nur Skalen, die es in der App gibt |
 
 Skalennamen wie in der App: Moll-Pentatonik, Dur-Pentatonik, Moll-Blues, Dur-Blues,
 Dur (Ionisch), Natürlich Moll (Äolisch), Harmonisch Moll, Melodisch Moll (Jazz-Moll), Dorisch,
