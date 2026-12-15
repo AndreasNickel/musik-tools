@@ -21,15 +21,20 @@ Abschnitte 5 und 6). Sie kann dasselbe wie vorher.
 - **Kopfzeile** auf jedem Bildschirm: App-Name, die vier **Einstiege** „Akkord“, „Lied /
   Akkordfolge“, „Griffbrett lernen“, „Nachschlagen“, rechts die **Ansichtsstufe** und das
   **Zahnrad**. Der gewählte Einstieg wird gespeichert.
-- **Ansichtsstufe „Einfach | Mehr | Alles“:** gilt für die ganze App und wird gespeichert. In
-  dieser Version zeigen alle drei Stufen alles; welche Bedienelemente in „Einfach“ und „Mehr“
-  wegfallen, kommt mit den nächsten Stufen des Umbaus. Technisch: Ein Element mit
+- **Ansichtsstufe „Einfach | Mehr | Alles“:** gilt für die ganze App und wird gespeichert. Seit
+  dem Umbau Stufe 2 wirkt sie im Einstieg „Akkord“ (siehe dort); die übrigen Einstiege zeigen in
+  jeder Stufe alles, das kommt mit den nächsten Stufen des Umbaus. Wechsel der Stufe verliert
+  keinen Zustand. **Neue Nutzer** (nichts gespeichert) starten im Einstieg „Akkord“ mit „Einfach“
+  und dem Akkord C; wer schon eine Stufe gespeichert hat, behält sie. Technisch: Ein Element mit
   `data-ab="mehr"` bzw. `data-ab="alles"` erscheint erst ab dieser Stufe (CSS über
-  `body[data-stufe]`), ohne weiteren Umbau.
+  `body[data-stufe]`); `data-ab-akkord` dasselbe nur im Einstieg „Akkord“ (für gemeinsame Teile wie
+  Griffbrett und Griffliste, die im Lied in jeder Stufe bleiben; CSS über `body[data-tab]`);
+  `data-nur="einfach"` nur in „Einfach“.
 - **Zahnrad (Einstellungen):** Stimmung (11), Bundzahl, Beschriftung Tonnamen/Intervalle, deutsche
   Tonnamen. Gelten für alle Einstiege; ein zweiter Tipp klappt sie wieder zu.
 - **Fußleiste** auf jedem Bildschirm (bleibt beim Blättern unten stehen): Abspielen für das, was im
-  Einstieg abspielbar ist („▶ Anschlag“ und „▶ Arpeggio“ im Einstieg „Akkord“ und im Lied, „▶ Folge
+  Einstieg abspielbar ist („▶ Anschlag“ und „▶ Arpeggio“ im Einstieg „Akkord“ und im Lied; im
+  Einstieg „Akkord“ in „Einfach“ heißt das Arpeggio „▶ Ton für Ton“; „▶ Folge
   abspielen“ im Lied, „▶ Skala“ in „Griffbrett lernen“), der Tempo-Regler, „Gitarre | Klavier“ und
   „Ton an“. Platz für das spätere Metronom (Stufe 4) ist vorgesehen.
 - Ein Wechsel des Einstiegs hält eine laufende Wiedergabe an. Gespeicherte Daten von vorher
@@ -39,6 +44,53 @@ Abschnitte 5 und 6). Sie kann dasselbe wie vorher.
 ### Einstieg „Akkord“ (früher Reiter „Akkorde“)
 
 Eingabe auf vier Arten: **Baukasten**, **Akkordname**, **Töne eingeben**, **Griff eingeben**.
+
+**Ansichtsstufen** (Umbau Stufe 2, Anforderungen B-01 bis B-06 und B-11, Entscheidung in
+`docs/anforderungen.md`, Abschnitt 6):
+
+| Ansicht | zeigt |
+|---|---|
+| Einfach | Akkordname eintippen, Liste „Gängige Akkorde“, Griffstil, senkrechtes Griffbild mit „Finger \| Ton“, leichte Form, andere Fingersätze, Anhören („▶ Anschlag“, „▶ Ton für Ton“), „Weitere Griffe“ |
+| Mehr | dazu Griffbrett mit Legende, Deutungen, Griffliste mit Lage-Filter, ◀ ▶, ★/✕, Überlagerung, „Akkord erklärt“ |
+| Alles | dazu Eingabearten Baukasten, Töne eingeben, Griff eingeben, Basston-Filter, „Akkordlehre“, „Regeln“ |
+
+In „Einfach“ und „Mehr“ gilt immer der Akkordname; die in „Alles“ gewählte Eingabeart bleibt
+gespeichert und gilt dort wieder.
+
+- **Gängige Akkorde** (unter dem Namensfeld, große Knöpfe): die Akkorde mit ★ aus
+  `docs/griffe-gaengig.md`, in der Reihenfolge der Datei, Schreibweise nach „Deutsch“ (H7 bzw. B7).
+  Ein Tipp setzt den Namen.
+- **Griffstil „Lagerfeuer | Standard“** (gespeichert, Start „Lagerfeuer“): Bei „Lagerfeuer“ wählt
+  ein neuer Akkord, der in `docs/griffe-gaengig.md` steht, dessen Griff (auch in der Griffliste von
+  „Mehr“, die Lage springt mit); steht er nicht darin (oder ist die Stimmung nicht Standard), der
+  erste Griff wie bei „Standard“, mit Hinweis. „Standard“ wählt wie bisher den ersten berechneten
+  Griff. Ein Wechsel des Griffstils wählt neu wie bei einem neuen Akkord. Die Griffliste in „Mehr“
+  zeigt in beiden Griffstilen alle berechneten Griffe.
+- **Senkrechtes Griffbild** wie im Liederbuch: Saiten senkrecht, tiefe E-Saite links, Sattel oben,
+  4–5 Bünde; reicht der Griff über den 5. Bund hinaus, beginnt das Bild beim tiefsten gegriffenen
+  Bund mit der Bundangabe („4.“) rechts daneben. Über den Saiten × (nicht anschlagen) und ○ (leer).
+  Gezeigt wird der gewählte Griff. Saitennamen unten. Punkte antippen spielt den Ton.
+- **„Im Griffbild zeigen: Finger | Ton“** (gespeichert):
+  - **Finger:** Fingerzahl im Punkt, Barré (derselbe Finger im selben Bund auf mehreren Saiten) als
+    Balken mit der Zahl; Legende 1 Zeigefinger … 4 kleiner Finger, ○ leer anschlagen, × nicht
+    anschlagen. Den Fingersatz gibt es nur für den Griff aus der Tabelle; sonst Punkte ohne Zahl und
+    der Hinweis „Fingersatz nur für gängige Griffe“.
+  - **Ton:** Punkt nach der Rolle des Tons gefärbt und mit dem Intervall beschriftet: 1 Grundton
+    orange, 3 Terz blau, 5 Quinte grün, 7 Septime violett, übrige (2, 4, 6, 9, 11, 13) dunkelgrau;
+    Leersaiten als Ring in der Farbe mit Zahl. Die Farben sind deutlich verschieden hell (relative
+    Helligkeit 0,52 / 0,13 / 0,32 / 0,07 / 0,04) und stehen als `--r1` … `--rx` im CSS; sie gelten
+    künftig überall für Akkordtöne. Legende nur mit den vorkommenden Rollen.
+- **Weitere Griffbilder** rechts neben der vollen Form, in dieser Reihenfolge (Andreas, 15.12.2026):
+  „Volle Form“, je ein „Anderer Fingersatz“ (derselbe Griff mit den Fingern aus dem Hinweis
+  „Andere Fingersätze: …“, darunter die Erläuterung aus der Klammer, z. B. bei G „praktisch, wenn
+  danach C kommt“), „Leichte Form von C“ (nie „C/E“). Unter der vollen und der leichten Form die
+  Zeile aus dem Hinweis („volle Form: …; leichte Form: …“). „Finger | Ton“ gilt für alle Bilder; bei
+  „Ton“ zeigen volle Form und andere Fingersätze dasselbe. Die Reihe bricht bei wenig Platz um. Nur
+  die volle Form leuchtet beim Abspielen mit; die Punkte aller Bilder lassen sich antippen.
+- **Weitere Griffe** (nur „Einfach“): ◀ „Griff 2 von 7“ ▶ blättert durch die Griffe des Griffstils
+  (bei „Lagerfeuer“ mit Tabellengriff nur dieser, daher ausgeblendet; sonst die sichtbaren Griffe
+  der Griffliste, ★ zuerst, über alle Lagen; die Lage springt mit). Am Laptop auch ← →.
+- **Mitleuchten** im senkrechten Griffbild wie auf dem Griffbrett.
 
 - **Skala über dem Akkord (Überlagerung):** Schalter „Skala aus ‚Griffbrett lernen‘ einblenden“ neben
   der Eingabe, wirkt in allen vier Eingabearten und mit gewähltem Griff (gespeichert).
@@ -331,7 +383,7 @@ Im Umbau Stufe 1 angelegt, noch nicht genutzt (Rahmen in `docs/anforderungen.md`
   (`data-t`, `data-t-title`, `data-t-aria`, `data-t-ph`). Erklärtexte sind Inhalt und stehen in
   `docs/`.
 - **Eine Umrechnung Saite/Bund → Bildschirm:** `koord(s, b, dx)`; das ganze Griffbrett wird darüber
-  gezeichnet (später Linkshänder).
+  gezeichnet (später Linkshänder). Für das senkrechte Griffbild ebenso `koordSenk(s, b)`.
 - **Anzeigezustand als Daten:** `anzeigeZustand()` liefert Einstieg, Stufe, Einstellungen, Akkord,
   Skala, Lied und Folge als Objekt, `setzeAnzeigeZustand()` stellt ihn her (später Teilen per Link).
 - **Bedienung und Anzeige getrennt:** Bedienelemente tragen die Klasse `bedienung`, Griffbrett,
@@ -368,13 +420,15 @@ Neue Versionen lädt die App bei Internetverbindung im Hintergrund und übernimm
 | `../docs/akkordtypen.md` | Texte für „Akkord erklärt“ (Akkordtypen, Funktionen) und „Akkordlehre“ (im Chat gepflegt) |
 | `../docs/skalen.md` | Texte für „Skala erklärt“ (je Skala, Kirchentonarten, Grundbegriffe; im Chat gepflegt) |
 | `../docs/wissen/*.md` | Artikel des Nachschlagewerks für den Einstieg „Nachschlagen“ (im Chat gepflegt) |
+| `../docs/griffe-gaengig.md` | gängige Griffe mit Fingersatz, leichter Form und Liste ★ für den Einstieg „Akkord“ (im Chat gepflegt, von Andreas bestätigt) |
 | `../docs/anforderungen.md` | Personen, Anforderungen und Grundgerüst der Oberfläche (Umbau in Stufen) |
-| `../werkzeuge/akkordtypen_einbauen.py` | kopiert `docs/akkordtypen.md`, `docs/skalen.md` und `docs/wissen/*.md` unverändert in `index.html` (Blöcke `mdAkkordtypen`, `mdSkalen`, `mdWissen`); `--pruefen` prüft nur |
+| `../werkzeuge/akkordtypen_einbauen.py` | kopiert `docs/akkordtypen.md`, `docs/skalen.md`, `docs/griffe-gaengig.md` und `docs/wissen/*.md` unverändert in `index.html` (Blöcke `mdAkkordtypen`, `mdSkalen`, `mdGriffe`, `mdWissen`); `--pruefen` prüft nur |
+| `../werkzeuge/griffe_pruefen.py` | prüft `docs/griffe-gaengig.md` (jeder Griff ergibt die Töne seines Akkords, weggelassene reine Quinte erlaubt; Finger passen zu den Bünden, auch bei den anderen Fingersätzen im Hinweis; Barré ohne Leersaite darunter); läuft beim Einbauen mit, meldet statt still zu korrigieren (Exitcode 1) |
 
 Neue Dateien der App müssen in `sw.js` (Liste `DATEIEN`) eingetragen werden. Die App lädt nichts
 nach: Texte aus `docs/` werden mit dem Skript eingebaut, nach jeder Änderung an
-`docs/akkordtypen.md`, `docs/skalen.md` oder `docs/wissen/` also `python werkzeuge/akkordtypen_einbauen.py`
-ausführen.
+`docs/akkordtypen.md`, `docs/skalen.md`, `docs/griffe-gaengig.md` oder `docs/wissen/` also
+`python werkzeuge/akkordtypen_einbauen.py` ausführen.
 Cache-Namen in `sw.js` müssen je App eindeutig sein, weil sich alle Apps unter
 `andreasnickel.github.io` einen Speicher teilen.
 
@@ -394,3 +448,8 @@ automatisch (Griffe, Griffbrett und Skalen in allen Stimmungen unverändert gege
 8 800 Fälle), Laptop (Andreas); Schreibweise und Tonart der Akkordfolge, Weiche „Klang“,
 Moll-Blues (15.12.2026): Edge, automatisch (Klang mit aufgezeichneter Audio-Schnittstelle gleich wie vorher);
 iPad-Safari (Andreas, 15.12.2026). Klingender Name im Lied (15.12.2026): Edge, automatisch.
+Umbau Stufe 2 „Akkord Einfach“ (15.12.2026): Edge, automatisch
+(alle 38 Griffe der Tabelle als Lagerfeuer-Griff, Finger/Ton, Barré, Bundangabe, leichte Form,
+andere Fingersätze als Griffbild,
+Stufen ohne Zustandsverlust, Lied unverändert, Mitleuchten; Griffe und Griffbrett mit „Standard“
+und „Alles“ unverändert, 8 800 Fälle); Laptop und iPad-Safari offen.
