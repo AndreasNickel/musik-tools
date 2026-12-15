@@ -11,7 +11,7 @@ erledigte Aufgaben in `ARCHIV.md`.
 
 | Tool | Status | Nächster Schritt | Wo |
 |---|---|---|---|
-| Skalen & Akkorde – Griffbrett | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz; Akkordname und Griffliste gemergt (PR #1), iPad getestet; Erklär-Knöpfe gemergt (PR #2, 07.12.2026); Positionen-Text und Funktionstexte gemergt (PR #3, 09.12.2026); Skala erklärt gemergt (PR #4, 09.12.2026), iPad getestet; Töne abspielen gemergt (PR #5, 09.12.2026), iPad getestet; Skala über Akkord nach Position gemergt (PR #6, 14.12.2026), iPad getestet; Doppel- und Zwischendominanten gemergt (PR #7, 14.12.2026), iPad getestet; Dur-Dominante in Moll und Moll-Skalennamen gemergt (PR #8, 14.12.2026), iPad getestet; Klavierklang und gemeinsames Tempo gemergt (PR #9, 14.12.2026), iPad getestet; Umbau Stufe 1 „Neuer Rahmen“ mit Akkordfolge, Tonart/Transponieren und Moll-Blues gemergt (PR #11, enthält PR #10, 15.12.2026), Laptop und iPad getestet | Andreas: PR #12 (Nacharbeit Stufe 1) kurz testen, dann PR #13 (Umbau Stufe 2 „Akkord Einfach“) nach Testanleitung; Chat: fünf Fragen im Block Stufe 2 | `pentatonik/` |
+| Skalen & Akkorde – Griffbrett | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz; Akkordname und Griffliste gemergt (PR #1), iPad getestet; Erklär-Knöpfe gemergt (PR #2, 07.12.2026); Positionen-Text und Funktionstexte gemergt (PR #3, 09.12.2026); Skala erklärt gemergt (PR #4, 09.12.2026), iPad getestet; Töne abspielen gemergt (PR #5, 09.12.2026), iPad getestet; Skala über Akkord nach Position gemergt (PR #6, 14.12.2026), iPad getestet; Doppel- und Zwischendominanten gemergt (PR #7, 14.12.2026), iPad getestet; Dur-Dominante in Moll und Moll-Skalennamen gemergt (PR #8, 14.12.2026), iPad getestet; Klavierklang und gemeinsames Tempo gemergt (PR #9, 14.12.2026), iPad getestet; Umbau Stufe 1 „Neuer Rahmen“ mit Akkordfolge, Tonart/Transponieren und Moll-Blues gemergt (PR #11, enthält PR #10, 15.12.2026), Laptop und iPad getestet; Nacharbeit Stufe 1 und Umbau Stufe 2 „Akkord Einfach“ (gängige Akkorde, senkrechtes Griffbild, Fingersatz, Ansichtsstufen) gemergt (PR #12, #13, 15.12.2026), Laptop getestet | Andreas: iPad-Test Stufe 2 (Testanleitung PR #13), dann archivieren | `pentatonik/` |
 
 ## Geplant
 
@@ -113,11 +113,15 @@ erledigte Aufgaben in `ARCHIV.md`.
         „Anderer Fingersatz“, „Leichte Form“; Textzeile entfällt; Prüfskript prüft die anderen
         Fingersätze mit. Edge automatisch (G, A, Em, C; „Ton“ auf allen Bildern), Kern und bisherige
         Tests unverändert, Bildschirmfotos 1280/820 px. README und Testanleitung (Schritt 4, 4a) ergänzt
-  - [ ] Kurzer Test durch Andreas am Laptop, dann mergen, danach iPad
-- **Nächster Handgriff:** Andreas: am Laptop (Branch `akkord-einfach` ausgecheckt) Schritte 0, 4 und
-  4a der Testanleitung von PR #13, dann „mergen“ sagen; danach iPad
-- **Wartet auf Andreas:** kurzer Test PR #13 (andere Fingersätze)
-- **Wo:** Branch `akkord-einfach` (PR #13, enthält PR #12; Konflikte gelöst, Tests danach gleich), `pentatonik/index.html`, `docs/griffe-gaengig.md`,
+  - [x] Test durch Andreas am Laptop (15.12.2026): passt. PR #13 gemergt (15.12.2026, Merge-Commit
+        `e4e3edb`), PR #12 danach ebenfalls (Inhalt schon in #13, `main` unverändert, `4cf97c4`);
+        GitHub Pages gebaut, veröffentlichte Datei gleich `main`
+  - [ ] Test durch Andreas auf dem iPad (quer und hoch, Testanleitung PR #13; Home-Bildschirm-App
+        lädt den neuen Stand beim übernächsten Start)
+- **Nächster Handgriff:** Andreas: iPad-Test nach der Testanleitung von PR #13; danach beide Blöcke
+  (Stufe 2, Nacharbeit) archivieren
+- **Wartet auf Andreas:** iPad-Test
+- **Wo:** `main` (PR #13 und #12 gemergt; Branches `akkord-einfach`, `nacharbeit-stufe1` bestehen noch), `pentatonik/index.html`, `docs/griffe-gaengig.md`,
   `werkzeuge/akkordtypen_einbauen.py`, `werkzeuge/griffe_pruefen.py`, `README.md`
 - **Nicht gesichert:** –
 - **Auftrag:**
@@ -161,10 +165,11 @@ erledigte Aufgaben in `ARCHIV.md`.
         H7)“, international „C♭7 (klingend B7)“), klein und grau; Akkordreihe und Einstieg „Akkord“
         unverändert. Edge automatisch geprüft, Kern und bisherige Tests unverändert, 820 px passt.
         README ergänzt
-  - [ ] Kurzer Test durch Andreas (Testanleitung im PR), danach mergen
-- **Nächster Handgriff:** Andreas: PR #12 kurz testen (Laptop genügt), dann „mergen“ sagen
-- **Wartet auf Andreas:** kurzer Test PR #12
-- **Wo:** Branch `nacharbeit-stufe1` (PR #12), `pentatonik/index.html`, `docs/wissen/typische-akkordfolgen.md`
+  - [x] Kurzer Test durch Andreas am Laptop (15.12.2026, zusammen mit PR #13): passt. Gemergt mit
+        PR #13 (`e4e3edb`), PR #12 danach als gemergt geschlossen (`4cf97c4`)
+- **Nächster Handgriff:** mit dem Block „Umbau Stufe 2“ archivieren (nach dem iPad-Test dort)
+- **Wartet auf Andreas:** –
+- **Wo:** `main` (PR #12 gemergt; Branch `nacharbeit-stufe1` besteht noch), `pentatonik/index.html`, `docs/wissen/typische-akkordfolgen.md`
 - **Nicht gesichert:** –
 - **Auftrag:**
 - **Fragen an den Chat:**
