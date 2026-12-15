@@ -164,10 +164,22 @@ aufklappbarer Bereich im Reiter „Akkorde“.
 
 - **Eingabe als Text,** z. B. `Am | F | C G | E7`: `|` trennt Takte (4/4), mehrere Akkorde in
   einem Takt teilen ihn gleichmäßig (hier C und G je zwei Schläge). Die Namen gelten wie bei
-  „Akkordname“ (auch „Deutsch“: H, B, Fis …). Unbekannte Namen stehen unter dem Feld („Nicht
+  „Akkordname“ (auch „Deutsch“: H, B, Fis …). Die Folge steht immer in der Schreibweise des
+  Schalters „Deutsch“: Beim Umschalten wird sie umgeschrieben (`H7 | Fis7` ↔ `B7 | F♯7`,
+  `B` ↔ `B♭`), samt einem von einer Vorlage gesetzten Namen („… in H“ ↔ „… in B“). Unbekannte Namen stehen unter dem Feld („Nicht
   erkannt: Xm“) und sind in der Reihe durchgestrichen. Darunter die Folge als Reihe antippbarer
   Akkorde, nach Takten gruppiert.
-- **Vorlagen** auf dem Grundton „Vorlagen auf“: 12-Takt-Blues (I7 IV7 I7 I7 | IV7 IV7 I7 I7 |
+- **Tonart** (Auswahlfeld, daneben „−“ / „+“ für einen Halbton tiefer/höher; Transponieren, aus
+  Stufe 3 vorgezogen): Ein Wechsel verschiebt die ganze Folge sofort, auch eine selbst eingetippte.
+  Akkordtypen und Bass bleiben (`C | C/E | Am7` in D: `D | D/Fis | Hm7`), Unlesbares bleibt stehen.
+  Die Tonart gilt als Bezug; die App rät sie nicht aus den Akkorden (eingetippte Folge in G, Feld
+  auf C: einfach den Abstand einstellen, z. B. C → D für einen Ganzton höher). Schreibweise: Jeder
+  Ton behält seine Stufe in der Tonart (Fis in A-Dur wird Gis in H-Dur, `Pop in Es`: Es B Cm As);
+  ergäbe das ein Doppelvorzeichen, gilt die übliche Schreibweise des Tons. Die Tonart einer
+  Moll-Vorlage wird dabei als Moll geschrieben (Moll-Kadenz in Am, + → `Bm Esm F7 Bm`), bis man die
+  Folge von Hand ändert. Ein von einer Vorlage gesetzter Name geht mit („Pop in D“). Während des
+  Abspielens hält ein Wechsel an. Kapo kommt in Stufe 3.
+- **Vorlagen** in der eingestellten Tonart: 12-Takt-Blues (I7 IV7 I7 I7 | IV7 IV7 I7 I7 |
   V7 IV7 I7 V7), Pop I–V–VIm–IV, Jazz IIm–V–I (IIm7 V7 Imaj7 Imaj7), Moll-Kadenz Im–IVm–V7–Im
   und Flamenco/Andalusische Kadenz (Im ♭VII ♭VI V); die beiden letzten in Moll (auf A: Am Dm E7
   Am bzw. Am G F E). Schreibweise nach der Tonart (Pop auf A: A E Fism D). Eine Vorlage setzt auch
@@ -192,25 +204,30 @@ aufklappbarer Bereich im Reiter „Akkorde“.
   Wechsel des Einstiegs, „Ton an“ aus, „▶ Arpeggio“. Das Tempo kann während des Abspielens
   geändert werden.
 - **Speichern:** Name eingeben, „Speichern“ (gleicher Name: Rückfrage vor dem Überschreiben); mit
-  Grundton und Tempo. „Gespeichert“ wählt eine Folge: „Laden“ (setzt auch das Tempo),
+  Tonart, Schreibweise und Tempo. „Gespeichert“ wählt eine Folge: „Laden“ (setzt auch das Tempo),
   „Umbenennen“ (neuer Name ins Feld „Name“), „Löschen“ (mit Rückfrage).
 - **Datenformat** (für Backing Tracks, Export oder Teilen), getrennt vom übrigen Zustand im
   Speicher des Browsers unter `akkordfolgen-v1`:
 
   ```json
   { "format": "akkordfolge", "version": 1, "name": "Blues in A", "grundton": 9,
-    "taktart": "4/4", "tempo": 100, "takte": [["A7"], ["D7"], ["A7"], ["A7"], ["C", "G"]] }
+    "taktart": "4/4", "tempo": 100, "takte": [["A7"], ["D7"], ["A7"], ["A7"], ["C", "G"]],
+    "moll": false, "deutsch": true }
   ```
 
-  `grundton` 0–11 (C = 0), `tempo` in Schlägen pro Minute, `takte` je Takt die Akkordnamen.
-  Der Eintrag `akkordfolgen-v1` enthält dazu den Arbeitsstand (`text`, `grundton`, `name`,
+  `grundton` 0–11 (C = 0, Tonart der Folge), `tempo` in Schlägen pro Minute, `takte` je Takt die
+  Akkordnamen, `moll` Tonart in Moll (nur für die Schreibweise beim Verschieben), `deutsch` die
+  Schreibweise der Namen (`true`: H, B = B♭, Fis; `false`: B, B♭, F♯). Folgen ohne `deutsch` (von
+  vor dieser Version) gelten als in der Schreibweise der App und werden beim Laden einmal sauber
+  geschrieben. Der Eintrag `akkordfolgen-v1` enthält dazu den Arbeitsstand (`text`, `grundton`,
+  `moll`, `deutsch`, `name`,
   `wiederholen`, `index`) und `gespeichert` (Liste solcher Folgen); das frühere Feld `offen`
-  (Bereich aufgeklappt) entfällt. Namen werden beim Lesen mit der aktuellen Einstellung „Deutsch“
-  gedeutet (`B` ist dort B♭, sonst H).
+  (Bereich aufgeklappt) entfällt.
 - **Code:** eigener Baustein `Akkordfolge` im Skript (Eingabe, Vorlagen, Abspielen, Speichern,
   eigene Bedienelemente). Er berührt die App nur über das Objekt, das `Akkordfolge.einbauen()`
-  bekommt (Akkord wählen, anschlagen, Tempo, Ton an, Namen prüfen, Tonnamen, Texte, wahlweise der
-  Abspielknopf der Fußleiste). Der Akkord der Folge steht in `state.lied`.
+  bekommt (Akkord wählen, anschlagen, Tempo, Ton an, Namen prüfen, Tonnamen, Schreibweise
+  „Deutsch“, Akkordnamen umschreiben bzw. verschieben, Texte, wahlweise der Abspielknopf der
+  Fußleiste). Vor jedem Zeichnen ruft die App `Akkordfolge.abgleichen()` auf (Schreibweise). Der Akkord der Folge steht in `state.lied`.
 
 ### Einstieg „Griffbrett lernen“ (früher Reiter „Skalen“)
 
@@ -353,4 +370,5 @@ Getestet: Chromium-Browser (Windows) und iPad-Safari. Akkordname und Griffliste 
 Edge (Windows), automatisch über eine Testseite, und iPad-Safari (Andreas). Erklär-Knöpfe
 (07.12.2026): Edge, automatisch; iPad-Safari noch nicht. Umbau Stufe 1 (15.12.2026): Edge,
 automatisch (Griffe, Griffbrett und Skalen in allen Stimmungen unverändert gegenüber vorher,
-8 800 Fälle); iPad-Safari offen.
+8 800 Fälle), Laptop (Andreas); Schreibweise und Tonart der Akkordfolge (15.12.2026): Edge,
+automatisch; iPad-Safari offen.

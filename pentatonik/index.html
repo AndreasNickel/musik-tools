@@ -2118,7 +2118,8 @@ const TEXTE = {
   wissen: { uebersicht: '← Übersicht', stand: 'Stand: ', leer: 'Noch keine Artikel eingebaut.' },
   folge: { akkorde: 'Akkorde', textPh: 'z. B. Am | F | C G | E7', textAria: 'Akkordfolge',
            textHinweis: '„|“ trennt Takte (4/4); zwei Akkorde in einem Takt teilen ihn. Namen wie bei „Akkordname“.',
-           vorlagenAuf: 'Vorlagen auf', grundtonAria: 'Grundton der Vorlagen',
+           tonart: 'Tonart', grundtonAria: 'Tonart der Folge (ein Wechsel verschiebt die ganze Folge)',
+           tieferAria: 'ganze Folge einen Halbton tiefer', hoeherAria: 'ganze Folge einen Halbton höher',
            // Vorlagen: [Knopf, Kurzname für den Namen der Folge]
            vorlagen: { blues: ['12-Takt-Blues', '12-Takt-Blues'], pop: ['Pop I–V–VIm–IV', 'Pop'], jazz: ['Jazz IIm–V–I', 'Jazz'],
                        mollkadenz: ['Moll-Kadenz Im–IVm–V7–Im', 'Moll-Kadenz'], flamenco: ['Flamenco (Andalusische Kadenz)', 'Flamenco'] },
@@ -2393,6 +2394,22 @@ function parseChordName(text) {
   }
   if (!rootSeen) return { error: `„${s}“: Ein Akkordname beginnt mit einem Tonnamen (C, D, E, F, G, A, H bzw. B).` };
   return { error: `„${s}“: Den Zusatz nach dem Grundton verstehe ich nicht. Beispiele: m7, maj7, sus4, add9, °7, 7♭9.` };
+}
+
+// Akkordname in Grundton, Rest (Akkordtyp, unverändert) und Basston zerlegen, wie parseChordName; null, wenn unlesbar
+function akkordTeile(text) {
+  const s = text.trim();
+  let body = s, bass = null;
+  const k = s.lastIndexOf('/');
+  if (k > 0) {
+    const b = parseNoteSpelled(s.slice(k + 1).trim());
+    if (b) { bass = b; body = s.slice(0, k).trim(); }
+  }
+  for (let len = Math.min(body.length, 6); len >= 1; len--) {
+    const root = parseNoteSpelled(body.slice(0, len));
+    if (root && parseChordSuffix(body.slice(len))) return { root, rest: body.slice(len), bass };
+  }
+  return null;
 }
 
 // Deutung aus recognize() in der Schreibweise des eingegebenen Grundtons (Gb statt F♯)
@@ -3924,19 +3941,23 @@ function arpeggio() {
 // ================= Akkordfolge =================
 // Eigener Baustein (Stufe 1 der Idee „Backing Tracks“): Eingabe, Vorlagen, Durchschalten, Abspielen, Speichern.
 // Datenformat einer Folge (eigenständig, in der README beschrieben):
-//   { format: 'akkordfolge', version: 1, name, grundton: 0–11 (C = 0), taktart: '4/4', tempo: Schläge/min,
-//     takte: [['Am'], ['F'], ['C', 'G'], ['E7']] }   // je Takt die Akkordnamen; mehrere teilen den Takt gleichmäßig
-// Gespeichert getrennt vom übrigen Zustand unter „akkordfolgen-v1“: { text, grundton, name, wiederholen,
-// index, gespeichert: [Folge …] }. An die App gebunden nur über das Objekt „app“ (siehe einbauen); seit dem
+//   { format: 'akkordfolge', version: 1, name, grundton: 0–11 (C = 0, Tonart der Folge), taktart: '4/4',
+//     tempo: Schläge/min, takte: [['Am'], ['F'], ['C', 'G'], ['E7']],  // je Takt die Akkordnamen; mehrere teilen den Takt
+//     moll: true/false (Tonart Moll; nur für die Schreibweise beim Verschieben),
+//     deutsch: true/false (Schreibweise der Namen: deutsch H/B/Fis oder international B/B♭/F♯) }
+// Gespeichert getrennt vom übrigen Zustand unter „akkordfolgen-v1“: { text, grundton, moll, deutsch, name,
+// wiederholen, index, gespeichert: [Folge …] }. Die Folge steht immer in der Schreibweise der App (Schalter
+// „Deutsch“): abgleichen() schreibt sie um, sobald die beiden auseinanderliegen. An die App gebunden nur über das Objekt „app“ (siehe einbauen); seit dem
 // Umbau Stufe 1 steht der Baustein im eigenen Einstieg „Lied / Akkordfolge“. Texte: app.texte (TEXTE.folge).
 const Akkordfolge = (() => {
   const SPEICHER = 'akkordfolgen-v1';
-  const z = { text: '', grundton: 9, name: '', wiederholen: true, index: -1, gespeichert: [] };
+  const z = { text: '', grundton: 9, moll: false, name: '', wiederholen: true, index: -1, gespeichert: [] };
   try { Object.assign(z, JSON.parse(localStorage.getItem(SPEICHER) || '{}')); } catch (e) {}
   delete z.offen;                  // früher: Bereich auf- bzw. zugeklappt (vor dem eigenen Einstieg)
   if (!Array.isArray(z.gespeichert)) z.gespeichert = [];
   z.gespeichert = z.gespeichert.filter(f => f && f.format === 'akkordfolge' && Array.isArray(f.takte));
   if (!(z.grundton >= 0 && z.grundton <= 11)) z.grundton = 9;
+  z.moll = z.moll === true;
   const sichern = () => { try { localStorage.setItem(SPEICHER, JSON.stringify(z)); } catch (e) {} };
   let app = null, d = null, lauf = null, T = null;   // d: Bedienelemente; lauf: { soll, timer } während des Abspielens; T: Texte
 
@@ -3947,7 +3968,7 @@ const Akkordfolge = (() => {
   const akkorde = () => takteAus(z.text).flatMap((t, takt) =>
     t.map(name => ({ name, takt, dauer: 4 / t.length, ok: app.gueltig(name) })));
   const folge = () => ({ format: 'akkordfolge', version: 1, name: z.name.trim(), grundton: z.grundton,
-                         taktart: '4/4', tempo: app.tempo(), takte: takteAus(z.text) });
+                         taktart: '4/4', tempo: app.tempo(), takte: takteAus(z.text), moll: z.moll, deutsch: z.deutsch });
 
   // Vorlagen als Stufen: [Stufe 0–6 der Tonleiter, Halbtöne über dem Grundton, Zusatz]; moll: Moll-Tonart
   const I = [0, 0], ii = [1, 2], IV = [3, 5], V = [4, 7], vi = [5, 9], bVI = [5, 8], bVII = [6, 10];
@@ -3961,6 +3982,46 @@ const Akkordfolge = (() => {
     { id: 'flamenco', moll: true, takte: [[st(I, 'm')], [st(bVII, '')], [st(bVI, '')], [st(V, '')]] }
   ];
   const tonart = (g, moll) => app.stufenName(g, moll, 0, 0, moll ? 'm' : '');
+  // Name einer Vorlage in Tonart g, geschrieben wie mit Schalter „Deutsch“ = deutsch
+  const vorlagenName = (v, g, deutsch) => app.mitDeutsch(deutsch, () => T.vorlageName(T.vorlagen[v.id][1], tonart(g, v.moll)));
+
+  // Alle Akkorde der Folge umschreiben: um ht Halbtöne verschieben (Tonart von z.grundton aus) und/oder aus der
+  // Schreibweise z.deutsch in die der App bringen. Takte, Akkordtypen und Bass bleiben; Unlesbares bleibt stehen.
+  // Ein Name, den eine Vorlage erzeugt hat („Blues in A“), geht mit; ebenso der gezeigte Akkord.
+  function umschreiben(ht) {
+    const deutsch = app.deutsch(), dAlt = z.deutsch, von = z.grundton, moll = z.moll;
+    const um = n => app.umschreiben(n, ht, dAlt, von, moll);
+    const v = VORLAGEN.find(v => [dAlt, !dAlt].some(dt => z.name === vorlagenName(v, von, dt)));
+    const vorher = akkorde(), gezeigt = app.aktuellerName();
+    z.text = textAus(takteAus(z.text).map(tk => tk.map(um)));
+    if (v) z.name = vorlagenName(v, (z.grundton + ht + 12) % 12, deutsch);
+    z.grundton = (z.grundton + ht + 12) % 12;
+    z.deutsch = deutsch;
+    sichern();
+    if (d) { d.text.value = z.text; d.name.value = z.name; }
+    // gezeigten Akkord der Folge mitnehmen: beim Verschieben neu wählen (Griff nah am bisherigen), sonst nur umbenennen
+    const k = z.index >= 0 && z.index < vorher.length && vorher[z.index].name === gezeigt ? z.index : -1;
+    if (k >= 0 && ht) waehle(k);
+    else if (k >= 0) app.benenne(akkorde()[k].name);
+    else if (gezeigt) app.benenne(um(gezeigt));
+  }
+  // Schreibweise der Folge an den Schalter „Deutsch“ angleichen (die App ruft das vor jedem Zeichnen auf)
+  function abgleichen() {
+    if (!app) return;
+    // ohne Angabe (Folgen von vorher): als Schreibweise der App lesen und einmal sauber schreiben (H7 → B7 ohne „Deutsch“)
+    if (typeof z.deutsch !== 'boolean') { z.deutsch = app.deutsch(); umschreiben(0); }
+    else if (z.deutsch !== app.deutsch()) umschreiben(0);
+  }
+  // ganze Folge in eine andere Tonart verschieben (Auswahlfeld „Tonart“, Knöpfe − / +)
+  function verschiebe(ht) {
+    ht = ((ht % 12) + 12) % 12;
+    if (ht > 6) ht -= 12;
+    if (!ht) return;
+    stopp();
+    abgleichen();
+    umschreiben(ht);
+    app.neuZeichnen();
+  }
 
   function stopp() {
     if (!lauf) return;
@@ -4004,7 +4065,8 @@ const Akkordfolge = (() => {
   function vorlage(v) {
     stopp();
     z.text = textAus(v.takte.map(t => t.map(([stufe, ht, zus]) => app.stufenName(z.grundton, v.moll, stufe, ht, zus))));
-    z.name = T.vorlageName(T.vorlagen[v.id][1], tonart(z.grundton, v.moll));
+    z.moll = v.moll; z.deutsch = app.deutsch();
+    z.name = vorlagenName(v, z.grundton, z.deutsch);
     d.text.value = z.text; d.name.value = z.name;
     waehle(0);
   }
@@ -4019,14 +4081,18 @@ const Akkordfolge = (() => {
     sichern(); d.hinweis.textContent = T.gespeichertMeldung(f.name); zeige(); d.liste.value = f.name;
   }
   const gewaehlt = () => z.gespeichert.find(x => x.name === d.liste.value);
-  // Folge übernehmen (Laden, Anzeigezustand): Text, Name, Grundton; das Tempo setzt lade()
+  // Folge übernehmen (Laden, Anzeigezustand): Text, Name, Tonart, Schreibweise; das Tempo setzt lade().
+  // Folgen von vor der Tonart-Auswahl haben kein „deutsch“: Sie gelten als in der Schreibweise der App (abgleichen)
   function setze(f) {
     if (!f || !Array.isArray(f.takte)) return;
     stopp();
     z.text = textAus(f.takte); z.name = f.name || '';
     if (f.grundton >= 0 && f.grundton <= 11) z.grundton = f.grundton;
+    z.moll = f.moll === true;
+    z.deutsch = typeof f.deutsch === 'boolean' ? f.deutsch : undefined;
     sichern();
     if (d) { d.text.value = z.text; d.name.value = z.name; d.hinweis.textContent = ''; }
+    abgleichen();
   }
   function lade() {
     const f = gewaehlt();
@@ -4057,6 +4123,7 @@ const Akkordfolge = (() => {
   // sonst legt der Baustein einen eigenen an
   function einbauen(behaelter, a) {
     app = a; T = a.texte;
+    abgleichen();
     const e = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
     behaelter.innerHTML = `
       <div class="folge-inhalt">
@@ -4068,7 +4135,8 @@ const Akkordfolge = (() => {
         </div>
         <div class="err folge-fehler hidden"></div>
         <div class="folge-zeile">
-          <div class="ctl"><span>${e(T.vorlagenAuf)}</span><select class="folge-grundton" aria-label="${e(T.grundtonAria)}"></select></div>
+          <div class="ctl"><span>${e(T.tonart)}</span><select class="folge-grundton" aria-label="${e(T.grundtonAria)}" title="${e(T.grundtonAria)}"></select></div>
+          <div class="nav folge-transp"><button class="folge-tiefer" aria-label="${e(T.tieferAria)}" title="${e(T.tieferAria)}">−</button><button class="folge-hoeher" aria-label="${e(T.hoeherAria)}" title="${e(T.hoeherAria)}">+</button></div>
           <div class="vorlagen"></div>
         </div>
         <div class="folge-reihe"></div>
@@ -4094,9 +4162,12 @@ const Akkordfolge = (() => {
           name: q('folge-name'), liste: q('folge-liste'), hinweis: q('folge-hinweis') };
     if (!a.spielknopf) d.spielen.title = T.spielen;
     d.text.value = z.text; d.name.value = z.name;
-    d.text.addEventListener('input', () => { stopp(); z.text = d.text.value; sichern(); zeige(); });
+    // eigene Eingabe: die Folge gilt nicht mehr als Moll-Vorlage (Schreibweise beim Verschieben nach Dur)
+    d.text.addEventListener('input', () => { stopp(); z.text = d.text.value; z.moll = false; sichern(); zeige(); });
     d.name.addEventListener('input', () => { z.name = d.name.value; sichern(); });
-    d.grundton.onchange = () => { z.grundton = +d.grundton.value; sichern(); };
+    d.grundton.onchange = () => verschiebe(+d.grundton.value - z.grundton);
+    q('folge-tiefer').onclick = () => verschiebe(-1);
+    q('folge-hoeher').onclick = () => verschiebe(1);
     VORLAGEN.forEach(v => {
       const b = document.createElement('button'); b.className = 'btn'; b.textContent = T.vorlagen[v.id][0];
       b.onclick = () => vorlage(v);
@@ -4154,7 +4225,7 @@ const Akkordfolge = (() => {
     d.speichern.disabled = !l.length;
     ['folge-laden', 'folge-umbenennen', 'folge-loeschen'].forEach(c => d.inhalt.querySelector('.' + c).disabled = !z.gespeichert.length);
   }
-  return { einbauen, zeige, stopp, spiele, setze, laeuft: () => !!lauf, folge, akkorde, zustand: z, VORLAGEN };
+  return { einbauen, zeige, stopp, spiele, setze, abgleichen, verschiebe, laeuft: () => !!lauf, folge, akkorde, zustand: z, VORLAGEN };
 })();
 
 // ================= Nachschlagen =================
@@ -4323,6 +4394,7 @@ function fillDynamic() {
 }
 let einstellungenOffen = false;   // Zahnrad: Einstellungen aufgeklappt (nicht gespeichert)
 function render() {
+  Akkordfolge.abgleichen();       // Schreibweise der Folge nach dem Schalter „Deutsch“
   K = state.tab === 'lied' ? state.lied : state;
   const sc = state.tab === 'griffbrett', ak = state.tab === 'akkord', li = state.tab === 'lied', wi = state.tab === 'wissen';
   document.body.dataset.stufe = state.stufe;
@@ -4549,6 +4621,27 @@ Akkordfolge.einbauen($('folge'), {
   tonAn: () => state.ton,
   aktuellerName: () => state.lied.cName,
   tonName: pc => plainName(pc),
+  deutsch: () => state.german,
+  mitDeutsch(wert, fn) { const g = state.german; state.german = wert; try { return fn(); } finally { state.german = g; } },
+  benenne: name => { state.lied.cName = name; },
+  neuZeichnen: () => render(),
+  // Akkordname umschreiben: lesen in Schreibweise deutschAlt, um ht Halbtöne verschieben, schreiben in der
+  // Schreibweise der App. Grund- und Basston behalten ihre Stufe in der Tonart (von → von + ht; Fis in A-Dur
+  // wird Gis in H-Dur); ergäbe das ein Doppelvorzeichen, gilt die übliche Schreibweise des Tons. Unlesbares bleibt
+  umschreiben(name, ht, deutschAlt, von, moll) {
+    const tl = this.mitDeutsch(deutschAlt, () => akkordTeile(name));
+    if (!tl) return name;
+    const sk = moll ? SCALE.minor : SCALE.major;
+    const a = spellRoot(mod12(von), sk), b = spellRoot(mod12(von + ht), sk);
+    const ton = n => {
+      if (!ht) return fmt(n.letter, n.acc);
+      const letter = (b.letter + n.letter - a.letter + 14) % 7, acc = normAcc(n.pc + ht - LETTER_PC[letter]);
+      if (Math.abs(acc) <= 1) return fmt(letter, acc);
+      const r = spellRoot(mod12(n.pc + ht), SCALE.major, true);
+      return fmt(r.letter, r.acc);
+    };
+    return ton(tl.root) + tl.rest + (tl.bass ? '/' + ton(tl.bass) : '');
+  },
   // Akkordname auf einer Stufe der Dur- bzw. Moll-Tonleiter, Schreibweise nach der Tonart (Fis in A-Dur)
   stufenName(grundton, moll, stufe, halbtoene, zusatz) {
     const r = spellRoot(grundton, moll ? SCALE.minor : SCALE.major);
