@@ -85,15 +85,31 @@ erledigte Aufgaben in `ARCHIV.md`.
         unverändert. Neue Nutzer starten in „Akkord“ mit „Einfach“ und C. Edge automatisch geprüft
         (alle 38 Griffe, Stufen ohne Zustandsverlust, Kern mit „Standard“/„Alles“ unverändert,
         8 803 Fälle), Bildschirmfotos 1280/1180/820 px. README und Steckbrief ergänzt
+  - [x] Testversuch Andreas (15.12.2026, 21:40): Die App startete in „Alles“ ohne die neuen Teile,
+        „Einfach“ änderte nichts. Ursache: lokal war `main` ausgecheckt (`.git/HEAD`), Andreas hat
+        also den alten Stand über `file:///D:/Dev/musik-tools/pentatonik/index.html` geöffnet. Kein
+        Fehler in PR #13
+  - [x] Fragen 1–5 beantwortet (Chat, 15.12.2026):
+        1. **17 ist richtig**, „18“ war ein Zählfehler des Chats (Datei und `docs/anforderungen.md`
+           korrigiert)
+        2. Passt so: Griffliste in „Mehr“ zeigt weiter alle berechneten Griffe, der Tabellengriff ist
+           gewählt
+        3. Passt so: Tabelle nur in Standardstimmung und ohne anderen Basston
+        4. Passt so: weggelassene reine Quinte erlaubt, als Hinweis im Prüfskript
+        5. Passt so: „Ton für Ton“ in „Einfach“, sonst „Arpeggio“
   - [ ] Test durch Andreas am Laptop und auf dem iPad, danach mergen
-- **Nächster Handgriff:** Andreas: PR #13 nach der Testanleitung am Laptop und auf dem iPad testen
-  (nach PR #12); Chat: Fragen unten beantworten
+- **Nächster Handgriff:** Claude Code: Branch `akkord-einfach` lokal auschecken (enthält PR #12),
+  damit Andreas über `file:///D:/Dev/musik-tools/pentatonik/index.html` testen kann; dann Andreas:
+  PR #13 (und PR #12) nach den Testanleitungen am Laptop testen, danach iPad
 - **Wartet auf Andreas:** Test PR #13 (Laptop, iPad quer und hoch)
 - **Wo:** Branch `akkord-einfach` (PR #13, enthält PR #12; Konflikte gelöst, Tests danach gleich), `pentatonik/index.html`, `docs/griffe-gaengig.md`,
   `werkzeuge/akkordtypen_einbauen.py`, `werkzeuge/griffe_pruefen.py`, `README.md`
 - **Nicht gesichert:** –
-- **Auftrag:**
-- **Fragen an den Chat:**
+- **Auftrag:** (Chat, 15.12.2026) Branch `akkord-einfach` lokal auschecken und ausgecheckt lassen,
+  bis Andreas getestet hat. **Ab jetzt immer:** Nach dem Fertigstellen eines PRs den Branch zum
+  Testen ausgecheckt lassen und in der Testanleitung als Schritt 0 nennen, welcher Branch
+  ausgecheckt sein muss und wie man es prüft (z. B. ein sichtbares Merkmal der neuen Version)
+- **Fragen an den Chat:** (beantwortet, siehe Punkte)
   1. **Liste ★: 17 statt 18.** In `docs/griffe-gaengig.md` tragen 17 Akkorde ein ★ (Dur C D E F G A,
      Moll Am Dm Em Hm, 7 A7 H7 C7 D7 E7 G7, dazu Fmaj7); hier und in den Entscheidungen der Datei
      steht 18. Die App zeigt die 17 aus der Datei. Fehlt einer, oder ist „18“ falsch?
