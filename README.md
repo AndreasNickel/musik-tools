@@ -7,100 +7,54 @@ Veröffentlicht über GitHub Pages: https://andreasnickel.github.io/musik-tools/
 ## Skalen & Akkorde – Griffbrett (`pentatonik/`)
 
 Skalen (u. a. Pentatonik mit Positionen/Boxen) und Akkorde auf dem Gitarrengriffbrett,
-Akkorderkennung aus Griff oder Name. Einstellungen werden im Browser gespeichert (localStorage).
+Akkorderkennung aus Griff oder Name, Akkordfolgen, Nachschlagewerk. Einstellungen werden im
+Browser gespeichert (localStorage).
 
 - App: https://andreasnickel.github.io/musik-tools/pentatonik/
 
-### Töne abspielen
+### Aufbau der Oberfläche
 
-Schalter **„Ton an“** in den gemeinsamen Einstellungen (gespeichert). Die App erzeugt den Klang
-selbst: gezupfte Saite nach Karplus-Strong über die Web Audio API, keine Audiodateien, keine
-Bibliothek, offline. Die Tonhöhe ergibt sich aus Stimmung und Bund.
+Seit dem Umbau Stufe 1 (Dezember 2026) ist die App nach Aufgaben geordnet statt nach den früheren
+Reitern „Skalen“ und „Akkorde“ (Anforderungen und Grundgerüst: `docs/anforderungen.md`,
+Abschnitte 5 und 6). Sie kann dasselbe wie vorher.
 
-- **Klang „Gitarre | Klavier“:** Umschalter in beiden Reitern rechts neben dem Tempo-Regler
-  (derselbe Zustand, gespeichert); gilt für alles, was klingt (Antippen, Skala, Anschlag,
-  Arpeggio). Ein Wechsel hält eine laufende Wiedergabe an. Der Klavierklang ist ebenfalls selbst
-  erzeugt (additive Synthese): je Ton zwei leicht verstimmte Saiten, Teiltöne mit
-  Inharmonizität wie bei Klaviersaiten, Stärke nach dem Anschlagpunkt des Hammers, zweistufiges
-  Abklingen (hohe Teiltöne und hohe Töne schneller), kurzer Anschlag mit leisem Hammergeräusch.
-  Jeder Ton wird beim ersten Spielen berechnet und dann zwischengespeichert.
-- **Ein Tempo:** Der Tempo-Regler (60–200 bpm, ein Ton je Achtel) gilt für „▶ Skala“ und
-  „▶ Arpeggio“ und steht in beiden Reitern; eine Änderung in einem Reiter gilt auch im anderen.
+- **Kopfzeile** auf jedem Bildschirm: App-Name, die vier **Einstiege** „Akkord“, „Lied /
+  Akkordfolge“, „Griffbrett lernen“, „Nachschlagen“, rechts die **Ansichtsstufe** und das
+  **Zahnrad**. Der gewählte Einstieg wird gespeichert.
+- **Ansichtsstufe „Einfach | Mehr | Alles“:** gilt für die ganze App und wird gespeichert. In
+  dieser Version zeigen alle drei Stufen alles; welche Bedienelemente in „Einfach“ und „Mehr“
+  wegfallen, kommt mit den nächsten Stufen des Umbaus. Technisch: Ein Element mit
+  `data-ab="mehr"` bzw. `data-ab="alles"` erscheint erst ab dieser Stufe (CSS über
+  `body[data-stufe]`), ohne weiteren Umbau.
+- **Zahnrad (Einstellungen):** Stimmung (11), Bundzahl, Beschriftung Tonnamen/Intervalle, deutsche
+  Tonnamen. Gelten für alle Einstiege; ein zweiter Tipp klappt sie wieder zu.
+- **Fußleiste** auf jedem Bildschirm (bleibt beim Blättern unten stehen): Abspielen für das, was im
+  Einstieg abspielbar ist („▶ Anschlag“ und „▶ Arpeggio“ im Einstieg „Akkord“ und im Lied, „▶ Folge
+  abspielen“ im Lied, „▶ Skala“ in „Griffbrett lernen“), der Tempo-Regler, „Gitarre | Klavier“ und
+  „Ton an“. Platz für das spätere Metronom (Stufe 4) ist vorgesehen.
+- Ein Wechsel des Einstiegs hält eine laufende Wiedergabe an. Gespeicherte Daten von vorher
+  (Bewertungen ★/✕, gespeicherte Folgen, Einstellungen, Tempo, Klang) bleiben erhalten; der
+  frühere Reiter wird in den passenden Einstieg übersetzt.
 
-- **Antippen:** Ein Tipp auf einen angezeigten Punkt spielt diesen Ton, in beiden Reitern. Bei
-  „Griff eingeben“ setzt ein Tipp wie bisher den Ton und spielt ihn; Entfernen bleibt still.
-- **Reiter „Skalen“:** „▶ Skala“ spielt auf- und abwärts, ein Ton je Achtel, Tempo-Regler 60–200
-  bpm (gespeichert). Mit gewählter Position bzw. Box deren Töne von der tiefen zur hohen Saite
-  (nur der erste Bundbereich, falls sich die Box weiter oben wiederholt), bei „ganze Skala“ eine Oktave ab
-  dem tiefsten Grundton auf dem Griffbrett. Nochmal tippen („■ Stopp“) hält an, ein Reiterwechsel
-  ebenso.
-- **Reiter „Akkorde“:** „▶ Anschlag“ spielt den gewählten Griff (Griffliste oder „Griff eingeben“)
-  als Abschlag, die Saiten 35 ms versetzt (mit Klavier: alle Töne zugleich); „▶ Arpeggio“ die
-  Saiten einzeln im Tempo des Reglers (rechts neben „▶ Arpeggio“).
-  Gedämpfte Saiten bleiben stumm. Bei „alle Akkordtöne“ erklingt der Akkord eng in Grundstellung
-  (Grundton zwischen C3 und H3, Optionstöne eine Oktave höher, ein Slash-Bass darunter).
-- **Mitleuchten:** Der klingende Ton bekommt auf dem Griffbrett kurz einen gelben Ring; ohne
-  Saitenangabe (Skala bei „ganze Skala“, Akkord bei „alle Akkordtöne“) leuchten alle Punkte dieser Tonhöhe.
-- **iPad:** Safari gibt Ton erst nach der ersten Berührung frei. **Im Stumm-Modus (Stummschalter
-  bzw. Glocke im Kontrollzentrum) bleibt die App still** (getestet 09.12.2026); zum Üben den
-  Stumm-Modus ausschalten.
-
-### Reiter „Skalen“
-
-Grundton und Skala wählen (Pentatonik und Blues, Dur und die Moll-Arten, Kirchentonarten,
-Phrygisch-Dominant), dazu Box bzw. Position, Blue Note und Charakterton. Unter dem Griffbrett zwei
-Knöpfe; es ist höchstens einer offen:
-
-- **Positionen:** wie die Boxen bzw. Positionen aufgebaut sind (nur der Text zur gewählten Skala).
-- **Skala erklärt:** die gewählte Skala für Leser ohne Vorwissen. Name mit anderen Namen („Dur ·
-  auch: Ionisch, Dur-Tonleiter“), ein Satz zur Skala, die Töne auf dem gewählten Grundton
-  (berechnet), dann aus `docs/skalen.md` Herkunft, Aufbau, Charakterton (mit dem Ton auf dem
-  Grundton), Klang, Verwendung, „Über ganze Stücke“, „Über einzelne Akkorde“, „Verwandt“. Unter
-  „Über ganze Stücke“ die Dreiklänge der Tonart, berechnet: bei 7-Ton-Skalen die der Skala selbst,
-  bei Moll-Pentatonik und Moll-Blues die von natürlichem Moll, bei Dur-Pentatonik und Dur-Blues die
-  von Dur auf dem Grundton. Akkorde sind Links in den Reiter „Akkorde“ (Modus „Akkordname“),
-  verwandte Skalen Links mit berechnetem Grundton (Dorisch auf D → „Dur auf C“). Aufklappbar:
-  „Was sind Kirchentonarten?“ (bei Dur, natürlichem Moll und den Modi) und „Grundbegriffe“.
-  `R` in den Texten wird durch den Grundton ersetzt.
-
-**Boxen mit CAGED-Namen:** In Standardstimmung tragen die 5 Boxen von Dur- und Moll-Pentatonik
-sowie Dur- und Moll-Blues unter der Nummer den Namen der CAGED-Form des Grundton-Akkords (Dur bzw.
-Moll), die in der Box liegt: Box 1–5 = E-, D-, C-, A-, G-Form (z. B. „Box 1 · E-Form“). Berechnet,
-nicht hinterlegt: die Form, deren Bünde samt Leersaiten ganz im Bundbereich der Box liegen (Vorlagen
-wie bei den Griffen, siehe „CAGED-Formen“). Andere Stimmungen und 7-Ton-Skalen: nur die Nummer.
-
-**Box bzw. Position nur teilweise sichtbar:** Passt sie nicht ganz auf die eingestellten Bünde, zeigt
-die App den sichtbaren Teil (bei mehreren Oktaven den mit den meisten Tönen) und darunter einen
-Hinweis, z. B. „Position 4 reicht bis Bund 16 – für die ganze Position mehr Bünde einstellen“
-(A-Dur, 15 Bünde). Passt eine Oktave ganz, gilt wie bisher nur diese. Gilt auch für die
-Überlagerung im Reiter „Akkorde“ und für die Kopplung Box → Griff.
-
-Anzeigenamen „Dur“, „Natürliches Moll“, „Melodisch Moll“, „Phrygisch-Dominant“ (früher mit
-Zusatz in Klammern); die Skalen-Links in `docs/akkordtypen.md` dürfen noch die alten Namen nutzen.
-Grundton und Skalenname stehen überall mit Bindestrich: A-Dur, A-Moll-Pentatonik,
-Fis-Phrygisch-Dominant. Bei den drei Moll-Arten steht das Adjektiv vorne: natürliches A-Moll,
-harmonisches A-Moll, melodisches A-Moll (nach „von“ im Dativ: „5. Modus von harmonischem
-D-Moll“); in der Skalenauswahl ohne Grundton bleiben die Namen wie bisher.
-
-### Reiter „Akkorde“
+### Einstieg „Akkord“ (früher Reiter „Akkorde“)
 
 Eingabe auf vier Arten: **Baukasten**, **Akkordname**, **Töne eingeben**, **Griff eingeben**.
 
-- **Skala über dem Akkord (Überlagerung):** Schalter „Skala aus Reiter ‚Skalen‘ einblenden“ neben
+- **Skala über dem Akkord (Überlagerung):** Schalter „Skala aus ‚Griffbrett lernen‘ einblenden“ neben
   der Eingabe, wirkt in allen vier Eingabearten und mit gewähltem Griff (gespeichert).
-  - Die Skala aus dem Reiter „Skalen“ (Grundton, Skala, Blue Note wie dort) erscheint als Ringe,
+  - Die Skala aus „Griffbrett lernen“ (Grundton, Skala, Blue Note wie dort) erscheint als Ringe,
     nur in der gewählten **Box bzw. Position** („ganze Skala“ = ganzer Hals) und nur, wo kein Akkordton
     steht. Mit gewähltem Griff: Griff kräftig, übrige Akkordtöne blass, Skala als Ringe.
   - Bei aktiver Überlagerung stehen die Box- bzw. Positionsknöpfe auch hier, mit der Überschrift
-    „Skala A-Moll-Pentatonik (aus Reiter ‚Skalen‘) · Box“ bzw. „… · Position“; derselbe Zustand wie
-    im Reiter „Skalen“.
+    „Skala A-Moll-Pentatonik (aus ‚Griffbrett lernen‘) · Box“ bzw. „… · Position“; derselbe Zustand
+    wie in „Griffbrett lernen“. Die Überlagerung gibt es nur hier, nicht im Einstieg „Lied / Akkordfolge“.
   - **Kopplung in eine Richtung:** Ein Tipp auf eine Box wählt den Griff des Akkords, der in dieser
     Box liegt (alle gegriffenen Bünde im Bundbereich der Box, Leersaiten zählen nicht), und die
     Lage springt mit. Bei Pentatonik und Blues zuerst die CAGED-Form der Box (A-Moll-Pentatonik
     Box 1 → Am „5. Bund · E-Form“), sonst der erste passende sichtbare Griff der Liste (★ zuerst).
     Danach eine andere Lage oder einen anderen Griff wählen ändert die Box nicht („Griff hier, Skala
-    dort“). Liegt kein Griff in der Box, oder bei „ganze Skala“, bleiben Griff und Lage. Eine Box im Reiter
-    „Skalen“ koppelt nicht.
+    dort“). Liegt kein Griff in der Box, oder bei „ganze Skala“, bleiben Griff und Lage. Eine Box in
+    „Griffbrett lernen“ koppelt nicht (die Kopplung zieht laut `docs/anforderungen.md` in Stufe 5 dorthin um).
   - **Akkordtöne außerhalb der Skala** (kräftig gezeichnete) bekommen einen gestrichelten violetten
     Ring, Legende „nicht in der Skala“ (E7 über A-Moll-Pentatonik: Gis und H).
 
@@ -123,6 +77,10 @@ Eingabe auf vier Arten: **Baukasten**, **Akkordname**, **Töne eingeben**, **Gri
   Eingabe- oder Auswahlfeld aktiv ist). Reihenfolge: „alle Akkordtöne“, dann die sichtbaren Griffe der
   Liste; kein Umlauf, am Anfang bzw. Ende ist der Knopf ausgegraut. Wird beim Zuklappen ein
   ungewohnter Griff unsichtbar, springt die Anzeige auf „alle Akkordtöne“.
+  **Lage-Knopf:** Nach einem Tipp auf einen Lage-Knopf ist immer ein Griff gewählt, sofern es im
+  gewählten Bereich einen gibt: Liegt der bisherige Griff nicht mehr darin oder war „alle
+  Akkordtöne“ aktiv, ist es der erste Griff der Liste (wie bei einem neuen Akkord, w). Befund
+  aus dem Test der Akkordfolge 15.12.2026: vorher zeigte z. B. „offen–4.“ alle Akkordtöne.
   **Filter** (beide gespeichert, gelten auch für ★-Griffe und für ◀ ▶; die Lage setzt ein neuer
   Akkord zurück, siehe oben):
   - **Basston:** Knöpfe Grundton, Terz (bei sus „Vorhalt“), Quinte, Septime und die Optionstöne
@@ -163,7 +121,7 @@ Eingabe auf vier Arten: **Baukasten**, **Akkordname**, **Töne eingeben**, **Gri
   „offen“ = mit Leersaiten, gegriffen höchstens bis zum 4. Bund; sonst ist die Lage der tiefste
   gegriffene Bund. Die Griffe richten sich nach der gewählten Stimmung und Bundzahl.
 - **Erklär-Knöpfe** unter dem Griffbrett; jeder klappt einen eigenen Bereich auf (das Griffbrett
-  bleibt sichtbar, der Zustand wird gespeichert). Im Reiter „Akkorde“ ist höchstens ein Bereich
+  bleibt sichtbar, der Zustand wird gespeichert). Im Einstieg „Akkord“ ist höchstens ein Bereich
   offen: Ein Knopf schließt den anderen, ein zweiter Tipp auf den aktiven Knopf schließt ihn.
   - **Akkord erklärt:** zum angezeigten Akkord berechnet: Töne mit Rolle, Aufbau (Halbtonschritte
     in Terzschichtung), Bass/Umkehrung, andere Namen (Deutungen der Namensfindung; °7 und +: gleichwertige
@@ -182,13 +140,13 @@ Eingabe auf vier Arten: **Baukasten**, **Akkordname**, **Töne eingeben**, **Gri
     Zeile vorkommt (je einmal), dann die „Grundbegriffe der Funktionen“. Bei
     Dominantseptakkorden die Auflösung (Quintfall). Aus `docs/akkordtypen.md` je Akkordtyp:
     Ausgeschrieben, Klang, Stil, Gebräuchlichkeit, Verwendung, Skalen. Die Skalen sind Links: ein
-    Tipp stellt den Reiter „Skalen“ auf Skala und Grundton (z. B. E7♯9 → E-Moll-Pentatonik); eine
+    Tipp öffnet „Griffbrett lernen“ mit Skala und Grundton (z. B. E7♯9 → E-Moll-Pentatonik); eine
     Skala, die es in der App nicht gibt, bleibt Text. Zum gewählten Griff (bzw. bei „Griff eingeben“
     zum eingegebenen): Basston, CAGED-Form, fehlende Töne, Dopplungen, Leersaiten, Barré, Daumen.
   - **Akkordlehre:** die Kurztexte aus `docs/akkordtypen.md`; angezeigt wird nur, was zum Akkord
     passt (Bedingung in der Klammer der Überschrift, z. B. „Symmetrische Akkorde (°7, +)“), darunter
     der Knopf „alle Abschnitte zeigen“. Abschnitte mit „(Grundlage)“ erscheinen nur dort.
-  - **Regeln:** die Texte zu Namensfindung und Griffen; im Reiter „Skalen“ entsprechend **Positionen**
+  - **Regeln:** die Texte zu Namensfindung und Griffen; in „Griffbrett lernen“ entsprechend **Positionen**
     (Schrift wie im übrigen Erklärtext), dort nur der Text zur gewählten Skala: bei Pentatonik und
     Blues die 5 Boxen, bei 7-Ton-Skalen die 7 Positionen.
   Zuordnung Akkord → Eintrag über die Intervalle, nicht über die Schreibweise: Varianten treffen
@@ -197,6 +155,195 @@ Eingabe auf vier Arten: **Baukasten**, **Akkordname**, **Töne eingeben**, **Gri
   `R` in den Texten wird durch den Grundton ersetzt. Ungewohnte Tonnamen (Doppelvorzeichen, Ces, Fes,
   Eis, His) stehen in der Tonliste und in „Akkord erklärt“ mit dem klingenden Ton, z. B. bei E7♯9
   „Fisis (klingend G)“; auf dem Griffbrett nur der Name (zu wenig Platz im Kreis).
+
+### Einstieg „Lied / Akkordfolge“
+
+Eine Akkordfolge eingeben oder aus Vorlagen wählen, Akkord für Akkord durchschalten oder im Tempo
+abspielen. Erste Stufe der Idee „Backing Tracks“ (`IDEEN.md`); bis zum Umbau Stufe 1 ein
+aufklappbarer Bereich im Reiter „Akkorde“.
+
+- **Eingabe als Text,** z. B. `Am | F | C G | E7`: `|` trennt Takte (4/4), mehrere Akkorde in
+  einem Takt teilen ihn gleichmäßig (hier C und G je zwei Schläge). Die Namen gelten wie bei
+  „Akkordname“ (auch „Deutsch“: H, B, Fis …). Die Folge steht immer in der Schreibweise des
+  Schalters „Deutsch“: Beim Umschalten wird sie umgeschrieben (`H7 | Fis7` ↔ `B7 | F♯7`,
+  `B` ↔ `B♭`), samt einem von einer Vorlage gesetzten Namen („… in H“ ↔ „… in B“). Unbekannte Namen stehen unter dem Feld („Nicht
+  erkannt: Xm“) und sind in der Reihe durchgestrichen. Darunter die Folge als Reihe antippbarer
+  Akkorde, nach Takten gruppiert.
+- **Tonart** (Auswahlfeld mit Tongeschlecht, „C-Dur“, „A-Moll“, Schreibweise nach „Deutsch“;
+  daneben „−“ / „+“ für einen Halbton tiefer/höher; Transponieren, aus Stufe 3 vorgezogen):
+  - **Woher:** Beim Eintippen gilt die Tonart des **ersten Akkords**: Akkordtyp mit kleiner Terz
+    (m, m7, m7♭5, °) ergibt Moll auf seinem Grundton, sonst Dur (`Am | F | C G | E7` → A-Moll,
+    `Fmaj7 | G` → F-Dur, `Csus4` → C-Dur). Ist der erste Akkord nicht lesbar, bleibt die bisherige.
+    Vorlagen bringen ihre Tonart mit (Grundton der eingestellten Tonart; Moll-Kadenz bei „C-Dur“ →
+    C-Moll). Gespeicherte Folgen von vorher bekommen sie beim Laden aus dem ersten Akkord.
+  - **Liste:** mit Akkorden nur die 12 Tonarten im Tongeschlecht der Folge; ohne Akkorde alle 24
+    (Dur zuerst), eine Wahl setzt dann nur die Tonart für die nächste Vorlage.
+  - **Verschieben:** Ein Wechsel in der Liste oder „− / +“ verschiebt die ganze Folge sofort, auch
+    eine selbst eingetippte. Akkordtypen und Bass bleiben (`C | C/E | Am7` in D: `D | D/Fis | Hm7`),
+    Unlesbares bleibt stehen. Schreibweise: Jeder Ton behält seine Stufe in der Tonart (Fis in
+    A-Dur wird Gis in H-Dur, `Pop in Es`: Es B Cm As; Moll-Kadenz in a-Moll, + → `Bm Esm F7 Bm`);
+    ergäbe das ein Doppelvorzeichen, gilt die übliche Schreibweise des Tons. Ein von einer Vorlage
+    gesetzter Name geht mit („Pop in D“). Während des Abspielens hält ein Wechsel an.
+  - Die Tonart korrigieren, ohne zu verschieben (Lieder, die nicht auf dem Grundakkord beginnen),
+    und Kapo kommen in Stufe 3.
+- **Vorlagen** in der eingestellten Tonart: 12-Takt-Blues (I7 IV7 I7 I7 | IV7 IV7 I7 I7 |
+  V7 IV7 I7 V7), Moll-Blues (Im7 IVm7 Im7 Im7 | IVm7 IVm7 Im7 Im7 | ♭VI7 V7 Im7 V7; auf A: Am7 Dm7
+  … F7 E7 Am7 E7), Pop I–V–VIm–IV, Jazz IIm–V–I (IIm7 V7 Imaj7 Imaj7), Moll-Kadenz Im–IVm–V7–Im
+  und Flamenco/Andalusische Kadenz (Im ♭VII ♭VI V); Moll-Blues, Moll-Kadenz und Flamenco in Moll
+  (auf A: Am Dm E7 Am bzw. Am G F E; eine Moll-Vorlage bei Tonart „C-Dur“ ergibt C-Moll). Schreibweise nach der Tonart (Pop auf A: A E Fism D). Eine Vorlage setzt auch
+  den Namen, z. B. „12-Takt-Blues in A“. Die Knöpfe schreiben die Stufen mit „m“ für Moll wie das
+  Nachschlagewerk (VIm statt VI).
+- **Akkord der Folge:** Unter der Folge stehen Akkordname, ◀ ▶, ★/✕, Basston- und Lage-Filter,
+  Griffliste und Griffbrett des aktuellen Akkords, derselbe Code wie im Einstieg „Akkord“. Der
+  Akkord der Folge ist **getrennt** vom Einstieg „Akkord“: Durchschalten überschreibt den dort
+  nachgeschlagenen Akkord nicht. Bewertungen ★/✕, Basston-Auswahl und „weitere Griffe“ gelten für
+  beide. Keine Eingabearten, keine Überlagerung, keine Erklär-Knöpfe. Solange kein Akkord gewählt
+  ist, steht unter der Folge ein Hinweis statt des Griffbretts.
+- **Durchschalten** mit ◀ ▶ oder Antippen: Der Akkord wird zum aktuellen Akkord der Folge und ist in
+  der Reihe hervorgehoben. **Griffwahl nah am vorigen Griff:** der Griff, dessen Lage der des
+  vorigen Griffs am nächsten liegt (bei Gleichstand der vordere der Liste); der erste Akkord der
+  Folge (und jeder ohne vorigen Griff) wie ein neuer Akkord (Lage „offen–4.“ bzw. der erste
+  Bereich mit Griff, w). **Keine Box-Kopplung** (bis zum Umbau: mit Überlagerung und Box der Griff
+  in der Box; im Test passte das nicht zum Durchschalten).
+- **„▶ Folge abspielen“** (Fußleiste): von vorn, ein Anschlag je Akkord im gemeinsamen Tempo (ein
+  Takt = 4 Schläge; bei 100 bpm wechselt ein Akkord je Takt alle 2,4 s), Instrument laut „Gitarre |
+  Klavier“. Akkord, Griffbrett und Hervorhebung wechseln mit. „Wiederholen“ beginnt am Ende von
+  vorn. Nochmal tippen („■ Stopp“) hält an, ebenso Antippen, ◀ ▶, eine Änderung der Folge, ein
+  Wechsel des Einstiegs, „Ton an“ aus, „▶ Arpeggio“. Das Tempo kann während des Abspielens
+  geändert werden.
+- **Speichern:** Name eingeben, „Speichern“ (gleicher Name: Rückfrage vor dem Überschreiben); mit
+  Tonart, Schreibweise und Tempo. „Gespeichert“ wählt eine Folge: „Laden“ (setzt auch das Tempo),
+  „Umbenennen“ (neuer Name ins Feld „Name“), „Löschen“ (mit Rückfrage).
+- **Datenformat** (für Backing Tracks, Export oder Teilen), getrennt vom übrigen Zustand im
+  Speicher des Browsers unter `akkordfolgen-v1`:
+
+  ```json
+  { "format": "akkordfolge", "version": 1, "name": "Blues in A", "grundton": 9,
+    "taktart": "4/4", "tempo": 100, "takte": [["A7"], ["D7"], ["A7"], ["A7"], ["C", "G"]],
+    "moll": false, "deutsch": true }
+  ```
+
+  `grundton` 0–11 (C = 0, Tonart der Folge), `tempo` in Schlägen pro Minute, `takte` je Takt die
+  Akkordnamen, `moll` Tongeschlecht der Tonart (Moll bzw. Dur; fehlt es, gilt der erste Akkord), `deutsch` die
+  Schreibweise der Namen (`true`: H, B = B♭, Fis; `false`: B, B♭, F♯). Folgen ohne `deutsch` (von
+  vor dieser Version) gelten als in der Schreibweise der App und werden beim Laden einmal sauber
+  geschrieben. Der Eintrag `akkordfolgen-v1` enthält dazu den Arbeitsstand (`text`, `grundton`,
+  `moll`, `deutsch`, `name`,
+  `wiederholen`, `index`) und `gespeichert` (Liste solcher Folgen); das frühere Feld `offen`
+  (Bereich aufgeklappt) entfällt.
+- **Code:** eigener Baustein `Akkordfolge` im Skript (Eingabe, Vorlagen, Abspielen, Speichern,
+  eigene Bedienelemente). Er berührt die App nur über das Objekt, das `Akkordfolge.einbauen()`
+  bekommt (Akkord wählen, anschlagen, Tempo, Ton an, Namen prüfen, Tonnamen, Schreibweise
+  „Deutsch“, Akkordnamen umschreiben bzw. verschieben, Texte, wahlweise der Abspielknopf der
+  Fußleiste). Vor jedem Zeichnen ruft die App `Akkordfolge.abgleichen()` auf (Schreibweise). Der Akkord der Folge steht in `state.lied`.
+
+### Einstieg „Griffbrett lernen“ (früher Reiter „Skalen“)
+
+Grundton und Skala wählen (Pentatonik und Blues, Dur und die Moll-Arten, Kirchentonarten,
+Phrygisch-Dominant), dazu Box bzw. Position, Blue Note und Charakterton. Unter dem Griffbrett zwei
+Knöpfe; es ist höchstens einer offen:
+
+- **Positionen:** wie die Boxen bzw. Positionen aufgebaut sind (nur der Text zur gewählten Skala).
+- **Skala erklärt:** die gewählte Skala für Leser ohne Vorwissen. Name mit anderen Namen („Dur ·
+  auch: Ionisch, Dur-Tonleiter“), ein Satz zur Skala, die Töne auf dem gewählten Grundton
+  (berechnet), dann aus `docs/skalen.md` Herkunft, Aufbau, Charakterton (mit dem Ton auf dem
+  Grundton), Klang, Verwendung, „Über ganze Stücke“, „Über einzelne Akkorde“, „Verwandt“. Unter
+  „Über ganze Stücke“ die Dreiklänge der Tonart, berechnet: bei 7-Ton-Skalen die der Skala selbst,
+  bei Moll-Pentatonik und Moll-Blues die von natürlichem Moll, bei Dur-Pentatonik und Dur-Blues die
+  von Dur auf dem Grundton. Akkorde sind Links in den Einstieg „Akkord“ (Modus „Akkordname“),
+  verwandte Skalen Links mit berechnetem Grundton (Dorisch auf D → „Dur auf C“). Aufklappbar:
+  „Was sind Kirchentonarten?“ (bei Dur, natürlichem Moll und den Modi) und „Grundbegriffe“.
+  `R` in den Texten wird durch den Grundton ersetzt.
+
+**Boxen mit CAGED-Namen:** In Standardstimmung tragen die 5 Boxen von Dur- und Moll-Pentatonik
+sowie Dur- und Moll-Blues unter der Nummer den Namen der CAGED-Form des Grundton-Akkords (Dur bzw.
+Moll), die in der Box liegt: Box 1–5 = E-, D-, C-, A-, G-Form (z. B. „Box 1 · E-Form“). Berechnet,
+nicht hinterlegt: die Form, deren Bünde samt Leersaiten ganz im Bundbereich der Box liegen (Vorlagen
+wie bei den Griffen, siehe „CAGED-Formen“). Andere Stimmungen und 7-Ton-Skalen: nur die Nummer.
+
+**Box bzw. Position nur teilweise sichtbar:** Passt sie nicht ganz auf die eingestellten Bünde, zeigt
+die App den sichtbaren Teil (bei mehreren Oktaven den mit den meisten Tönen) und darunter einen
+Hinweis, z. B. „Position 4 reicht bis Bund 16 – für die ganze Position mehr Bünde einstellen“
+(A-Dur, 15 Bünde). Passt eine Oktave ganz, gilt wie bisher nur diese. Gilt auch für die
+Überlagerung im Einstieg „Akkord“ und für die Kopplung Box → Griff.
+
+Anzeigenamen „Dur“, „Natürliches Moll“, „Melodisch Moll“, „Phrygisch-Dominant“ (früher mit
+Zusatz in Klammern); die Skalen-Links in `docs/akkordtypen.md` dürfen noch die alten Namen nutzen.
+Grundton und Skalenname stehen überall mit Bindestrich: A-Dur, A-Moll-Pentatonik,
+Fis-Phrygisch-Dominant. Bei den drei Moll-Arten steht das Adjektiv vorne: natürliches A-Moll,
+harmonisches A-Moll, melodisches A-Moll (nach „von“ im Dativ: „5. Modus von harmonischem
+D-Moll“); in der Skalenauswahl ohne Grundton bleiben die Namen wie bisher.
+
+### Einstieg „Nachschlagen“
+
+Das Nachschlagewerk Musiktheorie aus `docs/wissen/` in der App, offline: Übersicht mit Titel und
+Stand jedes Artikels, ein Tipp öffnet den Artikel, „← Übersicht“ führt zurück. Links auf andere
+Artikel öffnen diese in der App, Quellen-Links öffnen ein neues Fenster. Angezeigt werden
+Überschriften, Absätze, Listen, Tabellen, Kästen (Zitatblöcke), fett, kursiv und Code. Der
+geöffnete Artikel wird gespeichert. Reihenfolge wie in der Tabelle „Inhalt“ in
+`docs/wissen/README.md`. Neue oder geänderte Artikel kommen mit
+`python werkzeuge/akkordtypen_einbauen.py` in die App.
+
+### Töne abspielen (Fußleiste)
+
+Schalter **„Ton an“** in der Fußleiste (gespeichert). Die App erzeugt den Klang selbst: gezupfte
+Saite nach Karplus-Strong über die Web Audio API, keine Audiodateien, keine Bibliothek, offline
+(alles über die Instrumente, siehe „Weichen“).
+Die Tonhöhe ergibt sich aus Stimmung und Bund.
+
+- **Klang „Gitarre | Klavier“:** Umschalter in der Fußleiste (gespeichert); gilt für alles, was
+  klingt (Antippen, Skala, Anschlag, Arpeggio, Folge). Ein Wechsel hält eine laufende Wiedergabe
+  an. Der Klavierklang ist ebenfalls selbst erzeugt (additive Synthese): je Ton zwei leicht
+  verstimmte Saiten, Teiltöne mit Inharmonizität wie bei Klaviersaiten, Stärke nach dem
+  Anschlagpunkt des Hammers, zweistufiges Abklingen (hohe Teiltöne und hohe Töne schneller),
+  kurzer Anschlag mit leisem Hammergeräusch. Jeder Ton wird beim ersten Spielen berechnet und dann
+  zwischengespeichert.
+- **Ein Tempo:** Der Tempo-Regler in der Fußleiste (60–200 bpm) gilt für alles, was im Takt läuft:
+  „▶ Skala“ und „▶ Arpeggio“ (ein Ton je Achtel) und „▶ Folge abspielen“ (ein Takt = 4 Schläge).
+- **Antippen:** Ein Tipp auf einen angezeigten Punkt spielt diesen Ton. Bei „Griff eingeben“ setzt
+  ein Tipp wie bisher den Ton und spielt ihn; Entfernen bleibt still.
+- **„▶ Skala“** (in „Griffbrett lernen“) spielt auf- und abwärts, ein Ton je Achtel. Mit gewählter
+  Position bzw. Box deren Töne von der tiefen zur hohen Saite (nur der erste Bundbereich, falls sich
+  die Box weiter oben wiederholt), bei „ganze Skala“ eine Oktave ab dem tiefsten Grundton auf dem
+  Griffbrett. Nochmal tippen („■ Stopp“) hält an, ein Wechsel des Einstiegs ebenso.
+- **„▶ Anschlag“** (im Einstieg „Akkord“ und im Lied) spielt den gewählten Griff (Griffliste oder
+  „Griff eingeben“) als Abschlag, die Saiten 35 ms versetzt (mit Klavier: alle Töne zugleich);
+  **„▶ Arpeggio“** die Saiten einzeln im Tempo. Gedämpfte Saiten bleiben stumm. Bei „alle
+  Akkordtöne“ erklingt der Akkord eng in Grundstellung (Grundton zwischen C3 und H3, Optionstöne
+  eine Oktave höher, ein Slash-Bass darunter). Ohne Akkord sind beide Knöpfe ausgegraut.
+- **Mitleuchten:** Der klingende Ton bekommt auf dem Griffbrett kurz einen gelben Ring; ohne
+  Saitenangabe (Skala bei „ganze Skala“, Akkord bei „alle Akkordtöne“) leuchten alle Punkte dieser
+  Tonhöhe.
+- **iPad:** Safari gibt Ton erst nach der ersten Berührung frei. **Im Stumm-Modus (Stummschalter
+  bzw. Glocke im Kontrollzentrum) bleibt die App still** (getestet 09.12.2026); zum Üben den
+  Stumm-Modus ausschalten.
+
+### Weichen für spätere Stufen (Code)
+
+Im Umbau Stufe 1 angelegt, noch nicht genutzt (Rahmen in `docs/anforderungen.md`):
+
+- **Saiten und Stimmung als Daten:** Die Saitenzahl kommt aus der Stimmung (`saiten()`), keine
+  feste 6 in Griffsuche, Positionen, Griffbrett und Abspielen.
+- **Texte an einer Stelle:** alle Texte der Bedienung in `TEXTE` im Skript; im HTML nur Schlüssel
+  (`data-t`, `data-t-title`, `data-t-aria`, `data-t-ph`). Erklärtexte sind Inhalt und stehen in
+  `docs/`.
+- **Eine Umrechnung Saite/Bund → Bildschirm:** `koord(s, b, dx)`; das ganze Griffbrett wird darüber
+  gezeichnet (später Linkshänder).
+- **Anzeigezustand als Daten:** `anzeigeZustand()` liefert Einstieg, Stufe, Einstellungen, Akkord,
+  Skala, Lied und Folge als Objekt, `setzeAnzeigeZustand()` stellt ihn her (später Teilen per Link).
+- **Bedienung und Anzeige getrennt:** Bedienelemente tragen die Klasse `bedienung`, Griffbrett,
+  Namen und Artikel `anzeige` (später Vorführmodus).
+- **Schmale Bildschirme:** Kopfzeile, Fußleiste und Bedienreihen brechen um; ein eigenes
+  Handy-Layout gibt es nicht.
+- **Klang über eine Stelle** (für Samples in der Umbau-Stufe „Klang“, Anforderung A-04): Nur die
+  Instrumente in `INSTRUMENTE` (heute `gitarre` und `klavier`, beide synthetisch) erzeugen Klang.
+  Ein Instrument hat `spiele(midi, wann, laut, dauer)` (liefert einen Ton mit `stopp()`) und
+  `anschlag(n)` (wie ein Akkord aus n Tönen angeschlagen wird: je Ton Zeitversatz und Lautstärke).
+  Abspielen, Mitleuchten, Tempo und Akkordfolge spielen nur über `ton()` bzw. `instrument()`; das
+  Mitleuchten steuert die App zur selben Zeit, das Instrument weiß nichts vom Griffbrett. Ein
+  Sample-Instrument ersetzt einen Eintrag, ohne dass sich der Rest ändert. Geprüft: Mit
+  aufgezeichneter Audio-Schnittstelle sind alle Töne (Puffer, Tonhöhe, Lautstärke, Zeitpunkt),
+  Stopps und das Mitleuchten vor und nach dem Umbau gleich.
 
 ### iPad einrichten
 
@@ -217,11 +364,14 @@ Neue Versionen lädt die App bei Internetverbindung im Hintergrund und übernimm
 | `icons/` | App-Icons (192, 512, maskable 512, apple-touch 180) |
 | `../docs/akkordtypen.md` | Texte für „Akkord erklärt“ (Akkordtypen, Funktionen) und „Akkordlehre“ (im Chat gepflegt) |
 | `../docs/skalen.md` | Texte für „Skala erklärt“ (je Skala, Kirchentonarten, Grundbegriffe; im Chat gepflegt) |
-| `../werkzeuge/akkordtypen_einbauen.py` | kopiert `docs/akkordtypen.md` und `docs/skalen.md` unverändert in `index.html` (Blöcke `mdAkkordtypen`, `mdSkalen`); `--pruefen` prüft nur |
+| `../docs/wissen/*.md` | Artikel des Nachschlagewerks für den Einstieg „Nachschlagen“ (im Chat gepflegt) |
+| `../docs/anforderungen.md` | Personen, Anforderungen und Grundgerüst der Oberfläche (Umbau in Stufen) |
+| `../werkzeuge/akkordtypen_einbauen.py` | kopiert `docs/akkordtypen.md`, `docs/skalen.md` und `docs/wissen/*.md` unverändert in `index.html` (Blöcke `mdAkkordtypen`, `mdSkalen`, `mdWissen`); `--pruefen` prüft nur |
 
 Neue Dateien der App müssen in `sw.js` (Liste `DATEIEN`) eingetragen werden. Die App lädt nichts
 nach: Texte aus `docs/` werden mit dem Skript eingebaut, nach jeder Änderung an
-`docs/akkordtypen.md` oder `docs/skalen.md` also `python werkzeuge/akkordtypen_einbauen.py` ausführen.
+`docs/akkordtypen.md`, `docs/skalen.md` oder `docs/wissen/` also `python werkzeuge/akkordtypen_einbauen.py`
+ausführen.
 Cache-Namen in `sw.js` müssen je App eindeutig sein, weil sich alle Apps unter
 `andreasnickel.github.io` einen Speicher teilen.
 
@@ -236,4 +386,8 @@ Dann `http://localhost:8000/pentatonik/` öffnen. Auf `localhost` gilt „Netz z
 
 Getestet: Chromium-Browser (Windows) und iPad-Safari. Akkordname und Griffliste (07.12.2026):
 Edge (Windows), automatisch über eine Testseite, und iPad-Safari (Andreas). Erklär-Knöpfe
-(07.12.2026): Edge, automatisch; iPad-Safari noch nicht.
+(07.12.2026): Edge, automatisch; iPad-Safari noch nicht. Umbau Stufe 1 (15.12.2026): Edge,
+automatisch (Griffe, Griffbrett und Skalen in allen Stimmungen unverändert gegenüber vorher,
+8 800 Fälle), Laptop (Andreas); Schreibweise und Tonart der Akkordfolge, Weiche „Klang“,
+Moll-Blues (15.12.2026): Edge, automatisch (Klang mit aufgezeichneter Audio-Schnittstelle gleich wie vorher);
+iPad-Safari offen.
