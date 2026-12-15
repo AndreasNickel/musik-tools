@@ -34,12 +34,37 @@
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--ink);
          font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  main { max-width: 1500px; margin: 0 auto; padding: 24px 20px 40px; }
-  h1 { font-size: 22px; margin: 0 0 14px; letter-spacing: -.01em; }
-  .tabs { display: flex; gap: 4px; margin-bottom: 14px; border-bottom: 1px solid var(--line); }
-  .tabs button { font: inherit; font-weight: 600; border: 0; background: transparent; color: var(--muted);
-                 padding: 8px 16px; cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -1px; }
-  .tabs button.on { color: var(--ink); border-bottom-color: var(--root); }
+  /* Seite als Spalte: Kopfzeile, Inhalt, Fußleiste (bei kurzem Inhalt unten am Fenster) */
+  body { min-height: 100vh; display: flex; flex-direction: column; }
+  main { flex: 1 0 auto; width: 100%; max-width: 1500px; margin: 0 auto; padding: 16px 20px 40px; }
+  /* Kopfzeile: App-Name, Einstiege, Ansichtsstufe, Zahnrad (Einstellungen) */
+  .kopf { background: var(--panel); border-bottom: 1px solid var(--line); }
+  .kopf-zeile { max-width: 1500px; margin: 0 auto; padding: 8px 20px 0; display: flex; flex-wrap: wrap;
+                align-items: flex-end; gap: 4px 20px; }
+  .kopf h1 { font-size: 19px; margin: 0; padding: 0 0 11px; letter-spacing: -.01em; white-space: nowrap; }
+  .einstiege { display: flex; flex-wrap: wrap; gap: 2px; }
+  .einstiege button { font: inherit; font-weight: 600; border: 0; background: transparent; color: var(--muted);
+                      padding: 10px 14px; min-height: 44px; cursor: pointer; border-bottom: 3px solid transparent;
+                      touch-action: manipulation; }
+  .einstiege button.on { color: var(--ink); border-bottom-color: var(--root); }
+  .kopf-rechts { margin-left: auto; display: flex; gap: 10px; align-items: center; padding-bottom: 6px; }
+  .kopf-rechts .seg button { min-height: 36px; }
+  .zahnrad { font: inherit; font-size: 20px; min-width: 44px; min-height: 40px; border-radius: 10px; border: 1px solid var(--line);
+             background: var(--bg); color: var(--ink); cursor: pointer; touch-action: manipulation; }
+  .zahnrad.on { border-color: var(--root); box-shadow: inset 0 0 0 1px var(--root); }
+  .kopf .einstellungen { max-width: 1460px; margin: 6px auto 12px; }
+  @media (max-width: 1520px) { .kopf .einstellungen { margin-left: 20px; margin-right: 20px; } }
+  /* Fußleiste: Abspielen, Tempo, Klang, Ton; Platz für das spätere Metronom */
+  .leiste { position: sticky; bottom: 0; z-index: 5; background: var(--panel); border-top: 1px solid var(--line);
+            padding: 8px 0 calc(8px + env(safe-area-inset-bottom, 0px)); }
+  .leiste-innen { max-width: 1500px; margin: 0 auto; padding: 0 20px; display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: center; }
+  .leiste .nav.play:empty { display: none; }
+  .leiste .titel { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  .metronom-platz:empty { display: none; }
+  /* Ansichtsstufe: Bedienelemente mit data-ab="mehr" bzw. "alles" erscheinen erst ab dieser Stufe
+     (in Stufe 1 trägt noch kein Element diese Kennzeichnung: alle Stufen zeigen alles) */
+  body[data-stufe="einfach"] [data-ab="mehr"], body[data-stufe="einfach"] [data-ab="alles"],
+  body[data-stufe="mehr"] [data-ab="alles"] { display: none !important; }
   .controls { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: flex-end;
               background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
               padding: 14px 16px; margin-bottom: 12px; }
@@ -147,10 +172,7 @@
   .hidden { display: none !important; }
   /* Akkordfolge (eigener Baustein, siehe „Akkordfolge“ im Skript) */
   .folge { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; margin-bottom: 12px; }
-  .folge-kopf { font: inherit; font-weight: 600; width: 100%; text-align: left; background: transparent; border: 0;
-                color: var(--ink); padding: 8px 16px; min-height: 44px; cursor: pointer; touch-action: manipulation; }
-  .folge-kopf small { font-weight: 400; color: var(--muted); margin-left: 10px; }
-  .folge-inhalt { padding: 0 16px 14px; display: flex; flex-direction: column; gap: 12px; }
+  .folge-inhalt { padding: 14px 16px; display: flex; flex-direction: column; gap: 12px; }
   .folge-zeile { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: flex-end; }
   .folge input.folge-text { width: 460px; }
   .folge input.folge-name { width: 200px; }
@@ -166,155 +188,178 @@
   .folge-takt button.on { border-color: var(--root); box-shadow: inset 0 0 0 1px var(--root); font-weight: 650; }
   .folge-takt button.fehler { color: var(--root); border-style: dashed; text-decoration: line-through; }
   .folge-steuer { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
+  /* Nachschlagen: Übersicht und Artikel aus docs/wissen/ */
+  .wissen-liste { display: flex; flex-direction: column; gap: 8px; max-width: 860px; }
+  .wissen-liste button { font: inherit; text-align: left; min-height: 52px; padding: 10px 16px; border-radius: 12px;
+                         border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer;
+                         touch-action: manipulation; }
+  .wissen-liste button b { font-size: 17px; }
+  .wissen-liste button small { display: block; color: var(--muted); font-size: 13px; margin-top: 2px; }
+  .artikel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 8px 22px 18px;
+             max-width: 900px; line-height: 1.55; }
+  .artikel h1 { font-size: 24px; margin: 14px 0 6px; }
+  .artikel h2 { font-size: 19px; margin: 24px 0 6px; }
+  .artikel h3 { font-size: 16px; margin: 18px 0 4px; }
+  .artikel h4 { font-size: 15px; margin: 14px 0 4px; }
+  .artikel p { margin: 8px 0; }
+  .artikel ul, .artikel ol { margin: 6px 0; padding-left: 24px; }
+  .artikel li { margin: 3px 0; }
+  .artikel hr { border: 0; border-top: 1px solid var(--line); margin: 18px 0; }
+  .artikel blockquote { margin: 10px 0; padding: 2px 14px; border-left: 3px solid var(--blue); background: var(--bg); border-radius: 0 8px 8px 0; }
+  .artikel .tabelle { overflow-x: auto; margin: 8px 0; }
+  .artikel table { border-collapse: collapse; font-size: 14px; }
+  .artikel th, .artikel td { border: 1px solid var(--line); padding: 4px 10px; text-align: left; vertical-align: top; }
+  .artikel th { background: var(--bg); }
+  .artikel code { font-family: ui-monospace, Menlo, Consolas, monospace; }
+  .artikel a { color: var(--blue); overflow-wrap: anywhere; }
+  .zurueck { margin: 0 0 10px; min-height: 44px; touch-action: manipulation; }
 </style>
 </head>
 <body>
-<main>
-  <h1>Skalen &amp; Akkorde auf dem Griffbrett</h1>
-
-  <div class="tabs" id="tabs">
-    <button data-v="scales">Skalen</button><button data-v="chords">Akkorde</button>
+<!-- Alle Texte der Bedienung stehen in TEXTE im Skript; im HTML nur die Schlüssel (data-t, data-t-title,
+     data-t-aria, data-t-ph). Klassen „bedienung“ und „anzeige“ trennen Bedienelemente und Anzeige (Weiche
+     Vorführmodus); data-ab="mehr" bzw. "alles" kennzeichnet Elemente für die Ansichtsstufen. -->
+<header class="kopf bedienung">
+  <div class="kopf-zeile">
+    <h1 data-t="app.name"></h1>
+    <nav class="einstiege" id="tabs">
+      <button data-v="akkord" data-t="einstieg.akkord"></button><button data-v="lied" data-t="einstieg.lied"></button><button data-v="griffbrett" data-t="einstieg.griffbrett"></button><button data-v="wissen" data-t="einstieg.wissen"></button>
+    </nav>
+    <div class="kopf-rechts">
+      <div class="seg" id="stufe" role="group" data-t-aria="stufe.titel" data-t-title="stufe.hinweis"><button data-v="einfach" data-t="stufe.einfach"></button><button data-v="mehr" data-t="stufe.mehr"></button><button data-v="alles" data-t="stufe.alles"></button></div>
+      <button class="zahnrad" id="zahnrad" aria-expanded="false" aria-controls="einstellungen" data-t-aria="einst.titel" data-t-title="einst.titel">⚙</button>
+    </div>
   </div>
-
-  <!-- gemeinsame Einstellungen -->
-  <div class="controls shared">
-    <div class="ctl"><span>Stimmung</span><select id="tuning"></select></div>
-    <div class="ctl"><span>Bünde</span>
+  <!-- Einstellungen (Zahnrad) -->
+  <div class="controls einstellungen hidden" id="einstellungen">
+    <div class="ctl"><span data-t="einst.stimmung"></span><select id="tuning"></select></div>
+    <div class="ctl"><span data-t="einst.buende"></span>
       <select id="frets"><option>12</option><option>15</option><option>17</option><option>22</option><option>24</option></select>
     </div>
-    <div class="ctl"><span>Beschriftung</span>
+    <div class="ctl"><span data-t="einst.beschriftung"></span>
       <div class="seg" id="label">
-        <button data-v="note">Tonnamen</button><button data-v="interval">Intervalle</button>
+        <button data-v="note" data-t="einst.tonnamen"></button><button data-v="interval" data-t="einst.intervalle"></button>
       </div>
     </div>
-    <div class="ctl"><span>Namen</span>
-      <label class="chk"><input type="checkbox" id="german"> Deutsch (H, B, Fis…)</label>
-    </div>
-    <div class="ctl"><span>Ton</span>
-      <label class="chk"><input type="checkbox" id="ton"> Ton an (Punkte antippen, Abspielen)</label>
+    <div class="ctl"><span data-t="einst.namen"></span>
+      <label class="chk"><input type="checkbox" id="german"> <span data-t="einst.deutsch"></span></label>
     </div>
   </div>
+</header>
 
-  <!-- Reiter Skalen -->
-  <section id="pScales">
-    <div class="controls">
-      <div class="ctl"><span>Grundton</span><select id="root"></select></div>
-      <div class="ctl"><span>Skala</span><select id="scale"></select></div>
-      <div class="ctl"><span id="boxTitle">Position</span><div class="seg boxen" id="box"></div><div class="teilhinweis hidden" id="boxTeil"></div></div>
-      <div class="ctl"><span>Optionen</span>
+<main>
+  <!-- Einstieg „Griffbrett lernen“ (früher Reiter „Skalen“) -->
+  <section id="pSkala">
+    <div class="controls bedienung">
+      <div class="ctl"><span data-t="skala.grundton"></span><select id="root"></select></div>
+      <div class="ctl"><span data-t="skala.skala"></span><select id="scale"></select></div>
+      <div class="ctl"><span id="boxTitle"></span><div class="seg boxen" id="box"></div><div class="teilhinweis hidden" id="boxTeil"></div></div>
+      <div class="ctl"><span data-t="skala.optionen"></span>
         <div class="opts">
-          <label class="chk" id="blueWrap"><input type="checkbox" id="blue"> Blue Note ergänzen</label>
-          <label class="chk" id="charWrap"><input type="checkbox" id="char"> Charakterton hervorheben</label>
-        </div>
-      </div>
-      <div class="ctl"><span>Abspielen</span>
-        <div class="tempo">
-          <div class="nav play"><button id="sPlay" title="Skala auf- und abwärts spielen (gewählte Position bzw. eine Oktave); nochmal tippen hält an">▶ Skala</button></div>
-          <input type="range" id="tempo" min="60" max="200" step="5" aria-label="Tempo in Schlägen pro Minute"><output id="tempoOut"></output>
-          <div class="seg klang" id="sKlang" role="group" aria-label="Klang"><button data-v="gitarre">Gitarre</button><button data-v="klavier">Klavier</button></div>
+          <label class="chk" id="blueWrap"><input type="checkbox" id="blue"> <span data-t="skala.blue"></span></label>
+          <label class="chk" id="charWrap"><input type="checkbox" id="char"> <span data-t="skala.char"></span></label>
         </div>
       </div>
     </div>
-    <div class="info">
+    <div class="info anzeige">
       <div class="title" id="title"></div>
       <div class="notes" id="notes"></div>
       <div class="muted" id="rel"></div>
     </div>
   </section>
 
-  <!-- Reiter Akkorde -->
-  <section id="pChords">
-    <!-- Akkordfolge: aufklappbarer Bereich, wird vom Baustein „Akkordfolge“ gefüllt -->
-    <div class="folge" id="folge"></div>
+  <!-- Einstieg „Akkord“ (früher Reiter „Akkorde“): Eingabe -->
+  <section id="pAkkord" class="bedienung">
     <div class="controls">
-      <div class="ctl"><span>Eingabe</span>
+      <div class="ctl"><span data-t="akkord.eingabe"></span>
         <div class="seg" id="cmode">
-          <button data-v="build">Baukasten</button><button data-v="name">Akkordname</button><button data-v="text">Töne eingeben</button><button data-v="grip">Griff eingeben</button>
+          <button data-v="build" data-t="akkord.build"></button><button data-v="name" data-t="akkord.name"></button><button data-v="text" data-t="akkord.text"></button><button data-v="grip" data-t="akkord.grip"></button>
         </div>
       </div>
-      <div class="ctl"><span>Überlagerung</span>
-        <label class="chk"><input type="checkbox" id="cOverlay"> Skala aus Reiter „Skalen“ einblenden</label>
+      <div class="ctl"><span data-t="akkord.ueberlagerung"></span>
+        <label class="chk"><input type="checkbox" id="cOverlay"> <span data-t="akkord.ueberlagerungText"></span></label>
       </div>
-      <!-- Box bzw. Position der Skala: derselbe Zustand wie im Reiter „Skalen“; nur bei aktiver Überlagerung -->
-      <div class="ctl" id="cBoxWrap"><span id="cBoxTitle">Box</span><div class="seg boxen" id="cBox"></div><div class="teilhinweis hidden" id="cBoxTeil"></div></div>
+      <!-- Box bzw. Position der Skala: derselbe Zustand wie in „Griffbrett lernen“; nur bei aktiver Überlagerung -->
+      <div class="ctl" id="cBoxWrap"><span id="cBoxTitle"></span><div class="seg boxen" id="cBox"></div><div class="teilhinweis hidden" id="cBoxTeil"></div></div>
     </div>
 
     <div class="controls" id="cChord">
-      <div class="ctl"><span>Akkordname</span>
-        <input type="text" id="cNameIn" placeholder="z. B. F2  D°7  C/E  Am7  Cmaj7" autocomplete="off" spellcheck="false" autocapitalize="off">
+      <div class="ctl"><span data-t="akkord.nameTitel"></span>
+        <input type="text" id="cNameIn" data-t-ph="akkord.namePh" autocomplete="off" spellcheck="false" autocapitalize="off">
       </div>
-      <div class="muted" style="font-size:13px; padding-bottom:8px;">Schreibweisen: m, maj7 bzw. Δ, 7, 9, 11, 13, 6, 6/9, sus2, sus4, add9, ° bzw. dim, °7, ø, + bzw. aug, ♭5, ♯9 …, Bass mit Schrägstrich (C/E). „Deutsch“ an: H = h, B = b (B♭), Fis, Es …</div>
+      <div class="muted" style="font-size:13px; padding-bottom:8px;" data-t="akkord.nameHinweis"></div>
     </div>
 
     <div class="controls" id="cBuild">
-      <div class="ctl"><span>Grundton</span><select id="cRoot"></select></div>
-      <div class="ctl"><span>Dreiklang</span>
+      <div class="ctl"><span data-t="akkord.grundton"></span><select id="cRoot"></select></div>
+      <div class="ctl"><span data-t="akkord.dreiklang"></span>
         <select id="cBase">
-          <option value="maj">Dur</option><option value="min">Moll</option>
-          <option value="dim">vermindert</option><option value="aug">übermäßig</option>
-          <option value="sus2">sus2</option><option value="sus4">sus4</option><option value="pow">Powerchord (1–5)</option>
+          <option value="maj" data-t="akkord.dur"></option><option value="min" data-t="akkord.moll"></option>
+          <option value="dim" data-t="akkord.verm"></option><option value="aug" data-t="akkord.uebm"></option>
+          <option value="sus2">sus2</option><option value="sus4">sus4</option><option value="pow" data-t="akkord.pow"></option>
         </select>
       </div>
-      <div class="ctl"><span>Quinte</span>
+      <div class="ctl"><span data-t="akkord.quinte"></span>
         <select id="cFifth">
-          <option value="std">Standard</option><option value="b5">♭5</option><option value="s5">♯5</option><option value="omit">weglassen</option>
+          <option value="std" data-t="akkord.quinteStd"></option><option value="b5">♭5</option><option value="s5">♯5</option><option value="omit" data-t="akkord.quinteOmit"></option>
         </select>
       </div>
-      <div class="ctl"><span>Sexte / Septime</span>
+      <div class="ctl"><span data-t="akkord.sexteSeptime"></span>
         <select id="cSeventh">
-          <option value="none">keine</option><option value="6">6</option><option value="7">7 (kleine Septime)</option>
-          <option value="maj7">maj7 (große Septime)</option><option value="dim7">°7 (verminderte Septime)</option>
+          <option value="none" data-t="akkord.keine"></option><option value="6">6</option><option value="7" data-t="akkord.s7"></option>
+          <option value="maj7" data-t="akkord.smaj7"></option><option value="dim7" data-t="akkord.sdim7"></option>
         </select>
       </div>
-      <div class="ctl"><span>Optionstöne</span><div class="seg" id="cExt"></div></div>
-      <div class="ctl"><span>Bass</span><select id="cBass"></select></div>
+      <div class="ctl"><span data-t="akkord.optionstoene"></span><div class="seg" id="cExt"></div></div>
+      <div class="ctl"><span data-t="akkord.bass"></span><select id="cBass"></select></div>
     </div>
 
     <div class="controls" id="cText">
-      <div class="ctl"><span>Töne (der erste ist der Basston)</span>
-        <input type="text" id="cTextIn" placeholder="z. B. E G C  oder  C E G B D" autocomplete="off" spellcheck="false">
+      <div class="ctl"><span data-t="akkord.toene"></span>
+        <input type="text" id="cTextIn" data-t-ph="akkord.toenePh" autocomplete="off" spellcheck="false">
       </div>
-      <div class="muted" style="font-size:13px; padding-bottom:8px;">Trennung mit Leerzeichen, Komma oder Bindestrich. Schreibweisen: C#, Db, Cis, Des, Es, As, H, B …</div>
+      <div class="muted" style="font-size:13px; padding-bottom:8px;" data-t="akkord.toeneHinweis"></div>
     </div>
 
     <div class="controls" id="cGrip">
-      <div class="ctl"><span>Griff</span><div class="title" id="gripTab" style="font-family: ui-monospace, Menlo, Consolas, monospace;"></div></div>
-      <button class="btn" id="gripClear">Griff löschen</button>
-      <div class="muted" style="font-size:13px; padding-bottom:8px;">Aufs Griffbrett klicken: ein Ton pro Saite, nochmal klicken entfernt ihn. Für eine Leersaite links neben den Sattel klicken. Saiten ohne Ton gelten als gedämpft (x).</div>
+      <div class="ctl"><span data-t="akkord.griff"></span><div class="title" id="gripTab" style="font-family: ui-monospace, Menlo, Consolas, monospace;"></div></div>
+      <button class="btn" id="gripClear" data-t="akkord.griffLoeschen"></button>
+      <div class="muted" style="font-size:13px; padding-bottom:8px;" data-t="akkord.griffHinweis"></div>
     </div>
-
-    <div class="info">
-      <div class="bigname" id="cName"></div>
-      <div class="nav" id="cNav" title="Griffe durchblättern (am Laptop auch mit den Pfeiltasten ← →)">
-        <button id="cPrev" aria-label="vorheriger Griff">◀</button><button id="cNext" aria-label="nächster Griff">▶</button>
-        <button id="cStar" class="rate" aria-label="Griff als gut markieren" title="gut: Griff steht vorn">★</button><button id="cHide" class="rate" aria-label="Griff ausblenden" title="ausblenden">✕</button>
-      </div>
-      <div class="tempo" id="cPlay">
-        <div class="nav play">
-          <button id="cStrum" title="Griff anschlagen (Gitarre: Abschlag, Klavier: alle Töne zugleich); bei „alle Akkordtöne“ eng in Grundstellung">▶ Anschlag</button><button id="cArp" title="Saiten einzeln nacheinander; nochmal tippen hält an">▶ Arpeggio</button>
-        </div>
-        <input type="range" id="cTempo" min="60" max="200" step="5" aria-label="Tempo in Schlägen pro Minute (gilt auch für die Skala)"><output id="cTempoOut"></output>
-        <div class="seg klang" id="cKlang" role="group" aria-label="Klang"><button data-v="gitarre">Gitarre</button><button data-v="klavier">Klavier</button></div>
-      </div>
-      <div class="notes" id="cNotes"></div>
-    </div>
-    <div class="cands" id="cCands"></div>
-    <div class="gfilter" id="cFilter">
-      <div class="ctl" id="cBassWrap"><span>Basston</span><div class="seg" id="cBassSel"></div></div>
-      <div class="ctl"><span>Lage</span><div class="seg" id="cLageSel">
-        <button data-v="">alle Lagen</button><button data-v="o">offen–4.</button><button data-v="m">5.–8.</button><button data-v="h">9.–11.</button><button data-v="x">ab 12.</button><button id="cHals" title="alle Akkordtöne auf dem ganzen Hals, kein Griff gewählt">alle Akkordtöne</button>
-      </div></div>
-    </div>
-    <div class="cands grips" id="cGrips"></div>
   </section>
 
-  <div class="board"><svg id="svg"></svg></div>
+  <!-- Einstieg „Lied / Akkordfolge“: wird vom Baustein „Akkordfolge“ gefüllt -->
+  <section id="pLied" class="bedienung">
+    <div class="folge" id="folge"></div>
+  </section>
 
-  <div class="legend" id="legend"></div>
+  <!-- Akkordname, Griffe und Filter: derselbe Code für „Akkord“ und „Lied / Akkordfolge“ -->
+  <section id="pGriffe">
+    <div class="info">
+      <div class="bigname anzeige" id="cName"></div>
+      <div class="nav bedienung" id="cNav" data-t-title="akkord.blaettern">
+        <button id="cPrev" data-t-aria="akkord.vorher">◀</button><button id="cNext" data-t-aria="akkord.naechster">▶</button>
+        <button id="cStar" class="rate" data-t-aria="akkord.gut" data-t-title="akkord.gutTitel">★</button><button id="cHide" class="rate" data-t-aria="akkord.aus" data-t-title="akkord.ausTitel">✕</button>
+      </div>
+      <div class="notes anzeige" id="cNotes"></div>
+    </div>
+    <div class="cands bedienung" id="cCands"></div>
+    <div class="gfilter bedienung" id="cFilter">
+      <div class="ctl" id="cBassWrap"><span data-t="akkord.basston"></span><div class="seg" id="cBassSel"></div></div>
+      <div class="ctl"><span data-t="akkord.lage"></span><div class="seg" id="cLageSel">
+        <button data-v="" data-t="akkord.alleLagen"></button><button data-v="o" data-t="akkord.lageO"></button><button data-v="m" data-t="akkord.lageM"></button><button data-v="h" data-t="akkord.lageH"></button><button data-v="x" data-t="akkord.lageX"></button><button id="cHals" data-t="akkord.hals" data-t-title="akkord.halsTitel"></button>
+      </div></div>
+    </div>
+    <div class="cands grips bedienung" id="cGrips"></div>
+  </section>
+
+  <div class="board anzeige" id="brett"><svg id="svg"></svg></div>
+
+  <div class="legend anzeige" id="legend"></div>
 
   <!-- Erklär-Knöpfe: jeder öffnet einen eigenen Bereich unter dem Griffbrett -->
-  <div class="erklbar" id="erklBar">
-    <button data-p="erkl" class="akk">Akkord erklärt</button><button data-p="lehre" class="akk">Akkordlehre</button><button data-p="regeln" class="akk">Regeln</button><button data-p="pos" class="skl">Positionen</button><button data-p="skl" class="skl">Skala erklärt</button>
+  <div class="erklbar bedienung" id="erklBar">
+    <button data-p="erkl" class="akk" data-t="erkl.erkl"></button><button data-p="lehre" class="akk" data-t="erkl.lehre"></button><button data-p="regeln" class="akk" data-t="erkl.regeln"></button><button data-p="pos" class="skl" data-t="erkl.pos"></button><button data-p="skl" class="skl" data-t="erkl.skl"></button>
   </div>
   <div class="panel" id="pn-skl"></div>
   <div class="panel" id="pn-erkl"></div>
@@ -339,7 +384,8 @@
     Kein Ton doppelt im Einklang (Oktaven ja). „Basston“: welche Akkordtöne im Bass liegen dürfen (z. B. Terz → C/E · 1. Umkehrung),
     mehrere wählbar. „Lage“: nur Griffe aus den gewählten Bereichen (jeder Griff gehört zu genau einem); beides wird gespeichert.
     Bei jedem neuen Akkord sind „offen–4.“ (bzw. der erste Bereich mit einem Griff) und der erste Griff gewählt;
-    „alle Akkordtöne“ zeigt alle Akkordtöne auf dem ganzen Hals ohne gewählten Griff.
+    „alle Akkordtöne“ zeigt alle Akkordtöne auf dem ganzen Hals ohne gewählten Griff; nach einem Tipp auf einen
+    Lage-Knopf ist wieder ein Griff gewählt (der bisherige, sonst der erste der Liste).
     Eigene Bewertung für den gewählten Griff: ★ = gut (steht vorn), ✕ = ausblenden; nochmal tippen hebt sie auf.
     Gilt für diesen Akkord in dieser Stimmung und wird nur auf diesem Gerät gespeichert.
   </p>
@@ -356,7 +402,23 @@
     <span id="posChar">Der Charakterton ist der Ton, der einen Modus von Dur bzw. natürlichem Moll unterscheidet.</span>
   </p>
   </div>
+
+  <!-- Einstieg „Nachschlagen“: Artikel aus docs/wissen/ (Blöcke mdWissen unten) -->
+  <section id="pWissen" class="anzeige"><div id="wissen"></div></section>
 </main>
+
+<!-- Fußleiste: Abspielen (je Einstieg), Tempo, Klang, Ton; Platz für das Metronom (Stufe 4) -->
+<footer class="leiste bedienung" id="leiste">
+  <div class="leiste-innen">
+    <div class="nav play" id="abspielen">
+      <button id="sPlay" data-t-title="leiste.skalaTitel"></button><button id="cStrum" data-t="leiste.anschlag" data-t-title="leiste.anschlagTitel"></button><button id="cArp" data-t-title="leiste.arpTitel"></button><button id="lPlay" data-t-title="leiste.folgeTitel"></button>
+    </div>
+    <div class="tempo"><span class="titel" data-t="leiste.tempo"></span><input type="range" id="tempo" min="60" max="200" step="5" data-t-aria="leiste.tempoAria"><output id="tempoOut"></output></div>
+    <div class="seg klang" id="klang" role="group" data-t-aria="leiste.klang"><button data-v="gitarre" data-t="leiste.gitarre"></button><button data-v="klavier" data-t="leiste.klavier"></button></div>
+    <label class="chk" data-t-title="leiste.tonTitel"><input type="checkbox" id="ton"> <span data-t="leiste.ton"></span></label>
+    <div class="metronom-platz" id="metronomPlatz"></div>
+  </div>
+</footer>
 
 <!-- Texte je Akkordtyp und Akkordlehre: unveränderte Kopie von docs/akkordtypen.md (nicht hier ändern,
      sondern dort, dann: python werkzeuge/akkordtypen_einbauen.py) -->
@@ -1380,6 +1442,554 @@ Ein Ausschnitt der Skala, den man in einer Handlage greifen kann, ohne zu rutsch
 sie unter „Positionen“.
 </script>
 
+<!-- Nachschlagewerk (Einstieg „Nachschlagen“): unveränderte Kopien von docs/wissen/*.md in der Reihenfolge von
+     docs/wissen/README.md (nicht hier ändern, sondern dort, dann: python werkzeuge/akkordtypen_einbauen.py) -->
+<!-- mdWissen-Anfang -->
+<script type="text/markdown" class="mdWissen" data-datei="wie-akkorde-zusammenspielen.md">
+# Wie Akkorde zusammenspielen
+
+*Nachschlagewerk Musiktheorie · Artikel 1 · geschrieben im Chat am 14.12.2026 · Stand: mit Quellen*
+
+**Vorher hilfreich:** Was Dur und Moll, Ganz- und Halbton und Stufen sind (Grundbegriffe in
+„Skala erklärt“ bzw. `docs/skalen.md`).
+**Danach passt:** Kadenzen im Detail, Modulation, geliehene Akkorde (noch nicht geschrieben).
+
+---
+
+## Worum es geht
+
+In einem Lied in C-Dur kommen meist nur eine Handvoll Akkorde vor: C, F, G, oft Am, manchmal Dm
+oder Em, ab und zu ein D oder E7, die eigentlich gar nicht in die Tonart passen. Trotzdem klingt
+das nicht zufällig. Jeder Akkord hat eine **Rolle**: Einer ist das Zuhause, einer führt weg,
+einer baut Spannung auf und will zurück. Dieser Artikel erklärt, woher diese Rollen kommen, wie
+man sie benennt und warum es dafür zwei verschiedene Namenssysteme gibt.
+
+---
+
+## 1. Warum manche Töne zusammengehören
+
+Eine gezupfte Saite schwingt nicht nur als Ganzes, sondern gleichzeitig in Hälften, Dritteln,
+Vierteln usw. Jede dieser Teilschwingungen erzeugt einen leisen Zusatzton, einen **Oberton**.
+Man hört sie nicht einzeln, aber sie geben dem Ton seine Farbe. Über einem tiefen C entstehen,
+von unten nach oben:
+
+| Teilung der Saite | Ton | Abstand zum Grundton |
+|---|---|---|
+| ganze Saite | C | Grundton |
+| Hälfte | c | Oktave |
+| Drittel | g | Oktave + **Quinte** |
+| Viertel | c' | zwei Oktaven |
+| Fünftel | e' | zwei Oktaven + **große Terz** |
+| Sechstel | g' | zwei Oktaven + Quinte |
+
+Die ersten Obertöne ergeben also C – E – G, einen **C-Dur-Dreiklang**. Und der erste neue Ton
+nach der Oktave ist die **Quinte**. Deshalb ist die Quinte die engste Verwandtschaft zwischen zwei
+Tönen, und Akkorde im Quintabstand gehören eng zusammen.
+
+Auf der Gitarre kann man das hören: Ein Flageolett-Ton genau über dem 12. Bund klingt eine Oktave
+höher als die leere Saite, über dem 7. Bund eine Oktave und eine Quinte höher.
+
+Auf genau diese Beobachtung hat der französische Komponist Jean-Philippe Rameau 1722 die erste
+geschlossene Harmonielehre gestützt (siehe Abschnitt 6).
+
+---
+
+## 2. Die drei Hauptakkorde
+
+Nimmt man den Grundton einer Tonart und seine beiden Quint-Nachbarn, hat man die drei wichtigsten
+Akkorde. In C-Dur:
+
+| Akkord | Lage zum Grundton | Rolle | Name |
+|---|---|---|---|
+| **C** | Grundton | Zuhause, Ruhe | **Tonika** (T) |
+| **G** | eine Quinte darüber | Spannung, will zurück | **Dominante** (D) |
+| **F** | eine Quinte darunter | Bewegung weg vom Zuhause | **Subdominante** (S) |
+
+Diese drei enthalten zusammen alle sieben Töne von C-Dur (C E G – G H D – F A C). Mit ihnen allein
+lassen sich unzählige Volkslieder, Blues und Rock'n'Roll-Songs begleiten.
+
+### Warum die Dominante zurück will
+
+Zwei Gründe, beide hörbar:
+
+1. **Der Leitton.** G-Dur enthält H, und H liegt nur einen Halbton unter C. Ein Ton einen Halbton
+   unter dem Grundton „zieht“ zu ihm – das Ohr erwartet die Auflösung.
+2. **Der Tritonus im Septakkord.** Spielt man G7 (G – H – D – F), stehen H und F zusammen im
+   Abstand von drei Ganztönen, dem spannungsreichsten Intervall überhaupt. Beide Töne lösen sich
+   in je einem Halbtonschritt auf: H steigt zu C, F fällt zu E. C und E sind Grundton und Terz von
+   C-Dur. Deshalb klingt **G7 → C** wie ein Punkt am Satzende.
+
+### Kadenz
+
+Eine Folge, die eine Tonart unmissverständlich macht, heißt **Kadenz**. Die bekannteste ist
+**T – S – D – T**, in C-Dur **C – F – G – C**: zu Hause – aufbrechen – Spannung – heimkommen.
+Fast jedes Lied, das man „im Ohr“ als fertig empfindet, endet mit der Dominante und dann der
+Tonika.
+
+Zwei Schlüsse haben eigene Namen:
+- **Ganzschluss:** D – T (G – C), der stärkste Schluss.
+- **Plagalschluss:** S – T (F – C), weicher; wegen des „A-men“ am Ende vieler Kirchenlieder
+  auch „Amen-Schluss“ genannt.
+
+---
+
+## 3. Die Nebenakkorde: Parallelen
+
+Auf den übrigen Stufen von C-Dur entstehen drei Moll-Akkorde: Dm, Em, Am. Jeder hat **zwei Töne**
+mit einem der Hauptakkorde gemeinsam und kann ihn deshalb vertreten:
+
+| Moll-Akkord | gemeinsame Töne | vertritt | Name |
+|---|---|---|---|
+| **Am** | C, E | Tonika C | **Tonikaparallele** (Tp) |
+| **Dm** | F, A | Subdominante F | **Subdominantparallele** (Sp) |
+| **Em** | G, H | Dominante G | **Dominantparallele** (Dp) |
+
+Die Regel dahinter: Der Grundton der Parallele liegt eine **kleine Terz unter** dem Dur-Akkord
+(C → A, F → D, G → E). Dasselbe gilt für ganze Tonarten: a-Moll ist die **Paralleltonart** von
+C-Dur, beide haben dieselben Töne.
+
+Parallelen klingen wie ihr Hauptakkord, nur weicher bzw. melancholischer. Daraus entstehen zwei
+berühmte Wendungen:
+- **Trugschluss:** Nach der Dominante G erwartet das Ohr C – es kommt aber Am. Das Lied ist
+  noch nicht zu Ende, die Überraschung hält es in Bewegung.
+- **I – VI – IV – V** (C – Am – F – G): die Akkordfolge unzähliger Popsongs seit den 1950ern.
+
+Der siebte Akkord, **H°** (H – D – F), ist vermindert. Er besteht aus den drei oberen Tönen von G7
+und wirkt deshalb wie eine Dominante ohne Grundton („verkürzter Dominantseptakkord“).
+
+---
+
+## 4. Akkorde von außerhalb: Doppeldominante und Zwischendominanten
+
+### Die Doppeldominante
+
+Spielt man in C-Dur statt Dm ein **D** (oder D7), klingt das heller und drängender, und danach
+will die Musik zu **G**. Der Grund ist derselbe Mechanismus wie in Abschnitt 2: D ist die
+**Dominante von G**. Sein Fis ist der Leitton zu G. Weil G selbst schon die Dominante von C ist,
+heißt D in C-Dur **Doppeldominante** – die „Dominante der Dominante“.
+
+Typische Folgen:
+- C – D – G – C
+- C – D7 – G7 – C (zwei Spannungen hintereinander, dann Ruhe)
+- in Moll: Am – H7 – E7 – Am
+
+Das Fis gehört nicht zu C-Dur. Die Doppeldominante ist also ein Akkord **von außerhalb der
+Tonart**, der trotzdem ganz natürlich klingt, weil er eine klare Aufgabe hat.
+
+### Zwischendominanten
+
+Das Prinzip lässt sich auf fast jeden Akkord der Tonart anwenden: Man stellt ihm seine eigene
+Dominante voran (einen Dur- bzw. Septakkord eine Quinte über ihm). Für einen Moment klingt das
+Ziel dann wie eine kleine Tonika. In C-Dur:
+
+| Zwischendominante | fremder Ton | führt zu |
+|---|---|---|
+| A7 | Cis | Dm |
+| H7 | Dis | Em |
+| C7 | B | F |
+| D7 (Doppeldominante) | Fis | G |
+| E7 | Gis | Am |
+
+Sehr häufig: **E7 → Am** in einem C-Dur-Lied, oder die Kette **C – A7 – Dm – G7 – C**, in der
+jeder Akkord die Dominante des nächsten ist.
+
+---
+
+## 5. Moll
+
+In natürlichem a-Moll sind die Hauptakkorde **Am** (Tonika), **Dm** (Subdominante) und **Em**
+(Dominante). Em hat aber kein Gis, also keinen Leitton zu A, und zieht nur schwach zurück. Deshalb
+nehmen die meisten Moll-Stücke an dieser Stelle **E bzw. E7** (Dur). Das Gis stammt aus
+Harmonisch Moll, das genau zu diesem Zweck entstanden ist (siehe „Skala erklärt“). Am – Dm – E7 –
+Am ist die Moll-Kadenz.
+
+Die Parallelen in Moll liegen entsprechend eine kleine Terz **über** dem Moll-Akkord: C ist die
+Durparallele von Am, F die von Dm, G die von Em.
+
+---
+
+## 6. Zwei Arten, Akkorde zu benennen – und woher sie kommen
+
+### Die Stufentheorie: Zahlen
+
+Man nummeriert die Akkorde nach dem Ton der Tonleiter, auf dem sie stehen, mit römischen Ziffern:
+in C-Dur I = C, IIm = Dm, IIIm = Em, IV = F, V = G, VIm = Am, VII° = H°. Das **m** hinter der
+Zahl heißt Moll, ohne m ist der Akkord Dur. **Beispiel:** „I – VIm – IIm – V“ ist in C-Dur
+C – Am – Dm – G, in G-Dur G – Em – Am – D. In vielen Büchern schreibt man Moll-Akkorde stattdessen
+mit kleinen Ziffern (ii, iii, vi) – gemeint ist dasselbe. Die Stufenschreibweise ist international
+üblich, im Jazz („IIm – V –
+I“), in der Popmusik und in fast allen englischsprachigen Büchern.
+
+### Die Funktionstheorie: Rollen
+
+Man fragt nicht „auf welcher Stufe?“, sondern „welche Aufgabe?“: Tonika, Subdominante oder
+Dominante. Alle anderen Akkorde werden als Verwandte dieser drei beschrieben (Parallele,
+Doppeldominante …) und mit Kürzeln geschrieben: T, S, D, Tp, Sp, Dp, DD. Diese Sicht ist vor allem
+im Musikunterricht im deutschsprachigen Raum verbreitet. Daher kommt es, dass man Wörter wie
+„Doppeldominante“ in englischen Quellen praktisch nicht findet.
+
+### Gegenüberstellung (C-Dur)
+
+| Akkord | Stufe | Funktionstheorie | englisch |
+|---|---|---|---|
+| C | I | Tonika (T) | tonic |
+| Dm | IIm | Subdominantparallele (Sp) | supertonic |
+| Em | IIIm | Dominantparallele (Dp) | mediant |
+| F | IV | Subdominante (S) | subdominant |
+| G | V | Dominante (D) | dominant |
+| Am | VIm | Tonikaparallele (Tp) | submediant |
+| H° | VII° | verkürzter Dominantseptakkord | leading-tone chord |
+| D, D7 | V/V | Doppeldominante (DD) | secondary dominant, „V of V“ |
+
+Beide Systeme beschreiben dieselbe Musik. Die App nennt deshalb in „Akkord erklärt“ beides: die
+Stufe und die Funktion.
+
+### Ein kurzer Gang durch die Geschichte
+
+**Barock (um 1600–1750): Generalbass.** Musiker begleiteten nach einer Basslinie mit Ziffern
+darüber, die angaben, welche Intervalle über dem Basston zu greifen sind. Das war eine
+Spielanleitung, keine Theorie darüber, warum Akkorde zusammenpassen.
+
+**1722: Rameau.** Der französische Komponist Jean-Philippe Rameau veröffentlichte seinen *Traité
+de l'harmonie* (Abhandlung über die Harmonie). Er begründete die Harmonie mit der Natur des
+Klangs, abgeleitet aus der Teilung einer Saite – dem, was in Abschnitt 1 steht. Zwei seiner
+Gedanken gelten bis heute: Ein Akkord bleibt derselbe Akkord, egal welcher seiner Töne unten liegt
+(C – E – G und E – G – C sind beide „C-Dur“), und unter der hörbaren Musik liegt ein gedachter
+**Grundbass** (basse fondamentale) aus den Grundtönen der Akkorde, der sich am liebsten in
+Quinten bewegt. Vor Rameau gab es viele praktische Regelsammlungen; er war der Erste, der eine
+geschlossene Erklärung versuchte. Heute gilt er als Begründer der modernen Harmonielehre.
+
+**Um 1800: römische Ziffern.** Der Theoretiker Georg Joseph Vogler führte römische Ziffern für die
+Akkordstufen ein. Gottfried Weber, ein Jurist und Musikschriftsteller aus der Pfalz, machte sie in
+seinem Lehrbuch (1817–21) populär und schrieb Dur-Akkorde groß, Moll-Akkorde klein. Von ihm stammt
+auch der Gedanke der **Mehrdeutigkeit**: Ein C-Dur-Dreiklang ist I in C-Dur, IV in G-Dur und V in
+F-Dur – genau das, was die App in der Zeile „Tonarten“ zeigt. In Wien baute Simon Sechter, Lehrer
+von Anton Bruckner, daraus die **Stufentheorie** aus.
+
+**1893: Riemann.** Der deutsche Musikwissenschaftler Hugo Riemann (später Professor in Leipzig)
+veröffentlichte die
+*Vereinfachte Harmonielehre oder die Lehre von den tonalen Funktionen der Akkorde*. Er führte
+die drei Funktionen Tonika, Dominante und Subdominante mit den Buchstaben T, D und S ein. Das Buch
+wurde schnell in andere Sprachen übersetzt. Riemann verglich seine Harmonielehre mit einer
+Grammatik: Wie Subjekt und Prädikat in einem Satz haben Akkorde Aufgaben in einem Musikstück.
+
+**20. Jahrhundert.** Deutsche Lehrbücher (etwa von Hermann Grabner und Wilhelm Maler)
+vereinfachten Riemanns Theorie und machten die Funktionstheorie zum Standard im
+deutschsprachigen Musikunterricht; aus dieser Tradition stammen Kürzel wie DD für die
+Doppeldominante. In den USA und England setzte sich dagegen die Stufenschreibweise durch, und
+der Jazz entwickelte daraus seine eigene Praxis mit Akkordsymbolen (Dm7 – G7 – Cmaj7) und
+Stufenfolgen (IIm – V – I).
+
+Ganz unumstritten ist die Funktionstheorie nicht: Kritiker werfen ihr vor, sie gebe Regeln als
+Naturgesetze aus, die eigentlich aus dem Geschmack einer bestimmten Epoche stammen. Als
+Werkzeug zum Verstehen von Dur-Moll-Musik – also fast aller Pop-, Rock- und Volksmusik – ist sie
+trotzdem sehr nützlich.
+
+---
+
+## 7. Zum Ausprobieren in der App
+
+1. **Reiter „Akkorde“, Akkordname `C`:** In „Akkord erklärt“ siehst du unter „Tonarten“ die
+   Mehrdeutigkeit: C ist Tonika in C-Dur, Dominante in F-Dur, Subdominante in G-Dur.
+2. **G7 und dann C** mit „▶ Anschlag“ abspielen: Höre, wie sich die Spannung löst. Dann G7 und
+   **Am** – der Trugschluss.
+3. **D, dann G, dann C:** die Doppeldominante. Zum Vergleich Dm – G – C: weicher, weniger
+   drängend.
+4. **E7 – Am** und danach **Am – Dm – E7 – Am:** die Moll-Kadenz mit Leitton Gis.
+5. **Mit Überlagerung:** Akkord E7, Skala A-Moll-Pentatonik – das Gis ist als „nicht in der
+   Skala“ markiert. Über E7 klingt deshalb Harmonisch Moll auf A besser.
+
+---
+
+## Quellen
+
+- Wikipedia (englisch): Function (music) – Riemanns *Vereinfachte Harmonielehre* (1893),
+  Übersetzungen, Rameau als Vorläufer, Gegenüberstellung der Bezeichnungen.
+  https://en.wikipedia.org/wiki/Function_(music)
+- Wikipedia (englisch): Gottfried Weber – Lehrbuch 1817–21, Mehrdeutigkeit, römische Ziffern
+  nach Vogler, Groß-/Kleinschreibung. https://en.wikipedia.org/wiki/Gottfried_Weber
+- Open Music Academy: Einführung in die Stufentheorie – Weber als Begründer, leitereigene
+  Dreiklänge. https://openmusic.academy
+- William Caplin: Simon Sechter (McGill University) – Sechters Stufentheorie, Schüler Schubert
+  und Bruckner, Ziffern nach Vogler und Weber. https://www.music.mcgill.ca/~caplin/simon-sechter.pdf
+- Encyclopædia Universalis: Traité de l'harmonie réduite à ses principes naturels – Rameaus
+  Begründung aus der Teilung der Saite, erste zusammenhängende Theorie.
+  https://www.universalis.fr/encyclopedie/traite-de-l-harmonie-reduite-a-ses-principes-naturels/
+- Thomas Christensen: Thoroughbass, Partimento and Continuo Playing – Rameaus Prinzip der
+  Umkehrungen (1722).
+- Hugo Riemann: Ideen zu einer „Lehre von den Tonvorstellungen“ (Nachdruck in FZMw 1999) –
+  Vergleich mit einer Grammatik. https://bop.unibe.ch/EJM
+- Ludwig Holtmeier: Von der Musiktheorie zum Tonsatz (ZGMTH 2003) – Fortführung durch Grabner,
+  Maler, Reuter. https://doi.org/10.31751/481
+- Cambridge History of Western Music Theory, Kapitel zur Harmonik des 19. Jahrhunderts – Rameau
+  als Begründer der modernen Harmonielehre.
+- Kritik an der Funktionstheorie: Beiträge der Universität für Musik Wien (phaidra.univie.ac.at).
+
+Die Abschnitte 1–5 (Obertöne, Funktionen, Parallelen, Dominanten, Moll) sind allgemeines
+Lehrbuchwissen der Harmonielehre.
+</script>
+<script type="text/markdown" class="mdWissen" data-datei="typische-akkordfolgen.md">
+# Typische Akkordfolgen
+
+*Nachschlagewerk Musiktheorie · Artikel 2 · geschrieben im Chat am 14.12.2026 · Stand: mit Quellen*
+
+**Vorher hilfreich:** [Wie Akkorde zusammenspielen](wie-akkorde-zusammenspielen.md) – dort stehen
+Tonika, Subdominante, Dominante, Parallelen und die Stufenzahlen I bis VII.
+**Danach passt:** Der Blues (geplant), Rhythmus, Takt und Groove (geplant).
+
+---
+
+## Worum es geht
+
+Wer viele Lieder spielt, merkt irgendwann: Die meisten benutzen eine Handvoll immer gleicher
+Akkordfolgen. Das ist keine Faulheit der Komponisten – diese Folgen funktionieren einfach, weil
+sie die Spannung zwischen Zuhause (Tonika), Weggehen (Subdominante) und Zurückwollen (Dominante)
+auf besonders eingängige Weise ausnutzen. Wer sie kennt, erkennt Lieder schneller, kann
+mitspielen, ohne Noten zu lesen, und weiß beim Improvisieren, was als Nächstes kommt.
+
+Alle Folgen stehen hier mit Stufenzahlen und mit Akkorden in **C-Dur** bzw. **a-Moll**. In
+einer anderen Tonart verschiebt man alles gleichmäßig; die Vorlagen der Akkordfolge in der App
+erledigen das für den gewählten Grundton.
+
+> **So liest du die Stufen:** Die römische Zahl sagt, auf welchem Ton der Tonleiter der Akkord
+> steht; ein **m** dahinter heißt Moll, ohne m ist er Dur. In C-Dur:
+>
+> | Stufe | I | IIm | IIIm | IV | V | VIm | VII° |
+> |---|---|---|---|---|---|---|---|
+> | Akkord | C | Dm | Em | F | G | Am | H° |
+>
+> **Beispiel:** „I – VIm – IIm – V“ bedeutet: Akkord auf dem 1. Ton (Dur), auf dem 6. Ton (Moll),
+> auf dem 2. Ton (Moll), auf dem 5. Ton (Dur) – in C-Dur also **C – Am – Dm – G**, in G-Dur
+> **G – Em – Am – D**. Eine 7 hinter der Zahl (V7) heißt Septakkord, ein ♭ davor (♭VII), dass
+> der Grundton einen Halbton tiefer liegt als in der Dur-Tonleiter. In Büchern findet man
+> Moll-Akkorde auch als kleine Zahlen geschrieben (vi statt VIm) – gemeint ist dasselbe.
+
+---
+
+## 1. Die Grundfolge: I – IV – V – I
+
+| Stufe | I | IV | V | I |
+|---|---|---|---|---|
+| C-Dur | C | F | G | C |
+| Funktion | Tonika | Subdominante | Dominante | Tonika |
+
+Die drei Hauptakkorde in der Reihenfolge „zu Hause – aufbrechen – Spannung – heimkommen“. Unzählige
+Volkslieder, Kinderlieder, Country- und Rock'n'Roll-Songs kommen mit nichts anderem aus. Auf der
+Gitarre ist sie in G-Dur (G – C – D) und in A-Dur (A – D – E) besonders bequem.
+
+**Hörtipp:** Der Schritt von V nach I (G → C) ist der „Punkt am Satzende“. Wer mitten im Lied
+spürt, dass gleich der Refrain oder das Ende kommt, hört meist eine Dominante.
+
+---
+
+## 2. Der 12-Takt-Blues
+
+Die wichtigste Form in Blues, Rock'n'Roll und frühem Rock: zwölf Takte, die sich immer wiederholen.
+Sie stützt sich im Kern auf die Akkorde I, IV und V einer Tonart. Die Grundform:
+
+| Takte | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|
+| 1–4 | I | I | I | I |
+| 5–8 | IV | IV | I | I |
+| 9–12 | V | IV | I | I |
+
+In A: A – A – A – A | D – D – A – A | E – D – A – A.
+
+**Varianten, die man oft hört:**
+- **Quick Change:** Schon im 2. Takt kurz zur IV und zurück (I – IV – I – I).
+- **Turnaround:** Im letzten Takt die V statt der I – sie leitet in die nächste Runde über.
+- **Lauter Septakkorde:** Im Blues sind meist alle drei Akkorde Septakkorde (A7, D7, E7). Das passt
+  in keine einzelne Dur-Tonleiter – und genau das gibt dem Blues seinen rauen Klang.
+- Im ursprünglichen Blues blieb der 10. Takt noch auf der Dominante; später setzte sich V – IV – I –
+  I in den letzten vier Takten als Standard durch.
+
+**Geschichte:** Der Blues ist im späten 19. Jahrhundert aus afroamerikanischen Musikformen wie
+Feldrufen und Arbeitsliedern entstanden; die Überlieferung aus dieser Zeit ist dünn. Frühe Blues
+hielten sich nicht streng an zwölf Takte – gemeinsam war nur der Weg von I über IV und V zurück zur
+I. Erst als die Musik populärer wurde und mehr Musiker sie spielen wollten, wurden die Muster
+festgeschrieben; W. C. Handy legte die Blues-Form fest, damit sich Musiker über die Akkordwechsel
+verständigen konnten. In den 1950er-Jahren trug die Form den frühen Rock'n'Roll, etwa „Johnny B.
+Goode“, „Hound Dog“ und „Rock Around the Clock“.
+
+Mehr dazu im geplanten Artikel „Der Blues“.
+
+---
+
+## 3. Die 50er-Jahre-Folge: I – VIm – IV – V
+
+| Stufe | I | VIm | IV | V |
+|---|---|---|---|---|
+| C-Dur | C | Am | F | G |
+| Funktion | Tonika | Tonikaparallele | Subdominante | Dominante |
+
+Auch „Doo-Wop-Folge“, „Stand-by-Me-Wechsel“ oder „Heart-and-Soul-Akkorde“ genannt. Sie klingt nach
+Tanzschule, Petticoat und Jukebox: Nach der Tonika rutscht man in die weichere Parallele, dann über
+die Subdominante zur Dominante – und am Ende zieht alles zurück zum Anfang. Weil sie auf der V
+endet, dreht sie sich endlos im Kreis.
+
+**Herkunft:** Schon in den 1930er-Jahren benutzten Songschreiber eine fast gleiche Folge, I – VIm –
+IIm – V, etwa in „Blue Moon“ und „Heart and Soul“. Die Doo-Wop-Gruppen der 1950er ersetzten die IIm
+durch die IV und machten daraus die heute bekannte Form.
+
+**Beispiele:** „Stand by Me“ (Ben E. King), „Blue Moon“ in der Fassung der Marcels, „Crocodile Rock“
+(Elton John).
+
+**Verwandt:** Mit Dm statt F (I – VIm – IIm – V) wird daraus eine Kette, in der die letzten Akkorde
+dem Muster IIm – V – I folgen – siehe Abschnitt 5.
+
+---
+
+## 4. Die „vier magischen Akkorde“: I – V – VIm – IV
+
+| Stufe | I | V | VIm | IV |
+|---|---|---|---|---|
+| C-Dur | C | G | Am | F |
+
+Dieselben vier Akkorde wie die 50er-Folge, nur in anderer Reihenfolge – und vermutlich die
+häufigste Akkordfolge der heutigen Popmusik. Bekannte Beispiele sind „Let It Be“ (Beatles), „Don't
+Stop Believin'“ (Journey) und „I'm Yours“ (Jason Mraz).
+
+Berühmt wurde ihre Allgegenwart durch die australische Comedy-Band The Axis of Awesome: Ihr
+Medley „Four Chords“ reiht Dutzende Hits über dieselbe Folge aneinander – wobei die Band zugibt,
+dass manche Lieder die Folge nur kurz oder gar nicht wirklich verwenden. Seitdem heißt sie im
+Englischen auch „Axis progression“.
+
+**Drehungen:** Weil sich die Folge wiederholt, kann man an jeder Stelle einsteigen, und jede
+Drehung klingt anders:
+
+| Drehung | in C | Charakter |
+|---|---|---|
+| I – V – VIm – IV | C – G – Am – F | hell, optimistisch |
+| VIm – IV – I – V | Am – F – C – G | nachdenklich, „melancholischer Pop“ – beginnt in Moll |
+| IV – I – V – VIm | F – C – G – Am | schwebend, endet offen auf Moll |
+| V – VIm – IV – I | G – Am – F – C | selten, beginnt mit Spannung |
+
+**Woher?** Die Vorliebe für I, IV, V und VIm ist alt; schon Pachelbels berühmter Kanon (um 1700)
+lebt von diesen Akkorden. Ihren Höhepunkt in den Hitparaden erreichte die Folge in den 2010ern.
+
+---
+
+## 5. Jazz: IIm – V – I („Zwei-Fünf-Eins“) und die Quintenkette
+
+| Stufe | IIm | V | I |
+|---|---|---|---|
+| C-Dur | Dm7 | G7 | Cmaj7 |
+| Funktion | Subdominantparallele | Dominante | Tonika |
+
+Die Grundzelle des Jazz. Jeder Akkord liegt eine Quinte über dem nächsten (D → G → C), der Bass
+springt also jedes Mal eine Quinte abwärts. Im Jazz meist mit Septakkorden gespielt.
+
+**Quintenkette (Kreisquinte):** Man kann die Kette rückwärts verlängern, solange man in der
+Tonart bleibt: **VIm – IIm – V – I** (Am – Dm – G – C), noch länger **IIIm – VIm – IIm – V – I** (Em –
+Am – Dm – G – C). Jazz-Standards sind oft aus solchen Ketten in wechselnden Tonarten gebaut. Am
+Ende eines Stücks führt ein **Turnaround** (I – VIm – IIm – V) zurück an den Anfang.
+
+**Für Gitarristen:** Über eine IIm – V – I kann man anfangs einfach die Dur-Tonleiter der I spielen
+(hier C-Dur); später lernt man, auf jedem Akkord andere Töne zu betonen.
+
+---
+
+## 6. Moll-Folgen
+
+In Moll zählt man vom Moll-Grundton aus: In a-Moll ist **Im** = Am, **IVm** = Dm, **V** = E, **♭VI** =
+F und **♭VII** = G (das ♭ zeigt, dass F und G einen Halbton tiefer liegen als die 6. und 7. Stufe
+von A-Dur, Fis und Gis).
+
+**Die Moll-Kadenz: Im – IVm – V7 – Im**
+
+| Stufe | Im | IVm | V7 | Im |
+|---|---|---|---|---|
+| a-Moll | Am | Dm | E7 | Am |
+
+Das Gegenstück zu I – IV – V – I. Die Dominante ist fast immer Dur (E bzw. E7 statt Em), weil das
+Gis als Leitton zum A zieht (siehe Artikel 1, Abschnitt 5).
+
+**Die Rock-Moll-Folge: Im – ♭VII – ♭VI – ♭VII**
+
+| Stufe | Im | ♭VII | ♭VI | ♭VII |
+|---|---|---|---|---|
+| a-Moll | Am | G | F | G |
+
+Ohne Leitton, alles aus natürlichem Moll – das klingt rau und „modal“, typisch für Rock. Bekanntes
+Beispiel: „All Along the Watchtower“. (♭VII und ♭VI heißen hier: die Stufe liegt einen Halbton
+tiefer als in Dur.)
+
+---
+
+## 7. Die Andalusische Kadenz
+
+| Stufe | Im | ♭VII | ♭VI | V |
+|---|---|---|---|---|
+| a-Moll | Am | G | F | E |
+
+Vier Akkorde, deren Grundtöne Schritt für Schritt abwärts laufen (A – G – F – E). Der Name stammt
+aus dem Flamenco, wo sie allgegenwärtig ist; dort hört man E oft als eigentliches Zuhause, und die
+Folge endet dann ruhend auf E (siehe Phrygisch-Dominant in „Skala erklärt“).
+
+**Geschichte:** Die Folge lässt sich bis in die Renaissance zurückverfolgen und wurde wegen ihres
+eindringlichen Klangs eine der beliebtesten Akkordfolgen der klassischen Musik. Ihre Basslinie
+heißt in der Musiktheorie „absteigender Tetrachord“: vier Töne, Schritt für Schritt abwärts.
+
+**Beispiele:** „Runaway“ (Del Shannon), „Hit the Road Jack“ (Ray Charles), unzählige
+Flamenco-Stücke.
+
+**Spieltipp:** Über Am – G – F – E passt A-Moll (natürlich) bis zum F; über dem E klingt
+E-Phrygisch-Dominant (gleiche Töne wie harmonisches A-Moll) mit dem Gis besonders spanisch.
+
+---
+
+## 8. Woran man Akkordfolgen hört
+
+- **Auf den Bass hören.** Die tiefste Stimme verrät die Folge am leichtesten: Springt sie nach oben
+  und unten (I – IV – V), läuft sie schrittweise abwärts (Andalusisch), oder springt sie immer eine
+  Quinte abwärts (IIm – V – I)?
+- **Wo fühlt es sich „zu Hause“ an?** Das ist die Tonika, Stufe I.
+- **Wo will es weiter?** Kurz davor steht meist die Dominante (V).
+- **Klingt ein Akkord plötzlich traurig?** Oft die Parallele (VIm).
+- **Wie lang ist eine Runde?** Vier Akkorde, die sich wiederholen, sind meist eine der Pop-Folgen;
+  zwölf Takte mit drei Akkorden ein Blues.
+
+---
+
+## 9. Zum Ausprobieren in der App
+
+1. **Reiter „Akkorde“, mit „▶ Anschlag“:** C – G – Am – F nacheinander anschlagen, dann dieselben
+   Akkorde als Am – F – C – G. Gleiche Akkorde, anderer Charakter.
+2. **12-Takt-Blues in A:** A7 – D7 – E7 mit A-Moll-Pentatonik als Überlagerung. Wo sind die Töne
+   gepunktet umkreist?
+3. **Andalusische Kadenz:** Am – G – F – E, beim E die Skala auf E-Phrygisch-Dominant umstellen.
+4. Sobald die **Akkordfolge** in der App fertig ist, stehen diese Folgen als Vorlagen bereit und
+   laufen im Tempo durch.
+
+---
+
+## Quellen
+
+- Wikipedia (englisch): Twelve-bar blues – Grundform, Quick Change, Shuffle-Variante, W. C. Handy.
+  https://en.wikipedia.org/wiki/Twelve-bar_blues
+- Open Music Theory (Hughes/Lavengood): Blues-Schema – Septakkorde, Entstehung aus Feldrufen und
+  Arbeitsliedern; Vier-Akkord-Schemata im Pop. https://viva.pressbooks.pub/openmusictheory/
+- Wikibooks: Music Theory/Blues – frühe Blues nicht auf zwölf Takte festgelegt.
+  https://en.wikibooks.org/wiki/Music_Theory/Blues
+- Puget Sound Music Theory: The 12-Bar Blues – Rock'n'Roll-Beispiele.
+  https://musictheory.pugetsound.edu/mt21c/TwelveBarBlues.html
+- Wikipedia (englisch): '50s progression und Doo-wop – Namen, „Blue Moon“ und „Heart and Soul“ mit
+  I–VIm–IIm–V, Doo-Wop-Abwandlung. https://en.wikipedia.org/wiki/%2750s_progression
+- Wikipedia (englisch): I–V–VIm–IV progression und The Axis of Awesome – Drehungen, „Four Chords“.
+  https://en.wikipedia.org/wiki/I%E2%80%93V%E2%80%93VIm%E2%80%93IV_progression
+- Berklee Online: Common chord progressions – Liedbeispiele zu I–V–VIm–IV.
+  https://online.berklee.edu/takenote/common-chord-progressions-and-how-to-make-them-your-own/
+- Far Out Magazine: Häufigkeit der Vier-Akkord-Folge nach Jahrzehnten.
+- Classic FM: Vier Akkorde und Pachelbels Kanon.
+- Wikipedia (englisch): Andalusian cadence – Stufen, Renaissance, klassische Musik, „Runaway“.
+  https://en.wikipedia.org/wiki/Andalusian_cadence
+
+Die Abschnitte zu Funktionen, IIm – V – I, Moll-Folgen und dem Hören sind allgemeines
+Lehrbuchwissen. Die Beispiele „All Along the Watchtower“ und „Hit the Road Jack“ stammen aus dem
+Wissen des Chats und sind nicht eigens belegt.
+</script>
+<!-- mdWissen-Ende -->
+
 <script>
 // ================= Daten =================
 const SCALES = [
@@ -1453,9 +2063,98 @@ function saitenName(s) {
 // Optionstöne im Baukasten: [Anzeige, Intervall]
 const EXTS = [['♭9', 1], ['9', 2], ['♯9', 3], ['11', 5], ['♯11', 6], ['♭13', 8], ['13', 9]];
 
+// ================= Oberflächentexte =================
+// Alle Texte der Bedienung an einer Stelle (Weiche: spätere Übersetzung). Im HTML stehen nur Schlüssel:
+// data-t (Text), data-t-title, data-t-aria (aria-label), data-t-ph (Platzhalter); im Skript T('pfad').
+// Erklärtexte (Akkord erklärt, Akkordlehre, Regeln, Positionen, Skala erklärt, Nachschlagewerk) sind Inhalt
+// und stehen in docs/ bzw. bei ihrer Berechnung.
+const TEXTE = {
+  app: { name: 'Skalen & Akkorde' },
+  einstieg: { akkord: 'Akkord', lied: 'Lied / Akkordfolge', griffbrett: 'Griffbrett lernen', wissen: 'Nachschlagen' },
+  stufe: { titel: 'Ansichtsstufe', einfach: 'Einfach', mehr: 'Mehr', alles: 'Alles',
+           hinweis: 'Ansichtsstufe: wie viel die App zeigt (in dieser Version zeigen alle drei Stufen alles)' },
+  einst: { titel: 'Einstellungen', stimmung: 'Stimmung', buende: 'Bünde', beschriftung: 'Beschriftung', tonnamen: 'Tonnamen',
+           intervalle: 'Intervalle', namen: 'Namen', deutsch: 'Deutsch (H, B, Fis…)' },
+  skala: { grundton: 'Grundton', skala: 'Skala', optionen: 'Optionen', blue: 'Blue Note ergänzen', char: 'Charakterton hervorheben',
+           box: 'Box', position: 'Position', boxTitel: 'Box (2 Töne/Saite)', posTitel: 'Position (3 Töne/Saite)', ganz: 'ganze Skala',
+           teil: (art, nr, bis) => `${art} ${nr} reicht bis Bund ${bis} – für die ganze ${art} mehr Bünde einstellen`,
+           legende: { root: 'Grundton', note: 'Skalenton', blue: 'Blue Note', char: 'Charakterton', dim: 'außerhalb der gewählten Position' },
+           linkTitel: name => `${name} in „Griffbrett lernen“ zeigen` },
+  akkord: { eingabe: 'Eingabe', build: 'Baukasten', name: 'Akkordname', text: 'Töne eingeben', grip: 'Griff eingeben',
+            ueberlagerung: 'Überlagerung', ueberlagerungText: 'Skala aus „Griffbrett lernen“ einblenden',
+            boxTitel: (skala, art) => `Skala ${skala} (aus „Griffbrett lernen“) · ${art}`,
+            nameTitel: 'Akkordname', namePh: 'z. B. F2  D°7  C/E  Am7  Cmaj7',
+            nameHinweis: 'Schreibweisen: m, maj7 bzw. Δ, 7, 9, 11, 13, 6, 6/9, sus2, sus4, add9, ° bzw. dim, °7, ø, + bzw. aug, ♭5, ♯9 …, Bass mit Schrägstrich (C/E). „Deutsch“ an: H = h, B = b (B♭), Fis, Es …',
+            grundton: 'Grundton', dreiklang: 'Dreiklang', dur: 'Dur', moll: 'Moll', verm: 'vermindert', uebm: 'übermäßig',
+            pow: 'Powerchord (1–5)', quinte: 'Quinte', quinteStd: 'Standard', quinteOmit: 'weglassen',
+            sexteSeptime: 'Sexte / Septime', keine: 'keine', s7: '7 (kleine Septime)', smaj7: 'maj7 (große Septime)',
+            sdim7: '°7 (verminderte Septime)', optionstoene: 'Optionstöne', bass: 'Bass', bassGrundton: 'Grundton',
+            toene: 'Töne (der erste ist der Basston)', toenePh: 'z. B. E G C  oder  C E G B D',
+            toeneHinweis: 'Trennung mit Leerzeichen, Komma oder Bindestrich. Schreibweisen: C#, Db, Cis, Des, Es, As, H, B …',
+            griff: 'Griff', griffLoeschen: 'Griff löschen', griffTitel: 'Griff eingeben',
+            griffHinweis: 'Aufs Griffbrett klicken: ein Ton pro Saite, nochmal klicken entfernt ihn. Für eine Leersaite links neben den Sattel klicken. Saiten ohne Ton gelten als gedämpft (x).',
+            nichtBenennbar: 'Diese Kombination lässt sich nicht sinnvoll benennen.', nichtErkannt: 'Nicht erkannt: ',
+            nichtDeutbar: n => `„${n}“ lässt sich nicht sinnvoll als Akkord deuten.`,
+            keinAkkord: 'Kein Akkord – oben einen Akkord eingeben.',
+            deutungen: 'Deutungen:', griffe: 'Griffe:', keineGriffe: 'Griffe: keine spielbaren Griffe nach den Regeln unten gefunden',
+            keineInLage: 'Griffe: keine im gewählten Lagebereich', umkehrung: n => `${n}. Umkehrung`,
+            weitere: n => `weitere Griffe (${n})`, ausgeblendet: n => `ausgeblendet (${n})`,
+            blaettern: 'Griffe durchblättern (am Laptop auch mit den Pfeiltasten ← →)', vorher: 'vorheriger Griff', naechster: 'nächster Griff',
+            gut: 'Griff als gut markieren', gutTitel: 'gut: Griff steht vorn', aus: 'Griff ausblenden', ausTitel: 'ausblenden',
+            wieder: 'Griff wieder zeigen', basston: 'Basston', lage: 'Lage', alleLagen: 'alle Lagen', lageO: 'offen–4.',
+            lageM: '5.–8.', lageH: '9.–11.', lageX: 'ab 12.', hals: 'alle Akkordtöne',
+            halsTitel: 'alle Akkordtöne auf dem ganzen Hals, kein Griff gewählt',
+            bassArt: { g: 'Grundton', t: 'Terz', v: 'Vorhalt', q: 'Quinte', s: 'Septime' },
+            legende: { root: 'Grundton', note: 'Terz, Quinte, Septime', char: 'Optionstöne (6, 9, 11, 13 …)',
+                       dim: 'übrige Akkordtöne (nicht im gewählten Griff)', ghost: 'Skala ', fremd: 'nicht in der Skala' } },
+  erkl: { erkl: 'Akkord erklärt', lehre: 'Akkordlehre', regeln: 'Regeln', pos: 'Positionen', skl: 'Skala erklärt' },
+  leiste: { skala: '▶ Skala', skalaTitel: 'Skala auf- und abwärts spielen (gewählte Position bzw. eine Oktave); nochmal tippen hält an',
+            anschlag: '▶ Anschlag', anschlagTitel: 'Griff anschlagen (Gitarre: Abschlag, Klavier: alle Töne zugleich); bei „alle Akkordtöne“ eng in Grundstellung',
+            arpeggio: '▶ Arpeggio', arpTitel: 'Saiten einzeln nacheinander; nochmal tippen hält an',
+            folgeTitel: 'Folge im Tempo abspielen, ein Anschlag je Akkord; nochmal tippen hält an', stopp: '■ Stopp',
+            tempo: 'Tempo', tempoAria: 'Tempo in Schlägen pro Minute (gilt für alles, was abgespielt wird)', bpm: ' bpm',
+            klang: 'Klang', gitarre: 'Gitarre', klavier: 'Klavier', ton: 'Ton an',
+            tonTitel: 'Töne abspielen: Punkte antippen, Abspielen' },
+  wissen: { uebersicht: '← Übersicht', stand: 'Stand: ', leer: 'Noch keine Artikel eingebaut.' },
+  folge: { akkorde: 'Akkorde', textPh: 'z. B. Am | F | C G | E7', textAria: 'Akkordfolge',
+           textHinweis: '„|“ trennt Takte (4/4); zwei Akkorde in einem Takt teilen ihn. Namen wie bei „Akkordname“.',
+           vorlagenAuf: 'Vorlagen auf', grundtonAria: 'Grundton der Vorlagen',
+           // Vorlagen: [Knopf, Kurzname für den Namen der Folge]
+           vorlagen: { blues: ['12-Takt-Blues', '12-Takt-Blues'], pop: ['Pop I–V–VIm–IV', 'Pop'], jazz: ['Jazz IIm–V–I', 'Jazz'],
+                       mollkadenz: ['Moll-Kadenz Im–IVm–V7–Im', 'Moll-Kadenz'], flamenco: ['Flamenco (Andalusische Kadenz)', 'Flamenco'] },
+           vorlageName: (kurz, tonart) => `${kurz} in ${tonart}`,
+           zurueck: 'vorheriger Akkord der Folge', vor: 'nächster Akkord der Folge',
+           spielen: '▶ Folge abspielen', stopp: '■ Stopp', wiederholen: 'Wiederholen',
+           tempo: (bpm, takte) => `Tempo ${bpm} bpm (Regler unten) · ${takte ? takte + ' Takte' : 'keine Akkorde'}`,
+           name: 'Name', namePh: 'z. B. Blues in A', nameAria: 'Name der Folge', speichern: 'Speichern',
+           gespeichert: 'Gespeichert', listeAria: 'gespeicherte Folgen', keine: '(noch keine)', laden: 'Laden',
+           umbenennen: 'Umbenennen', loeschen: 'Löschen', nichtErkannt: 'Nicht erkannt: ', unerkannt: 'Name nicht erkannt',
+           nameFehlt: 'Bitte zuerst einen Namen eingeben.', ueberschreiben: n => `„${n}“ gibt es schon. Überschreiben?`,
+           gespeichertMeldung: n => `Gespeichert: „${n}“`, umbenennenHinweis: 'Neuen Namen ins Feld „Name“ schreiben, dann „Umbenennen“.',
+           gibtEs: n => `„${n}“ gibt es schon.`, heisstJetzt: (a, b) => `„${a}“ heißt jetzt „${b}“.`,
+           loeschenFrage: n => `Gespeicherte Folge „${n}“ löschen?`, geloescht: n => `Gelöscht: „${n}“`,
+           leer: 'Akkorde eintippen oder eine Vorlage wählen; dann einen Akkord der Reihe antippen oder ▶.' }
+};
+const T = pfad => pfad.split('.').reduce((o, k) => o == null ? o : o[k], TEXTE) ?? pfad;
+function texteEinsetzen(wurzel = document) {
+  wurzel.querySelectorAll('[data-t]').forEach(e => { e.textContent = T(e.dataset.t); });
+  wurzel.querySelectorAll('[data-t-title]').forEach(e => { e.title = T(e.dataset.tTitle); });
+  wurzel.querySelectorAll('[data-t-aria]').forEach(e => e.setAttribute('aria-label', T(e.dataset.tAria)));
+  wurzel.querySelectorAll('[data-t-ph]').forEach(e => { e.placeholder = T(e.dataset.tPh); });
+}
+
 // ================= Zustand =================
+// Einstiege (früher Reiter „Skalen“ = griffbrett, „Akkorde“ = akkord)
+const EINSTIEGE = ['akkord', 'lied', 'griffbrett', 'wissen'];
+const STUFEN = ['einfach', 'mehr', 'alles'];
+// Akkord-Zustand des Einstiegs „Lied / Akkordfolge“: getrennt vom Einstieg „Akkord“ (dessen Felder stehen
+// direkt in state), damit das Durchschalten den nachgeschlagenen Akkord nicht überschreibt
+const neuerLiedZustand = () => ({ cmode: 'name', cName: '', cPick: 0, cVoice: '', cLage: [], cAkk: '' });
 const state = {
-  tab: 'scales', tuning: 'std', frets: 15, label: 'note', german: true,
+  tab: 'akkord', stufe: 'alles',   // Einstieg; Ansichtsstufe (einfach | mehr | alles)
+  lied: neuerLiedZustand(),
+  wissen: '',                      // Nachschlagen: geöffneter Artikel (Dateiname) oder '' = Übersicht
+  tuning: 'std', frets: 15, label: 'note', german: true,
   root: 9, scale: 'pent-minor', box: 0, blue: false, char: true,
   cmode: 'build', cRoot: 0, cBase: 'maj', cFifth: 'std', cSeventh: '7', cExt: [], cBass: -1, cOverlay: false,
   cText: 'E G C', grip: [null, 3, 2, 0, 1, 0], cPick: 0,
@@ -1473,6 +2172,20 @@ try {
   const old = JSON.parse(localStorage.getItem('skalen-v2') || '{}');
   Object.assign(state, old, JSON.parse(localStorage.getItem('skalen-v3') || '{}'));
 } catch (e) {}
+const AKK_BEREICHE = ['erkl', 'lehre', 'regeln'];   // im Einstieg „Akkord“ ist höchstens einer davon offen
+const SKL_BEREICHE = ['pos', 'skl'];                // in „Griffbrett lernen“ ebenso
+const gruppe = p => AKK_BEREICHE.includes(p) ? AKK_BEREICHE : SKL_BEREICHE.includes(p) ? SKL_BEREICHE : [p];
+pruefeZustand();
+// Gespeicherten bzw. übernommenen Zustand prüfen und ergänzen (beim Start und nach setzeAnzeigeZustand)
+function pruefeZustand() {
+state.tab = { scales: 'griffbrett', chords: 'akkord' }[state.tab] || state.tab;   // frühere Reiter
+if (!EINSTIEGE.includes(state.tab)) state.tab = 'akkord';
+if (!STUFEN.includes(state.stufe)) state.stufe = 'alles';
+if (typeof state.wissen !== 'string') state.wissen = '';
+const l = state.lied && typeof state.lied === 'object' && !Array.isArray(state.lied) ? state.lied : {};
+state.lied = Object.assign(neuerLiedZustand(), l, { cmode: 'name' });
+if (typeof state.lied.cName !== 'string') state.lied.cName = '';
+if (!Array.isArray(state.lied.cLage)) state.lied.cLage = [];
 if (!SCALE[state.scale]) state.scale = 'pent-minor';
 if (!TUNING[state.tuning]) state.tuning = 'std';
 if (!Array.isArray(state.grip) || state.grip.length !== saiten()) state.grip = leererGriff();
@@ -1483,11 +2196,11 @@ if (!Array.isArray(state.offen)) state.offen = [];
 if (!(state.tempo >= 60 && state.tempo <= 200)) state.tempo = 100;
 if (!['gitarre', 'klavier'].includes(state.klang)) state.klang = 'gitarre';
 state.ton = state.ton !== false;
-const AKK_BEREICHE = ['erkl', 'lehre', 'regeln'];   // im Reiter „Akkorde“ ist höchstens einer davon offen
-const SKL_BEREICHE = ['pos', 'skl'];                // im Reiter „Skalen“ ebenso
-const gruppe = p => AKK_BEREICHE.includes(p) ? AKK_BEREICHE : SKL_BEREICHE.includes(p) ? SKL_BEREICHE : [p];
 state.offen = state.offen.filter((x, i, a) => a.findIndex(y => gruppe(x).includes(y)) === i);
 delete state.cUmk;                 // früherer Schalter „Umkehrungen“, ersetzt durch die Basston-Auswahl
+}
+// Akkord-Zustand, mit dem renderChords gerade arbeitet: state (Einstieg „Akkord“) bzw. state.lied
+let K = state;
 
 // ================= Notennamen / Schreibweise =================
 const LETTERS = ['C', 'D', 'E', 'F', 'G', 'A', 'B'];
@@ -2025,8 +2738,8 @@ function computeBox(k, scale, open, N = state.frets) {
 // Hinweis zu einer nur teilweise sichtbaren Box bzw. Position (Entscheidung ab), sonst ''
 function teilHinweis(box) {
   if (!box || !box.teil) return '';
-  const scale = SCALE[state.scale], art = (scale.boxBase || scale.ints).length <= 5 ? 'Box' : 'Position';
-  return `${art} ${state.box} reicht bis Bund ${box.teil.bis} – für die ganze ${art} mehr Bünde einstellen`;
+  const scale = SCALE[state.scale], art = T((scale.boxBase || scale.ints).length <= 5 ? 'skala.box' : 'skala.position');
+  return T('skala.teil')(art, state.box, box.teil.bis);
 }
 
 // CAGED-Form je Box (nur Standardstimmung, Dur- und Moll-Pentatonik sowie Dur- und Moll-Blues): die Form des
@@ -2190,11 +2903,12 @@ function renderScales() {
   } else $('rel').textContent = '';
   $('blueWrap').style.display = scale.addBlue ? '' : 'none';
   $('charWrap').style.display = scale.char !== undefined ? '' : 'none';
+  const L = TEXTE.skala.legende;
   setLegend([
-    ['root', 'Grundton'], ['note', 'Skalenton'],
-    tones.some(t => t.blue) && ['blue', 'Blue Note'],
-    tones.some(t => t.char) && ['char', 'Charakterton'],
-    state.box && ['dim', 'außerhalb der gewählten Position']
+    ['root', L.root], ['note', L.note],
+    tones.some(t => t.blue) && ['blue', L.blue],
+    tones.some(t => t.char) && ['char', L.char],
+    state.box && ['dim', L.dim]
   ]);
 }
 
@@ -2210,8 +2924,9 @@ let aktuell = null;                // gewählter Griff für ★ / ✕: { ck: Akk
 let zeigeAusgeblendete = false;    // ausgeblendete Griffe zeigen (nicht gespeichert)
 let bassKnoepfe = [];              // Basston-Knöpfe des aktuellen Akkords: [{ art, text }]
 let gefiltert = 0;                 // Griffe, die der Lage-Filter gerade ausblendet
-let folgeGriff = null;             // von der Akkordfolge: beim nächsten Zeichnen Griff nach Box bzw. Lage wählen { lage }
-let boxKopplung = false;           // Box im Reiter „Akkorde“ angetippt: beim nächsten Zeichnen den Griff dazu wählen
+let folgeGriff = null;             // von der Akkordfolge: beim nächsten Zeichnen den Griff nah an { lage } wählen
+let boxKopplung = false;           // Box im Einstieg „Akkord“ angetippt: beim nächsten Zeichnen den Griff dazu wählen
+let lageGetippt = false;           // Lage-Knopf angetippt: beim nächsten Zeichnen ohne gewählten Griff den ersten wählen
 // Lage-Bereiche des Filters (Lage 0 = offen); jeder Griff gehört zu genau einem Bereich
 const LAGEN = { o: l => l <= 4, m: l => l >= 5 && l <= 8, h: l => l >= 9 && l <= 11, x: l => l >= 12 };
 // Art eines Akkordtons für die Basston-Auswahl
@@ -2223,18 +2938,22 @@ function bassArt(t) {
   return t.label;                   // Optionstöne: 9, ♭9, 11, 13, 6 …
 }
 function bassText(t, art) {
-  return { g: 'Grundton', t: ['2', '4'].includes(t.label) ? 'Vorhalt' : 'Terz', q: 'Quinte', s: 'Septime' }[art] || t.label;
+  const B = TEXTE.akkord.bassArt;
+  return { g: B.g, t: ['2', '4'].includes(t.label) ? B.v : B.t, q: B.q, s: B.s }[art] || t.label;
 }
 function renderChords() {
   const open = TUNING[state.tuning].open;
   let cands = [], marks = [], error = '', muted = [], clickable = null, fixedRoot = null;
   let bassPc = null, bassName = '';            // tiefster Ton für die Griffliste
   let gripBass = null;                         // tiefster Ton im Modus „Griff eingeben“
-  // Akkordfolge: Griffwahl beim Wechsel (Box wie die Kopplung z), sonst nächstgelegene Lage)
+  // Akkordfolge: Griffwahl beim Wechsel nah am vorigen Griff (keine Box-Kopplung, Umbau Stufe 1);
+  // Box-Kopplung z) nur im Einstieg „Akkord“; Lage-Knopf getippt: ohne gewählten Griff den ersten wählen
   const folgeRegel = folgeGriff; folgeGriff = null;
-  const koppeln = boxKopplung || !!(folgeRegel && state.cOverlay && state.box); boxKopplung = false;
+  const koppeln = boxKopplung && K === state; boxKopplung = false;
+  const nachLageTipp = lageGetippt; lageGetippt = false;
+  const ueberlagern = state.cOverlay && K === state;   // Überlagerung nur im Einstieg „Akkord“
 
-  if (state.cmode === 'build') {
+  if (K.cmode === 'build') {
     const I = builderIntervals();
     const pcs = new Set([...I].map(i => mod12(state.cRoot + i)));
     const bass = state.cBass >= 0 ? state.cBass : state.cRoot;
@@ -2243,7 +2962,7 @@ function renderChords() {
     const all = recognize(pcs, bassInChord ? bass : state.cRoot);
     // Hauptname = Deutung mit dem gewählten Grundton
     let main = all.find(c => c.root === state.cRoot);
-    if (!main) { error = 'Diese Kombination lässt sich nicht sinnvoll benennen.'; }
+    if (!main) { error = T('akkord.nichtBenennbar'); }
     else {
       if (!bassInChord) main = { ...main, name: main.name + '/' + plainName(bass) };
       cands = [main].concat(all.filter(c => c !== main && c.root !== state.cRoot)
@@ -2251,15 +2970,15 @@ function renderChords() {
       if (!bassInChord) cands = [main];   // Fremdbass: Alternativen wären irreführend
       fixedRoot = state.cRoot;
     }
-  } else if (state.cmode === 'text') {
+  } else if (K.cmode === 'text') {
     const toks = state.cText.split(/[\s,;\-–]+/).filter(Boolean);
     const pcsList = [], bad = [];
     toks.forEach(t => { const p = parseNoteToken(t); p === null ? bad.push(t) : pcsList.push(p); });
-    if (bad.length) error = 'Nicht erkannt: ' + bad.join(', ');
+    if (bad.length) error = T('akkord.nichtErkannt') + bad.join(', ');
     if (pcsList.length) cands = recognize(new Set(pcsList), pcsList[0]);
     if (pcsList.length) bassPc = pcsList[0];
-  } else if (state.cmode === 'name') {
-    const p = parseChordName(state.cName);
+  } else if (K.cmode === 'name') {
+    const p = parseChordName(K.cName);
     if (p.error !== undefined) error = p.error;
     else {
       const root = p.root.pc;
@@ -2278,7 +2997,7 @@ function renderChords() {
         mains.push(m);
         if (k === 0 && bassIn) others = all.filter(c => c.root !== root);   // Fremdbass: Alternativen wären irreführend
       });
-      if (!mains.length) error = `„${state.cName.trim()}“ lässt sich nicht sinnvoll als Akkord deuten.`;
+      if (!mains.length) error = T('akkord.nichtDeutbar')(K.cName.trim());
       cands = mains.concat(others);
     }
   } else {
@@ -2294,20 +3013,20 @@ function renderChords() {
     if (pcsList.length) cands = recognize(new Set(pcsList), bass);
     gripBass = bass;
     clickable =(s, f) => {
-      state.grip[s] = state.grip[s] === f ? null : f; state.cPick = 0; render();
+      state.grip[s] = state.grip[s] === f ? null : f; K.cPick = 0; render();
       if (state.grip[s] === f) spieleEinzelton(s, f);   // gesetzter Ton klingt, entfernter bleibt still
     };
     $('gripTab').textContent = state.grip.map(f => f === null ? 'x' : f).join(' ');
   }
 
-  if (state.cPick >= cands.length) state.cPick = 0;
-  const pick = cands[state.cPick];
+  if (K.cPick >= cands.length) K.cPick = 0;
+  const pick = cands[K.cPick];
 
   // Griffliste (nicht im Modus „Griff eingeben“)
   let grips = [], voice = null, gripTones = null, umkMoeglich = false;
   let stern = [], normal = [], ungew = [], aus = [], anzeige = [], rate = {};
   aktuell = null; gefiltert = 0;
-  if (pick && state.cmode !== 'grip' && bassPc !== null) {
+  if (pick && K.cmode !== 'grip' && bassPc !== null) {
     gripTones = pick.tones.slice();
     if (!gripTones.some(t => t.pc === bassPc))     // Fremdbass, z. B. C/D
       gripTones.push({ iv: mod12(bassPc - pick.root), pc: bassPc, label: bassName, name: bassName });
@@ -2336,15 +3055,15 @@ function renderChords() {
     // Neuer Akkord (andere Töne oder anderer Bass, aus jeder Eingabe): Lage „offen–4.“ bzw. der erste Bereich
     // mit einem sichtbaren Griff, und der erste Griff ist gewählt (Entscheidung w)
     const akk = [pick.root, [...new Set(gripTones.map(t => t.pc))].sort((a, b) => a - b).join(','), bassPc].join('|');
-    const neuerAkkord = akk !== state.cAkk;
+    const neuerAkkord = akk !== K.cAkk;
     if (neuerAkkord) {
-      state.cAkk = akk;
+      K.cAkk = akk;
       const sichtbar = g => rate[g.key] !== -1 && (!g.ungewohnt || state.cMore || rate[g.key] === 1);
-      state.cLage = [['o', 'm', 'h', 'x'].find(b => grips.some(g => sichtbar(g) && LAGEN[b](g.lage))) || 'o'];
+      K.cLage = [['o', 'm', 'h', 'x'].find(b => grips.some(g => sichtbar(g) && LAGEN[b](g.lage))) || 'o'];
     }
     // Reihenfolge: ★ vorn (immer sichtbar), gebräuchliche, ungewohnte (aufgeklappt), ausgeblendete (auf Wunsch)
     // Lage-Filter gilt für alle Gruppen, auch für ★
-    const imBereich = g => !state.cLage.length || state.cLage.some(b => LAGEN[b](g.lage));
+    const imBereich = g => !K.cLage.length || K.cLage.some(b => LAGEN[b](g.lage));
     gefiltert = grips.length - grips.filter(imBereich).length;
     const gf = grips.filter(imBereich);
     stern = gf.filter(g => rate[g.key] === 1);
@@ -2352,13 +3071,13 @@ function renderChords() {
     normal = gf.filter(g => !rate[g.key] && !g.ungewohnt);
     ungew = gf.filter(g => !rate[g.key] && g.ungewohnt);
     anzeige = stern.concat(normal, state.cMore ? ungew : [], zeigeAusgeblendete ? aus : []);
-    if (neuerAkkord) state.cVoice = anzeige.length ? anzeige[0].key : '';
-    // Kopplung (Entscheidung z): Box bzw. Position im Reiter „Akkorde“ gewählt → Griff des Akkords in dieser Box,
+    if (neuerAkkord) K.cVoice = anzeige.length ? anzeige[0].key : '';
+    // Kopplung (Entscheidung z): Box bzw. Position im Einstieg „Akkord“ gewählt → Griff des Akkords in dieser Box,
     // die Lage springt mit. Bei Pentatonik und Blues zuerst die CAGED-Form der Box, sonst der erste passende Griff
     // in der Reihenfolge der Liste. „In der Box“: alle gegriffenen Bünde im Bundbereich (Leersaiten zählen nicht).
     // Kein passender Griff oder „ganze Skala“: Griff und Lage bleiben.
-    // Akkordfolge ohne Box (oder kein Griff in der Box): der Griff, dessen Lage der des vorigen Griffs am nächsten
-    // liegt (bei Gleichstand der vordere der Liste); ohne vorigen Griff bleibt es bei w)
+    // Akkordfolge: der Griff, dessen Lage der des vorigen Griffs am nächsten liegt (bei Gleichstand der vordere
+    // der Liste); ohne vorigen Griff bleibt es bei w)
     const sichtbarG = g => rate[g.key] !== -1 && (!g.ungewohnt || state.cMore || rate[g.key] === 1);
     const reihe = grips.filter(g => sichtbarG(g) && rate[g.key] === 1).concat(grips.filter(g => sichtbarG(g) && rate[g.key] !== 1));
     let ziel = null;
@@ -2372,8 +3091,8 @@ function renderChords() {
       ziel = reihe.reduce((b, g) => !b || Math.abs(g.lage - folgeRegel.lage) < Math.abs(b.lage - folgeRegel.lage) ? g : b, null);
     if (ziel) {
       const g = ziel;
-      state.cLage = [['o', 'm', 'h', 'x'].find(b => LAGEN[b](g.lage))];
-      state.cVoice = g.key;
+      K.cLage = [['o', 'm', 'h', 'x'].find(b => LAGEN[b](g.lage))];
+      K.cVoice = g.key;
       stern = grips.filter(g => imBereich(g) && rate[g.key] === 1);
       aus = grips.filter(g => imBereich(g) && rate[g.key] === -1);
       normal = grips.filter(g => imBereich(g) && !rate[g.key] && !g.ungewohnt);
@@ -2381,7 +3100,10 @@ function renderChords() {
       anzeige = stern.concat(normal, state.cMore ? ungew : [], zeigeAusgeblendete ? aus : []);
       gefiltert = grips.length - grips.filter(imBereich).length;
     }
-    voice =anzeige.find(g => g.key === state.cVoice) || null;    // nur sichtbare Griffe sind wählbar
+    voice =anzeige.find(g => g.key === K.cVoice) || null;    // nur sichtbare Griffe sind wählbar
+    // Befund 15.12.2026: Ein Tipp auf einen Lage-Knopf zeigt nie „alle Akkordtöne“, sondern wählt (wenn der
+    // bisherige Griff nicht mehr sichtbar ist oder keiner gewählt war) den ersten Griff der Liste, wie w)
+    if (nachLageTipp && !voice && anzeige.length) { voice = anzeige[0]; K.cVoice = voice.key; }
     aktuell = { ck, key: voice ? voice.key : '', wert: voice ? rate[voice.key] || 0 : 0 };
   }
   sichtbareGriffe = anzeige.map(g => g.key);
@@ -2393,7 +3115,7 @@ function renderChords() {
     $('cStar').disabled = $('cHide').disabled = !voice;
     $('cStar').classList.toggle('on', !!voice && aktuell.wert === 1);
     $('cHide').classList.toggle('on', !!voice && aktuell.wert === -1);
-    $('cHide').setAttribute('aria-label', voice && aktuell.wert === -1 ? 'Griff wieder zeigen' : 'Griff ausblenden');
+    $('cHide').setAttribute('aria-label', T(voice && aktuell.wert === -1 ? 'akkord.wieder' : 'akkord.aus'));
     // Filterknöpfe
     $('cFilter').classList.toggle('hidden', !gripTones);
     $('cBassWrap').classList.toggle('hidden', !umkMoeglich);
@@ -2412,7 +3134,7 @@ function renderChords() {
       bs.appendChild(b);
     });
     document.querySelectorAll('#cLageSel button[data-v]').forEach(b =>
-      b.classList.toggle('on', b.dataset.v ? state.cLage.includes(b.dataset.v) : !state.cLage.length));
+      b.classList.toggle('on', b.dataset.v ? K.cLage.includes(b.dataset.v) : !K.cLage.length));
     // „alle Akkordtöne“ (früher „ganzer Hals“): ganzer Hals, kein Griff gewählt (früher „alle Töne“ in der Griffliste)
     $('cHals').classList.toggle('on', !voice);
   }
@@ -2434,7 +3156,7 @@ function renderChords() {
     }
   } else if (pick) {
     const toneOf = pc => pick.tones.find(t => t.pc === pc);
-    if (state.cmode === 'grip') {
+    if (K.cmode === 'grip') {
       for (let s = 0; s < open.length; s++) {
         const f = state.grip[s];
         if (f === null || f > state.frets) continue;
@@ -2451,7 +3173,7 @@ function renderChords() {
   // Überlagerung (alle Eingabearten): Skalentöne als Ringe, nur in der gewählten Box bzw. Position und nur dort,
   // wo kein Akkordton steht; kräftig gezeichnete Akkordtöne außerhalb der Skala bekommen einen gestrichelten Ring
   let fremde = false;
-  if (state.cOverlay && pick) {
+  if (ueberlagern && pick) {
     const ue = ueberlagerung();
     const belegt = new Set(marks.map(m => m.s + ':' + m.f));
     const ringe = [];
@@ -2463,37 +3185,36 @@ function renderChords() {
   drawBoard(marks, { clickable, muted });
 
   // Texte
-  $('cName').textContent = pick ? pick.name : (state.cmode === 'grip' ? 'Griff eingeben' : '–');
+  $('cName').textContent = pick ? pick.name : (K.cmode === 'grip' ? T('akkord.griffTitel') : '–');
   $('cNotes').innerHTML = (error ? `<span class="err">${error}</span> &nbsp; ` : '') + (pick ? pick.tones.map(t =>
     `<span class="${t.iv === 0 ? 'r' : chordMarkKind(t) === 'char' ? 'c' : ''}">${mitKlingend(t)}</span><small>${t.label}</small>`).join(' &nbsp; ') : '');
   const cc = $('cCands'); cc.innerHTML = '';
   if (cands.length > 1) {
     const lbl = document.createElement('span'); lbl.className = 'muted';
-    lbl.textContent = 'Deutungen:'; cc.appendChild(lbl);
+    lbl.textContent = T('akkord.deutungen'); cc.appendChild(lbl);
     cands.slice(0, 8).forEach((c, i) => {
       const b = document.createElement('button'); b.textContent = c.name;
-      b.className = i === state.cPick ? 'on' : '';
-      b.onclick = () => { state.cPick = i; render(); };
+      b.className = i === K.cPick ? 'on' : '';
+      b.onclick = () => { K.cPick = i; render(); };
       cc.appendChild(b);
     });
   }
   const gl = $('cGrips'); gl.innerHTML = '';
   if (gripTones) {
     const lbl = document.createElement('span'); lbl.className = 'muted';
-    lbl.textContent = !grips.length ? 'Griffe: keine spielbaren Griffe nach den Regeln unten gefunden'
-      : gefiltert === grips.length ? 'Griffe: keine im gewählten Lagebereich' : 'Griffe:';
+    lbl.textContent = T(!grips.length ? 'akkord.keineGriffe' : gefiltert === grips.length ? 'akkord.keineInLage' : 'akkord.griffe');
     gl.appendChild(lbl);
     // Umkehrung: Name mit Bass, bei Terz, Quinte, Septime im Bass dazu die Nummer
     const zusatz = g => {
       if (g.bass === bassPc) return '';
       const t = gripTones.find(t => t.pc === g.bass);
-      return ` ${pick.name}/${t.name}` + (UMK[t.label] ? ` · ${UMK[t.label]}. Umkehrung` : '');
+      return ` ${pick.name}/${t.name}` + (UMK[t.label] ? ` · ${T('akkord.umkehrung')(UMK[t.label])}` : '');
     };
     const knopf = (g, extra) => {
       const b = document.createElement('button');
       b.innerHTML = (rate[g.key] === 1 ? '<span class="stern">★</span>' : '') + `<b>${g.label}</b>${zusatz(g)}<span class="tab">${g.key}</span>`;
       b.className = (g === voice ? 'on' : '') + (g.ungewohnt ? ' odd' : '') + (extra || '');
-      b.onclick = () => { state.cVoice = g === voice ? '' : g.key; render(); };
+      b.onclick = () => { K.cVoice = g === voice ? '' : g.key; render(); };
       gl.appendChild(b);
     };
     const schalter = (text, offen, fn) => {
@@ -2506,29 +3227,30 @@ function renderChords() {
     stern.concat(normal).forEach(g => knopf(g));
     if (ungew.length) {
       // Schalter für die ungewohnten Griffe (eingeklappt: nur die Anzahl)
-      schalter(`weitere Griffe (${ungew.length})`, state.cMore, () => {
+      schalter(T('akkord.weitere')(ungew.length), state.cMore, () => {
         state.cMore = !state.cMore;
-        if (!state.cMore && voice && ungew.includes(voice)) state.cVoice = '';   // gewählter Griff wird unsichtbar
+        if (!state.cMore && voice && ungew.includes(voice)) K.cVoice = '';   // gewählter Griff wird unsichtbar
         render();
       });
       if (state.cMore) ungew.forEach(g => knopf(g));
     }
     if (aus.length) {
-      schalter(`ausgeblendet (${aus.length})`, zeigeAusgeblendete, () => {
+      schalter(T('akkord.ausgeblendet')(aus.length), zeigeAusgeblendete, () => {
         zeigeAusgeblendete = !zeigeAusgeblendete;
-        if (!zeigeAusgeblendete && voice && aus.includes(voice)) state.cVoice = '';
+        if (!zeigeAusgeblendete && voice && aus.includes(voice)) K.cVoice = '';
         render();
       });
       if (zeigeAusgeblendete) aus.forEach(g => knopf(g, ' aus'));
     }
   }
   erklDaten = { pick, cands, voice, gripTones: gripTones || (pick ? pick.tones : null),
-                tiefster: state.cmode === 'grip' ? gripBass : bassPc };
+                tiefster: K.cmode === 'grip' ? gripBass : bassPc };
+  const L = TEXTE.akkord.legende;
   setLegend([
-    ['root', 'Grundton'], ['note', 'Terz, Quinte, Septime'], ['char', 'Optionstöne (6, 9, 11, 13 …)'],
-    voice && ['dim', 'übrige Akkordtöne (nicht im gewählten Griff)'],
-    state.cOverlay && pick && ['ghost', 'Skala ' + $('title').textContent + (state.box ? ` (${boxText(state.box)})` : '')],
-    fremde && ['fremd', 'nicht in der Skala']
+    ['root', L.root], ['note', L.note], ['char', L.char],
+    voice && ['dim', L.dim],
+    ueberlagern && pick && ['ghost', L.ghost + $('title').textContent + (state.box ? ` (${boxText(state.box)})` : '')],
+    fremde && ['fremd', L.fremd]
   ]);
 }
 
@@ -2645,7 +3367,7 @@ function skalenHtml(roh, rootPc, rName) {
     }
     const link = (id, pc, text) => {
       const r = spellRoot(pc, SCALE[id]);
-      return `<a class="skala" data-skala="${id}" data-pc="${pc}" title="${esc(fmt(r.letter, r.acc) + ' ' + SCALE[id].name)} im Reiter „Skalen“ zeigen">${text}</a>`;
+      return `<a class="skala" data-skala="${id}" data-pc="${pc}" title="${esc(T('skala.linkTitel')(fmt(r.letter, r.acc) + ' ' + SCALE[id].name))}">${text}</a>`;
     };
     const tonName = (id, pc) => { const r = spellRoot(pc, SCALE[id]); return esc(fmt(r.letter, r.acc)); };
     let html = '', pos = 0;
@@ -2734,7 +3456,7 @@ function akkordLink(n) {
 }
 function renderErklaert() {
   const box = $('pn-erkl'), d = erklDaten;
-  if (!d || !d.pick) { box.innerHTML = '<p class="muted">Kein Akkord – oben einen Akkord eingeben.</p>'; return; }
+  if (!d || !d.pick) { box.innerHTML = `<p class="muted">${esc(T('akkord.keinAkkord'))}</p>`; return; }
   const { pick, cands, voice, gripTones, tiefster } = d;
   const rName = pick.tones.find(t => t.iv === 0).name;
   const typ = akkordTyp(pick.tones), f = typ ? typ.felder : {};
@@ -2854,7 +3576,7 @@ function renderErklaert() {
   }
   html += '</dl>';
   // gewählter Griff (Griffliste) bzw. eingegebener Griff
-  const frets = voice ? voice.frets : state.cmode === 'grip' ? state.grip : null;
+  const frets = voice ? voice.frets : K.cmode === 'grip' ? state.grip : null;
   if (frets) {
     const gz = griffZeilen(frets, pick, gripTones, voice);
     if (gz.length) html += `<div class="teil"><h4>Griff <code>${esc(frets.map(x => x === null ? 'x' : x).join(' '))}</code>${voice ? ' · ' + esc(voice.label) : ''}</h4>`
@@ -3139,8 +3861,8 @@ function spieleFolge(art, toene) {
 }
 function zeigeWiedergabe() {
   const art = wiedergabe && wiedergabe.art;
-  [['sPlay', 'skala', '▶ Skala'], ['cArp', 'arpeggio', '▶ Arpeggio']].forEach(([id, a, text]) => {
-    $(id).textContent = art === a ? '■ Stopp' : text;
+  [['sPlay', 'skala', T('leiste.skala')], ['cArp', 'arpeggio', T('leiste.arpeggio')]].forEach(([id, a, text]) => {
+    $(id).textContent = art === a ? T('leiste.stopp') : text;
     $(id).classList.toggle('laeuft', art === a);
   });
 }
@@ -3178,7 +3900,7 @@ function skalenFolge() {
 function akkordToene() {
   const d = erklDaten, open = TUNING[state.tuning].open;
   if (!d || !d.pick) return [];
-  const frets = d.voice ? d.voice.frets : state.cmode === 'grip' ? state.grip : null;
+  const frets = d.voice ? d.voice.frets : K.cmode === 'grip' ? state.grip : null;
   if (frets) return frets.map((f, s) => f === null || f > state.frets ? null : { midi: open[s] + f, s, f }).filter(Boolean);
   const grund = 48 + d.pick.root;
   const hoch = t => t.iv + (degreeOf(t.label) >= 9 ? 12 : 0);
@@ -3204,18 +3926,19 @@ function arpeggio() {
 // Datenformat einer Folge (eigenständig, in der README beschrieben):
 //   { format: 'akkordfolge', version: 1, name, grundton: 0–11 (C = 0), taktart: '4/4', tempo: Schläge/min,
 //     takte: [['Am'], ['F'], ['C', 'G'], ['E7']] }   // je Takt die Akkordnamen; mehrere teilen den Takt gleichmäßig
-// Gespeichert getrennt vom übrigen Zustand unter „akkordfolgen-v1“: { offen, text, grundton, name, wiederholen,
-// index, gespeichert: [Folge …] }. An die App gebunden nur über das Objekt „app“ (siehe einbauen); ein späterer
-// eigener Reiter ruft einbauen() mit einem anderen Behälter auf.
+// Gespeichert getrennt vom übrigen Zustand unter „akkordfolgen-v1“: { text, grundton, name, wiederholen,
+// index, gespeichert: [Folge …] }. An die App gebunden nur über das Objekt „app“ (siehe einbauen); seit dem
+// Umbau Stufe 1 steht der Baustein im eigenen Einstieg „Lied / Akkordfolge“. Texte: app.texte (TEXTE.folge).
 const Akkordfolge = (() => {
   const SPEICHER = 'akkordfolgen-v1';
-  const z = { offen: false, text: '', grundton: 9, name: '', wiederholen: true, index: -1, gespeichert: [] };
+  const z = { text: '', grundton: 9, name: '', wiederholen: true, index: -1, gespeichert: [] };
   try { Object.assign(z, JSON.parse(localStorage.getItem(SPEICHER) || '{}')); } catch (e) {}
+  delete z.offen;                  // früher: Bereich auf- bzw. zugeklappt (vor dem eigenen Einstieg)
   if (!Array.isArray(z.gespeichert)) z.gespeichert = [];
   z.gespeichert = z.gespeichert.filter(f => f && f.format === 'akkordfolge' && Array.isArray(f.takte));
   if (!(z.grundton >= 0 && z.grundton <= 11)) z.grundton = 9;
   const sichern = () => { try { localStorage.setItem(SPEICHER, JSON.stringify(z)); } catch (e) {} };
-  let app = null, d = null, lauf = null;   // d: Bedienelemente; lauf: { soll, timer } während des Abspielens
+  let app = null, d = null, lauf = null, T = null;   // d: Bedienelemente; lauf: { soll, timer } während des Abspielens; T: Texte
 
   // Text -> Takte: „|“ trennt Takte, Leerzeichen die Akkorde eines Takts; leere Takte fallen weg
   const takteAus = text => text.split('|').map(t => t.trim().split(/\s+/).filter(Boolean)).filter(t => t.length);
@@ -3230,12 +3953,12 @@ const Akkordfolge = (() => {
   const I = [0, 0], ii = [1, 2], IV = [3, 5], V = [4, 7], vi = [5, 9], bVI = [5, 8], bVII = [6, 10];
   const st = (x, zus) => [x[0], x[1], zus];
   const VORLAGEN = [
-    { id: 'blues', name: '12-Takt-Blues', moll: false, takte: [[st(I, '7')], [st(IV, '7')], [st(I, '7')], [st(I, '7')],
+    { id: 'blues', moll: false, takte: [[st(I, '7')], [st(IV, '7')], [st(I, '7')], [st(I, '7')],
       [st(IV, '7')], [st(IV, '7')], [st(I, '7')], [st(I, '7')], [st(V, '7')], [st(IV, '7')], [st(I, '7')], [st(V, '7')]] },
-    { id: 'pop', name: 'Pop I–V–VI–IV', moll: false, takte: [[st(I, '')], [st(V, '')], [st(vi, 'm')], [st(IV, '')]] },
-    { id: 'jazz', name: 'Jazz II–V–I', moll: false, takte: [[st(ii, 'm7')], [st(V, '7')], [st(I, 'maj7')], [st(I, 'maj7')]] },
-    { id: 'mollkadenz', name: 'Moll-Kadenz I–IV–V7–I', moll: true, takte: [[st(I, 'm')], [st(IV, 'm')], [st(V, '7')], [st(I, 'm')]] },
-    { id: 'flamenco', name: 'Flamenco (Andalusische Kadenz)', moll: true, takte: [[st(I, 'm')], [st(bVII, '')], [st(bVI, '')], [st(V, '')]] }
+    { id: 'pop', moll: false, takte: [[st(I, '')], [st(V, '')], [st(vi, 'm')], [st(IV, '')]] },
+    { id: 'jazz', moll: false, takte: [[st(ii, 'm7')], [st(V, '7')], [st(I, 'maj7')], [st(I, 'maj7')]] },
+    { id: 'mollkadenz', moll: true, takte: [[st(I, 'm')], [st(IV, 'm')], [st(V, '7')], [st(I, 'm')]] },
+    { id: 'flamenco', moll: true, takte: [[st(I, 'm')], [st(bVII, '')], [st(bVI, '')], [st(V, '')]] }
   ];
   const tonart = (g, moll) => app.stufenName(g, moll, 0, 0, moll ? 'm' : '');
 
@@ -3281,92 +4004,101 @@ const Akkordfolge = (() => {
   function vorlage(v) {
     stopp();
     z.text = textAus(v.takte.map(t => t.map(([stufe, ht, zus]) => app.stufenName(z.grundton, v.moll, stufe, ht, zus))));
-    z.name = `${v.name.replace(/ \(.*\)| [IV–7]+$/g, '')} in ${tonart(z.grundton, v.moll)}`;
+    z.name = T.vorlageName(T.vorlagen[v.id][1], tonart(z.grundton, v.moll));
     d.text.value = z.text; d.name.value = z.name;
     waehle(0);
   }
   function speichere() {
     const f = folge();
     if (!f.takte.length) return;
-    if (!f.name) { d.name.focus(); d.hinweis.textContent = 'Bitte zuerst einen Namen eingeben.'; return; }
+    if (!f.name) { d.name.focus(); d.hinweis.textContent = T.nameFehlt; return; }
     const k = z.gespeichert.findIndex(x => x.name === f.name);
-    if (k >= 0 && !confirm(`„${f.name}“ gibt es schon. Überschreiben?`)) return;
+    if (k >= 0 && !confirm(T.ueberschreiben(f.name))) return;
     if (k >= 0) z.gespeichert[k] = f; else z.gespeichert.push(f);
     z.gespeichert.sort((a, b) => a.name.localeCompare(b.name, 'de'));
-    sichern(); d.hinweis.textContent = `Gespeichert: „${f.name}“`; zeige(); d.liste.value = f.name;
+    sichern(); d.hinweis.textContent = T.gespeichertMeldung(f.name); zeige(); d.liste.value = f.name;
   }
   const gewaehlt = () => z.gespeichert.find(x => x.name === d.liste.value);
+  // Folge übernehmen (Laden, Anzeigezustand): Text, Name, Grundton; das Tempo setzt lade()
+  function setze(f) {
+    if (!f || !Array.isArray(f.takte)) return;
+    stopp();
+    z.text = textAus(f.takte); z.name = f.name || '';
+    if (f.grundton >= 0 && f.grundton <= 11) z.grundton = f.grundton;
+    sichern();
+    if (d) { d.text.value = z.text; d.name.value = z.name; d.hinweis.textContent = ''; }
+  }
   function lade() {
     const f = gewaehlt();
     if (!f) return;
-    stopp();
-    z.text = textAus(f.takte); z.name = f.name;
-    if (f.grundton >= 0 && f.grundton <= 11) z.grundton = f.grundton;
+    setze(f);
     if (f.tempo) app.setzeTempo(f.tempo);
-    d.text.value = z.text; d.name.value = z.name; d.hinweis.textContent = '';
     waehle(0);
   }
   function benenneUm() {
     const f = gewaehlt(), neu = d.name.value.trim();
     if (!f) return;
-    if (!neu || neu === f.name) { d.name.focus(); d.hinweis.textContent = 'Neuen Namen ins Feld „Name“ schreiben, dann „Umbenennen“.'; return; }
-    if (z.gespeichert.some(x => x.name === neu)) { d.hinweis.textContent = `„${neu}“ gibt es schon.`; return; }
-    d.hinweis.textContent = `„${f.name}“ heißt jetzt „${neu}“.`;
+    if (!neu || neu === f.name) { d.name.focus(); d.hinweis.textContent = T.umbenennenHinweis; return; }
+    if (z.gespeichert.some(x => x.name === neu)) { d.hinweis.textContent = T.gibtEs(neu); return; }
+    d.hinweis.textContent = T.heisstJetzt(f.name, neu);
     f.name = neu; z.name = neu;
     z.gespeichert.sort((a, b) => a.name.localeCompare(b.name, 'de'));
     sichern(); zeige(); d.liste.value = neu;
   }
   function loesche() {
     const f = gewaehlt();
-    if (!f || !confirm(`Gespeicherte Folge „${f.name}“ löschen?`)) return;
+    if (!f || !confirm(T.loeschenFrage(f.name))) return;
     z.gespeichert = z.gespeichert.filter(x => x !== f);
-    sichern(); d.hinweis.textContent = `Gelöscht: „${f.name}“`; zeige();
+    sichern(); d.hinweis.textContent = T.geloescht(f.name); zeige();
   }
 
   // Bedienelemente einmal anlegen; zeige() gleicht sie danach mit dem Zustand ab
+  // a.texte: Texte (TEXTE.folge); a.spielknopf (wahlweise): Knopf der App für „Folge abspielen“ (Fußleiste),
+  // sonst legt der Baustein einen eigenen an
   function einbauen(behaelter, a) {
-    app = a;
+    app = a; T = a.texte;
+    const e = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
     behaelter.innerHTML = `
-      <button class="folge-kopf" aria-expanded="false"></button>
       <div class="folge-inhalt">
         <div class="folge-zeile">
-          <div class="ctl"><span>Akkorde</span>
-            <input type="text" class="folge-text" placeholder="z. B. Am | F | C G | E7" autocomplete="off" spellcheck="false" autocapitalize="off" aria-label="Akkordfolge">
+          <div class="ctl"><span>${e(T.akkorde)}</span>
+            <input type="text" class="folge-text" placeholder="${e(T.textPh)}" autocomplete="off" spellcheck="false" autocapitalize="off" aria-label="${e(T.textAria)}">
           </div>
-          <div class="muted" style="font-size:13px; padding-bottom:8px;">„|“ trennt Takte (4/4); zwei Akkorde in einem Takt teilen ihn. Namen wie bei „Akkordname“.</div>
+          <div class="muted" style="font-size:13px; padding-bottom:8px;">${e(T.textHinweis)}</div>
         </div>
         <div class="err folge-fehler hidden"></div>
         <div class="folge-zeile">
-          <div class="ctl"><span>Vorlagen auf</span><select class="folge-grundton" aria-label="Grundton der Vorlagen"></select></div>
+          <div class="ctl"><span>${e(T.vorlagenAuf)}</span><select class="folge-grundton" aria-label="${e(T.grundtonAria)}"></select></div>
           <div class="vorlagen"></div>
         </div>
         <div class="folge-reihe"></div>
+        <div class="muted folge-leer" style="font-size:13px;">${e(T.leer)}</div>
         <div class="folge-steuer">
-          <div class="nav"><button class="folge-zurueck" aria-label="vorheriger Akkord der Folge">◀</button><button class="folge-vor" aria-label="nächster Akkord der Folge">▶</button></div>
-          <div class="nav play"><button class="folge-spielen" title="Folge im Tempo abspielen, ein Anschlag je Akkord; nochmal tippen hält an">▶ Folge abspielen</button></div>
-          <label class="chk"><input type="checkbox" class="folge-wdh"> Wiederholen</label>
+          <div class="nav"><button class="folge-zurueck" aria-label="${e(T.zurueck)}">◀</button><button class="folge-vor" aria-label="${e(T.vor)}">▶</button></div>
+          ${a.spielknopf ? '' : '<div class="nav play"><button class="folge-spielen"></button></div>'}
+          <label class="chk"><input type="checkbox" class="folge-wdh"> ${e(T.wiederholen)}</label>
           <span class="muted folge-tempo"></span>
         </div>
         <div class="folge-zeile">
-          <div class="ctl"><span>Name</span><input type="text" class="folge-name" placeholder="z. B. Blues in A" autocomplete="off" aria-label="Name der Folge"></div>
-          <button class="btn folge-speichern">Speichern</button>
-          <div class="ctl"><span>Gespeichert</span><select class="folge-liste" aria-label="gespeicherte Folgen"></select></div>
-          <button class="btn folge-laden">Laden</button><button class="btn folge-umbenennen">Umbenennen</button><button class="btn folge-loeschen">Löschen</button>
+          <div class="ctl"><span>${e(T.name)}</span><input type="text" class="folge-name" placeholder="${e(T.namePh)}" autocomplete="off" aria-label="${e(T.nameAria)}"></div>
+          <button class="btn folge-speichern">${e(T.speichern)}</button>
+          <div class="ctl"><span>${e(T.gespeichert)}</span><select class="folge-liste" aria-label="${e(T.listeAria)}"></select></div>
+          <button class="btn folge-laden">${e(T.laden)}</button><button class="btn folge-umbenennen">${e(T.umbenennen)}</button><button class="btn folge-loeschen">${e(T.loeschen)}</button>
         </div>
         <div class="muted folge-hinweis" style="font-size:13px;"></div>
       </div>`;
     const q = c => behaelter.querySelector('.' + c);
-    d = { kopf: q('folge-kopf'), inhalt: q('folge-inhalt'), text: q('folge-text'), fehler: q('folge-fehler'),
+    d = { inhalt: q('folge-inhalt'), text: q('folge-text'), fehler: q('folge-fehler'), leer: q('folge-leer'),
           grundton: q('folge-grundton'), vorlagen: q('vorlagen'), reihe: q('folge-reihe'), zurueck: q('folge-zurueck'),
-          vor: q('folge-vor'), spielen: q('folge-spielen'), wdh: q('folge-wdh'), tempo: q('folge-tempo'),
+          vor: q('folge-vor'), spielen: a.spielknopf || q('folge-spielen'), wdh: q('folge-wdh'), tempo: q('folge-tempo'),
           name: q('folge-name'), liste: q('folge-liste'), hinweis: q('folge-hinweis') };
+    if (!a.spielknopf) d.spielen.title = T.spielen;
     d.text.value = z.text; d.name.value = z.name;
-    d.kopf.onclick = () => { z.offen = !z.offen; if (!z.offen) stopp(); sichern(); zeige(); };
     d.text.addEventListener('input', () => { stopp(); z.text = d.text.value; sichern(); zeige(); });
     d.name.addEventListener('input', () => { z.name = d.name.value; sichern(); });
     d.grundton.onchange = () => { z.grundton = +d.grundton.value; sichern(); };
     VORLAGEN.forEach(v => {
-      const b = document.createElement('button'); b.className = 'btn'; b.textContent = v.name;
+      const b = document.createElement('button'); b.className = 'btn'; b.textContent = T.vorlagen[v.id][0];
       b.onclick = () => vorlage(v);
       d.vorlagen.appendChild(b);
     });
@@ -3383,10 +4115,6 @@ const Akkordfolge = (() => {
   function zeige() {
     if (!d) return;
     const l = akkorde();
-    d.kopf.innerHTML = `Akkordfolge ${z.offen ? '▾' : '▸'}` + (!z.offen && z.name.trim() ? `<small>${z.name.trim().replace(/</g, '&lt;')}</small>` : '');
-    d.kopf.setAttribute('aria-expanded', z.offen);
-    d.inhalt.classList.toggle('hidden', !z.offen);
-    if (!z.offen) return;
     if (document.activeElement !== d.text) d.text.value = z.text;
     if (document.activeElement !== d.name) d.name.value = z.name;
     // Grundton-Auswahl in der aktuellen Schreibweise (Deutsch an/aus)
@@ -3395,7 +4123,7 @@ const Akkordfolge = (() => {
     d.grundton.value = z.grundton;
     // unbekannte Namen gekennzeichnet (in der Reihe durchgestrichen und hier aufgezählt)
     const falsch = [...new Set(l.filter(a => !a.ok).map(a => a.name))];
-    d.fehler.textContent = falsch.length ? 'Nicht erkannt: ' + falsch.join(', ') : '';
+    d.fehler.textContent = falsch.length ? T.nichtErkannt + falsch.join(', ') : '';
     d.fehler.classList.toggle('hidden', !falsch.length);
     // Reihe nach Takten; der aktive Akkord ist hervorgehoben, solange er der gezeigte Akkord ist
     const aktiv = z.index >= 0 && z.index < l.length && app.aktuellerName() === l[z.index].name ? z.index : -1;
@@ -3405,27 +4133,125 @@ const Akkordfolge = (() => {
       if (a.takt !== takt) { takt = a.takt; gruppe = document.createElement('div'); gruppe.className = 'folge-takt'; d.reihe.appendChild(gruppe); }
       const b = document.createElement('button'); b.textContent = a.name;
       b.className = (i === aktiv ? 'on' : '') + (a.ok ? '' : ' fehler');
-      if (!a.ok) b.title = 'Name nicht erkannt';
+      if (!a.ok) b.title = T.unerkannt;
       b.onclick = () => manuell(i);
       gruppe.appendChild(b);
     });
     d.zurueck.disabled = !l.length || z.index <= 0;
     d.vor.disabled = !l.length || z.index >= l.length - 1;
     d.spielen.disabled = !l.length || !app.tonAn();
-    d.spielen.textContent = lauf ? '■ Stopp' : '▶ Folge abspielen';
+    d.spielen.textContent = lauf ? T.stopp : T.spielen;
+    d.leer.classList.toggle('hidden', !!l.length && app.aktuellerName() !== '');
     d.spielen.classList.toggle('laeuft', !!lauf);
     d.wdh.checked = z.wiederholen;
-    d.tempo.textContent = `Tempo ${app.tempo()} bpm (Regler beim Akkord) · ${l.length ? takteAus(z.text).length + ' Takte' : 'keine Akkorde'}`;
+    d.tempo.textContent = T.tempo(app.tempo(), l.length ? takteAus(z.text).length : 0);
     const vorher = d.liste.value;
-    d.liste.innerHTML = z.gespeichert.length ? '' : '<option value="">(noch keine)</option>';
+    d.liste.innerHTML = '';
+    if (!z.gespeichert.length) { const o = document.createElement('option'); o.value = ''; o.textContent = T.keine; d.liste.appendChild(o); }
     z.gespeichert.forEach(f => { const o = document.createElement('option'); o.value = o.textContent = f.name; d.liste.appendChild(o); });
     if (z.gespeichert.some(f => f.name === vorher)) d.liste.value = vorher;
     else if (z.gespeichert.some(f => f.name === z.name)) d.liste.value = z.name;
     d.speichern.disabled = !l.length;
     ['folge-laden', 'folge-umbenennen', 'folge-loeschen'].forEach(c => d.inhalt.querySelector('.' + c).disabled = !z.gespeichert.length);
   }
-  return { einbauen, zeige, stopp, folge, akkorde, zustand: z, VORLAGEN };
+  return { einbauen, zeige, stopp, spiele, setze, laeuft: () => !!lauf, folge, akkorde, zustand: z, VORLAGEN };
 })();
+
+// ================= Nachschlagen =================
+// Artikel des Nachschlagewerks: Blöcke <script type="text/markdown" class="mdWissen" data-datei="…"> (unveränderte
+// Kopien von docs/wissen/*.md, eingebaut von werkzeuge/akkordtypen_einbauen.py in der Reihenfolge des
+// Inhaltsverzeichnisses docs/wissen/README.md). Übersicht mit Titel und Stand, ein Tipp öffnet den Artikel.
+const WISSEN = [...document.querySelectorAll('script.mdWissen')].map(s => {
+  const text = s.textContent.replace(/^\n+|\s+$/g, '');
+  const titel = (text.match(/^# (.+)$/m) || [null, s.dataset.datei])[1];
+  const stand = (text.match(/Stand: ([^*\n]+)/) || [null, ''])[1].trim();
+  return { datei: s.dataset.datei, titel, stand, text };
+});
+// Markdown der Artikel: Überschriften, Absätze, Listen (- und 1.), Tabellen, Zitate (> …), Trennlinien, fett, kursiv,
+// Code, Links ([Text](Adresse), Adressen im Text); Links auf andere Artikel (*.md) öffnen sie in der App
+function inlineArtikel(s) {
+  const codes = [];
+  let h = esc(s).replace(/`([^`]+)`/g, (x, c) => { codes.push(c); return `\u0000${codes.length - 1}\u0000`; });
+  h = h.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (x, text, url) => /^https?:/.test(url)
+    ? `<a href="${url}" target="_blank" rel="noopener">${text}</a>`
+    : /\.md(#.*)?$/.test(url) ? `<a href="#" class="artikel-link" data-datei="${url.replace(/#.*$/, '').replace(/^.*\//, '')}">${text}</a>` : text);
+  h = h.replace(/(^|[\s(])(https?:\/\/[^\s<]+?)(?=[.,;:)]*(\s|$))/g, (x, v, url) => `${v}<a href="${url}" target="_blank" rel="noopener">${url}</a>`);
+  h = h.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/(^|[^*\w])\*([^*\s](?:[^*]*?[^*\s])?)\*(?![\w*])/g, '$1<i>$2</i>');
+  return h.replace(/\u0000(\d+)\u0000/g, (x, i) => `<code>${codes[i]}</code>`);
+}
+function tabelleArtikel(zeilen) {
+  const zellen = l => l.trim().replace(/^\||\|$/g, '').split('|').map(c => c.trim());
+  const rumpf = zeilen.slice(1).filter(l => !/^\|?[\s:|-]+\|?$/.test(l.trim()));
+  return `<div class="tabelle"><table><thead><tr>${zellen(zeilen[0]).map(c => `<th>${inlineArtikel(c)}</th>`).join('')}</tr></thead>`
+    + `<tbody>${rumpf.map(l => `<tr>${zellen(l).map(c => `<td>${inlineArtikel(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
+function mdArtikel(text) {
+  const z = text.split('\n'), absatz = [];
+  let html = '', i = 0, m;
+  const fertig = () => { if (absatz.length) html += `<p>${inlineArtikel(absatz.join(' '))}</p>`; absatz.length = 0; };
+  while (i < z.length) {
+    const l = z[i];
+    if (!l.trim()) { fertig(); i++; continue; }
+    if ((m = l.match(/^(#{1,4}) (.+)$/))) { fertig(); html += `<h${m[1].length}>${inlineArtikel(m[2])}</h${m[1].length}>`; i++; continue; }
+    if (/^(-{3,}|\*{3,})\s*$/.test(l)) { fertig(); html += '<hr>'; i++; continue; }
+    if (l.startsWith('>')) {
+      fertig(); const q = [];
+      while (i < z.length && z[i].startsWith('>')) q.push(z[i++].replace(/^> ?/, ''));
+      html += `<blockquote>${mdArtikel(q.join('\n'))}</blockquote>`; continue;
+    }
+    if (l.startsWith('|')) { fertig(); const r = []; while (i < z.length && z[i].startsWith('|')) r.push(z[i++]); html += tabelleArtikel(r); continue; }
+    if ((m = l.match(/^(- |(\d+)\. )/))) {
+      fertig();
+      const geordnet = !!m[2], start = geordnet ? +m[2] : 1, punkte = [];
+      while (i < z.length) {
+        const k = z[i], p = k.match(geordnet ? /^\d+\. (.*)$/ : /^- (.*)$/);
+        if (p) { punkte.push(p[1]); i++; continue; }
+        if (punkte.length && /^ {2,}\S/.test(k)) { punkte[punkte.length - 1] += ' ' + k.trim(); i++; continue; }
+        break;
+      }
+      const tag = geordnet ? 'ol' : 'ul';
+      html += `<${tag}${geordnet && start !== 1 ? ` start="${start}"` : ''}>${punkte.map(x => `<li>${inlineArtikel(x)}</li>`).join('')}</${tag}>`;
+      continue;
+    }
+    absatz.push(l.trim()); i++;
+  }
+  fertig();
+  return html;
+}
+function renderWissen() {
+  const box = $('wissen'), a = WISSEN.find(x => x.datei === state.wissen);
+  if (a && box.dataset.gezeigt === a.datei) return;   // Artikel nicht bei jedem Zeichnen neu aufbauen
+  box.dataset.gezeigt = a ? a.datei : '';
+  if (!a) {
+    box.innerHTML = WISSEN.length ? '<div class="wissen-liste">' + WISSEN.map(x => `<button data-datei="${esc(x.datei)}"><b>${esc(x.titel)}</b>`
+      + (x.stand ? `<small>${esc(T('wissen.stand') + x.stand)}</small>` : '') + '</button>').join('') + '</div>'
+      : `<p class="muted">${esc(T('wissen.leer'))}</p>`;
+    return;
+  }
+  box.innerHTML = `<button class="btn zurueck">${esc(T('wissen.uebersicht'))}</button><article class="artikel">${mdArtikel(a.text)}</article>`;
+}
+
+// ================= Anzeigezustand =================
+// Weiche „Teilen per Link“ (P4): was gerade zu sehen ist (Einstieg, Stufe, Akkord, Skala, Folge, Einstellungen),
+// als Daten lesbar und schreibbar. Nützt schon jetzt: Der Zustand wird gespeichert, die App macht nach dem
+// Neuladen dort weiter. Bewertungen ★/✕ und gespeicherte Folgen gehören nicht dazu (eigene Daten des Geräts).
+const ANZEIGE_FELDER = ['tab', 'stufe', 'tuning', 'frets', 'label', 'german', 'root', 'scale', 'box', 'blue', 'char',
+  'cmode', 'cRoot', 'cBase', 'cFifth', 'cSeventh', 'cExt', 'cBass', 'cOverlay', 'cText', 'grip', 'cName', 'cPick', 'cVoice',
+  'cLage', 'cAkk', 'cBassWahl', 'cMore', 'lied', 'wissen', 'tempo', 'klang', 'offen'];
+const kopie = x => JSON.parse(JSON.stringify(x));
+function anzeigeZustand() {
+  const a = { version: 1 };
+  ANZEIGE_FELDER.forEach(k => { a[k] = kopie(state[k]); });
+  a.folge = Akkordfolge.folge();
+  return a;
+}
+function setzeAnzeigeZustand(a) {
+  if (!a || typeof a !== 'object') return;
+  ANZEIGE_FELDER.forEach(k => { if (a[k] !== undefined) state[k] = kopie(a[k]); });
+  pruefeZustand();
+  if (a.folge) Akkordfolge.setze(a.folge);
+  render();
+}
 
 // ================= Bedienung =================
 const $ = id => document.getElementById(id);
@@ -3438,12 +4264,13 @@ function setLegend(items) {
 // „Box 1 · E-Form“, „Box 3“ bzw. „Position 2“ (Nummer i ab 1)
 function boxText(i) {
   const scale = SCALE[state.scale], form = boxForm(i - 1, scale);
-  return ((scale.boxBase || scale.ints).length <= 5 ? 'Box ' : 'Position ') + i + (form ? ' · ' + form : '');
+  return T((scale.boxBase || scale.ints).length <= 5 ? 'skala.box' : 'skala.position') + ' ' + i + (form ? ' · ' + form : '');
 }
 function syncSeg(id, val) {
   document.querySelectorAll(`#${id} button`).forEach(b => b.classList.toggle('on', b.dataset.v === String(val)));
 }
 function fillStatic() {
+  texteEinsetzen();
   let og = null, g = null;
   SCALES.forEach(s => {
     if (s.group !== g) { og = document.createElement('optgroup'); og.label = g = s.group; $('scale').appendChild(og); }
@@ -3469,33 +4296,42 @@ function fillDynamic() {
   rs.value = state.root;
   const base = SCALE[state.scale].boxBase || SCALE[state.scale].ints;
   if (state.box > base.length) state.box = 0;
-  $('boxTitle').textContent = base.length <= 5 ? 'Box (2 Töne/Saite)' : 'Position (3 Töne/Saite)';
+  $('boxTitle').textContent = T(base.length <= 5 ? 'skala.boxTitel' : 'skala.posTitel');
   const sr = spellRoot(state.root, SCALE[state.scale]);
   // Entscheidung ac): eindeutig, woher die Skala kommt
-  $('cBoxTitle').textContent = `Skala ${skalaName(fmt(sr.letter, sr.acc), SCALE[state.scale])} (aus Reiter ‚Skalen‘) · ${base.length <= 5 ? 'Box' : 'Position'}`;
-  // Box-Knöpfe in beiden Reitern (derselbe Zustand); im Reiter „Akkorde“ wählt ein Tipp auch den Griff (Kopplung)
+  $('cBoxTitle').textContent = T('akkord.boxTitel')(skalaName(fmt(sr.letter, sr.acc), SCALE[state.scale]), T(base.length <= 5 ? 'skala.box' : 'skala.position'));
+  // Box-Knöpfe in beiden Einstiegen (derselbe Zustand); im Einstieg „Akkord“ wählt ein Tipp auch den Griff (Kopplung)
   for (const [id, koppeln] of [['box', false], ['cBox', true]]) {
     const bx = $(id); bx.innerHTML = '';
     for (let i = 0; i <= base.length; i++) {
       const b = document.createElement('button'); b.dataset.v = i;
       const form = i ? boxForm(i - 1, SCALE[state.scale]) : '';
-      if (!i) b.textContent = 'ganze Skala';   // Entscheidung ah)
+      if (!i) b.textContent = T('skala.ganz');   // Entscheidung ah)
       else { b.textContent = i; if (form) { b.insertAdjacentHTML('beforeend', `<small>${form}</small>`); b.title = boxText(i); } }
       b.onclick = () => { state.box = i; boxKopplung = koppeln; render(); };
       bx.appendChild(b);
     }
   }
   // Akkord-Grundton und Bass
-  const cr = $('cRoot'), cb = $('cBass'); cr.innerHTML = ''; cb.innerHTML = '<option value="-1">Grundton</option>';
+  const cr = $('cRoot'), cb = $('cBass'); cr.innerHTML = ''; cb.innerHTML = '';
+  { const o = document.createElement('option'); o.value = -1; o.textContent = T('akkord.bassGrundton'); cb.appendChild(o); }
   for (let pc = 0; pc < 12; pc++) {
     const o = document.createElement('option'); o.value = pc; o.textContent = plainName(pc); cr.appendChild(o);
     const o2 = document.createElement('option'); o2.value = pc; o2.textContent = '/' + plainName(pc); cb.appendChild(o2);
   }
   cr.value = state.cRoot; cb.value = state.cBass;
 }
+let einstellungenOffen = false;   // Zahnrad: Einstellungen aufgeklappt (nicht gespeichert)
 function render() {
+  K = state.tab === 'lied' ? state.lied : state;
+  const sc = state.tab === 'griffbrett', ak = state.tab === 'akkord', li = state.tab === 'lied', wi = state.tab === 'wissen';
+  document.body.dataset.stufe = state.stufe;
   fillDynamic();
-  syncSeg('tabs', state.tab); syncSeg('label', state.label); syncSeg('box', state.box); syncSeg('cBox', state.box); syncSeg('cmode', state.cmode);
+  syncSeg('tabs', state.tab); syncSeg('stufe', state.stufe); syncSeg('label', state.label); syncSeg('box', state.box);
+  syncSeg('cBox', state.box); syncSeg('cmode', state.cmode); syncSeg('klang', state.klang);
+  $('einstellungen').classList.toggle('hidden', !einstellungenOffen);
+  $('zahnrad').classList.toggle('on', einstellungenOffen);
+  $('zahnrad').setAttribute('aria-expanded', einstellungenOffen);
   $('cBoxWrap').classList.toggle('hidden', !state.cOverlay);
   document.querySelectorAll('#cExt button').forEach(b => b.classList.toggle('on', state.cExt.includes(b.dataset.v)));
   $('scale').value = state.scale; $('tuning').value = state.tuning; $('frets').value = state.frets;
@@ -3503,44 +4339,60 @@ function render() {
   $('cBase').value = state.cBase; $('cFifth').value = state.cFifth; $('cSeventh').value = state.cSeventh;
   $('cOverlay').checked = state.cOverlay;
   $('ton').checked = state.ton;
-  // ein Tempo für Skala und Arpeggio, in beiden Reitern angezeigt; Klang-Umschalter in beiden Reitern
-  ['tempo', 'cTempo'].forEach(id => { $(id).value = state.tempo; $(id + 'Out').textContent = state.tempo + ' bpm'; });
-  syncSeg('sKlang', state.klang); syncSeg('cKlang', state.klang);
-  ['sPlay', 'cStrum', 'cArp'].forEach(id => $(id).disabled = !state.ton);
-  if (state.tab !== letzterReiter) { letzterReiter = state.tab; stoppe(); Akkordfolge.stopp(); }   // Reiterwechsel hält die Wiedergabe an
+  // ein Tempo für alles, was abgespielt wird (Fußleiste)
+  $('tempo').value = state.tempo; $('tempoOut').textContent = state.tempo + T('leiste.bpm');
+  if (state.tab !== letzterReiter) { letzterReiter = state.tab; stoppe(); Akkordfolge.stopp(); }   // Wechsel des Einstiegs hält die Wiedergabe an
   if (document.activeElement !== $('cTextIn')) $('cTextIn').value = state.cText;
   if (document.activeElement !== $('cNameIn')) $('cNameIn').value = state.cName;
   // °7 nur bei vermindert sinnvoll
   $('cSeventh').querySelector('[value=dim7]').disabled = state.cBase !== 'dim';
   if (state.cSeventh === 'dim7' && state.cBase !== 'dim') state.cSeventh = '7', $('cSeventh').value = '7';
 
-  const sc = state.tab === 'scales';
-  $('pScales').classList.toggle('hidden', !sc);
-  $('pChords').classList.toggle('hidden', sc);
+  // Einstiege: was wo zu sehen ist
+  const liedLeer = li && !state.lied.cName.trim();
+  $('pSkala').classList.toggle('hidden', !sc);
+  $('pAkkord').classList.toggle('hidden', !ak);
+  $('pLied').classList.toggle('hidden', !li);
+  $('pGriffe').classList.toggle('hidden', !(ak || (li && !liedLeer)));
+  ['brett', 'legend'].forEach(id => $(id).classList.toggle('hidden', wi || liedLeer));
+  $('pWissen').classList.toggle('hidden', !wi);
   $('hintGrips').classList.toggle('hidden', state.cmode === 'grip');
   // „Positionen“: nur der Text zur Art der gewählten Skala (5 Boxen bzw. 7 Positionen)
   const boxen = (SCALE[state.scale].boxBase || SCALE[state.scale].ints).length === 5;
   $('posBoxen').classList.toggle('hidden', !boxen);
   $('pos7').classList.toggle('hidden', boxen);
   $('posChar').classList.toggle('hidden', boxen);
-  // Erklär-Knöpfe: im Reiter „Akkorde“ erkl, lehre, regeln; im Reiter „Skalen“ pos, skl
-  const offen = p => state.offen.includes(p) && (SKL_BEREICHE.includes(p) ? sc : !sc);
+  // Erklär-Knöpfe: im Einstieg „Akkord“ erkl, lehre, regeln; in „Griffbrett lernen“ pos, skl; sonst keine
+  const offen = p => state.offen.includes(p) && (SKL_BEREICHE.includes(p) ? sc : ak);
+  $('erklBar').classList.toggle('hidden', !(sc || ak));
   document.querySelectorAll('#erklBar button').forEach(b => {
-    b.classList.toggle('hidden', b.classList.contains('skl') ? !sc : sc);
+    b.classList.toggle('hidden', b.classList.contains('skl') ? !sc : !ak);
     b.classList.toggle('on', offen(b.dataset.p));
     b.setAttribute('aria-expanded', offen(b.dataset.p));
   });
   ['erkl', 'lehre', 'regeln', 'pos', 'skl'].forEach(p => $('pn-' + p).classList.toggle('hidden', !offen(p)));
   Object.entries({ build: 'cBuild', name: 'cChord', text: 'cText', grip: 'cGrip' })
-    .forEach(([m, id]) => $(id).classList.toggle('hidden', sc || state.cmode !== m));
+    .forEach(([m, id]) => $(id).classList.toggle('hidden', !ak || state.cmode !== m));
 
   renderScales();                 // setzt auch den Skalentitel für die Überlagerungs-Legende
-  if (!sc) renderChords();
+  erklDaten = null;
+  if (ak || (li && !liedLeer)) renderChords();
+  else { sichtbareGriffe = []; aktuell = null; }
+  if (liedLeer) { drawBoard([]); setLegend([]); }
+  if (wi) renderWissen();
   if (offen('erkl')) renderErklaert();
   if (offen('lehre')) renderLehre();
   if (offen('skl')) renderSkalaErklaert();
-  $('cPlay').classList.toggle('hidden', sc || !(erklDaten && erklDaten.pick));
-  if (!sc) Akkordfolge.zeige();
+  // Fußleiste: Abspielen je Einstieg (Skala; Anschlag und Arpeggio; Folge)
+  const akkordDa = !!(erklDaten && erklDaten.pick);
+  $('sPlay').classList.toggle('hidden', !sc);
+  $('cStrum').classList.toggle('hidden', !(ak || li));
+  $('cArp').classList.toggle('hidden', !(ak || li));
+  $('lPlay').classList.toggle('hidden', !li);
+  $('sPlay').disabled = !state.ton;
+  $('cStrum').disabled = $('cArp').disabled = !state.ton || !akkordDa;
+  zeigeWiedergabe();
+  if (li) Akkordfolge.zeige();
   try { localStorage.setItem('skalen-v3', JSON.stringify(state)); } catch (e) {}
 }
 
@@ -3555,8 +4407,7 @@ on('char', 'change', e => state.char = e.target.checked);
 on('german', 'change', e => state.german = e.target.checked);
 on('ton', 'change', e => { state.ton = e.target.checked; if (!state.ton) { stoppe(); Akkordfolge.stopp(); } });
 on('tempo', 'input', e => state.tempo = +e.target.value);
-on('cTempo', 'input', e => state.tempo = +e.target.value);
-document.querySelectorAll('.seg.klang button').forEach(b => b.addEventListener('click', () => {
+document.querySelectorAll('#klang button').forEach(b => b.addEventListener('click', () => {
   if (state.klang !== b.dataset.v) { stoppe(); state.klang = b.dataset.v; }
   render();
 }));
@@ -3577,18 +4428,20 @@ on('gripClear', 'click', () => { state.grip = leererGriff(); state.cPick = 0; })
 // bzw. Ende ist der Knopf ausgegraut und die Pfeiltaste tut nichts.
 function blaettern(d) {
   const keys = [''].concat(sichtbareGriffe);
-  const i = Math.max(0, keys.indexOf(state.cVoice)), j = i + d;
+  const i = Math.max(0, keys.indexOf(K.cVoice)), j = i + d;
   if (j < 0 || j >= keys.length) return;
-  state.cVoice = keys[j];
+  K.cVoice = keys[j];
   render();
 }
 $('cPrev').addEventListener('click', () => blaettern(-1));
 $('cNext').addEventListener('click', () => blaettern(1));
 // Lage-Filter: „alle Lagen“ schließt die Bereiche aus; ist kein Bereich mehr gewählt, gilt wieder „alle Lagen“
-$('cHals').onclick = () => { state.cVoice = ''; render(); };
+// Nach einem Tipp auf einen Lage-Knopf ist immer ein Griff gewählt, sofern es einen gibt (Befund 15.12.2026, w)
+$('cHals').onclick = () => { K.cVoice = ''; render(); };
 document.querySelectorAll('#cLageSel button[data-v]').forEach(b => b.onclick = () => {
   const v = b.dataset.v;
-  state.cLage = !v ? [] : state.cLage.includes(v) ? state.cLage.filter(x => x !== v) : state.cLage.concat(v);
+  K.cLage = !v ? [] : K.cLage.includes(v) ? K.cLage.filter(x => x !== v) : K.cLage.concat(v);
+  lageGetippt = true;
   render();
 });
 // ★ / ✕ für den gewählten Griff; nochmal tippen hebt die Bewertung auf. Wird der gewählte Griff
@@ -3601,7 +4454,7 @@ function bewerteGriff(wert) {
   if (!Object.keys(r).length) delete state.cRate[aktuell.ck];
   if (neu === -1 && !zeigeAusgeblendete) {
     const i = sichtbareGriffe.indexOf(aktuell.key);
-    state.cVoice = sichtbareGriffe[i + 1] || sichtbareGriffe[i - 1] || '';
+    K.cVoice = sichtbareGriffe[i + 1] || sichtbareGriffe[i - 1] || '';
   }
   render();
 }
@@ -3620,7 +4473,7 @@ $('pn-lehre').addEventListener('click', e => {
   lehreAlle = !lehreAlle;
   render();
 });
-// Skalen-Link in „Akkord erklärt“: Reiter „Skalen“ mit dieser Skala und diesem Grundton
+// Skalen-Link in „Akkord erklärt“: „Griffbrett lernen“ mit dieser Skala und diesem Grundton
 $('pn-erkl').addEventListener('click', e => {
   const k = e.target.closest('a.akkord');   // anderer Name: im Modus „Akkordname“ öffnen
   if (k) {
@@ -3632,16 +4485,16 @@ $('pn-erkl').addEventListener('click', e => {
   const a = e.target.closest('a.skala');
   if (!a) return;
   e.preventDefault();
-  state.tab = 'scales'; state.scale = a.dataset.skala; state.root = +a.dataset.pc;
+  state.tab = 'griffbrett'; state.scale = a.dataset.skala; state.root = +a.dataset.pc;
   render();
 });
-// Links in „Skala erklärt“: Skala mit berechnetem Grundton öffnen bzw. Akkord im Reiter „Akkorde“
+// Links in „Skala erklärt“: Skala mit berechnetem Grundton öffnen bzw. Akkord im Einstieg „Akkord“
 // (Modus „Akkordname“)
 $('pn-skl').addEventListener('click', e => {
   const k = e.target.closest('a.akkord');
   if (k) {
     e.preventDefault();
-    state.tab = 'chords'; state.cmode = 'name'; state.cName = k.dataset.akkord; state.cPick = 0; state.cVoice = '';
+    state.tab = 'akkord'; state.cmode = 'name'; state.cName = k.dataset.akkord; state.cPick = 0; state.cVoice = '';
     render();
     return;
   }
@@ -3653,24 +4506,38 @@ $('pn-skl').addEventListener('click', e => {
 });
 $('cStar').addEventListener('click', () => bewerteGriff(1));
 $('cHide').addEventListener('click', () => bewerteGriff(-1));
-// Pfeiltasten ← →: nur im Reiter „Akkorde“ mit Griffliste und nur, wenn kein Eingabe- oder Auswahlfeld
+// Pfeiltasten ← →: nur in „Akkord“ und „Lied / Akkordfolge“ mit Griffliste und nur, wenn kein Eingabe- oder Auswahlfeld
 // den Fokus hat (dort bewegen sie weiter den Cursor bzw. wählen den Eintrag)
 document.addEventListener('keydown', e => {
   if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
   if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
   const a = document.activeElement;
   if (a && (/^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName) || a.isContentEditable)) return;
-  if (state.tab !== 'chords' || state.cmode === 'grip' || !sichtbareGriffe.length) return;
+  if (!['akkord', 'lied'].includes(state.tab) || K.cmode === 'grip' || !sichtbareGriffe.length) return;
   e.preventDefault();
   blaettern(e.key === 'ArrowLeft' ? -1 : 1);
 });
 [['tabs', 'tab'], ['label', 'label'], ['cmode', 'cmode']].forEach(([id, key]) =>
   document.querySelectorAll(`#${id} button`).forEach(b => b.onclick = () => { state[key] = b.dataset.v; state.cPick = 0; render(); }));
-// Akkordfolge an die App binden (die einzigen Stellen, an denen der Baustein die App berührt)
+document.querySelectorAll('#stufe button').forEach(b => b.onclick = () => { state.stufe = b.dataset.v; render(); });
+$('zahnrad').onclick = () => { einstellungenOffen = !einstellungenOffen; render(); };
+// Nachschlagen: Artikel öffnen (Übersicht, Links zwischen Artikeln), zurück zur Übersicht
+$('wissen').addEventListener('click', e => {
+  const z = e.target.closest('.zurueck'), a = e.target.closest('[data-datei]');
+  if (!z && !a) return;
+  e.preventDefault();
+  state.wissen = z ? '' : a.dataset.datei;
+  render();
+  window.scrollTo(0, 0);
+});
+// Akkordfolge an die App binden (die einzigen Stellen, an denen der Baustein die App berührt); der Akkord der
+// Folge steht in state.lied, getrennt vom Einstieg „Akkord“
 Akkordfolge.einbauen($('folge'), {
+  texte: TEXTE.folge,
+  spielknopf: $('lPlay'),
   gueltig: name => parseChordName(name).error === undefined,
   waehleAkkord(name, lage) {
-    state.tab = 'chords'; state.cmode = 'name'; state.cName = name; state.cPick = 0;
+    state.tab = 'lied'; state.lied.cName = name; state.lied.cPick = 0;
     folgeGriff = { lage };
     render();
   },
@@ -3680,7 +4547,7 @@ Akkordfolge.einbauen($('folge'), {
   tempo: () => state.tempo,
   setzeTempo: t => { if (t >= 60 && t <= 200) { state.tempo = t; render(); } },
   tonAn: () => state.ton,
-  aktuellerName: () => state.cmode === 'name' ? state.cName : null,
+  aktuellerName: () => state.lied.cName,
   tonName: pc => plainName(pc),
   // Akkordname auf einer Stufe der Dur- bzw. Moll-Tonleiter, Schreibweise nach der Tonart (Fis in A-Dur)
   stufenName(grundton, moll, stufe, halbtoene, zusatz) {
