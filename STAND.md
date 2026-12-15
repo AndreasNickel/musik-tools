@@ -15,33 +15,6 @@ erledigte Aufgaben in `ARCHIV.md`.
 
 ## Geplant
 
-### Skalen & Akkorde – Nacharbeit Umbau Stufe 1
-- **Zustand:** geplant
-- **Tool:** Skalen & Akkorde – Griffbrett
-- **Seit:** 15.12.2026 · **Zuletzt:** 15.12.2026
-- **Schlagworte:** Nachschlagewerk, Texte, Moll-Blues, Schreibweise
-- **Ziel:** Die beiden offenen Fragen an den Chat aus dem archivierten Block „Umbau Stufe 1“
-  (`ARCHIV.md`) sind beantwortet und eingebaut
-- **Punkte:**
-  - [x] Antworten des Chats (15.12.2026):
-        1. `docs/wissen/typische-akkordfolgen.md`, Abschnitt 9: „Moll-Blues“ in der Aufzählung der
-           Vorlagen ergänzt; Punkt 3 beschreibt jetzt den richtigen Weg (Skala in „Griffbrett
-           lernen“ wählen, im Einstieg „Akkord“ die Überlagerung einschalten)
-        2. **Moll-Blues in Es-Moll mit `Ces7`:** bleibt so. Ces ist als ♭VI von es-Moll richtig und
-           passt zu den Stufen; gilt wie Entscheidung q) (ungewohnte Namen bleiben, mit klingendem
-           Ton). Wo der Akkordname groß steht (Einstieg „Lied“ unter der Folge), wie in „Akkord
-           erklärt“ den klingenden Namen dazuschreiben: „Ces7 (klingend H7)“; in der Akkordreihe
-           selbst nur `Ces7` (zu wenig Platz)
-  - [ ] Text einbauen (`python werkzeuge/akkordtypen_einbauen.py`) und „klingend“ beim Akkordnamen im
-        Lied (Claude Code); kleiner PR, Andreas testet kurz
-- **Nächster Handgriff:** Claude Code: die beiden Punkte umsetzen
-- **Wartet auf Andreas:** –
-- **Wo:** `pentatonik/index.html`, `docs/wissen/typische-akkordfolgen.md`
-- **Nicht gesichert:** –
-- **Auftrag:** (Chat, 15.12.2026) Text einbauen; „klingend“ beim großen Akkordnamen im Lied wie
-  beschrieben; Testanleitung kurz
-- **Fragen an den Chat:**
-
 ### Skalen & Akkorde – Umbau Stufe 2 – Akkord Einfach
 - **Zustand:** geplant
 - **Tool:** Skalen & Akkorde – Griffbrett
@@ -112,6 +85,37 @@ erledigte Aufgaben in `ARCHIV.md`.
 - **Fragen an den Chat:**
 
 ## Unterbrochen
+
+### Skalen & Akkorde – Nacharbeit Umbau Stufe 1
+- **Zustand:** unterbrochen
+- **Tool:** Skalen & Akkorde – Griffbrett
+- **Seit:** 15.12.2026 · **Zuletzt:** 15.12.2026
+- **Schlagworte:** Nachschlagewerk, Texte, Moll-Blues, Schreibweise
+- **Ziel:** Die beiden offenen Fragen an den Chat aus dem archivierten Block „Umbau Stufe 1“
+  (`ARCHIV.md`) sind beantwortet und eingebaut
+- **Punkte:**
+  - [x] Antworten des Chats (15.12.2026):
+        1. `docs/wissen/typische-akkordfolgen.md`, Abschnitt 9: „Moll-Blues“ in der Aufzählung der
+           Vorlagen ergänzt; Punkt 3 beschreibt jetzt den richtigen Weg (Skala in „Griffbrett
+           lernen“ wählen, im Einstieg „Akkord“ die Überlagerung einschalten)
+        2. **Moll-Blues in Es-Moll mit `Ces7`:** bleibt so. Ces ist als ♭VI von es-Moll richtig und
+           passt zu den Stufen; gilt wie Entscheidung q) (ungewohnte Namen bleiben, mit klingendem
+           Ton). Wo der Akkordname groß steht (Einstieg „Lied“ unter der Folge), wie in „Akkord
+           erklärt“ den klingenden Namen dazuschreiben: „Ces7 (klingend H7)“; in der Akkordreihe
+           selbst nur `Ces7` (zu wenig Platz)
+  - [x] Text einbauen (`python werkzeuge/akkordtypen_einbauen.py`) und „klingend“ beim Akkordnamen im
+        Lied (Claude Code, 15.12.2026): PR #12, Branch `nacharbeit-stufe1`. Großer Akkordname im
+        Einstieg „Lied“ mit klingendem Namen bei ungewohntem Grund- oder Basston („Ces7 (klingend
+        H7)“, international „C♭7 (klingend B7)“), klein und grau; Akkordreihe und Einstieg „Akkord“
+        unverändert. Edge automatisch geprüft, Kern und bisherige Tests unverändert, 820 px passt.
+        README ergänzt
+  - [ ] Kurzer Test durch Andreas (Testanleitung im PR), danach mergen
+- **Nächster Handgriff:** Andreas: PR #12 kurz testen (Laptop genügt), dann „mergen“ sagen
+- **Wartet auf Andreas:** kurzer Test PR #12
+- **Wo:** Branch `nacharbeit-stufe1` (PR #12), `pentatonik/index.html`, `docs/wissen/typische-akkordfolgen.md`
+- **Nicht gesichert:** –
+- **Auftrag:**
+- **Fragen an den Chat:**
 
 ### Skalen & Akkorde – Griffe nach Lage und Eingabe per Akkordname
 - **Zustand:** unterbrochen
