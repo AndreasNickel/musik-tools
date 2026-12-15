@@ -95,16 +95,33 @@ erledigte Aufgaben in `ARCHIV.md`.
         Griffbrett, keine Eingabearten und Erklär-Knöpfe; Erklärtexte gelten als Inhalt (nicht in
         `TEXTE`). Geprüft in Edge: Kern gegen vorher unverändert (8 800 Fälle), Einstiege, Lied,
         Abspielen, Migration gespeicherter Daten, Nachschlagen, `file://`, Bilder 1280/820 px
-  - [ ] Test durch Andreas am Laptop und auf dem iPad
-- **Nächster Handgriff:** Andreas: PR #11 am Laptop testen (Branch `umbau-stufe1` auschecken,
-  `pentatonik/index.html` per Doppelklick; Testanleitung im PR), danach mergen (Claude Code), dann iPad
+  - [x] Test durch Andreas am Laptop (15.12.2026): alles funktioniert bis auf zwei Befunde:
+        1. **Schalter „Deutsch“ wirkt in „Lied / Akkordfolge“ nicht:** Bei ausgeschaltetem „Deutsch“
+           erzeugt die Vorlage 12-Takt-Blues auf B die Folge `H7 | E7 | … | Fis7`, der Akkordname
+           darunter heißt aber B7 (D♯, F♯). Die Folge (Eingabefeld, Akkordreihe, Vorlagen-Grundton)
+           muss sich nach dem Schalter richten wie der Rest der App; beim Umschalten stellt sich eine
+           schon eingegebene Folge mit um
+        2. **Grundton der Vorlage wirkt erst nach erneutem Tipp auf die Vorlage** – wenig intuitiv
+  - [x] Entscheidung im Chat (15.12.2026, Andreas) zu Befund 2: **Transponieren wird aus Stufe 3 in
+        Stufe 1 vorgezogen.** Das Auswahlfeld „Vorlagen auf“ wird zur **Tonart der Folge**: ein
+        Wechsel verschiebt die ganze Folge (auch eine selbst eingetippte) sofort um das Intervall,
+        Akkordtypen und Bass (`C/E`) bleiben erhalten; Vorlagen erscheinen auf der eingestellten
+        Tonart. Dazu zwei Knöpfe „− / +“ (Halbton tiefer/höher) wie in der Skizze. Schreibweise der
+        neuen Grundtöne nach dem Schalter „Deutsch“ und so, wie die App sie sonst wählt (keine
+        Doppelvorzeichen). Die Tonart wird mit der Folge gespeichert (Datenformat hat schon
+        Tonart/Grundton). Kapo bleibt in Stufe 3
+  - [ ] Befunde 1 und 2 umsetzen (Claude Code)
+  - [ ] Test durch Andreas am Laptop und auf dem iPad, danach mergen
+- **Nächster Handgriff:** Claude Code: Befunde 1 und 2 umsetzen (siehe Punkte), dann Andreas testen
+  lassen
 - **Ungeprüft / unsicher:** iPad (Fußleiste unten im Hoch- und Querformat, Bildschirmtastatur im Lied);
   wie sich die Ordnung im Alltag anfühlt
-- **Wartet auf Andreas:** Test PR #11
+- **Wartet auf Andreas:** –
 - **Wo:** Branch `umbau-stufe1` (gepusht, PR #11); `pentatonik/index.html`, `README.md`,
   `pentatonik/README.md`, `werkzeuge/akkordtypen_einbauen.py`
 - **Nicht gesichert:** –
-- **Auftrag:**
+- **Auftrag:** (Chat, 15.12.2026, nach dem Test) Befund 1 beheben und Transponieren wie unter
+  „Punkte“ beschrieben einbauen; README ergänzen. Dann Test durch Andreas, erst danach mergen
 - **Fragen an den Chat:**
   - Die Artikel nennen in „In der App ausprobieren“ noch die alten Reiter
     (`docs/wissen/wie-akkorde-zusammenspielen.md` Z. 244 „Reiter „Akkorde““,
