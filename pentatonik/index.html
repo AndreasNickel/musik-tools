@@ -1441,6 +1441,14 @@ const TUNINGS = [
   { id: 'openc',  name: 'Open C',                       open: [36, 43, 48, 55, 60, 64], names: ['C','G','C','G','C','E'] }
 ];
 const TUNING = Object.fromEntries(TUNINGS.map(t => [t.id, t]));
+// Saitenzahl kommt aus der Stimmung (Weiche: andere Instrumente später ohne Umbau); Saite 0 = tiefste
+const saiten = () => TUNING[state.tuning].open.length;
+const leererGriff = () => Array(saiten()).fill(null);
+// Name einer Saite in der aktuellen Schreibweise, die höchste klein (e)
+function saitenName(s) {
+  const tuning = TUNING[state.tuning], p = parseName(tuning.names[s]), n = fmt(p.letter, p.acc);
+  return s === tuning.open.length - 1 ? n.toLowerCase() : n;
+}
 
 // Optionstöne im Baukasten: [Anzeige, Intervall]
 const EXTS = [['♭9', 1], ['9', 2], ['♯9', 3], ['11', 5], ['♯11', 6], ['♭13', 8], ['13', 9]];
@@ -1467,7 +1475,7 @@ try {
 } catch (e) {}
 if (!SCALE[state.scale]) state.scale = 'pent-minor';
 if (!TUNING[state.tuning]) state.tuning = 'std';
-if (!Array.isArray(state.grip) || state.grip.length !== 6) state.grip = [null, null, null, null, null, null];
+if (!Array.isArray(state.grip) || state.grip.length !== saiten()) state.grip = leererGriff();
 if (!state.cRate || typeof state.cRate !== 'object' || Array.isArray(state.cRate)) state.cRate = {};
 if (!Array.isArray(state.cBassWahl) || !state.cBassWahl.length) state.cBassWahl = ['g'];
 if (!Array.isArray(state.cLage)) state.cLage = [];
@@ -1857,19 +1865,19 @@ function findGrips(tones, bass, opt = {}) {
   else if (septime && labs.has('11')) weglassbar.add('9');
   const quinte = tones.filter(t => t.label === '5').map(t => t.pc);
   const choices = open.map(o => { const a = []; for (let f = 0; f <= N; f++) if (pcs.has(mod12(o + f))) a.push(f); return a; });
-  const g = [null, null, null, null, null, null], found = [];
+  const S = open.length, g = Array(S).fill(null), found = [];
   let required = [];
   for (const b of (opt.basses || [bass])) {
     bass = b;
     const optional = new Set(tones.length >= 3 ? tones.filter(t => weglassbar.has(t.label) && t.pc !== bass).map(t => t.pc) : []);
     required = [...pcs].filter(p => !optional.has(p));
-    if (required.length > 6) continue;
+    if (required.length > S) continue;
     rec(0, false, false, Infinity, -Infinity);
   }
 
   function bewerte() {
     const snd = [];
-    for (let s = 0; s < 6; s++) if (g[s] !== null) snd.push([s, g[s]]);
+    for (let s = 0; s < S; s++) if (g[s] !== null) snd.push([s, g[s]]);
     if (snd.length < 4) return;                                          // mindestens 4 klingende Saiten
     if (new Set(snd.map(([s, f]) => open[s] + f)).size < snd.length) return;   // kein Ton doppelt im Einklang (Oktaven erlaubt)
     const have = new Set(snd.map(([s, f]) => mod12(open[s] + f)));
@@ -1897,7 +1905,7 @@ function findGrips(tones, bass, opt = {}) {
     if (!hand) return;
     const hasOpen = snd.some(([, f]) => f === 0);
     const lage = !fr.length || (hasOpen && maxF <= 4) ? 0 : minF;
-    const trebleMuted = 5 - snd[snd.length - 1][0];
+    const trebleMuted = S - 1 - snd[snd.length - 1][0];
     // Bonus für die Quinte nur bei Akkorden ohne 11/13 (dort fällt sie üblicherweise als Erstes weg)
     const fifth = weglassbar.size === 1 && (quinte.length === 0 || quinte.some(p => have.has(p)));
     // Der Daumen zählt für die Spielbarkeit nicht als Finger, für die Bewertung schon (er macht es nicht leichter)
@@ -1912,7 +1920,7 @@ function findGrips(tones, bass, opt = {}) {
   // Saite für Saite: gedämpft nur am Rand (vor dem ersten oder nach dem letzten klingenden Ton),
   // Spannweite der gegriffenen Bünde höchstens 4 Bünde, erster klingender Ton = Bass
   function rec(s, started, ended, lo, hi) {
-    if (s === 6) { if (started) bewerte(); return; }
+    if (s === S) { if (started) bewerte(); return; }
     g[s] = null; rec(s + 1, started, started, lo, hi);
     if (ended) return;
     for (const f of choices[s]) {
@@ -1984,9 +1992,9 @@ function computeBox(k, scale, open, N = state.frets) {
   const pcs = base.map(i => mod12(state.root + i));
   const startFret = mod12(pcs[k] - open[0]);
   const pitches = [];
-  for (let p = open[0] + startFret; pitches.length < nps * 6; p++) if (pcs.includes(mod12(p))) pitches.push(p);
+  for (let p = open[0] + startFret; pitches.length < nps * open.length; p++) if (pcs.includes(mod12(p))) pitches.push(p);
   let cells = [];
-  for (let s = 0; s < 6; s++) for (let j = 0; j < nps; j++) cells.push([s, pitches[nps * s + j] - open[s]]);
+  for (let s = 0; s < open.length; s++) for (let j = 0; j < nps; j++) cells.push([s, pitches[nps * s + j] - open[s]]);
   if (Math.min(...cells.map(c => c[1])) < 0) cells = cells.map(([s, f]) => [s, f + 12]);
   const set = new Set(), ranges = [];
   for (const shift of [-12, 0, 12, 24]) {
@@ -2079,47 +2087,51 @@ function el(tag, attrs, text) {
   svg.appendChild(e);
   return e;
 }
-const yOf = s => G.Y0 + (5 - s) * G.SP;
-const xOf = f => f === 0 ? G.X0 - 24 : G.X0 + (f - 0.5) * G.FW;
+// Die einzige Umrechnung Saite/Bund → Bildschirm (Weiche Linkshänder: später nur hier spiegeln).
+// s: Saite (0 = tiefste, auch gebrochen für Lagen zwischen den Saiten), b: Bund-Achse (Bunddraht b, auch gebrochen),
+// dx: Versatz in Pixeln entlang der Saite (Bereich links vom Sattel)
+function koord(s, b, dx = 0) {
+  return { x: G.X0 + b * G.FW + dx, y: G.Y0 + (saiten() - 1 - s) * G.SP };
+}
+// Mitte eines Punkts auf Saite s im Bund f (Leersaite links vom Sattel)
+const punktXY = (s, f) => f === 0 ? koord(s, 0, -24) : koord(s, f - 0.5);
 
 // marks: [{s, f, kind: root|note|blue|char|dim|ghost, text}], opts: {clickable, muted:[s...]}
 function drawBoard(marks, opts = {}) {
-  const tuning = TUNING[state.tuning];
-  const N = state.frets, { FW, SP, X0, Y0 } = G;
-  const W = X0 + N * FW + 16, H = Y0 + 5 * SP + 44;
+  const n = saiten(), N = state.frets, { FW, SP, X0, Y0 } = G;
+  const W = X0 + N * FW + 16, H = Y0 + (n - 1) * SP + 44;
+  const oben = koord(n - 1, 0).y, unten = koord(0, 0).y, mitte = (n - 1) / 2;
   svg.innerHTML = '';
   svg.setAttribute('width', W); svg.setAttribute('height', H);
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
   const cs = getComputedStyle(document.documentElement), c = n => cs.getPropertyValue(n).trim();
 
-  el('rect', { x: X0, y: Y0 - 8, width: N * FW, height: 5 * SP + 16, fill: c('--wood'), rx: 3 });
+  el('rect', { x: koord(0, 0).x, y: oben - 8, width: N * FW, height: unten - oben + 16, fill: c('--wood'), rx: 3 });
   const single = [3, 5, 7, 9, 15, 17, 19, 21], dbl = [12, 24];
-  single.filter(f => f <= N).forEach(f => el('circle', { cx: xOf(f), cy: Y0 + 2.5 * SP, r: 6, fill: c('--fret'), opacity: .45 }));
+  single.filter(f => f <= N).forEach(f => el('circle', { cx: punktXY(mitte, f).x, cy: punktXY(mitte, f).y, r: 6, fill: c('--fret'), opacity: .45 }));
   dbl.filter(f => f <= N).forEach(f => {
-    el('circle', { cx: xOf(f), cy: Y0 + 1.5 * SP, r: 6, fill: c('--fret'), opacity: .45 });
-    el('circle', { cx: xOf(f), cy: Y0 + 3.5 * SP, r: 6, fill: c('--fret'), opacity: .45 });
+    el('circle', { cx: punktXY(mitte + 1, f).x, cy: punktXY(mitte + 1, f).y, r: 6, fill: c('--fret'), opacity: .45 });
+    el('circle', { cx: punktXY(mitte - 1, f).x, cy: punktXY(mitte - 1, f).y, r: 6, fill: c('--fret'), opacity: .45 });
   });
   for (let f = 0; f <= N; f++) {
-    el('line', { x1: X0 + f * FW, y1: Y0 - 8, x2: X0 + f * FW, y2: Y0 + 5 * SP + 8,
+    el('line', { x1: koord(0, f).x, y1: oben - 8, x2: koord(0, f).x, y2: unten + 8,
                  stroke: f === 0 ? c('--ink') : c('--fret'), 'stroke-width': f === 0 ? 5 : 2 });
   }
   for (let f = 1; f <= N; f++) {
     const marked = single.includes(f) || dbl.includes(f);
-    el('text', { x: xOf(f), y: H - 10, 'text-anchor': 'middle', 'font-size': 12,
+    el('text', { x: punktXY(0, f).x, y: H - 10, 'text-anchor': 'middle', 'font-size': 12,
                  fill: marked ? c('--ink') : c('--muted'), 'font-weight': marked ? 600 : 400 }, f);
   }
-  for (let s = 0; s < 6; s++) {
-    el('line', { x1: X0 - 44, y1: yOf(s), x2: X0 + N * FW, y2: yOf(s), stroke: c('--string'), 'stroke-width': 1 + (5 - s) * 0.45 });
-    const p = parseName(tuning.names[s]);
-    let lbl = fmt(p.letter, p.acc);
-    if (s === 5) lbl = lbl.toLowerCase();
-    el('text', { x: 8, y: yOf(s) + 4, 'font-size': 13, 'font-weight': 600, fill: c('--muted') }, lbl);
+  for (let s = 0; s < n; s++) {
+    const y = koord(s, 0).y;
+    el('line', { x1: koord(s, 0, -44).x, y1: y, x2: koord(s, N).x, y2: y, stroke: c('--string'), 'stroke-width': 1 + (n - 1 - s) * 0.45 });
+    el('text', { x: koord(s, 0, 8 - X0).x, y: y + 4, 'font-size': 13, 'font-weight': 600, fill: c('--muted') }, saitenName(s));
   }
-  (opts.muted || []).forEach(s => el('text', { x: xOf(0), y: yOf(s) + 5, 'text-anchor': 'middle', 'font-size': 15,
+  (opts.muted || []).forEach(s => el('text', { x: punktXY(s, 0).x, y: punktXY(s, 0).y + 5, 'text-anchor': 'middle', 'font-size': 15,
                                                  'font-weight': 700, fill: c('--muted') }, '×'));
 
   for (const m of marks) {
-    const x = xOf(m.f), y = yOf(m.s);
+    const { x, y } = punktXY(m.s, m.f);
     if (m.kind === 'ghost') { el('circle', { cx: x, cy: y, r: 6, fill: 'none', stroke: c('--muted'), 'stroke-width': 1.5 }); continue; }
     const fill = { root: c('--root'), blue: c('--blue'), char: c('--char'), dim: c('--dim'), note: c('--note') }[m.kind];
     const ink = m.kind === 'dim' ? c('--dim-ink') : m.kind === 'note' ? c('--note-ink') : '#fff';
@@ -2135,10 +2147,10 @@ function drawBoard(marks, opts = {}) {
   }
 
   if (opts.clickable) {
-    for (let s = 0; s < 6; s++) for (let f = 0; f <= N; f++) {
-      const x = f === 0 ? X0 - 46 : X0 + (f - 1) * FW;
+    for (let s = 0; s < n; s++) for (let f = 0; f <= N; f++) {
+      const { x, y } = f === 0 ? koord(s, 0, -46) : koord(s, f - 1);
       const w = f === 0 ? 44 : FW;
-      const r = el('rect', { x, y: yOf(s) - SP / 2, width: w, height: SP, class: 'hit', rx: 6 });
+      const r = el('rect', { x, y: y - SP / 2, width: w, height: SP, class: 'hit', rx: 6 });
       r.addEventListener('click', () => opts.clickable(s, f));
     }
   }
@@ -2152,7 +2164,7 @@ function renderScales() {
   const base = scale.boxBase || scale.ints;
   const inRange = f => box.ranges.some(([a, b]) => f >= a && f <= b);
   const marks = [];
-  for (let s = 0; s < 6; s++) for (let f = 0; f <= state.frets; f++) {
+  for (let s = 0; s < open.length; s++) for (let f = 0; f <= state.frets; f++) {
     const iv = mod12(open[s] + f - state.root);
     const t = tones.find(t => t.iv === iv);
     if (!t) continue;
@@ -2272,7 +2284,7 @@ function renderChords() {
   } else {
     const pcsList = [];
     let bass = null;
-    for (let s = 0; s < 6; s++) {
+    for (let s = 0; s < open.length; s++) {
       const f = state.grip[s];
       if (f === null || f > state.frets) { muted.push(s); continue; }
       const pc = mod12(open[s] + f);
@@ -2410,11 +2422,11 @@ function renderChords() {
     // gewählter Griff kräftig, die übrigen Akkordtöne blass
     const toneOf = pc => gripTones.find(t => t.pc === pc);
     const text = t => state.label === 'note' ? t.name : t.label;
-    for (let s = 0; s < 6; s++) for (let f = 0; f <= state.frets; f++) {
+    for (let s = 0; s < open.length; s++) for (let f = 0; f <= state.frets; f++) {
       const t = pick.tones.find(t => t.pc === mod12(open[s] + f));
       if (t && voice.frets[s] !== f) marks.push({ s, f, kind: 'dim', text: text(t) });
     }
-    for (let s = 0; s < 6; s++) {
+    for (let s = 0; s < open.length; s++) {
       const f = voice.frets[s];
       if (f === null) { muted.push(s); continue; }
       const t = toneOf(mod12(open[s] + f));
@@ -2423,14 +2435,14 @@ function renderChords() {
   } else if (pick) {
     const toneOf = pc => pick.tones.find(t => t.pc === pc);
     if (state.cmode === 'grip') {
-      for (let s = 0; s < 6; s++) {
+      for (let s = 0; s < open.length; s++) {
         const f = state.grip[s];
         if (f === null || f > state.frets) continue;
         const t = toneOf(mod12(open[s] + f));
         marks.push({ s, f, kind: chordMarkKind(t), text: state.label === 'note' ? t.name : t.label });
       }
     } else {
-      for (let s = 0; s < 6; s++) for (let f = 0; f <= state.frets; f++) {
+      for (let s = 0; s < open.length; s++) for (let f = 0; f <= state.frets; f++) {
         const pc = mod12(open[s] + f), t = toneOf(pc);
         if (t) marks.push({ s, f, kind: chordMarkKind(t), text: state.label === 'note' ? t.name : t.label });
       }
@@ -2443,7 +2455,7 @@ function renderChords() {
     const ue = ueberlagerung();
     const belegt = new Set(marks.map(m => m.s + ':' + m.f));
     const ringe = [];
-    for (let s = 0; s < 6; s++) for (let f = 0; f <= state.frets; f++)
+    for (let s = 0; s < open.length; s++) for (let f = 0; f <= state.frets; f++)
       if (!belegt.has(s + ':' + f) && ue.pcs.has(mod12(open[s] + f)) && ue.imBereich(s, f)) ringe.push({ s, f, kind: 'ghost' });
     marks.forEach(m => { if (m.kind !== 'dim' && !ue.pcs.has(mod12(open[m.s] + m.f))) { m.fremd = true; fremde = true; } });
     marks = ringe.concat(marks);
@@ -2667,7 +2679,7 @@ function griffZeilen(frets, pick, gripTones, g) {
   const snd = []; frets.forEach((f, s) => { if (f !== null && f <= state.frets) snd.push([s, f]); });
   if (!snd.length) return [];
   const pcOf = ([s, f]) => mod12(open[s] + f), toneOf = pc => gripTones.find(t => t.pc === pc);
-  const saite = s => { const p = parseName(tuning.names[s]), n = fmt(p.letter, p.acc); return s === 5 ? n.toLowerCase() : n; };
+  const saite = saitenName;
   const z = [];
   const tief = snd.reduce((a, b) => open[a[0]] + a[1] <= open[b[0]] + b[1] ? a : b);
   const bt = toneOf(pcOf(tief));
@@ -3153,7 +3165,7 @@ function skalenFolge() {
   } else {
     const ivs = st.tones.map(t => t.iv);
     let tief = Infinity;
-    for (let s = 0; s < 6; s++) for (let f = 0; f <= state.frets; f++) if (mod12(open[s] + f - state.root) === 0) tief = Math.min(tief, open[s] + f);
+    for (let s = 0; s < open.length; s++) for (let f = 0; f <= state.frets; f++) if (mod12(open[s] + f - state.root) === 0) tief = Math.min(tief, open[s] + f);
     auf = [];
     for (let m = tief; m <= tief + 12; m++) if (ivs.includes(mod12(m - state.root))) auf.push({ midi: m, s: null, f: null });
   }
@@ -3536,7 +3548,7 @@ fillStatic();
 const on = (id, ev, fn) => $(id).addEventListener(ev, e => { fn(e); render(); });
 on('root', 'change', e => state.root = +e.target.value);
 on('scale', 'change', e => state.scale = e.target.value);
-on('tuning', 'change', e => state.tuning = e.target.value);
+on('tuning', 'change', e => { state.tuning = e.target.value; if (state.grip.length !== saiten()) state.grip = leererGriff(); });
 on('frets', 'change', e => state.frets = +e.target.value);
 on('blue', 'change', e => state.blue = e.target.checked);
 on('char', 'change', e => state.char = e.target.checked);
@@ -3559,7 +3571,7 @@ on('cBass', 'change', e => { state.cBass = +e.target.value; state.cPick = 0; });
 on('cOverlay', 'change', e => state.cOverlay = e.target.checked);
 on('cTextIn', 'input', e => { state.cText = e.target.value; state.cPick = 0; });
 on('cNameIn', 'input', e => { state.cName = e.target.value; state.cPick = 0; });
-on('gripClear', 'click', () => { state.grip = [null, null, null, null, null, null]; state.cPick = 0; });
+on('gripClear', 'click', () => { state.grip = leererGriff(); state.cPick = 0; });
 
 // Blättern durch die sichtbaren Griffe: „alle Akkordtöne“, dann die Griffe der Liste. Kein Umlauf: am Anfang
 // bzw. Ende ist der Knopf ausgegraut und die Pfeiltaste tut nichts.
