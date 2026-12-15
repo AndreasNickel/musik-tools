@@ -82,7 +82,18 @@ erledigte Aufgaben in `ARCHIV.md`.
   `docs/anforderungen.md` (Abschnitt 6) lesen. Testanleitung mit Schritt 0 (Branch, sichtbares
   Merkmal). Bei Zweifeln an der Musiktheorie (Skala, Blues-Erkennung, Schreibweise der Griffe mit
   Kapo) unten fragen statt selbst festlegen
-- **Fragen an den Chat:**
+- **Fragen an den Chat:** (Claude Code, 15.12.2026; vorläufig nach dem Vorschlag umgesetzt, je an
+  einer Stelle im Code, gemergt wird erst nach der Antwort)
+  1. **Schreibweise der Griffe mit Kapo:** Klingend E mit Kapo 1 ist als Griff Dis oder Es. Vorschlag:
+     Griffe heißen wie in der gegriffenen Tonart (Tonart der Folge minus Kapo), nach derselben Regel
+     wie beim Transponieren (z. B. Es-Dur mit Kapo 1 → D-Dur: Griffe D, G, A; E-Dur mit Kapo 1 →
+     Es-Dur: Griffe Es, As, B). Passt das?
+  2. **Moll-Blues erkennen** (für die Zieltöne mit Blue Note): Aus der Vorlage „Moll-Blues“ ist es
+     klar. Bei eigener Eingabe Vorschlag: Moll-Tonart und die Folge enthält Im7 und IVm7 (z. B. Am7
+     und Dm7 in a-Moll). Passt das, oder anders?
+  3. **Kapo-Vorschlag und Akkorde ohne gängigen Griff** (z. B. Cmaj9): Vorschlag: Sie zählen in keiner
+     Kapo-Lage mit; der Hinweis nennt nur die gängigen Griffe („… greifst du gängige Griffe: C, F,
+     G“). Passt das?
 
 ## Unterbrochen
 
