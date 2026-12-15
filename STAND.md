@@ -11,12 +11,14 @@ erledigte Aufgaben in `ARCHIV.md`.
 
 | Tool | Status | Nächster Schritt | Wo |
 |---|---|---|---|
-| Skalen & Akkorde – Griffbrett | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz; Akkordname und Griffliste gemergt (PR #1), iPad getestet; Erklär-Knöpfe gemergt (PR #2, 07.12.2026); Positionen-Text und Funktionstexte gemergt (PR #3, 09.12.2026); Skala erklärt gemergt (PR #4, 09.12.2026), iPad getestet; Töne abspielen gemergt (PR #5, 09.12.2026), iPad getestet; Skala über Akkord nach Position gemergt (PR #6, 14.12.2026), iPad getestet; Doppel- und Zwischendominanten gemergt (PR #7, 14.12.2026), iPad getestet; Dur-Dominante in Moll und Moll-Skalennamen gemergt (PR #8, 14.12.2026), iPad getestet; Klavierklang und gemeinsames Tempo gemergt (PR #9, 14.12.2026), iPad getestet; Umbau Stufe 1 „Neuer Rahmen“ mit Akkordfolge, Tonart/Transponieren und Moll-Blues gemergt (PR #11, enthält PR #10, 15.12.2026), Laptop und iPad getestet; Nacharbeit Stufe 1 und Umbau Stufe 2 „Akkord Einfach“ (gängige Akkorde, senkrechtes Griffbild, Fingersatz, Ansichtsstufen) gemergt (PR #12, #13, 15.12.2026), Laptop und iPad getestet | Umbau Stufe 3 „Lied“ (siehe Block) | `pentatonik/` |
+| Skalen & Akkorde – Griffbrett | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz; Akkordname und Griffliste gemergt (PR #1), iPad getestet; Erklär-Knöpfe gemergt (PR #2, 07.12.2026); Positionen-Text und Funktionstexte gemergt (PR #3, 09.12.2026); Skala erklärt gemergt (PR #4, 09.12.2026), iPad getestet; Töne abspielen gemergt (PR #5, 09.12.2026), iPad getestet; Skala über Akkord nach Position gemergt (PR #6, 14.12.2026), iPad getestet; Doppel- und Zwischendominanten gemergt (PR #7, 14.12.2026), iPad getestet; Dur-Dominante in Moll und Moll-Skalennamen gemergt (PR #8, 14.12.2026), iPad getestet; Klavierklang und gemeinsames Tempo gemergt (PR #9, 14.12.2026), iPad getestet; Umbau Stufe 1 „Neuer Rahmen“ mit Akkordfolge, Tonart/Transponieren und Moll-Blues gemergt (PR #11, enthält PR #10, 15.12.2026), Laptop und iPad getestet; Nacharbeit Stufe 1 und Umbau Stufe 2 „Akkord Einfach“ (gängige Akkorde, senkrechtes Griffbild, Fingersatz, Ansichtsstufen) gemergt (PR #12, #13, 15.12.2026), Laptop und iPad getestet | Andreas: Laptop-Test Umbau Stufe 3 „Lied“ (PR #14); Chat: Fragen 1–4 im Block | `pentatonik/` |
 
 ## Geplant
 
+## Unterbrochen
+
 ### Skalen & Akkorde – Umbau Stufe 3 – Lied
-- **Zustand:** geplant
+- **Zustand:** unterbrochen
 - **Tool:** Skalen & Akkorde – Griffbrett
 - **Seit:** 15.12.2026 · **Zuletzt:** 15.12.2026
 - **Schlagworte:** Umbau, Lied, Akkordfolge, Kapo, Zieltöne, Griffbilder, Tonart, Ansichtsstufe
@@ -71,17 +73,20 @@ erledigte Aufgaben in `ARCHIV.md`.
   - [x] Entscheidungen im Chat (15.12.2026, Andreas): Umfang wie unter „Fertig, wenn“; Kapo nach
         Variante A (Eingabe klingend, App zeigt Griffe, Kapo-Vorschlag; „Kapo n:“ als Hilfe für
         Liederbuch-Angaben); Zieltöne mit automatischer Skala; Schlagmuster in die Stufe „Klang“
-  - [ ] Umsetzen (Claude Code)
+  - [x] Umgesetzt (Claude Code, 15.12.2026, Branch `lied-stufe3`, Commit `9f20115`, PR #14): alles
+        unter „Fertig, wenn“. Zusätzlich: Im Lied gilt bei „Lagerfeuer“ jetzt der Tabellengriff (wie
+        im Einstieg „Akkord“), sonst „nah am vorigen“; großer Akkordname im Lied erst ab „Mehr“.
+        Fragen 1–3 vorläufig nach Vorschlag, Frage 4 neu (siehe unten). Edge automatisch (neuer
+        Test Lied; bisherige Tests mit „Standard“ und Kern 8 800 Fälle unverändert), Bildschirmfotos
+        1280/820 px; README und Steckbrief ergänzt
+  - [ ] Antworten des Chats auf Fragen 1–4, ggf. anpassen
   - [ ] Test durch Andreas am Laptop und auf dem iPad, danach mergen
-- **Nächster Handgriff:** Claude Code: Stufe 3 umsetzen, Branch zum Testen ausgecheckt lassen,
-  Fragen zur Umsetzung unten eintragen
-- **Wartet auf Andreas:** –
-- **Wo:** `pentatonik/index.html`, `README.md`
+- **Nächster Handgriff:** Andreas: Laptop-Test nach der Testanleitung von PR #14 (Branch
+  `lied-stufe3` ist ausgecheckt); Chat: Fragen 1–4 beantworten; danach mergen, iPad
+- **Wartet auf Andreas:** Laptop-Test PR #14; Antworten auf Fragen 1–4 (Chat)
+- **Wo:** Branch `lied-stufe3` (PR #14), `pentatonik/index.html`, `README.md`, `pentatonik/README.md`
 - **Nicht gesichert:** –
-- **Auftrag:** (Chat, 15.12.2026) Stufe 3 wie unter „Fertig, wenn“ umsetzen; vorher
-  `docs/anforderungen.md` (Abschnitt 6) lesen. Testanleitung mit Schritt 0 (Branch, sichtbares
-  Merkmal). Bei Zweifeln an der Musiktheorie (Skala, Blues-Erkennung, Schreibweise der Griffe mit
-  Kapo) unten fragen statt selbst festlegen
+- **Auftrag:**
 - **Fragen an den Chat:** (Claude Code, 15.12.2026; vorläufig nach dem Vorschlag umgesetzt, je an
   einer Stelle im Code, gemergt wird erst nach der Antwort)
   1. **Schreibweise der Griffe mit Kapo:** Klingend E mit Kapo 1 ist als Griff Dis oder Es. Vorschlag:
@@ -94,8 +99,11 @@ erledigte Aufgaben in `ARCHIV.md`.
   3. **Kapo-Vorschlag und Akkorde ohne gängigen Griff** (z. B. Cmaj9): Vorschlag: Sie zählen in keiner
      Kapo-Lage mit; der Hinweis nennt nur die gängigen Griffe („… greifst du gängige Griffe: C, F,
      G“). Passt das?
-
-## Unterbrochen
+  4. **Was zählt beim Kapo-Vorschlag als „gängiger Griff“?** (neu beim Umsetzen) „Fertig, wenn“
+     nennt `docs/griffe-gaengig.md`; die Tabelle hat aber 38 Zeilen, darunter Barré-Griffe wie Fism
+     und Hm. Damit gäbe es bei `A | E | Fism | D` (Pop in A) keinen Vorschlag, weil schon ohne Kapo
+     alle vier in der Tabelle stehen. Umgesetzt (vorläufig): Es zählen nur die 17 ★-Akkorde (die Liste
+     „Gängige Akkorde“); dann schlägt die App Kapo 2 vor (G, D, Em, C). Passt das?
 
 ### Skalen & Akkorde – Griffe nach Lage und Eingabe per Akkordname
 - **Zustand:** unterbrochen
