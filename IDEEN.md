@@ -57,6 +57,30 @@ Die beiden Ideen vom 06.12.2026 sind seit 07.12.2026 eine Aufgabe in `STAND.md`
   Positionen, Überlagerung, Erklärungen; Experte: alles (Baukasten mit Optionstönen, Basston,
   Griffeingabe, Regeln …). Welche Funktion in welche Stufe gehört, im Chat festlegen. Auch im Blick
   auf eine mögliche spätere kommerzielle Nutzung (Andreas will sich den Weg nicht verbauen).
+- **15.12.2026 – Neuordnung nach Anforderungen (Redesign der Oberfläche).** Anlass: Test der
+  Akkordfolge – Funktionen beißen sich (Box-Kopplung gegen Durchschalten). Andreas: „Ich habe bis
+  jetzt nur in Funktionen gedacht … Ich sollte aber jetzt in Anforderungen denken.“ Beispiele von
+  Andreas: „Wie kann ich einen F2 greifen?“ ist eine andere Anforderung als „Die Band spielt hier
+  einen F2, was kann ich solotechnisch machen?“; „Ich spiele Akustikgitarre und brauche nur die
+  Lagerfeuerakkorde“ ist anders als „Ich spiele in einer Funk-Band und brauche einen Griff für
+  einen F9, der hell auf meiner Stratocaster klingt“; bei Backing Tracks sollen die üblicherweise
+  gespielten Akkorde angezeigt werden, die bei Anfängern anders aussehen als bei Fortgeschrittenen.
+  Einschätzung im Chat: Redesign der Oberfläche, nicht des Kerns (Tonberechnung, Akkorderkennung,
+  Griffsuche, Skalen, Positionen, Funktionen, Klang, Texte bleiben). Zwei Achsen: Niveau
+  (Anfänger/Fortgeschritten/Experte, siehe Idee „Ansichtsstufen“) und Spielsituation (Lagerfeuer,
+  Band/E-Gitarre, Solo, Üben). Vorgehen: (1) Personen, (2) Anforderungen „Ich möchte …, damit …“
+  (15–25), (3) Abgleich mit dem Ist-Stand, (4) neue Ordnung als Skizze, (5) Umbau in Schritten,
+  App bleibt benutzbar. Begonnen wird ausgeruht im Chat; die Akkordfolge (PR) wartet darauf.
+- **15.12.2026 – Licks und Begleitfiguren nach Stilen.** Anlass: Frage von Andreas, ob der Chat
+  heute brauchbare Beispiele liefern kann, wie Gitarristen in einem Stil spielen (Akkorde betonen,
+  was sie um die Akkorde herum spielen). Andreas: nicht nur Funk, aber Funk wäre ein Anfang.
+  Skizze: Beispiele „im Stil von“ (keine Ton-für-Ton-Abschriften von Aufnahmen) als eigenes kleines
+  Datenformat (Saite, Bund, Zählzeit, Technik wie gedämpft, Slide, Hammer-on), das die App im Tempo
+  vorspielt und auf dem Griffbrett mitleuchten lässt, später über einer Backing-Track-Begleitung;
+  der Chat schreibt die Figuren, Andreas beurteilt den Groove nach Gehör. Inhaltlich zuerst als
+  Nachschlagewerk-Artikel (Reihe „Stile“, Beginn mit Funk-Gitarre). Gehört in die Neuordnung nach
+  Anforderungen („Ich möchte typische Begleitfiguren eines Stils lernen, damit ich in einer Band
+  mitspielen kann“).
 
 ## Nachschlagewerk Musiktheorie
 
