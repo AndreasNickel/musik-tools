@@ -100,14 +100,23 @@ erledigte Aufgaben in `ARCHIV.md`.
   - [x] Testbranch (Claude Code, 15.12.2026): `docs/griffe-gaengig.md` (17 ★) neu eingebettet,
         Testanleitungen von PR #12 und #13 mit Schritt 0 (Branch und sichtbares Merkmal),
         `akkord-einfach` lokal ausgecheckt und bleibt es bis zum Test
-  - [ ] Test durch Andreas am Laptop und auf dem iPad, danach mergen
-- **Nächster Handgriff:** Andreas: am Laptop PR #13 (mit PR #12) nach den Testanleitungen testen,
-  Schritt 0 zuerst (Zeile „Gängige Akkorde:“ sichtbar); iPad erst nach dem Merge
-- **Wartet auf Andreas:** Test PR #13 (Laptop, iPad quer und hoch)
+  - [x] Test durch Andreas am Laptop (15.12.2026, PR #13 mit PR #12): erfolgreich. Wunsch:
+        **andere Fingersätze zusätzlich als Griffbild.** Entscheidung (Chat, 15.12.2026, Andreas):
+        Jeder andere Fingersatz aus dem Hinweis erscheint als eigenes senkrechtes Griffbild mit der
+        Überschrift „Anderer Fingersatz“ und der kurzen Erläuterung aus dem Hinweis (bei G „praktisch,
+        wenn danach C kommt“), **rechts** neben den vorhandenen Griffbildern, in allen Ansichtsstufen
+        (auch „Einfach“). Bei „Ton“ zeigen alle Griffbilder dasselbe; der Umschalter wirkt auf alle.
+        Die Textzeile mit den anderen Fingersätzen entfällt. Bei wenig Platz umbrechen (iPad hoch)
+  - [ ] Wunsch umsetzen (Claude Code, auf `akkord-einfach`); kurzer Test durch Andreas am Laptop,
+        dann mergen, danach iPad
+- **Nächster Handgriff:** Claude Code: andere Fingersätze als Griffbild (siehe Punkte), Branch
+  ausgecheckt lassen; dann Andreas kurz testen lassen, mergen, iPad
+- **Wartet auf Andreas:** –
 - **Wo:** Branch `akkord-einfach` (PR #13, enthält PR #12; Konflikte gelöst, Tests danach gleich), `pentatonik/index.html`, `docs/griffe-gaengig.md`,
   `werkzeuge/akkordtypen_einbauen.py`, `werkzeuge/griffe_pruefen.py`, `README.md`
 - **Nicht gesichert:** –
-- **Auftrag:**
+- **Auftrag:** (Chat, 15.12.2026) Wunsch „andere Fingersätze als Griffbild“ wie unter „Punkte“
+  umsetzen; Testanleitung ergänzen; danach mergen erst nach Rückmeldung von Andreas
 - **Fragen an den Chat:** (beantwortet, siehe Punkte)
   1. **Liste ★: 17 statt 18.** In `docs/griffe-gaengig.md` tragen 17 Akkorde ein ★ (Dur C D E F G A,
      Moll Am Dm Em Hm, 7 A7 H7 C7 D7 E7 G7, dazu Fmaj7); hier und in den Entscheidungen der Datei
