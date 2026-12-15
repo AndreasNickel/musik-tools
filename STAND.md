@@ -11,12 +11,14 @@ erledigte Aufgaben in `ARCHIV.md`.
 
 | Tool | Status | Nächster Schritt | Wo |
 |---|---|---|---|
-| Skalen & Akkorde – Griffbrett | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz; Akkordname und Griffliste gemergt (PR #1), iPad getestet; Erklär-Knöpfe gemergt (PR #2, 07.12.2026); Positionen-Text und Funktionstexte gemergt (PR #3, 09.12.2026); Skala erklärt gemergt (PR #4, 09.12.2026), iPad getestet; Töne abspielen gemergt (PR #5, 09.12.2026), iPad getestet; Skala über Akkord nach Position gemergt (PR #6, 14.12.2026), iPad getestet; Doppel- und Zwischendominanten gemergt (PR #7, 14.12.2026), iPad getestet; Dur-Dominante in Moll und Moll-Skalennamen gemergt (PR #8, 14.12.2026), iPad getestet; Klavierklang und gemeinsames Tempo gemergt (PR #9, 14.12.2026), iPad getestet | Umbau nach Anforderungen, Stufe 1 „Neuer Rahmen“ (siehe Block) | `pentatonik/` |
+| Skalen & Akkorde – Griffbrett | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz; Akkordname und Griffliste gemergt (PR #1), iPad getestet; Erklär-Knöpfe gemergt (PR #2, 07.12.2026); Positionen-Text und Funktionstexte gemergt (PR #3, 09.12.2026); Skala erklärt gemergt (PR #4, 09.12.2026), iPad getestet; Töne abspielen gemergt (PR #5, 09.12.2026), iPad getestet; Skala über Akkord nach Position gemergt (PR #6, 14.12.2026), iPad getestet; Doppel- und Zwischendominanten gemergt (PR #7, 14.12.2026), iPad getestet; Dur-Dominante in Moll und Moll-Skalennamen gemergt (PR #8, 14.12.2026), iPad getestet; Klavierklang und gemeinsames Tempo gemergt (PR #9, 14.12.2026), iPad getestet; Umbau Stufe 1 „Neuer Rahmen“ (mit der Akkordfolge) in PR #11 | Andreas: PR #11 testen (siehe Block „Umbau Stufe 1“) | `pentatonik/` |
 
 ## Geplant
 
+## Unterbrochen
+
 ### Skalen & Akkorde – Umbau Stufe 1 – Neuer Rahmen
-- **Zustand:** geplant
+- **Zustand:** unterbrochen
 - **Tool:** Skalen & Akkorde – Griffbrett
 - **Seit:** 15.12.2026 · **Zuletzt:** 15.12.2026
 - **Schlagworte:** Umbau, Neuordnung, Anforderungen, Einstiege, Ansichtsstufe, Einstellungen, Akkordfolge
@@ -77,19 +79,42 @@ erledigte Aufgaben in `ARCHIV.md`.
         (senkrechtes Griffbild, Finger/Ton, Fingersatz, gängige Akkorde, Griffstil Lagerfeuer) ·
         3 Lied (Griffwahl, Kapo, Transponieren, Zieltöne) · 4 Metronom · 5 Griffbrett lernen
         (Dreiklänge, Töne finden, Licks mit Tab) · 6 Nachschlagewerk ausbauen
-  - [ ] Umsetzen (Claude Code)
+  - [x] Umgesetzt (15.12.2026, Claude Code, Branch `umbau-stufe1`, PR #11; enthält die Akkordfolge
+        aus PR #10, auf den Stand von `main` gebracht): Kopfzeile mit vier Einstiegen, Ansichtsstufe
+        (gespeichert, zeigt überall alles; Kennzeichnung `data-ab`) und Zahnrad; Fußleiste mit
+        Abspielen je Einstieg, Tempo, Gitarre/Klavier, „Ton an“ (auch der fehlte im Auftrag, gehört
+        zum Abspielen) und Platz für das Metronom; „Lied / Akkordfolge“ mit eigenem Akkord-Zustand
+        (`state.lied`, überschreibt den Einstieg „Akkord“ nicht), ohne Box-Kopplung und Überlagerung,
+        Griff nah am vorigen; Befund „offen–4.“: ein Lage-Knopf wählt immer einen Griff (bisheriger,
+        sonst erster der Liste; in beiden Einstiegen); „Nachschlagen“ mit den Artikeln aus
+        `docs/wissen/` (eingebettet per `werkzeuge/akkordtypen_einbauen.py`, Reihenfolge nach
+        `docs/wissen/README.md`); Weichen: `saiten()`, `koord()`, `TEXTE`, `anzeigeZustand()`,
+        Klassen `bedienung`/`anzeige`, umbrechendes Layout; README nach Einstiegen. **Entschieden
+        (Auslegung, von Andreas bestätigt 15.12.2026):** Abspielknöpfe des jeweiligen Einstiegs in
+        der Fußleiste (im Lied auch Anschlag und Arpeggio); im Lied Name, Lage, Griffliste, ★/✕ und
+        Griffbrett, keine Eingabearten und Erklär-Knöpfe; Erklärtexte gelten als Inhalt (nicht in
+        `TEXTE`). Geprüft in Edge: Kern gegen vorher unverändert (8 800 Fälle), Einstiege, Lied,
+        Abspielen, Migration gespeicherter Daten, Nachschlagen, `file://`, Bilder 1280/820 px
   - [ ] Test durch Andreas am Laptop und auf dem iPad
-- **Nächster Handgriff:** Claude Code: Stufe 1 umsetzen, Fragen zur Umsetzung unten eintragen
-- **Wartet auf Andreas:** –
-- **Wo:** `pentatonik/index.html`, `README.md`, Branch der Akkordfolge
+- **Nächster Handgriff:** Andreas: PR #11 am Laptop testen (Branch `umbau-stufe1` auschecken,
+  `pentatonik/index.html` per Doppelklick; Testanleitung im PR), danach mergen (Claude Code), dann iPad
+- **Ungeprüft / unsicher:** iPad (Fußleiste unten im Hoch- und Querformat, Bildschirmtastatur im Lied);
+  wie sich die Ordnung im Alltag anfühlt
+- **Wartet auf Andreas:** Test PR #11
+- **Wo:** Branch `umbau-stufe1` (gepusht, PR #11); `pentatonik/index.html`, `README.md`,
+  `pentatonik/README.md`, `werkzeuge/akkordtypen_einbauen.py`
 - **Nicht gesichert:** –
-- **Auftrag:** (Chat, 15.12.2026) Stufe 1 wie unter „Fertig, wenn“ umsetzen. Vor dem Bauen
-  `docs/anforderungen.md` lesen (Rahmen, Abschnitte 5 und 6). Was in den bisherigen Entscheidungen
-  a)–ak) steht, gilt weiter, außer der Box-Kopplung in der Akkordfolge. Bei Zweifeln, ob etwas
-  eine „neue Funktion“ ist: weglassen und unten fragen
+- **Auftrag:**
 - **Fragen an den Chat:**
-
-## Unterbrochen
+  - Die Artikel nennen in „In der App ausprobieren“ noch die alten Reiter
+    (`docs/wissen/wie-akkorde-zusammenspielen.md` Z. 244 „Reiter „Akkorde““,
+    `docs/wissen/typische-akkordfolgen.md` Z. 225); ebenso die Kopfzeilen von `docs/akkordtypen.md`
+    und `docs/skalen.md` (dort nicht in der App sichtbar). Bitte auf die Einstiege umstellen, danach
+    `python werkzeuge/akkordtypen_einbauen.py`
+  - Die Knöpfe der Vorlagen schreiben die Stufen jetzt wie das Nachschlagewerk mit „m“
+    („Pop I–V–VIm–IV“, „Jazz IIm–V–I“, „Moll-Kadenz Im–IVm–V7–Im“). Passt das?
+  - Neue Nutzer starten im Einstieg „Akkord“ mit Ansichtsstufe „Alles“. Soll der Start später
+    „Einfach“ sein (wenn die Stufen etwas ausblenden)?
 
 ### Skalen & Akkorde – Griffe nach Lage und Eingabe per Akkordname
 - **Zustand:** unterbrochen
@@ -479,10 +504,10 @@ erledigte Aufgaben in `ARCHIV.md`.
         (15.12.2026, Andreas): Der PR wird im Umbau Stufe 1 „Neuer Rahmen“ gemergt, die
         Akkordfolge wird zum Einstieg „Lied / Akkordfolge“, **ohne Box-Kopplung**; Griffwahl „nah am
         vorigen Griff“. Weiter im Block „Umbau Stufe 1 – Neuer Rahmen“
-- **Nächster Handgriff:** Claude Code: im Block „Umbau Stufe 1 – Neuer Rahmen“ weiter; dieser Block
-  wird mit dessen Abschluss archiviert
+- **Nächster Handgriff:** im Block „Umbau Stufe 1 – Neuer Rahmen“ weiter (PR #11 enthält diesen PR);
+  dieser Block wird mit dessen Abschluss archiviert
 - **Wartet auf Andreas:** –
 - **Wo:** `pentatonik/index.html`
 - **Nicht gesichert:** –
-- **Auftrag:** (Chat, 15.12.2026) siehe Block „Umbau Stufe 1 – Neuer Rahmen“
+- **Auftrag:**
 - **Fragen an den Chat:**
