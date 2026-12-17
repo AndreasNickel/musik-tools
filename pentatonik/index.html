@@ -62,7 +62,18 @@
   .leiste-innen { max-width: 1500px; margin: 0 auto; padding: 0 20px; display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: center; }
   .leiste .nav.play:empty { display: none; }
   .leiste .titel { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
-  .metronom-platz:empty { display: none; }
+  /* Metronom (Umbau Stufe 4): an/aus, Taktart, Schlaganzeige ● ○ ○ ○ (Gruppenanfänge größer, der laufende Klick gefüllt) */
+  .metronom { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+  .metronom-knopf { min-height: 40px; touch-action: manipulation; }
+  .metronom-knopf.on { border-color: var(--root); color: var(--root); font-weight: 650; box-shadow: inset 0 0 0 1px var(--root); }
+  input[type=text].taktart-frei { width: 9em; }
+  .schlag { display: inline-flex; align-items: center; gap: 4px; min-height: 20px; }
+  .schlag span { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--muted); }
+  .schlag span.gruppe { width: 14px; height: 14px; border-color: var(--ink); }
+  .schlag span.eins { border-color: var(--root); border-width: 2px; }
+  .schlag span.jetzt { background: var(--root); border-color: var(--root); }
+  .tap { min-height: 40px; min-width: 56px; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+  .tap.getippt { border-color: var(--root); color: var(--root); }
   /* Ansichtsstufe: Bedienelemente mit data-ab="mehr" bzw. "alles" erscheinen erst ab dieser Stufe
      (in Stufe 1 trägt noch kein Element diese Kennzeichnung: alle Stufen zeigen alles) */
   body[data-stufe="einfach"] [data-ab="mehr"], body[data-stufe="einfach"] [data-ab="alles"],
@@ -227,6 +238,10 @@
                        touch-action: manipulation; }
   .folge-takt button.on { border-color: var(--root); box-shadow: inset 0 0 0 1px var(--root); font-weight: 650; }
   .folge-takt button.fehler { color: var(--root); border-style: dashed; text-decoration: line-through; }
+  .folge-paar { display: flex; gap: 8px 14px; align-items: flex-end; }   /* Feld und seine − / + bleiben zusammen */
+  .folge-takt.takt-fehler { border-left-color: var(--root); background: var(--hover); border-radius: 0 8px 8px 0; }
+  .folge-takt .taktart-mark { align-self: center; font-size: 12px; font-weight: 650; color: var(--muted); padding-right: 2px; }
+  .folge-takt button .dauer { color: var(--muted); font-weight: 400; letter-spacing: .1em; margin-left: 3px; }
   .folge-steuer { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
   /* Nachschlagen: Übersicht und Artikel aus docs/wissen/ */
   .wissen-liste { display: flex; flex-direction: column; gap: 8px; max-width: 860px; }
@@ -481,16 +496,25 @@
   <section id="pWissen" class="anzeige"><div id="wissen"></div></section>
 </main>
 
-<!-- Fußleiste: Abspielen (je Einstieg), Tempo, Klang, Ton; Platz für das Metronom (Stufe 4) -->
+<!-- Fußleiste: Abspielen (je Einstieg) mit Wiederholen und Vorzähler, Tempo mit Tap, Metronom, Klang, Ton -->
 <footer class="leiste bedienung" id="leiste">
   <div class="leiste-innen">
     <div class="nav play" id="abspielen">
       <button id="sPlay" data-t-title="leiste.skalaTitel"></button><button id="cStrum" data-t="leiste.anschlag" data-t-title="leiste.anschlagTitel"></button><button id="cArp" data-t-title="leiste.arpTitel"></button><button id="lPlay" data-t-title="leiste.folgeTitel"></button>
     </div>
-    <div class="tempo"><span class="titel" data-t="leiste.tempo"></span><input type="range" id="tempo" min="60" max="200" step="5" data-t-aria="leiste.tempoAria"><output id="tempoOut"></output></div>
+    <label class="chk" id="wdhWrap" data-t-title="leiste.wiederholenTitel"><input type="checkbox" id="wdh"> <span data-t="leiste.wiederholen"></span></label>
+    <label class="chk" id="vorzaehlerWrap" data-t-title="leiste.vorzaehlerTitel"><input type="checkbox" id="vorzaehler"> <span data-t="leiste.vorzaehler"></span></label>
+    <div class="tempo"><span class="titel" data-t="leiste.tempo"></span><input type="range" id="tempo" min="40" max="300" step="1" data-t-aria="leiste.tempoAria"><output id="tempoOut"></output>
+      <button class="btn tap" id="tap" data-t="leiste.tap" data-t-title="leiste.tapTitel"></button></div>
+    <div class="metronom" id="metronom">
+      <button class="btn metronom-knopf" id="mAn" data-t="leiste.metronom" data-t-title="leiste.metronomTitel" aria-pressed="false"></button>
+      <select id="mTakt" data-t-aria="leiste.taktartAria" data-t-title="leiste.taktartAria"></select>
+      <input type="text" id="mTaktFrei" class="taktart-frei hidden" data-t-ph="leiste.taktartPh" data-t-aria="leiste.taktartAria" autocomplete="off" spellcheck="false" autocapitalize="off">
+      <span class="muted" id="mTaktLied"></span>
+      <span class="schlag" id="mSchlag" role="img" data-t-aria="leiste.schlagAria"></span>
+    </div>
     <div class="seg klang" id="klang" role="group" data-t-aria="leiste.klang"><button data-v="gitarre" data-t="leiste.gitarre"></button><button data-v="klavier" data-t="leiste.klavier"></button></div>
     <label class="chk" data-t-title="leiste.tonTitel"><input type="checkbox" id="ton"> <span data-t="leiste.ton"></span></label>
-    <div class="metronom-platz" id="metronomPlatz"></div>
   </div>
 </footer>
 
@@ -2354,7 +2378,8 @@ Sobald das **Metronom** in der App ist (Umbau Stufe 4, geplant), lässt sich all
 1. **Taktart einstellen**, z. B. `6/8`, `5/4 (3+2)`, `7/8 (2+2+3)`, und auf die Betonungen im Klick
    achten. Bei 6/8 betont das Metronom die 1 und die 4.
 2. **3/4 und 6/8 vergleichen:** dasselbe Tempo in Achteln, einmal als `3/4`, einmal als `6/8` – und
-   mit dem Fuß mitwippen.
+   mit dem Fuß mitwippen. Der Temporegler zählt bei 3/4 Viertel, bei 6/8 punktierte Viertel (die
+   Anzeige nennt den Notenwert): gleich schnelle Achtel sind z. B. `3/4` bei 90 ♩ und `6/8` bei 60 ♩.
 3. **Take-Five-Gefühl:** im Einstieg „Lied / Akkordfolge“ die Folge `[5/4 (3+2)] Esm . . Bm7 . |`
    eintippen (mit „Deutsch“; international `Ebm . . Bbm7 .`) und abspielen.
 4. **Taktwechsel wie in „Golden Brown“:** `[3/4] Am | Am | Am | [4/4] Am |` – der vierte Takt ist
@@ -2873,6 +2898,193 @@ Mit Dämpfen der rechten Hand (Handballen leicht auf den Saiten) klingt es kompa
 Abschnitte 3, 5 (Tabelle) und 6 (Tabulatur) sind allgemeines Lehrbuchwissen bzw. vom Chat
 ausgearbeitet.
 </script>
+<script type="text/markdown" class="mdWissen" data-datei="intervalle.md">
+# Intervalle
+
+*Nachschlagewerk Musiktheorie · Artikel 6 · geschrieben im Chat am 17.12.2026 · Stand: mit Quellen*
+
+**Vorher hilfreich:** nichts – der Artikel fängt bei null an.
+**Danach passt:** Tonleitern und Tonarten (geplant), Wie ein Akkord gebaut ist (geplant).
+
+---
+
+## Worum es geht
+
+Ein **Intervall** ist der Abstand zwischen zwei Tönen. Klingt trocken, ist aber das Werkzeug, mit
+dem man Musik versteht, statt sie auswendig zu lernen: Ein Dur-Akkord ist überall „Grundton, große
+Terz, Quinte“, egal ob C, F oder Fis. Eine Tonleiter ist eine Folge von Intervallen. Und wer
+Intervalle auf dem Griffbrett kennt, findet jeden Ton von jedem anderen aus – ohne Tonnamen
+auswendig zu wissen.
+
+Deshalb kann die App die Töne auf dem Griffbrett auch als **Intervalle** beschriften (Zahnrad,
+„Beschriftung: Intervalle“). Dieser Artikel erklärt, was die Zahlen bedeuten.
+
+---
+
+## 1. Zwei Arten zu zählen
+
+**Halbtöne:** Der kleinste Schritt in unserer Musik ist der Halbton. Auf der Gitarre ist das genau
+**ein Bund**. Zwei Bünde sind ein Ganzton.
+
+**Namen:** Die Intervallnamen zählen die Töne der Tonleiter ab, **beide Töne mitgezählt**: Von C
+nach E sind es C – D – E, also drei Töne – eine **Terz**. Die Namen kommen aus dem Lateinischen:
+Prime (1), Sekunde (2), Terz (3), Quarte (4), Quinte (5), Sexte (6), Septime (7), Oktave (8).
+
+Weil zwei Terzen verschieden groß sein können, braucht man beides: C – Es und C – E sind beide eine
+Terz, aber C – Es hat drei Halbtöne (**kleine Terz**), C – E vier (**große Terz**). Ein großes
+Intervall ist immer einen Halbton größer als das kleine.
+
+---
+
+## 2. Alle Intervalle bis zur Oktave
+
+| Halbtöne = Bünde | Name | Zahl in der App | ab C | Klang | Merkhilfe (Liedanfang) |
+|---|---|---|---|---|---|
+| 0 | Prime | 1 | C – C | derselbe Ton | „Jingle Bells“ (die ersten Töne) |
+| 1 | kleine Sekunde | ♭2 | C – Des | eng, reibend | aufwärts „Pink Panther“, abwärts „Für Elise“ |
+| 2 | große Sekunde | 2 | C – D | Schritt | aufwärts „Alle meine Entchen“, abwärts „Yesterday“ |
+| 3 | kleine Terz | ♭3 | C – Es | Moll, weich | aufwärts „Greensleeves“, abwärts „Hey Jude“ |
+| 4 | große Terz | 3 | C – E | Dur, hell | aufwärts „Morning Has Broken“, abwärts „Swing Low, Sweet Chariot“ |
+| 5 | Quarte | 4 | C – F | offen, „Fanfare“ | aufwärts der Karnevals-Tusch, abwärts „Dona nobis pacem“ |
+| 6 | Tritonus | ♭5 | C – Fis / Ges | scharf, unruhig | aufwärts „Maria“ (*West Side Story*) |
+| 7 | Quinte | 5 | C – G | stabil, „leer“ | aufwärts „Morgen kommt der Weihnachtsmann“ (2. Ton) |
+| 8 | kleine Sexte | ♭6 | C – As | sehnsüchtig | aufwärts „Bei mir bist du schön“ |
+| 9 | große Sexte | 6 | C – A | warm | aufwärts „My Bonnie Is over the Ocean“, abwärts „Down by the Riverside“ |
+| 10 | kleine Septime | ♭7 | C – B | bluesig, drängend | aufwärts „The Winner Takes It All“ |
+| 11 | große Septime | 7 | C – H | schwebend, „jazzig“ | – |
+| 12 | Oktave | 8 bzw. 1 | C – C' | derselbe Ton höher | aufwärts „Singin' in the Rain“ |
+
+**Tipp:** Die Merkhilfen funktionieren nur, wenn man das Lied wirklich im Ohr hat. Am besten sucht
+man sich für jedes Intervall **ein eigenes** Lied, das man gut kennt, und singt beim Üben den
+Anfang leise mit.
+
+---
+
+## 3. Rein, groß, klein – und der Tritonus
+
+- **Reine Intervalle** sind Prime, Quarte, Quinte und Oktave. Von ihnen gibt es keine „große“ oder
+  „kleine“ Fassung; sie klingen besonders stabil.
+- **Große und kleine Intervalle** sind Sekunde, Terz, Sexte und Septime.
+- **Übermäßig und vermindert:** Macht man ein reines oder großes Intervall um einen Halbton größer,
+  heißt es übermäßig; ein reines oder kleines um einen Halbton kleiner, vermindert.
+- **Der Tritonus** – sechs Halbtöne, genau die halbe Oktave – ist ein Sonderfall: Je nach
+  Schreibweise heißt er **übermäßige Quarte** (C – Fis) oder **verminderte Quinte** (C – Ges). Der
+  Name kommt von „drei Ganztöne“. Er ist der Kern der Spannung in jedem Septakkord und die
+  „♭5“, die Blue Note des Blues.
+
+### Warum C – Es und C – Dis nicht dasselbe sind
+
+C – Es und C – Dis klingen gleich (drei Halbtöne). Theoretisch ist C – Es aber eine kleine Terz,
+C – Dis eine übermäßige Sekunde – je nachdem, welchen Stammton man zählt. Für Gitarristen spielt
+das selten eine Rolle; die App zeigt in solchen Fällen den klingenden Namen dazu, z. B. „Fisis
+(klingend G)“.
+
+---
+
+## 4. Intervalle auf dem Griffbrett
+
+Hier hat die Gitarre einen großen Vorteil gegenüber dem Klavier: **Jedes Intervall hat eine feste
+Griffform**, die man überall hin verschieben kann.
+
+**Auf einer Saite:** Halbtöne = Bünde. Eine große Terz sind vier Bünde, eine Quinte sieben.
+
+**Auf der Nachbarsaite:** Die Gitarre ist in Quarten gestimmt – **außer zwischen G- und H-Saite**,
+dort ist der Abstand eine große Terz. Deshalb gilt:
+
+| Intervall vom Grundton | Grundton auf E-, A- oder D-Saite → nächste Saite | Grundton auf G-Saite → H-Saite |
+|---|---|---|
+| kleine Terz | 2 Bünde zurück | 1 Bund zurück |
+| große Terz | 1 Bund zurück | gleicher Bund |
+| Quarte | gleicher Bund | 1 Bund vor |
+| Tritonus | 1 Bund vor | 2 Bünde vor |
+| Quinte | 2 Bünde vor | 3 Bünde vor |
+
+**Zwei Saiten weiter:**
+
+| Intervall | Grundton auf E- oder A-Saite → zwei Saiten höher | Grundton auf D- oder G-Saite → zwei Saiten höher |
+|---|---|---|
+| kleine Septime | gleicher Bund | 1 Bund vor |
+| Oktave | 2 Bünde vor | 3 Bünde vor |
+
+**Die wichtigste Form für E-Gitarristen:** Der **Powerchord** (Akkordsymbol „5“, z. B. A5) ist
+nichts anderes als Grundton + Quinte (+ Oktave): auf der A-Saite im 5. Bund das D, auf der
+D-Saite im 7. Bund das A.
+
+**Die Regel mit der H-Saite** erklärt auch, warum sich Griffformen „verbiegen“, sobald sie über
+die G- und H-Saite reichen – und warum die Positionen der Pentatonik dort einen Bund versetzt sind.
+
+---
+
+## 5. Umkehrung: Intervalle, die sich zur Oktave ergänzen
+
+Dreht man ein Intervall um (der untere Ton wandert eine Oktave nach oben), ergänzen sich beide
+zur Oktave:
+
+| Intervall | Umkehrung |
+|---|---|
+| kleine Terz (3 Halbtöne) | große Sexte (9) |
+| große Terz (4) | kleine Sexte (8) |
+| Quarte (5) | Quinte (7) |
+| kleine Sekunde (1) | große Septime (11) |
+| Tritonus (6) | Tritonus (6) |
+
+Merkregel: Die Zahlen ergeben zusammen **9** (Terz 3 + Sexte 6), aus groß wird klein und umgekehrt,
+rein bleibt rein. Praktisch für Gitarristen: Ein Ton eine Quinte **über** dem Grundton ist
+derselbe wie eine Quarte **darunter** – zwei Wege zum selben Ton auf dem Griffbrett.
+
+---
+
+## 6. Über die Oktave hinaus: die Zahlen in Akkordnamen
+
+Akkordnamen wie C9, C11 oder C13 meinen Intervalle **über der Oktave**:
+
+| Zahl | Name | = Oktave + | in C |
+|---|---|---|---|
+| 9 | None | große Sekunde | D |
+| 11 | Undezime | Quarte | F |
+| 13 | Tredezime | große Sexte | A |
+
+Die 9 ist also „eigentlich eine 2“, nur eine Oktave höher gedacht. Man schreibt 9 statt 2, wenn
+der Akkord schon eine Septime hat (C9 = C7 plus D) – mehr dazu im geplanten Artikel „Wie ein Akkord
+gebaut ist“ und in der App unter „Akkordlehre“.
+
+---
+
+## 7. Zum Ausprobieren in der App
+
+1. **Zahnrad → Beschriftung: Intervalle.** Dann zeigt das Griffbrett nicht C, E, G, sondern 1, 3, 5.
+   Wähle im Einstieg „Akkord“ nacheinander C, F und A: Die Zahlen bleiben gleich, nur die Lage
+   wandert.
+2. **Umschalter „Im Griffbild zeigen: Ton“** färbt die Töne nach ihrer Rolle (1 orange, 3 blau,
+   5 grün, 7 violett). Vergleiche C und Cm: Nur die Terz ändert sich.
+3. **„Griffbrett lernen“ mit Intervallen:** A-Moll-Pentatonik, Box 1, Beschriftung „Intervalle“ –
+   man sieht 1, ♭3, 4, 5, ♭7 und erkennt die Formen aus Abschnitt 4 wieder.
+4. **Hören:** Einen Akkord mit „Ton für Ton“ abspielen und die Intervalle mitsingen.
+
+---
+
+## Quellen
+
+- Wikibooks: Musiklehre – Intervalle (Halbtonzahlen, Bezeichnungen, Tritonus).
+  https://de.wikibooks.org/wiki/Musiklehre:_Intervalle
+- Wikibooks: Gitarre – Intervalle auf der Gitarre (Bund = Halbton, Quartenstimmung mit Ausnahme
+  der H-Saite, Liedanfänge als Merkhilfen, Komplementärintervalle).
+  https://de.wikibooks.org/wiki/Gitarre:_Intervalle_auf_der_Gitarre
+- Universität Bamberg, Notenlehre-Basics: reine Intervalle (Prime, Quarte, Quinte, Oktave) und
+  große bzw. kleine (Sekunde, Terz, Sexte, Septime).
+- Musikschule Bremen: Musiktheorie – Halbtonzahlen der Intervalle, Ergänzung zur Oktave.
+  https://www.musikschule.bremen.de/files/musiktheorie.pdf
+- Studyflix: Intervalle – großes Intervall einen Halbton größer als das kleine.
+  https://studyflix.de/allgemeinwissen/intervalle-6270
+- Scribd (Lehrmaterial D2 Intervalle): übermäßig und vermindert, Tritonus als Sonderfall.
+- Onleihe-Leseprobe (Harmonielehre): Namen der Intervalle über der Oktave (None, Dezime, Undezime,
+  Duodezime).
+
+Die Merkhilfen „Maria“ (*West Side Story*) für den Tritonus und „Morgen kommt der Weihnachtsmann“
+für die Quinte, der Name „Tredezime“, die Tabellen zum
+Griffbrett und die Merkregel „zusammen 9“ stammen aus dem Wissen des Chats bzw. sind daraus
+abgeleitet und nicht eigens belegt.
+</script>
 <!-- mdWissen-Ende -->
 
 <script>
@@ -3010,12 +3222,19 @@ const TEXTE = {
             anschlag: '▶ Anschlag', anschlagTitel: 'Griff anschlagen (Gitarre: Abschlag, Klavier: alle Töne zugleich); bei „alle Akkordtöne“ eng in Grundstellung',
             arpeggio: '▶ Arpeggio', tonFuerTon: '▶ Ton für Ton', arpTitel: 'Saiten einzeln nacheinander; nochmal tippen hält an',
             folgeTitel: 'Folge im Tempo abspielen, ein Anschlag je Akkord; nochmal tippen hält an', stopp: '■ Stopp',
-            tempo: 'Tempo', tempoAria: 'Tempo in Schlägen pro Minute (gilt für alles, was abgespielt wird)', bpm: ' bpm',
+            tempo: 'Tempo', tempoAria: 'Tempo in gezählten Schlägen pro Minute (♩ Viertel; bei 6/8, 9/8, 12/8 ♩. punktierte Viertel; bei 5/8, 7/8 … ♪ Achtel); gilt für alles, was abgespielt wird',
+            tap: 'Tap', tapTitel: 'Im Takt mindestens dreimal antippen: übernimmt das Tempo',
+            wiederholen: 'Wiederholen', wiederholenTitel: 'Am Ende wieder von vorn (Skala, Arpeggio bzw. Folge)',
+            vorzaehler: 'Vorzähler', vorzaehlerTitel: 'Vor der Folge ein Takt Klick in der Taktart des ersten Takts',
+            metronom: 'Metronom', metronomTitel: 'Metronom an/aus: Klick im Tempo, die 1 kräftig; läuft beim Abspielen im Takt mit',
+            taktartAria: 'Taktart des Metronoms', taktartPh: 'z. B. 7/8 (2+2+3)', andere: 'andere …',
+            taktartSo: 'Taktart bitte so: „7/8“ oder „7/8 (2+2+3)“ (Zähler 2–15, Notenwert 4 oder 8)',
+            liedTakt: t => `Taktart ${t} (Lied)`, schlagAria: 'Schlaganzeige: ein Kreis je Klick, große Kreise beginnen eine Gruppe',
             klang: 'Klang', gitarre: 'Gitarre', klavier: 'Klavier', ton: 'Ton an',
             tonTitel: 'Töne abspielen: Punkte antippen, Abspielen' },
   wissen: { uebersicht: '← Übersicht', stand: 'Stand: ', leer: 'Noch keine Artikel eingebaut.' },
   folge: { akkorde: 'Akkorde', textPh: 'z. B. Am | F | C G | E7', textAria: 'Akkordfolge',
-           textHinweis: '„|“ trennt Takte (4/4); zwei Akkorde in einem Takt teilen ihn. Namen wie bei „Akkordname“.',
+           textHinweis: '„|“ trennt Takte; zwei Akkorde in einem Takt teilen ihn gleich, mit Punkten je Schlag ungleich: „C . . G“. Taktwechsel: „[3/4]“. Namen wie bei „Akkordname“.',
            tonart: 'Tonart', grundtonAria: 'Tonart der Folge (ein Wechsel verschiebt die ganze Folge)',
            tonartName: (ton, moll) => `${ton}-${moll ? 'Moll' : 'Dur'}`,
            tieferAria: 'ganze Folge einen Halbton tiefer', hoeherAria: 'ganze Folge einen Halbton höher',
@@ -3025,7 +3244,14 @@ const TEXTE = {
            vorlageName: (kurz, tonart) => `${kurz} in ${tonart}`,
            zurueck: 'vorheriger Akkord der Folge', vor: 'nächster Akkord der Folge',
            spielen: '▶ Folge abspielen', stopp: '■ Stopp', wiederholen: 'Wiederholen',
-           tempo: (bpm, takte) => `Tempo ${bpm} bpm (Regler unten) · ${takte ? takte + (takte === 1 ? ' Takt' : ' Takte') : 'keine Akkorde'}`,
+           takte: takte => takte ? takte + (takte === 1 ? ' Takt' : ' Takte') : 'keine Akkorde',
+           // Umbau Stufe 4: Taktart, Punkt-Schreibweise, Taktwechsel
+           taktart: 'Taktart', taktartAria: 'Taktart der Folge (gilt ab dem ersten Takt; „[3/4]“ in der Folge wechselt sie)',
+           taktartPh: 'z. B. 7/8 (2+2+3)', andere: 'andere …',
+           taktartSo: 'Taktart bitte so: „7/8“ oder „7/8 (2+2+3)“ (Zähler 2–15, Notenwert 4 oder 8)',
+           taktZeichen: (nr, n, ta, s, punktiert) => `Takt ${nr}: ${n} Zeichen, ${ta} hat ${s} ${s === 1 ? 'Schlag' : 'Schläge'}${punktiert ? ' (punktierte Viertel)' : ''} – je Schlag ein Akkord oder „.“`,
+           taktPunktVorn: nr => `Takt ${nr}: beginnt mit „.“ – zuerst ein Akkord, dann ein Punkt je weiterer Schlag`,
+           vermerkFalsch: v => `„${v}“ ist keine Taktart (so: [3/4], [6/8], [7/8 (2+2+3)])`,
            name: 'Name', namePh: 'z. B. Blues in A', nameAria: 'Name der Folge', speichern: 'Speichern',
            gespeichert: 'Gespeichert', listeAria: 'gespeicherte Folgen', keine: '(noch keine)', laden: 'Laden',
            umbenennen: 'Umbenennen', loeschen: 'Löschen', nichtErkannt: 'Nicht erkannt: ', unerkannt: 'Name nicht erkannt',
@@ -3061,6 +3287,46 @@ function texteEinsetzen(wurzel = document) {
   wurzel.querySelectorAll('[data-t-ph]').forEach(e => { e.placeholder = T(e.dataset.tPh); });
 }
 
+// ================= Taktart =================
+// Die eine Stelle, die aus einer Taktart Schläge, Betonungen und Dauer rechnet (Umbau Stufe 4); Metronom,
+// Vorzähler, Abspielen und Mitleuchten nutzen nur sie. Schreibweise „Zähler/Notenwert“, wahlweise mit Gruppierung
+// der Betonungen: „5/4 (3+2)“, „7/8 (2+2+3)“. Zähler 2–15, Notenwert 4 oder 8. Ohne Gruppierung: x/4 jeder Schlag
+// einzeln; 6/8, 9/8, 12/8 in Dreiergruppen; übrige x/8 in Zweiergruppen, bei ungeradem Zähler mit einer
+// Dreiergruppe am Ende (5/8 = 2+3, 7/8 = 2+2+3).
+// Gezählt wird (Tempo, Punkte in der Akkordfolge; Regel 17.12.2026): x/4 in Vierteln; x/8 aus lauter Dreiergruppen
+// (6/8, 9/8, 12/8) in punktierten Vierteln; übrige x/8 (5/8, 7/8, 9/8 (2+2+2+3) …) in Achteln.
+// Ergebnis: { text (sauber geschrieben), zaehler, nenner, gruppen, einheiten (Klicks je Takt: einer je Zählzeit
+// des Notenwerts), betonung (je Klick 0 kräftig = die 1, 1 mittel = Gruppenanfang, 2 leise), jeSchlag (Klicks je
+// gezähltem Schlag: 1 bzw. 3), schlaege (gezählte Schläge je Takt), zeichen (Notenwert des Tempos ♩, ♩. oder ♪),
+// dauer(tempo) (Sekunden je Klick) } oder null, wenn der Text keine Taktart ist.
+const TEMPO_MIN = 40, TEMPO_MAX = 300;
+const TAKTARTEN = ['2/4', '3/4', '4/4', '5/4 (3+2)', '6/8', '7/4', '7/8 (2+2+3)', '9/8', '9/8 (2+2+2+3)', '12/8'];
+const taktartSpeicher = {};
+function taktart(text) {
+  const s = String(text == null ? '' : text);
+  if (!(s in taktartSpeicher)) taktartSpeicher[s] = taktartLesen(s);
+  return taktartSpeicher[s];
+}
+function taktartLesen(s) {
+  const m = s.match(/^\s*(\d{1,2})\s*\/\s*(\d{1,2})\s*(?:\(\s*(\d+(?:\s*\+\s*\d+)*)\s*\))?\s*$/);
+  if (!m) return null;
+  const zaehler = +m[1], nenner = +m[2];
+  if (zaehler < 2 || zaehler > 15 || (nenner !== 4 && nenner !== 8)) return null;
+  let gruppen = m[3] ? m[3].split('+').map(Number) : null;
+  const eigene = !!gruppen;
+  if (gruppen && (gruppen.some(g => g < 1) || gruppen.reduce((a, b) => a + b, 0) !== zaehler)) return null;
+  if (!gruppen) gruppen = nenner === 4 ? Array(zaehler).fill(1)
+    : zaehler % 3 === 0 && zaehler >= 6 && zaehler <= 12 ? Array(zaehler / 3).fill(3)
+    : [...Array(Math.floor(zaehler / 2) - zaehler % 2).fill(2), ...(zaehler % 2 ? [3] : [])];
+  const punktiert = nenner === 8 && gruppen.length > 1 && gruppen.every(g => g === 3);
+  const jeSchlag = punktiert ? 3 : 1;
+  const betonung = [];
+  gruppen.forEach((g, gi) => { for (let i = 0; i < g; i++) betonung.push(i ? 2 : gi ? 1 : 0); });
+  return { text: `${zaehler}/${nenner}` + (eigene ? ` (${gruppen.join('+')})` : ''), zaehler, nenner, gruppen,
+           einheiten: zaehler, betonung, jeSchlag, schlaege: zaehler / jeSchlag,
+           zeichen: nenner === 4 ? '♩' : punktiert ? '♩.' : '♪', dauer: tempo => 60 / tempo / jeSchlag };
+}
+
 // ================= Zustand =================
 // Einstiege (früher Reiter „Skalen“ = griffbrett, „Akkorde“ = akkord)
 const EINSTIEGE = ['akkord', 'lied', 'griffbrett', 'wissen'];
@@ -3081,7 +3347,10 @@ const state = {
   cBassWahl: ['g'],                // Basstöne der Griffliste: g Grundton, t Terz/Vorhalt, q Quinte, s Septime, sonst Intervall (9, 11 …)
   cLage: [],                       // Lage-Filter: leer = alle; o = offen–4., m = 5.–8., h = 9.–11., x = ab 12.
   cAkk: '',                        // zuletzt angezeigter Akkord (Grundton|Töne|Bass); ein neuer setzt Lage und Griff zurück
-  ton: true, tempo: 100,           // Töne abspielen an/aus; Tempo für Skala und Arpeggio (Schläge/min, ein Ton je Achtel)
+  ton: true, tempo: 100,           // Töne abspielen an/aus; Tempo in gezählten Schlägen/min (Taktart: Notenwert), für alles
+  mTakt: '4/4',                    // Taktart des Metronoms außerhalb des Lieds (im Lied gilt die Taktart der Folge)
+  vorzaehler: true,                // Lied: ein Takt Klick vor der Folge
+  wdhSkala: false, wdhArp: false,  // Wiederholen in „Griffbrett lernen“ (Skala) bzw. im Einstieg „Akkord“ (Arpeggio)
   klang: 'gitarre',                // Klang beim Abspielen: gitarre | klavier
   cRate: {},                       // eigene Bewertung: { Akkordschlüssel: { Griff: 1 (★) | -1 (✕) } }
   cStil: 'lagerfeuer',             // Griffstil im Einstieg „Akkord“: lagerfeuer (Tabelle der gängigen Griffe) | standard
@@ -3118,7 +3387,11 @@ if (!state.cRate || typeof state.cRate !== 'object' || Array.isArray(state.cRate
 if (!Array.isArray(state.cBassWahl) || !state.cBassWahl.length) state.cBassWahl = ['g'];
 if (!Array.isArray(state.cLage)) state.cLage = [];
 if (!Array.isArray(state.offen)) state.offen = [];
-if (!(state.tempo >= 60 && state.tempo <= 200)) state.tempo = 100;
+if (!(state.tempo >= TEMPO_MIN && state.tempo <= TEMPO_MAX)) state.tempo = 100;
+state.tempo = Math.round(state.tempo);
+if (!taktart(state.mTakt)) state.mTakt = '4/4';
+state.vorzaehler = state.vorzaehler !== false;
+state.wdhSkala = state.wdhSkala === true; state.wdhArp = state.wdhArp === true;
 if (!['gitarre', 'klavier'].includes(state.klang)) state.klang = 'gitarre';
 if (!['lagerfeuer', 'standard'].includes(state.cStil)) state.cStil = 'lagerfeuer';
 if (!['finger', 'ton'].includes(state.cZeige)) state.cZeige = 'finger';
@@ -5130,8 +5403,8 @@ function renderSkalaErklaert() {
 // entsteht beim ersten Antippen (Safari erlaubt Ton erst nach einer Berührung).
 let audioCtx = null, skalenStand = null, letzterReiter = null;
 const tonPuffer = {};                       // MIDI -> { buf, rate }
-const tonProtokoll = [];                    // die letzten gespielten Töne { midi, t, s, f } (für Tests)
-let wiedergabe = null;                      // laufende Folge: { art, quellen (Töne mit stopp()), timer }
+const tonProtokoll = [];                    // die letzten gespielten Töne { midi, t, s, f, a (Audiozeit) } (für Tests)
+let wiedergabe = null;                      // laufende Skala bzw. Arpeggio: { art, quellen (Töne mit stopp()), timer, quelle (Taktgeber) }
 function audio() {
   if (!audioCtx) {
     const AC = window.AudioContext || window.webkitAudioContext;
@@ -5239,7 +5512,7 @@ const instrument = () => INSTRUMENTE[state.klang] || INSTRUMENTE.gitarre;
 // Griffbrett zur selben Zeit mit. s/f: Saite und Bund des Punkts; fehlen sie, leuchten alle Punkte mit genau
 // dieser Tonhöhe. Während einer Folge merkt sich „wiedergabe“ Ton und Zeitgeber, damit stoppe() alles anhält
 function ton(midi, wann = 0, s = null, f = null, laut = 0.32, dauer = null) {
-  tonProtokoll.push({ midi, t: +wann.toFixed(3), s, f, klang: state.klang });
+  tonProtokoll.push({ midi, t: +wann.toFixed(3), s, f, klang: state.klang, a: audioCtx ? +(audioCtx.currentTime + 0.02 + wann).toFixed(4) : null });
   if (tonProtokoll.length > 300) tonProtokoll.shift();
   const klang = instrument().spiele(midi, wann, laut, dauer);
   const timer = setTimeout(() => leuchte(midi, s, f), Math.max(0, wann * 1000));
@@ -5256,21 +5529,39 @@ function leuchte(midi, s, f) {
 }
 function stoppe() {
   if (!wiedergabe) return;
-  wiedergabe.quellen.forEach(q => q.stopp());
-  wiedergabe.timer.forEach(clearTimeout);
+  const w = wiedergabe;
   wiedergabe = null;
+  w.quellen.forEach(q => q.stopp());
+  w.timer.forEach(clearTimeout);
+  Uhr.stoppeQuelle(w.quelle);
   zeigeWiedergabe();
 }
-// Folge starten: töne = [{ midi, s, f, t }] mit t in Sekunden; ein zweiter Tipp auf denselben Knopf hält an
+// Sekunden ab jetzt bis zur Audiozeit t (für ton() und spiele(), die „wann“ ab jetzt erwarten)
+const bis = t => audioCtx ? Math.max(0, t - audioCtx.currentTime - 0.02) : 0;
+// Skala bzw. Arpeggio im Takt spielen: töne = [{ midi, s, f }], ein Ton je Achtel, jeder Durchgang beginnt mit einem
+// Takt (Taktart des Metronoms). Wiederholen: am Ende des Durchgangs von vorn. Ein zweiter Tipp auf denselben Knopf hält an
 function spieleFolge(art, toene) {
   Akkordfolge.stopp();
   const lief = wiedergabe && wiedergabe.art;
   stoppe();
   if (lief === art || !state.ton || !toene.length) return;
-  wiedergabe = { art, quellen: [], timer: [] };
-  toene.forEach(n => ton(n.midi, n.t, n.s, n.f));
-  const ende = Math.max(...toene.map(n => n.t)) + 0.5;
-  wiedergabe.timer.push(setTimeout(() => { wiedergabe = null; zeigeWiedergabe(); }, ende * 1000));
+  const tk = taktart(metronomTaktart()), proKlick = 8 / tk.nenner;   // Achtel je Klick (x/4: 2, x/8: 1)
+  const takteJe = Math.ceil(toene.length / (proKlick * tk.einheiten));
+  const wdh = () => art === 'skala' ? state.wdhSkala : state.tab === 'akkord' && state.wdhArp;
+  const quelle = {
+    takt: n => n > 0 && n % takteJe === 0 && !wdh() ? null : tk.text,
+    klick: () => false,
+    einheit(n, u, wann, dauer) {
+      const pos = ((n % takteJe) * tk.einheiten + u) * proKlick;
+      for (let a = 0; a < proKlick; a++) {
+        const x = toene[pos + a];
+        if (x) ton(x.midi, bis(wann + a * dauer / proKlick), x.s, x.f);
+      }
+    },
+    ende: () => { if (wiedergabe && wiedergabe.quelle === quelle) { wiedergabe = null; zeigeWiedergabe(); } }
+  };
+  wiedergabe = { art, quellen: [], timer: [], quelle };
+  if (!Uhr.starte(quelle)) wiedergabe = null;
   zeigeWiedergabe();
 }
 function zeigeWiedergabe() {
@@ -5282,14 +5573,13 @@ function zeigeWiedergabe() {
     $(id).classList.toggle('laeuft', art === a);
   });
 }
-const achtel = () => 60 / state.tempo / 2;
 function spieleEinzelton(s, f) {
   if (!state.ton) return;
   ton(TUNING[state.tuning].open[s] + f, 0, s, f);
 }
 // Skala: mit Position bzw. Box deren Töne von der tiefen zur hohen Saite (nur der erste Bundbereich,
 // falls sich die Box weiter oben wiederholt); bei „ganze Skala“ eine Oktave ab dem tiefsten Grundton.
-// Auf- und abwärts, ein Ton je Achtel
+// Auf- und abwärts (gespielt ein Ton je Achtel, spieleFolge)
 function skalenFolge() {
   const open = TUNING[state.tuning].open, st = skalenStand;
   if (!st) return [];
@@ -5307,8 +5597,7 @@ function skalenFolge() {
     auf = [];
     for (let m = tief; m <= tief + 12; m++) if (ivs.includes(mod12(m - state.root))) auf.push({ midi: m, s: null, f: null });
   }
-  const folge = auf.concat(auf.slice(0, -1).reverse());
-  return folge.map((n, i) => ({ ...n, t: i * achtel() }));
+  return auf.concat(auf.slice(0, -1).reverse());
 }
 // Akkord: gewählter Griff (Griffliste bzw. „Griff eingeben“) von der tiefen zur hohen Saite; ohne Griff
 // („alle Akkordtöne“) eng in Grundstellung, Grundton zwischen C3 und H3, Optionstöne eine Oktave höher,
@@ -5326,31 +5615,182 @@ function akkordToene() {
     toene.unshift({ midi: grund - 12 + mod12(d.tiefster - d.pick.root), s: null, f: null });
   return toene;
 }
-function anschlag() {
+// wann: Sekunden ab jetzt (Akkordfolge: genau auf dem Schlag)
+function anschlag(wann = 0) {
   const t = akkordToene();
   if (!state.ton || !t.length) return;
   stoppe();
   // wie angeschlagen wird (versetzt, Lautstärke), bestimmt das Instrument
   const art = instrument().anschlag(t.length);
-  t.forEach((n, i) => ton(n.midi, art[i].wann, n.s, n.f, art[i].laut));
+  t.forEach((n, i) => ton(n.midi, wann + art[i].wann, n.s, n.f, art[i].laut));
 }
 function arpeggio() {
-  spieleFolge('arpeggio', akkordToene().map((n, i) => ({ ...n, t: i * achtel() })));
+  spieleFolge('arpeggio', akkordToene());
+}
+
+// ================= Metronom und Taktgeber =================
+// Klick des Metronoms (Weiche „Instrument“, wie die Klänge oben selbst erzeugt): kurzer Ton mit schnellem Abklingen,
+// je Betonung höher und lauter (0 kräftig = die 1, 1 mittel = Gruppenanfang, 2 leise = übrige Klicks)
+const klickPuffer = {};
+function klickPufferFuer(ctx, stufe) {
+  if (klickPuffer[stufe]) return klickPuffer[stufe];
+  const sr = ctx.sampleRate, len = Math.floor(sr * 0.07), y = new Float32Array(len);
+  const f = [1760, 1320, 1050][stufe], an = sr * 0.0015;
+  for (let i = 0; i < len; i++) { const t = i / sr; y[i] = Math.sin(2 * Math.PI * f * t) * Math.exp(-t * 60) * Math.min(1, i / an); }
+  const aus = Math.floor(sr * 0.01);
+  for (let i = 0; i < aus; i++) y[len - 1 - i] *= i / aus;
+  const buf = ctx.createBuffer(1, len, sr);
+  buf.copyToChannel ? buf.copyToChannel(y, 0) : buf.getChannelData(0).set(y);
+  return (klickPuffer[stufe] = { buf, rate: 1 });
+}
+INSTRUMENTE.klick = {
+  spiele(stufe, wann) { const ctx = audio(); return ctx && pufferTon(ctx, klickPufferFuer(ctx, stufe), wann, [0.55, 0.34, 0.18][stufe]); }
+};
+let metronomAn = false;                     // Metronom läuft (wird nicht gespeichert: Ton erst nach einer Berührung)
+const klickProtokoll = [];                  // die letzten Klicks { stufe, t (Audiozeit) } (für Tests)
+// Taktart des Metronoms: im Lied die des ersten Takts der Folge (wie der Vorzähler), sonst die der Fußleiste
+const metronomTaktart = () => state.tab === 'lied' ? Akkordfolge.startTaktart() : state.mTakt;
+
+// Taktgeber für alles, was im Takt läuft: Metronom, Vorzähler, Akkordfolge, Skala, Arpeggio. Plant Klicks und
+// Ereignisse kurz voraus auf der Uhr des AudioContext (genauer als Zeitgeber); das Tempo wird je Klick neu gelesen,
+// der Regler wirkt also sofort. Eine Quelle bestimmt Takt für Takt, was läuft:
+//   takt(n)                    Taktart (Text) des Takts n (ab 0) oder null: die Quelle ist zu Ende
+//   klick(n)                   Klick in Takt n auch ohne Metronom (Vorzähler)
+//   einheit(n, u, wann, dauer) Klick u des Takts n beginnt zur Audiozeit wann und dauert dauer Sekunden
+//   ende()                     die Quelle ist durchgelaufen (nicht nach stoppeQuelle)
+// Ohne Quelle läuft der Taktgeber frei in der Taktart des Metronoms, solange das Metronom an ist.
+const Uhr = (() => {
+  const VORLAUF = 0.15, SCHRITT_MS = 25;
+  let lauf = null;   // { ctx, naechste (Audiozeit des nächsten Klicks), n, u, takt, quelle, timer: Map id → Quelle, zeiger, quellen }
+  const frei = () => ({ frei: true, takt: () => metronomTaktart(), klick: () => false, einheit() {} });
+  // fn zur Audiozeit wann ausführen (Bildschirm); Zeitgeber einer Quelle fallen mit ihr weg
+  function zu(wann, fn, quelle = null) {
+    const id = setTimeout(() => { if (lauf) lauf.timer.delete(id); fn(); }, Math.max(0, (wann - lauf.ctx.currentTime) * 1000));
+    lauf.timer.set(id, quelle);
+  }
+  function klick(stufe, wann) {
+    klickProtokoll.push({ stufe, t: +wann.toFixed(4) });
+    if (klickProtokoll.length > 300) klickProtokoll.shift();
+    const q = INSTRUMENTE.klick.spiele(stufe, bis(wann));
+    if (q) { lauf.quellen.push(q); if (lauf.quellen.length > 16) lauf.quellen.shift(); }
+  }
+  function neuerTakt() {
+    lauf.n++; lauf.u = 0;
+    let t = lauf.quelle.takt(lauf.n);
+    if (t === null) {
+      const q = lauf.quelle;
+      if (q.ende) zu(lauf.naechste, q.ende);
+      lauf.quelle = frei(); lauf.n = 0;
+      if (!metronomAn) { auslaufen(); return false; }
+      t = lauf.quelle.takt(0);
+    }
+    lauf.takt = taktart(t) || taktart('4/4');
+    return true;
+  }
+  // nichts mehr planen; was schon geplant ist (letzte Töne, Anzeige, ende), läuft noch ab
+  function auslaufen() {
+    clearTimeout(lauf.zeiger);
+    const l = lauf;
+    zu(lauf.naechste, () => { if (lauf === l) { lauf = null; zeigeSchlag(null); } });
+    l.zeiger = null; l.aus = true;
+  }
+  function schritt() {
+    if (!lauf || lauf.aus) return;
+    const ctx = lauf.ctx;
+    while (lauf.naechste < ctx.currentTime + VORLAUF) {
+      if (!lauf.takt || lauf.u >= lauf.takt.einheiten) { if (!neuerTakt()) return; }
+      const { takt, n, u, quelle } = lauf, wann = lauf.naechste, dauer = takt.dauer(state.tempo);
+      if (metronomAn || quelle.klick(n)) klick(takt.betonung[u], wann);
+      zu(wann, () => zeigeSchlag(takt, u));
+      quelle.einheit(n, u, wann, dauer);
+      lauf.naechste += dauer; lauf.u++;
+    }
+    lauf.zeiger = setTimeout(schritt, SCHRITT_MS);
+  }
+  // alles sofort anhalten (Klicks, Zeitgeber)
+  function halt() {
+    if (!lauf) return;
+    clearTimeout(lauf.zeiger);
+    lauf.timer.forEach((q, id) => clearTimeout(id));
+    lauf.quellen.forEach(q => q.stopp());
+    lauf = null;
+    zeigeSchlag(null);
+  }
+  // mit einer Quelle (oder frei) neu beginnen: Takt 1 beginnt jetzt
+  function starte(quelle = null) {
+    const ctx = audio();
+    if (!ctx) return false;
+    halt();
+    lauf = { ctx, naechste: ctx.currentTime + 0.06, n: -1, u: 0, takt: null, quelle: quelle || frei(),
+             timer: new Map(), zeiger: null, quellen: [] };
+    schritt();
+    return true;
+  }
+  // eine Quelle anhalten (ohne ende); das Metronom läuft weiter, wenn es an ist
+  function stoppeQuelle(quelle) {
+    if (!lauf || lauf.quelle.frei || (quelle && lauf.quelle !== quelle)) return;
+    lauf.timer.forEach((q, id) => { if (q === lauf.quelle) { clearTimeout(id); lauf.timer.delete(id); } });
+    if (!metronomAn) { halt(); return; }
+    lauf.quelle = frei(); lauf.n = 0;
+  }
+  return {
+    starte, stoppeQuelle, halt,
+    // Zeitgeber der laufenden Quelle (in quelle.einheit aufrufen)
+    zu: (wann, fn) => { if (lauf) zu(wann, fn, lauf.quelle); },
+    laeuft: () => !!lauf && !lauf.aus,
+    frei: () => !!lauf && lauf.quelle.frei,
+    takt: () => lauf && lauf.takt
+  };
+})();
+// Metronom an/aus: an läuft es frei weiter (auch zwischen dem Abspielen), aus klickt es nicht mehr
+function setzeMetronom(an) {
+  metronomAn = an;
+  if (an && !Uhr.laeuft()) Uhr.starte();
+  else if (!an && Uhr.frei()) Uhr.halt();
+  render();
+}
+// Schlaganzeige: ein Kreis je Klick, Gruppenanfänge groß, die 1 rot umrandet, der laufende Klick gefüllt;
+// takt = null: in Ruhe (Taktart des Metronoms); schreibt auch das Tempo mit Notenwert („100 ♩“, „60 ♩.“)
+let schlagGezeigt = '';
+function zeigeSchlag(takt, u = -1) {
+  const t = takt || taktart(metronomTaktart()) || taktart('4/4'), box = $('mSchlag');
+  if (!box) return;
+  if (schlagGezeigt !== t.text) {
+    schlagGezeigt = t.text;
+    box.innerHTML = t.betonung.map(b => `<span class="${b === 0 ? 'gruppe eins' : b === 1 ? 'gruppe' : ''}"></span>`).join('');
+  }
+  if (u !== -2) [...box.children].forEach((c, i) => c.classList.toggle('jetzt', i === u));   // -2: nur Tempo neu
+  $('tempoOut').textContent = state.tempo + ' ' + t.zeichen;
+}
+// Tempo tippen: aus den letzten Tipps (mindestens 3, Abstand unter 2 s) gemittelt, im erlaubten Bereich
+const tipps = [];
+function tippeTempo() {
+  const jetzt = performance.now();
+  if (tipps.length && jetzt - tipps[tipps.length - 1] >= 2000) tipps.length = 0;
+  tipps.push(jetzt);
+  if (tipps.length > 8) tipps.shift();
+  if (tipps.length < 3) return;
+  const mittel = (tipps[tipps.length - 1] - tipps[0]) / (tipps.length - 1);
+  state.tempo = Math.max(TEMPO_MIN, Math.min(TEMPO_MAX, Math.round(60000 / mittel)));
+  render();
 }
 
 // ================= Akkordfolge =================
 // Eigener Baustein (Stufe 1 der Idee „Backing Tracks“): Eingabe, Vorlagen, Durchschalten, Abspielen, Speichern.
 // Datenformat einer Folge (eigenständig, in der README beschrieben):
-//   { format: 'akkordfolge', version: 1, name, grundton: 0–11 (C = 0, Tonart der Folge), taktart: '4/4',
-//     tempo: Schläge/min, takte: [[{ akkord: 'Am', schlaege: 4 }], [{ akkord: 'C', schlaege: 2 }, { akkord: 'G', schlaege: 2 }]],
-//            // je Takt die Akkorde mit ihrer Dauer in Schlägen (seit Version 2, Befund 5 Stufe 3); heute ergibt sie sich
-//            // aus der gleichmäßigen Aufteilung des Takts. Version 1 hatte nur Namen ([['Am'], ['C', 'G']]): beim Laden umgerechnet
+//   { format: 'akkordfolge', version: 3, name, grundton: 0–11 (C = 0, Tonart der Folge),
+//     taktart: '4/4' (Taktart der Folge, Feld „Taktart“; Schreibweise siehe taktart()),
+//     tempo: gezählte Schläge/min,
+//     takte: [{ taktart: '3/4', akkorde: [{ akkord: 'Am', schlaege: 2 }, { akkord: 'G', schlaege: 1 }] }, …],
+//            // je Takt seine Taktart und die Akkorde mit ihrer Dauer in gezählten Schlägen (6/8: punktierte Viertel,
+//            // 7/8: Achtel). Version 2 (Befund 5 Stufe 3): takte = [[{ akkord, schlaege }]] ohne Taktart (4/4);
+//            // Version 1: nur Namen ([['Am'], ['C', 'G']]). Beide werden beim Laden umgerechnet
 //     moll: true/false (Tongeschlecht der Tonart: Moll bzw. Dur),
 //     deutsch: true/false (Schreibweise der Namen: deutsch H/B/Fis oder international B/B♭/F♯),
 //     kapo: 0–9 (Bund des Kapodasters, 0 = ohne; seit Umbau Stufe 3, fehlt bei Folgen von vorher = ohne) }
 // Die Akkorde stehen immer so, wie sie klingen; mit Kapo zeigt die App die Griffe, die man greift (klingender Akkord
 // um kapo Halbtöne tiefer, Schreibweise nach der gegriffenen Tonart: griffName).
-// Gespeichert getrennt vom übrigen Zustand unter „akkordfolgen-v1“: { text, grundton, moll, deutsch, name,
+// Gespeichert getrennt vom übrigen Zustand unter „akkordfolgen-v1“: { text, grundton, moll, deutsch, name, taktart,
 // wiederholen, index, gespeichert: [Folge …] }. Die Folge steht immer in der Schreibweise der App (Schalter
 // „Deutsch“): abgleichen() schreibt sie um, sobald die beiden auseinanderliegen. Die Tonart (grundton, moll)
 // ergibt sich aus dem ersten Akkord (kleine Terz → Moll, sonst Dur; tonartBestimmen), bei Vorlagen aus der Vorlage;
@@ -5358,16 +5798,23 @@ function arpeggio() {
 // Umbau Stufe 1 steht der Baustein im eigenen Einstieg „Lied / Akkordfolge“. Texte: app.texte (TEXTE.folge).
 const Akkordfolge = (() => {
   const SPEICHER = 'akkordfolgen-v1';
-  const z = { text: '', grundton: 9, moll: false, name: '', wiederholen: true, index: -1, gespeichert: [], kapo: 0, erster: '' };
+  const z = { text: '', grundton: 9, moll: false, name: '', wiederholen: true, index: -1, gespeichert: [], kapo: 0, erster: '', taktart: '4/4' };
   try { Object.assign(z, JSON.parse(localStorage.getItem(SPEICHER) || '{}')); } catch (e) {}
   delete z.offen;                  // früher: Bereich auf- bzw. zugeklappt (vor dem eigenen Einstieg)
   if (!Array.isArray(z.gespeichert)) z.gespeichert = [];
-  // Version 1 → 2: Takte als Namen → Akkorde mit Dauer in Schlägen (gleichmäßig geteilt, wie bisher gespielt)
-  const SCHLAEGE = 4;                                    // Schläge je Takt (4/4; Taktarten kommen mit Stufe 4)
+  // Version 1 und 2 → 3: Takte als Namen bzw. [{ akkord, schlaege }] → { taktart: '4/4', akkorde: [{ akkord, schlaege }] }
+  // (Dauer gleichmäßig geteilt, wie bisher gespielt); Version 3 wird nur geprüft
+  const SCHLAEGE = 4;                                    // Schläge je Takt in Version 1 und 2 (immer 4/4)
   const mitDauer = takte => takte.filter(t => Array.isArray(t) && t.length).map(t => t.map(x =>
     typeof x === 'string' ? { akkord: x, schlaege: SCHLAEGE / t.length } : { akkord: String(x && x.akkord || ''), schlaege: +(x && x.schlaege) || SCHLAEGE / t.length }));
-  const umrechnen = f => { if (f.version !== 2) { f.takte = mitDauer(f.takte); f.version = 2; } return f; };
+  const umrechnen = f => {
+    if (f.version !== 3) { f.takte = mitDauer(f.takte).map(akkorde => ({ taktart: '4/4', akkorde })); f.taktart = '4/4'; f.version = 3; }
+    f.takte = f.takte.filter(t => t && Array.isArray(t.akkorde) && t.akkorde.length)
+      .map(t => ({ taktart: String(t.taktart || f.taktart || '4/4'), akkorde: t.akkorde.map(x => ({ akkord: String(x && x.akkord || ''), schlaege: +(x && x.schlaege) || 1 })) }));
+    return f;
+  };
   z.gespeichert = z.gespeichert.filter(f => f && f.format === 'akkordfolge' && Array.isArray(f.takte)).map(umrechnen);
+  if (typeof z.taktart !== 'string') z.taktart = '4/4';
   if (!(z.grundton >= 0 && z.grundton <= 11)) z.grundton = 9;
   z.moll = z.moll === true;
   const kapoOk = k => Number.isInteger(k) && k >= 0 && k <= 9;
@@ -5377,20 +5824,77 @@ const Akkordfolge = (() => {
   let app = null, d = null, lauf = null, T = null;   // d: Bedienelemente; lauf: { soll, timer } während des Abspielens; T: Texte
   let tonartOffen = false;                           // Auswahl „Tonart stimmt nicht?“ aufgeklappt
 
-  // Text -> Takte: „|“ trennt Takte, Leerzeichen die Akkorde eines Takts; leere Takte fallen weg
-  const takteAus = text => text.split('|').map(t => t.trim().split(/\s+/).filter(Boolean)).filter(t => t.length);
-  const textAus = takte => takte.map(t => t.map(x => typeof x === 'string' ? x : x.akkord).join(' ')).join(' | ');
-  // Text -> Takte mit Dauer: [[{ akkord, schlaege }]]; die einzige Stelle, die die Dauer festlegt (heute: der Takt
-  // gleichmäßig geteilt; die Punkt-Schreibweise kommt mit Stufe 4). Abspielen und Hervorhebung lesen nur „schlaege“
-  const takteDaten = text => mitDauer(takteAus(text));
+  // Text der Folge lesen (Umbau Stufe 4). Zeichen: „|“ trennt Takte; „[3/4]“ ist ein Vermerk und ändert die Taktart
+  // ab dem Takt, vor dessen erstem Akkord er steht (steht er mitten im Takt: ab dem folgenden); „.“ verlängert den
+  // Akkord davor um einen gezählten Schlag; alles andere ist ein Akkordname. Leere Takte fallen weg.
+  const ZEICHEN = /\[[^\]|]*\]?|\||[^\s|[]+/g;
+  const istAkkord = w => w !== '|' && w !== '.' && w[0] !== '[';
+  const akkordNamen = text => (text.match(ZEICHEN) || []).filter(istAkkord);
+  // nur die Akkordnamen umschreiben; Takte, Punkte, Vermerke und Abstände bleiben, wie sie sind
+  const ersetzeAkkorde = (text, fn) => text.replace(ZEICHEN, w => istAkkord(w) ? fn(w) : w);
+  // Die einzige Stelle, die Dauer und Taktart der Akkorde festlegt; Abspielen und Hervorhebung lesen nur ihr Ergebnis.
+  // Ergebnis: { takte: [{ taktart (Objekt aus app.taktart), akkorde: [{ akkord, schlaege, start }], fehler }], fehler: [] }
+  // (schlaege, start in gezählten Schlägen). Ohne Punkte teilen die Akkorde den Takt gleichmäßig; mit Punkten steht
+  // jedes Zeichen für einen Schlag und ihre Zahl muss zur Taktart passen, sonst eine Meldung am Takt (nicht still
+  // korrigieren; gespielt wird der Takt dann gleichmäßig geteilt)
+  function analyse(text = z.text, basis = z.taktart) {
+    let ta = app.taktart(basis) || app.taktart('4/4'), danach = null, zeichen = [], nr = 0;
+    const takte = [], fehler = [];
+    const abschliessen = () => {
+      if (zeichen.length) {
+        nr++;                                              // Nummer wie im Text (auch Takte nur aus Punkten zählen)
+        const punkte = zeichen.includes('.');
+        let f = null, akkorde = [];
+        if (punkte && zeichen[0] === '.') f = T.taktPunktVorn(nr);
+        else if (punkte && zeichen.length !== ta.schlaege) f = T.taktZeichen(nr, zeichen.length, ta.text, ta.schlaege, ta.jeSchlag > 1);
+        if (punkte && !f) zeichen.forEach((w, k) => { if (w === '.') akkorde[akkorde.length - 1].schlaege++; else akkorde.push({ akkord: w, schlaege: 1, start: k }); });
+        else {
+          const namen = zeichen.filter(w => w !== '.');
+          akkorde = namen.map((akkord, k) => ({ akkord, schlaege: ta.schlaege / namen.length, start: k * ta.schlaege / namen.length }));
+        }
+        if (f) fehler.push(f);
+        if (akkorde.length) takte.push({ taktart: ta, akkorde, punkte: punkte && !f, fehler: f });
+      }
+      zeichen = [];
+      if (danach) { ta = danach; danach = null; }
+    };
+    (text.match(ZEICHEN) || []).forEach(w => {
+      if (w === '|') abschliessen();
+      else if (w[0] === '[') {
+        const neu = app.taktart(w.replace(/^\[|\]$/g, ''));
+        if (!neu || !w.endsWith(']')) fehler.push(T.vermerkFalsch(w));
+        else if (zeichen.length) danach = neu;
+        else ta = neu;
+      } else zeichen.push(w);
+    });
+    abschliessen();
+    return { takte, fehler };
+  }
+  // Takte (Daten, Version 3) -> Text: Vermerk, wo die Taktart wechselt; Punkte, wo die Dauer ungleich verteilt ist
+  function textAus(takte, basis = z.taktart) {
+    let vorher = (app.taktart(basis) || app.taktart('4/4')).text;
+    return takte.map(t => {
+      const ta = app.taktart(t.taktart) || app.taktart('4/4'), n = t.akkorde.length;
+      let s = '';
+      if (ta.text !== vorher) { s = `[${ta.text}] `; vorher = ta.text; }
+      const gleich = t.akkorde.every(a => Math.abs(a.schlaege - ta.schlaege / n) < 1e-6);
+      const ganz = t.akkorde.every(a => Number.isInteger(a.schlaege) && a.schlaege >= 1)
+        && t.akkorde.reduce((x, a) => x + a.schlaege, 0) === ta.schlaege;
+      return s + (gleich || !ganz ? t.akkorde.map(a => a.akkord).join(' ')
+        : t.akkorde.map(a => [a.akkord, ...Array(a.schlaege - 1).fill('.')].join(' ')).join(' '));
+    }).join(' | ');
+  }
+  const takteDaten = (text = z.text) => analyse(text).takte.map(t => ({ taktart: t.taktart.text,
+    akkorde: t.akkorde.map(({ akkord, schlaege }) => ({ akkord, schlaege })) }));
   // Griff zum klingenden Akkord bei Kapo k: k Halbtöne tiefer, geschrieben wie in der gegriffenen Tonart (Tonart − k),
   // nach derselben Regel wie beim Transponieren (Frage an den Chat 1, vorläufig)
   const griffName = (name, k = z.kapo) => k ? app.umschreiben(name, -k, app.deutsch(), z.grundton, z.moll) : name;
-  // alle Akkorde der Reihe nach: { name (klingend), griff (mit Kapo gegriffen), takt, dauer (Schläge), ok }
-  const akkorde = () => takteDaten(z.text).flatMap((t, takt) =>
-    t.map(({ akkord: name, schlaege }) => { const ok = app.gueltig(name); return { name, griff: ok ? griffName(name) : name, takt, dauer: schlaege, ok }; }));
-  const folge = () => ({ format: 'akkordfolge', version: 2, name: z.name.trim(), grundton: z.grundton,
-                         taktart: '4/4', tempo: app.tempo(), takte: takteDaten(z.text), moll: z.moll, deutsch: z.deutsch, kapo: z.kapo });
+  // alle Akkorde der Reihe nach: { name (klingend), griff (mit Kapo gegriffen), takt, dauer und start (gezählte
+  // Schläge im Takt), ok }
+  const akkorde = () => analyse().takte.flatMap((t, takt) =>
+    t.akkorde.map(({ akkord: name, schlaege, start }) => { const ok = app.gueltig(name); return { name, griff: ok ? griffName(name) : name, takt, dauer: schlaege, start, ok }; }));
+  const folge = () => ({ format: 'akkordfolge', version: 3, name: z.name.trim(), grundton: z.grundton,
+                         taktart: z.taktart, tempo: app.tempo(), takte: takteDaten(), moll: z.moll, deutsch: z.deutsch, kapo: z.kapo });
   // klingender Akkord zu einem gegriffenen (für den großen Namen „C (klingt D)“)
   const klingt = griff => { const a = akkorde().find(a => a.griff === griff); return a ? a.name : null; };
 
@@ -5420,11 +5924,11 @@ const Akkordfolge = (() => {
     const um = n => app.umschreiben(n, ht, dAlt, von, moll);
     const v = VORLAGEN.find(v => [dAlt, !dAlt].some(dt => z.name === vorlagenName(v, von, dt)));
     const vorher = akkorde(), gezeigt = app.aktuellerName(), klingendGezeigt = klingt(gezeigt);
-    z.text = textAus(takteAus(z.text).map(tk => tk.map(um)));
+    z.text = ersetzeAkkorde(z.text, um);
     if (v) z.name = vorlagenName(v, (z.grundton + ht + 12) % 12, deutsch);
     z.grundton = (z.grundton + ht + 12) % 12;
     z.deutsch = deutsch;
-    z.erster = takteAus(z.text).flat()[0] || '';
+    z.erster = akkordNamen(z.text)[0] || '';
     sichern();
     if (d) { d.text.value = z.text; d.name.value = z.name; }
     // gezeigten Akkord der Folge mitnehmen: beim Verschieben neu wählen (Griff nah am bisherigen), sonst nur umbenennen
@@ -5443,7 +5947,7 @@ const Akkordfolge = (() => {
   // Tonart aus dem ersten Akkord der Folge (Eintippen, Laden, Start); ist er nicht lesbar, bleibt die bisherige.
   // Nur wenn sich der erste Akkord geändert hat: eine von Hand korrigierte Tonart bleibt beim Weitertippen (Stufe 3)
   function tonartBestimmen(immer = false) {
-    const erster = takteAus(z.text).flat()[0];
+    const erster = akkordNamen(z.text)[0];
     if (!immer && erster === z.erster) return;
     const ta = erster && app.tonartAus(erster);
     if (!ta) return;
@@ -5452,10 +5956,16 @@ const Akkordfolge = (() => {
   }
   // Tonart korrigieren (Stufe 3): ändert nur Tonart (Beschriftung, Stufen, Zieltöne), nicht die Akkorde
   function korrigiereTonart(g, moll) {
-    z.grundton = g; z.moll = moll; z.erster = takteAus(z.text).flat()[0] || '';
+    z.grundton = g; z.moll = moll; z.erster = akkordNamen(z.text)[0] || '';
     tonartOffen = false;
     sichern();
     if (z.index >= 0 && z.index < akkorde().length) waehle(z.index); else app.neuZeichnen();
+  }
+  // Taktart der Folge (Feld „Taktart“): gilt ab dem ersten Takt bis zum ersten Vermerk
+  function setzeTaktart(text) {
+    const ta = app.taktart(text);
+    if (!ta || ta.text === z.taktart) return;
+    stopp(); z.taktart = ta.text; sichern(); app.neuZeichnen();
   }
   // Kapo einstellen (0–9): die Folge klingt gleich, gezeigt werden die Griffe dahinter
   function setzeKapo(k) {
@@ -5488,14 +5998,14 @@ const Akkordfolge = (() => {
     if (!m) { if (enter && KAPO_ANFANG.test(d.text.value)) d.meldung.textContent = T.kapoSo; return false; }
     const k = +m[1], rest = m[2];
     if (k < 1 || k > 9) { d.meldung.textContent = T.kapoFalsch; return true; }
-    const takte = takteAus(rest);
-    if (!takte.length) { d.meldung.textContent = T.kapoWartet; return true; }
+    const namen = akkordNamen(rest);
+    if (!namen.length) { d.meldung.textContent = T.kapoWartet; return true; }
     stopp();
-    const ta = app.tonartAus(takte[0][0]) || { grundton: (z.grundton - z.kapo + 12) % 12, moll: z.moll };
+    const ta = app.tonartAus(namen[0]) || { grundton: (z.grundton - z.kapo + 12) % 12, moll: z.moll };
     const deutsch = app.deutsch();
-    z.text = textAus(takte.map(t => t.map(n => app.umschreiben(n, k, deutsch, ta.grundton, ta.moll))));
+    z.text = ersetzeAkkorde(rest.trim(), n => app.umschreiben(n, k, deutsch, ta.grundton, ta.moll));
     z.grundton = (ta.grundton + k) % 12; z.moll = ta.moll; z.deutsch = deutsch; z.kapo = k;
-    z.erster = takteAus(z.text).flat()[0] || '';
+    z.erster = akkordNamen(z.text)[0] || '';
     sichern();
     d.text.value = z.text;
     d.meldung.textContent = T.umgerechnet(k, z.text);
@@ -5515,7 +6025,7 @@ const Akkordfolge = (() => {
 
   function stopp() {
     if (!lauf) return;
-    clearTimeout(lauf.timer);
+    app.stoppeTakte(lauf);
     lauf = null;
     if (d) zeige();
   }
@@ -5528,35 +6038,29 @@ const Akkordfolge = (() => {
     app.waehleAkkord(l[i].griff, i === 0 ? null : app.lage());
   }
   const manuell = i => { stopp(); waehle(i); };
-  // Abspielen: ein Anschlag je Akkord, Dauer aus dem Feld „schlaege“ des Akkords (takteDaten); das Tempo
-  // wird bei jedem Akkord neu gelesen (Regler wirkt sofort). Zeitplan ohne Aufsummieren von Verzögerungen
+  // Abspielen: ein Anschlag je Akkord auf seinem Schlag (start, analyse), Takt für Takt in seiner Taktart; den Takt
+  // gibt der Taktgeber der App (Metronom, Vorzähler, Tempo). lauf: Kennung des Abspielens beim Taktgeber
   function spiele() {
     if (lauf) return stopp();
-    const l = akkorde();
-    if (!l.length || !app.tonAn()) return;
+    const a = analyse();
+    if (!a.takte.length || !app.tonAn()) return;
     app.stoppeAndere();
     let i = 0;
-    lauf = { soll: performance.now(), timer: null };
-    const weiter = () => {
-      if (!lauf) return;
-      if (i >= l.length) {
-        if (!z.wiederholen) { stopp(); return; }
-        i = 0;
-      }
-      waehle(i);
-      app.anschlag();
-      lauf.soll += l[i].dauer * 60000 / app.tempo();
-      i++;
-      lauf.timer = setTimeout(weiter, Math.max(0, lauf.soll - performance.now()));
-    };
-    weiter();
+    const takte = a.takte.map(t => ({ taktart: t.taktart.text, akkorde: t.akkorde.map(x => ({ i: i++, start: x.start })) }));
+    const ich = app.spieleTakte({
+      takte, wiederholen: () => z.wiederholen,
+      akkord: (k, wann) => { if (lauf !== ich) return; waehle(k); app.anschlag(wann()); },
+      ende: () => { if (lauf === ich) { lauf = null; zeige(); } }
+    });
+    lauf = ich;
     zeige();
   }
   function vorlage(v) {
     stopp();
-    z.text = textAus(v.takte.map(t => t.map(([stufe, ht, zus]) => app.stufenName(z.grundton, v.moll, stufe, ht, zus))));
+    z.text = v.takte.map(t => t.map(([stufe, ht, zus]) => app.stufenName(z.grundton, v.moll, stufe, ht, zus)).join(' ')).join(' | ');
+    z.taktart = '4/4';                                     // Vorlagen stehen im 4/4-Takt
     z.moll = v.moll; z.deutsch = app.deutsch();
-    z.erster = takteAus(z.text).flat()[0] || '';
+    z.erster = akkordNamen(z.text)[0] || '';
     z.name = vorlagenName(v, z.grundton, z.deutsch);
     d.text.value = z.text; d.name.value = z.name;
     waehle(0);
@@ -5577,13 +6081,15 @@ const Akkordfolge = (() => {
   function setze(f) {
     if (!f || !Array.isArray(f.takte)) return;
     stopp();
-    umrechnen(f);                                          // Folgen von vorher (Version 1): Dauer ergänzen
-    z.text = textAus(f.takte); z.name = f.name || '';
+    umrechnen(f);                                          // Folgen von vorher (Version 1, 2): Dauer, Taktart ergänzen
+    z.name = f.name || '';
+    z.taktart = app.taktart(f.taktart) ? app.taktart(f.taktart).text : '4/4';
+    z.text = textAus(f.takte);
     if (f.grundton >= 0 && f.grundton <= 11) z.grundton = f.grundton;
     z.moll = f.moll === true;
     z.deutsch = typeof f.deutsch === 'boolean' ? f.deutsch : undefined;
     z.kapo = kapoOk(f.kapo) ? f.kapo : 0;                // Folgen von vorher: ohne Kapo
-    z.erster = takteAus(z.text).flat()[0] || '';
+    z.erster = akkordNamen(z.text)[0] || '';
     sichern();
     if (d) { d.text.value = z.text; d.name.value = z.name; d.hinweis.textContent = ''; d.meldung.textContent = ''; }
     abgleichen();
@@ -5636,8 +6142,10 @@ const Akkordfolge = (() => {
           <div class="nav folge-transp"><button class="folge-tiefer" aria-label="${e(T.tieferAria)}" title="${e(T.tieferAria)}">−</button><button class="folge-hoeher" aria-label="${e(T.hoeherAria)}" title="${e(T.hoeherAria)}">+</button></div>
           <button class="btn folge-tonart-knopf" data-ab="mehr" title="${e(T.tonartFalschTitel)}">${e(T.tonartFalsch)}</button>
           <select class="folge-tonart-fix hidden" aria-label="${e(T.tonartFalschAria)}"></select>
-          <div class="ctl"><span>${e(T.kapo)}</span><select class="folge-kapo" aria-label="${e(T.kapoAria)}" title="${e(T.kapoAria)}"></select></div>
-          <div class="nav"><button class="folge-kapo-tiefer" aria-label="${e(T.kapoTiefer)}" title="${e(T.kapoTiefer)}">−</button><button class="folge-kapo-hoeher" aria-label="${e(T.kapoHoeher)}" title="${e(T.kapoHoeher)}">+</button></div>
+          <div class="ctl"><span>${e(T.taktart)}</span><div class="folge-taktart-wahl"><select class="folge-taktart" aria-label="${e(T.taktartAria)}" title="${e(T.taktartAria)}"></select>
+            <input type="text" class="folge-taktart-frei taktart-frei hidden" placeholder="${e(T.taktartPh)}" aria-label="${e(T.taktartAria)}" autocomplete="off" spellcheck="false" autocapitalize="off"></div></div>
+          <div class="folge-paar"><div class="ctl"><span>${e(T.kapo)}</span><select class="folge-kapo" aria-label="${e(T.kapoAria)}" title="${e(T.kapoAria)}"></select></div>
+          <div class="nav"><button class="folge-kapo-tiefer" aria-label="${e(T.kapoTiefer)}" title="${e(T.kapoTiefer)}">−</button><button class="folge-kapo-hoeher" aria-label="${e(T.kapoHoeher)}" title="${e(T.kapoHoeher)}">+</button></div></div>
           <div class="vorlagen"></div>
         </div>
         <div><button class="btn kapo-vorschlag hidden" title="${e(T.kapoVorschlagTitel)}"></button></div>
@@ -5645,8 +6153,7 @@ const Akkordfolge = (() => {
         <div class="muted folge-leer" style="font-size:13px;">${e(T.leer)}</div>
         <div class="folge-steuer">
           <div class="nav"><button class="folge-zurueck" aria-label="${e(T.zurueck)}">◀</button><button class="folge-vor" aria-label="${e(T.vor)}">▶</button></div>
-          ${a.spielknopf ? '' : '<div class="nav play"><button class="folge-spielen"></button></div>'}
-          <label class="chk"><input type="checkbox" class="folge-wdh"> ${e(T.wiederholen)}</label>
+          ${a.spielknopf ? '' : `<div class="nav play"><button class="folge-spielen"></button></div><label class="chk"><input type="checkbox" class="folge-wdh"> ${e(T.wiederholen)}</label>`}
           <span class="muted folge-tempo"></span>
         </div>
         <div class="folge-zeile">
@@ -5662,7 +6169,20 @@ const Akkordfolge = (() => {
           grundton: q('folge-grundton'), vorlagen: q('vorlagen'), reihe: q('folge-reihe'), zurueck: q('folge-zurueck'),
           vor: q('folge-vor'), spielen: a.spielknopf || q('folge-spielen'), wdh: q('folge-wdh'), tempo: q('folge-tempo'),
           name: q('folge-name'), liste: q('folge-liste'), hinweis: q('folge-hinweis'), meldung: q('folge-meldung'),
-          kapo: q('folge-kapo'), vorschlag: q('kapo-vorschlag'), tonartKnopf: q('folge-tonart-knopf'), tonartFix: q('folge-tonart-fix') };
+          kapo: q('folge-kapo'), vorschlag: q('kapo-vorschlag'), tonartKnopf: q('folge-tonart-knopf'), tonartFix: q('folge-tonart-fix'),
+          taktart: q('folge-taktart'), taktartFrei: q('folge-taktart-frei') };
+    // Taktart: die üblichen zur Auswahl, „andere …“ öffnet ein Feld für freie Eingabe (z. B. 11/8 (3+3+3+2))
+    [...a.taktarten, ''].forEach(t => { const o = document.createElement('option'); o.value = t; o.textContent = t || T.andere; d.taktart.appendChild(o); });
+    d.taktart.onchange = () => {
+      if (d.taktart.value) { d.taktartFrei.classList.add('hidden'); setzeTaktart(d.taktart.value); }
+      else { d.taktartFrei.classList.remove('hidden'); d.taktartFrei.value = z.taktart; d.taktartFrei.focus(); d.taktartFrei.select(); }
+    };
+    d.taktartFrei.addEventListener('change', () => {
+      const ta = app.taktart(d.taktartFrei.value);
+      if (!ta) { d.meldung.textContent = T.taktartSo; return; }
+      d.meldung.textContent = ''; setzeTaktart(ta.text);
+    });
+    d.taktartFrei.addEventListener('keydown', ev => { if (ev.key === 'Enter' && !ev.isComposing) { ev.preventDefault(); d.taktartFrei.blur(); } });
     // Griffbilder der App unter die Akkordreihe
     if (a.bilder) d.reihe.after(a.bilder);
     for (let k = 0; k <= 9; k++) { const o = document.createElement('option'); o.value = k; o.textContent = k ? T.kapoBund(k) : T.kapoKein; d.kapo.appendChild(o); }
@@ -5703,7 +6223,7 @@ const Akkordfolge = (() => {
     d.zurueck.onclick = () => manuell(z.index - 1);
     d.vor.onclick = () => manuell(z.index + 1);
     d.spielen.onclick = spiele;
-    d.wdh.onchange = () => { z.wiederholen = d.wdh.checked; sichern(); };
+    if (d.wdh) d.wdh.onchange = () => { z.wiederholen = d.wdh.checked; sichern(); };
     d.speichern = q('folge-speichern'); d.speichern.onclick = speichere;
     q('folge-laden').onclick = lade;
     q('folge-umbenennen').onclick = benenneUm;
@@ -5740,17 +6260,32 @@ const Akkordfolge = (() => {
     const v = kapoVorschlag();
     d.vorschlag.classList.toggle('hidden', !v);
     d.vorschlag.textContent = v ? v.text : '';
-    // unbekannte Namen gekennzeichnet (in der Reihe durchgestrichen und hier aufgezählt)
+    // unbekannte Namen gekennzeichnet (in der Reihe durchgestrichen und hier aufgezählt); dazu Meldungen zu Takten
+    // (Zahl der Zeichen passt nicht zur Taktart) und Vermerken (keine Taktart)
+    const an = analyse();
     const falsch = [...new Set(l.filter(a => !a.ok).map(a => a.name))];
-    d.fehler.textContent = falsch.length ? T.nichtErkannt + falsch.join(', ') : '';
-    d.fehler.classList.toggle('hidden', !falsch.length);
+    const meldungen = (falsch.length ? [T.nichtErkannt + falsch.join(', ')] : []).concat(an.fehler);
+    d.fehler.textContent = meldungen.join(' · ');
+    d.fehler.classList.toggle('hidden', !meldungen.length);
     // Reihe nach Takten; der aktive Akkord ist hervorgehoben, solange er der gezeigte Akkord ist
     const aktiv = z.index >= 0 && z.index < l.length && app.aktuellerName() === l[z.index].griff ? z.index : -1;
     d.reihe.innerHTML = '';
-    let takt = null, gruppe = null;
+    // Taktart am Anfang, wenn sie nicht 4/4 ist oder später wechselt, und an jedem Wechsel; Punkte zeigen die Dauer
+    let takt = null, gruppe = null, taktVorher = null;
+    const wechselt = an.takte.some(t => t.taktart.text !== an.takte[0].taktart.text);
     l.forEach((a, i) => {
-      if (a.takt !== takt) { takt = a.takt; gruppe = document.createElement('div'); gruppe.className = 'folge-takt'; d.reihe.appendChild(gruppe); }
+      if (a.takt !== takt) {
+        takt = a.takt; const tk = an.takte[takt];
+        gruppe = document.createElement('div'); gruppe.className = 'folge-takt' + (tk.fehler ? ' takt-fehler' : '');
+        if (tk.fehler) gruppe.title = tk.fehler;
+        if (tk.taktart.text !== taktVorher && (taktVorher !== null || wechselt || tk.taktart.text !== '4/4')) {
+          const m = document.createElement('span'); m.className = 'taktart-mark'; m.textContent = tk.taktart.text; gruppe.appendChild(m);
+        }
+        taktVorher = tk.taktart.text;
+        d.reihe.appendChild(gruppe);
+      }
       const b = document.createElement('button'); b.textContent = a.name;
+      if (an.takte[takt].punkte && a.dauer > 1) { const p = document.createElement('span'); p.className = 'dauer'; p.textContent = '·'.repeat(a.dauer - 1); b.appendChild(p); }
       b.className = (i === aktiv ? 'on' : '') + (a.ok ? '' : ' fehler');
       if (!a.ok) b.title = T.unerkannt;
       b.onclick = () => manuell(i);
@@ -5769,8 +6304,15 @@ const Akkordfolge = (() => {
     d.spielen.textContent = lauf ? T.stopp : T.spielen;
     d.leer.classList.toggle('hidden', !!l.length && app.aktuellerName() !== '');
     d.spielen.classList.toggle('laeuft', !!lauf);
-    d.wdh.checked = z.wiederholen;
-    d.tempo.textContent = T.tempo(app.tempo(), l.length ? takteAus(z.text).length : 0);
+    if (d.wdh) d.wdh.checked = z.wiederholen;
+    d.tempo.textContent = T.takte(l.length ? an.takte.length : 0);
+    // Taktart: aus der Liste, sonst „andere …“ mit Feld
+    const inListe = app.taktarten.includes(z.taktart);
+    if (document.activeElement !== d.taktartFrei) {
+      d.taktart.value = inListe ? z.taktart : '';
+      d.taktartFrei.classList.toggle('hidden', inListe);
+      d.taktartFrei.value = z.taktart;
+    }
     const vorher = d.liste.value;
     d.liste.innerHTML = '';
     if (!z.gespeichert.length) { const o = document.createElement('option'); o.value = ''; o.textContent = T.keine; d.liste.appendChild(o); }
@@ -5780,7 +6322,8 @@ const Akkordfolge = (() => {
     d.speichern.disabled = !l.length;
     ['folge-laden', 'folge-umbenennen', 'folge-loeschen'].forEach(c => d.inhalt.querySelector('.' + c).disabled = !z.gespeichert.length);
   }
-  return { einbauen, zeige, stopp, spiele, setze, abgleichen, verschiebe, laeuft: () => !!lauf, folge, akkorde, klingt, zustand: z, VORLAGEN };
+  return { einbauen, zeige, stopp, spiele, setze, abgleichen, verschiebe, laeuft: () => !!lauf, folge, akkorde, klingt, zustand: z, VORLAGEN,
+           analyse, setzeTaktart, startTaktart: () => { const t = analyse().takte[0]; return t ? t.taktart.text : z.taktart; }, wiederholen: () => z.wiederholen, setzeWiederholen: an => { z.wiederholen = !!an; sichern(); } };
 })();
 
 // ================= Nachschlagen =================
@@ -5863,7 +6406,8 @@ function renderWissen() {
 // Neuladen dort weiter. Bewertungen ★/✕ und gespeicherte Folgen gehören nicht dazu (eigene Daten des Geräts).
 const ANZEIGE_FELDER = ['tab', 'stufe', 'tuning', 'frets', 'label', 'german', 'root', 'scale', 'box', 'blue', 'char',
   'cmode', 'cRoot', 'cBase', 'cFifth', 'cSeventh', 'cExt', 'cBass', 'cOverlay', 'cText', 'grip', 'cName', 'cPick', 'cVoice',
-  'cLage', 'cAkk', 'cBassWahl', 'cMore', 'lied', 'wissen', 'tempo', 'klang', 'offen', 'cStil', 'cZeige', 'lZiel'];
+  'cLage', 'cAkk', 'cBassWahl', 'cMore', 'lied', 'wissen', 'tempo', 'klang', 'offen', 'cStil', 'cZeige', 'lZiel',
+  'mTakt', 'vorzaehler', 'wdhSkala', 'wdhArp'];
 const kopie = x => JSON.parse(JSON.stringify(x));
 function anzeigeZustand() {
   const a = { version: 1 };
@@ -5969,8 +6513,9 @@ function render() {
   $('cOverlay').checked = state.cOverlay;
   $('lZiel').checked = state.lZiel;
   $('ton').checked = state.ton;
-  // ein Tempo für alles, was abgespielt wird (Fußleiste)
-  $('tempo').value = state.tempo; $('tempoOut').textContent = state.tempo + T('leiste.bpm');
+  // ein Tempo für alles, was abgespielt wird (Fußleiste); der Notenwert nach der Taktart (zeigeSchlag)
+  $('tempo').value = state.tempo;
+  zeigeSchlag(Uhr.laeuft() ? Uhr.takt() : null, -2);
   if (state.tab !== letzterReiter) { letzterReiter = state.tab; stoppe(); Akkordfolge.stopp(); }   // Wechsel des Einstiegs hält die Wiedergabe an
   if (document.activeElement !== $('cTextIn')) $('cTextIn').value = state.cText;
   if (document.activeElement !== $('cNameIn')) $('cNameIn').value = state.cName;
@@ -6023,6 +6568,23 @@ function render() {
   $('lPlay').classList.toggle('hidden', !li);
   $('sPlay').disabled = !state.ton;
   $('cStrum').disabled = $('cArp').disabled = !state.ton || !akkordDa;
+  // Wiederholen neben dem Abspielknopf: im Lied für die Folge, in „Griffbrett lernen“ für die Skala, im Einstieg
+  // „Akkord“ für das Arpeggio; Vorzähler nur im Lied
+  $('wdhWrap').classList.toggle('hidden', wi);
+  $('wdh').checked = li ? Akkordfolge.wiederholen() : sc ? state.wdhSkala : state.wdhArp;
+  $('vorzaehlerWrap').classList.toggle('hidden', !li);
+  $('vorzaehler').checked = state.vorzaehler;
+  // Metronom: Taktart in der Fußleiste, im Lied die der Folge (nur angezeigt)
+  $('mAn').classList.toggle('on', metronomAn);
+  $('mAn').setAttribute('aria-pressed', metronomAn);
+  const mListe = TAKTARTEN.includes(state.mTakt);
+  $('mTakt').classList.toggle('hidden', li);
+  if (document.activeElement !== $('mTaktFrei')) {
+    $('mTakt').value = mListe ? state.mTakt : '';
+    $('mTaktFrei').classList.toggle('hidden', li || mListe);
+    $('mTaktFrei').value = state.mTakt;
+  }
+  $('mTaktLied').textContent = li ? T('leiste.liedTakt')(Akkordfolge.startTaktart()) : '';
   zeigeWiedergabe();
   if (li) Akkordfolge.zeige();
   try { localStorage.setItem('skalen-v3', JSON.stringify(state)); } catch (e) {}
@@ -6039,6 +6601,34 @@ on('char', 'change', e => state.char = e.target.checked);
 on('german', 'change', e => state.german = e.target.checked);
 on('ton', 'change', e => { state.ton = e.target.checked; if (!state.ton) { stoppe(); Akkordfolge.stopp(); } });
 on('tempo', 'input', e => state.tempo = +e.target.value);
+// Fußleiste (Umbau Stufe 4): Wiederholen, Vorzähler, Tap, Metronom
+on('wdh', 'change', e => {
+  const an = e.target.checked;
+  if (state.tab === 'lied') Akkordfolge.setzeWiederholen(an);
+  else if (state.tab === 'griffbrett') state.wdhSkala = an;
+  else state.wdhArp = an;
+});
+on('vorzaehler', 'change', e => state.vorzaehler = e.target.checked);
+$('tap').addEventListener('pointerdown', e => {
+  e.preventDefault();
+  $('tap').classList.add('getippt'); setTimeout(() => $('tap').classList.remove('getippt'), 120);
+  tippeTempo();
+});
+$('tap').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tippeTempo(); } });
+$('mAn').addEventListener('click', () => setzeMetronom(!metronomAn));
+[...TAKTARTEN, ''].forEach(t => { const o = document.createElement('option'); o.value = t; o.textContent = t || T('leiste.andere'); $('mTakt').appendChild(o); });
+$('mTakt').addEventListener('change', () => {
+  const v = $('mTakt').value;
+  if (v) { state.mTakt = v; render(); return; }
+  $('mTaktFrei').classList.remove('hidden'); $('mTaktFrei').value = state.mTakt; $('mTaktFrei').focus(); $('mTaktFrei').select();
+});
+$('mTaktFrei').addEventListener('change', () => {
+  const ta = taktart($('mTaktFrei').value);
+  if (!ta) { $('mTaktFrei').setCustomValidity(T('leiste.taktartSo')); $('mTaktFrei').reportValidity(); return; }
+  $('mTaktFrei').setCustomValidity(''); state.mTakt = ta.text; $('mTaktFrei').blur(); render();
+});
+$('mTaktFrei').addEventListener('input', () => $('mTaktFrei').setCustomValidity(''));
+$('mTaktFrei').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); $('mTaktFrei').dispatchEvent(new Event('change')); } });
 document.querySelectorAll('#klang button').forEach(b => b.addEventListener('click', () => {
   if (state.klang !== b.dataset.v) { stoppe(); state.klang = b.dataset.v; }
   render();
@@ -6190,10 +6780,37 @@ Akkordfolge.einbauen($('folge'), {
     render();
   },
   lage: () => erklDaten && erklDaten.voice ? erklDaten.voice.lage : null,
-  anschlag: () => anschlag(),
+  anschlag: (wann = 0) => anschlag(wann),
   stoppeAndere: () => stoppe(),
   tempo: () => state.tempo,
-  setzeTempo: t => { if (t >= 60 && t <= 200) { state.tempo = t; render(); } },
+  setzeTempo: t => { if (t >= TEMPO_MIN && t <= TEMPO_MAX) { state.tempo = Math.round(t); render(); } },
+  // Taktarten (Umbau Stufe 4): lesen (taktart), übliche zur Auswahl
+  taktart: text => taktart(text),
+  taktarten: TAKTARTEN,
+  // Folge im Takt abspielen (Taktgeber der App): p.takte = [{ taktart: Text, akkorde: [{ i, start (gezählte Schläge) }] }],
+  // p.akkord(i, wann) kurz vor dem Schlag (wann() = Sekunden bis zum Schlag), p.wiederholen(), p.ende(). Davor auf
+  // Wunsch (Schalter „Vorzähler“) ein Takt Klick in der Taktart des ersten Takts. Liefert die Kennung für stoppeTakte
+  spieleTakte(p) {
+    const vz = state.vorzaehler ? 1 : 0, zahl = p.takte.length;
+    const quelle = {
+      takt: n => n < vz ? p.takte[0].taktart : n - vz >= zahl && (n - vz) % zahl === 0 && !p.wiederholen() ? null : p.takte[(n - vz) % zahl].taktart,
+      klick: n => n < vz,
+      einheit(n, u, wann, dauer) {
+        if (n < vz) return;
+        const tk = p.takte[(n - vz) % zahl], ta = taktart(tk.taktart);
+        tk.akkorde.forEach(a => {
+          const pos = a.start * ta.jeSchlag;
+          if (pos < u - 1e-9 || pos >= u + 1 - 1e-9) return;
+          const w = wann + (pos - u) * dauer;
+          Uhr.zu(w - 0.1, () => p.akkord(a.i, () => bis(w)));    // Bild kurz vorher (Zeit zum Zeichnen), Anschlag genau auf dem Schlag
+        });
+      },
+      ende: () => p.ende()
+    };
+    Uhr.starte(quelle);
+    return quelle;
+  },
+  stoppeTakte: quelle => Uhr.stoppeQuelle(quelle),
   tonAn: () => state.ton,
   aktuellerName: () => state.lied.cName,
   tonName: pc => plainName(pc),

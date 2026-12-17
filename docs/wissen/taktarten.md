@@ -195,7 +195,8 @@ Sobald das **Metronom** in der App ist (Umbau Stufe 4, geplant), lässt sich all
 1. **Taktart einstellen**, z. B. `6/8`, `5/4 (3+2)`, `7/8 (2+2+3)`, und auf die Betonungen im Klick
    achten. Bei 6/8 betont das Metronom die 1 und die 4.
 2. **3/4 und 6/8 vergleichen:** dasselbe Tempo in Achteln, einmal als `3/4`, einmal als `6/8` – und
-   mit dem Fuß mitwippen.
+   mit dem Fuß mitwippen. Der Temporegler zählt bei 3/4 Viertel, bei 6/8 punktierte Viertel (die
+   Anzeige nennt den Notenwert): gleich schnelle Achtel sind z. B. `3/4` bei 90 ♩ und `6/8` bei 60 ♩.
 3. **Take-Five-Gefühl:** im Einstieg „Lied / Akkordfolge“ die Folge `[5/4 (3+2)] Esm . . Bm7 . |`
    eintippen (mit „Deutsch“; international `Ebm . . Bbm7 .`) und abspielen.
 4. **Taktwechsel wie in „Golden Brown“:** `[3/4] Am | Am | Am | [4/4] Am |` – der vierte Takt ist

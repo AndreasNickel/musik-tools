@@ -35,8 +35,9 @@ Abschnitte 5 und 6). Sie kann dasselbe wie vorher.
 - **Fußleiste** auf jedem Bildschirm (bleibt beim Blättern unten stehen): Abspielen für das, was im
   Einstieg abspielbar ist („▶ Anschlag“ und „▶ Arpeggio“ im Einstieg „Akkord“ und im Lied; im
   Einstieg „Akkord“ in „Einfach“ heißt das Arpeggio „▶ Ton für Ton“; „▶ Folge
-  abspielen“ im Lied, „▶ Skala“ in „Griffbrett lernen“), der Tempo-Regler, „Gitarre | Klavier“ und
-  „Ton an“. Platz für das spätere Metronom (Stufe 4) ist vorgesehen.
+  abspielen“ im Lied, „▶ Skala“ in „Griffbrett lernen“), daneben „Wiederholen“ (und im Lied
+  „Vorzähler“), der Tempo-Regler mit „Tap“, das Metronom mit Taktart und Schlaganzeige (seit Umbau
+  Stufe 4), „Gitarre | Klavier“ und „Ton an“. Details unter „Töne abspielen“.
 - Ein Wechsel des Einstiegs hält eine laufende Wiedergabe an. Gespeicherte Daten von vorher
   (Bewertungen ★/✕, gespeicherte Folgen, Einstellungen, Tempo, Klang) bleiben erhalten; der
   frühere Reiter wird in den passenden Einstieg übersetzt.
@@ -215,8 +216,9 @@ Eine Akkordfolge eingeben oder aus Vorlagen wählen, Akkord für Akkord durchsch
 abspielen. Erste Stufe der Idee „Backing Tracks“ (`IDEEN.md`); bis zum Umbau Stufe 1 ein
 aufklappbarer Bereich im Reiter „Akkorde“.
 
-- **Eingabe als Text,** z. B. `Am | F | C G | E7`: `|` trennt Takte (4/4), mehrere Akkorde in
-  einem Takt teilen ihn gleichmäßig (hier C und G je zwei Schläge). Die Namen gelten wie bei
+- **Eingabe als Text,** z. B. `Am | F | C G | E7`: `|` trennt Takte, mehrere Akkorde in
+  einem Takt teilen ihn gleichmäßig (hier C und G je zwei Schläge). Rhythmus und Taktart (Umbau
+  Stufe 4) siehe unten „Taktart, Punkte, Taktwechsel“. Die Namen gelten wie bei
   „Akkordname“ (auch „Deutsch“: H, B, Fis …). Die Folge steht immer in der Schreibweise des
   Schalters „Deutsch“: Beim Umschalten wird sie umgeschrieben (`H7 | Fis7` ↔ `B7 | F♯7`,
   `B` ↔ `B♭`), samt einem von einer Vorlage gesetzten Namen („… in H“ ↔ „… in B“). Unbekannte Namen stehen unter dem Feld („Nicht
@@ -268,6 +270,31 @@ aufklappbarer Bereich im Reiter „Akkorde“.
     Halbtöne höher), schreibt sie ins Feld und meldet „umgerechnet: Kapo 2, klingend D G A“. Bis
     dahin steht ein Hinweis unter dem Feld, die Folge bleibt. Ist die Kapo-Angabe nicht lesbar
     (z. B. „Kapo x“), meldet Enter, wie sie aussehen soll.
+- **Taktart, Punkte, Taktwechsel** (Umbau Stufe 4):
+  - **Feld „Taktart“** (in jeder Stufe, gespeichert mit der Folge, Standard 4/4; Vorlagen setzen
+    4/4): die üblichen zur Auswahl (2/4, 3/4, 4/4, 5/4 (3+2), 6/8, 7/4, 7/8 (2+2+3), 9/8,
+    9/8 (2+2+2+3), 12/8), „andere …“ öffnet ein Feld für freie Eingabe. Schreibweise
+    „Zähler/Notenwert“, wahlweise mit Gruppierung der Betonungen in Klammern: Zähler 2–15,
+    Notenwert 4 oder 8, z. B. `11/8 (3+3+3+2)`. Ohne Gruppierung: x/4 jeder Schlag einzeln; 6/8,
+    9/8, 12/8 in Dreiergruppen; übrige x/8 in Zweiergruppen mit einer Dreiergruppe am Ende
+    (5/8 = 2+3, 7/8 = 2+2+3). Eine unlesbare Angabe meldet die richtige Form.
+  - **Was gezählt wird** (Tempo, Punkte): x/4 Viertel; x/8 aus lauter Dreiergruppen (6/8, 9/8,
+    12/8) punktierte Viertel, also zwei Schläge je 6/8-Takt; übrige x/8 (5/8, 7/8,
+    9/8 (2+2+2+3) …) Achtel.
+  - **Punkt-Schreibweise:** Kommt in einem Takt ein Punkt vor, steht jedes Zeichen für einen
+    gezählten Schlag: `| C . . G |` = C drei Schläge, G einer; `| C G . . |` = C einer, G drei; in
+    6/8 `| Am . |` = ein ganzer Takt Am, `| C G |` je ein Schlag. Passt die Zahl der Zeichen nicht
+    zur Taktart oder beginnt ein Takt mit einem Punkt, steht eine Meldung unter dem Feld
+    („Takt 3: 3 Zeichen, 4/4 hat 4 Schläge – je Schlag ein Akkord oder „.““) und der Takt ist in
+    der Reihe rot hinterlegt; die Folge wird nicht still korrigiert (gespielt wird der Takt dann
+    gleichmäßig geteilt). In der Reihe zeigen kleine Punkte hinter dem Akkord die weiteren Schläge.
+  - **Taktwechsel:** Ein Vermerk in eckigen Klammern ändert die Taktart ab dem Takt, vor dessen
+    erstem Akkord er steht, bis zum nächsten Vermerk: `[3/4] Am | F | C | [4/4] G |`. Steht er mitten
+    in einem Takt, gilt er ab dem folgenden. Ein Vermerk ohne lesbare Taktart wird gemeldet. Die
+    Reihe zeigt die Taktart am Anfang (wenn nicht 4/4 oder wenn sie später wechselt) und an jedem
+    Wechsel. „12 Takte“ zählt weiter Takte.
+  - Verschieben, Kapo („Kapo 2: …“ eingeschlossen), Umschalten „Deutsch“ und Speichern ändern nur
+    die Akkordnamen; Punkte, Vermerke, Taktstriche und Abstände bleiben, wie sie getippt sind.
 - **Vorlagen** in der eingestellten Tonart: 12-Takt-Blues (I7 IV7 I7 I7 | IV7 IV7 I7 I7 |
   V7 IV7 I7 V7), Moll-Blues (Im7 IVm7 Im7 Im7 | IVm7 IVm7 Im7 Im7 | ♭VI7 V7 Im7 V7; auf A: Am7 Dm7
   … F7 E7 Am7 E7), Pop I–V–VIm–IV, Jazz IIm–V–I (IIm7 V7 Imaj7 Imaj7), Moll-Kadenz Im–IVm–V7–Im
@@ -318,38 +345,46 @@ aufklappbarer Bereich im Reiter „Akkorde“.
   Folge (und jeder ohne vorigen Griff) wie ein neuer Akkord (Lage „offen–4.“ bzw. der erste
   Bereich mit Griff, w). **Keine Box-Kopplung** (bis zum Umbau: mit Überlagerung und Box der Griff
   in der Box; im Test passte das nicht zum Durchschalten).
-- **„▶ Folge abspielen“** (Fußleiste): von vorn, ein Anschlag je Akkord im gemeinsamen Tempo (ein
-  Takt = 4 Schläge; bei 100 bpm wechselt ein Akkord je Takt alle 2,4 s), Instrument laut „Gitarre |
-  Klavier“. Akkord, Griffbrett und Hervorhebung wechseln mit. „Wiederholen“ beginnt am Ende von
-  vorn. Nochmal tippen („■ Stopp“) hält an, ebenso Antippen, ◀ ▶, eine Änderung der Folge, ein
-  Wechsel des Einstiegs, „Ton an“ aus, „▶ Arpeggio“. Das Tempo kann während des Abspielens
-  geändert werden.
+- **„▶ Folge abspielen“** (Fußleiste): von vorn, ein Anschlag je Akkord genau auf seinem Schlag,
+  Takt für Takt in seiner Taktart im gemeinsamen Tempo (4/4 bei 100 ♩: ein Akkord je Takt alle
+  2,4 s), Instrument laut „Gitarre | Klavier“. Akkord, Griffbrett und Hervorhebung wechseln mit
+  (kurz vor dem Schlag). **Vorzähler** (Schalter in der Fußleiste, gespeichert, Standard an): davor
+  ein Takt Klick in der Taktart des ersten Takts, auch bei ausgeschaltetem Metronom; die
+  Schlaganzeige zählt mit. **„Wiederholen“** (Fußleiste, neben dem Abspielknopf) beginnt am Ende
+  von vorn (ohne Vorzähler). Nochmal tippen („■ Stopp“) hält an, ebenso Antippen, ◀ ▶, eine
+  Änderung der Folge oder der Taktart, ein Wechsel des Einstiegs, „Ton an“ aus, „▶ Arpeggio“. Das
+  Tempo kann während des Abspielens geändert werden. Ist das Metronom an, klickt es im Takt der
+  Folge mit und läuft nach dem Ende weiter. Unter der Folge steht nur noch die Zahl der Takte.
 - **Speichern:** Name eingeben, „Speichern“ (gleicher Name: Rückfrage vor dem Überschreiben); mit
-  Tonart, Schreibweise, Kapo und Tempo. „Gespeichert“ wählt eine Folge: „Laden“ (setzt auch das Tempo),
+  Tonart, Schreibweise, Kapo, Taktart und Tempo. „Gespeichert“ wählt eine Folge: „Laden“ (setzt auch das Tempo),
   „Umbenennen“ (neuer Name ins Feld „Name“), „Löschen“ (mit Rückfrage).
 - **Datenformat** (für Backing Tracks, Export oder Teilen), getrennt vom übrigen Zustand im
   Speicher des Browsers unter `akkordfolgen-v1`:
 
   ```json
-  { "format": "akkordfolge", "version": 2, "name": "Blues in A", "grundton": 9,
-    "taktart": "4/4", "tempo": 100,
-    "takte": [[{ "akkord": "A7", "schlaege": 4 }], [{ "akkord": "D7", "schlaege": 4 }],
-              [{ "akkord": "C", "schlaege": 2 }, { "akkord": "G", "schlaege": 2 }]],
-    "moll": false, "deutsch": true, "kapo": 0 }
+  { "format": "akkordfolge", "version": 3, "name": "Golden Brown", "grundton": 9,
+    "taktart": "3/4", "tempo": 160,
+    "takte": [{ "taktart": "3/4", "akkorde": [{ "akkord": "Am", "schlaege": 3 }] },
+              { "taktart": "3/4", "akkorde": [{ "akkord": "Am", "schlaege": 2 }, { "akkord": "G", "schlaege": 1 }] },
+              { "taktart": "4/4", "akkorde": [{ "akkord": "C", "schlaege": 4 }] }],
+    "moll": true, "deutsch": true, "kapo": 0 }
   ```
 
-  `grundton` 0–11 (C = 0, Tonart der Folge), `tempo` in Schlägen pro Minute, `takte` je Takt die
-  Akkorde mit ihrer **Dauer in Schlägen** (`schlaege`; seit Version 2, 17.12.2026: heute ergibt sie
-  sich aus der gleichmäßigen Aufteilung des Takts, z. B. drei Akkorde je 4/3; Abspielen,
-  Mitleuchten und Hervorhebung lesen nur dieses Feld; die Punkt-Schreibweise `| C . . G |` kommt mit
-  Umbau Stufe 4). Folgen der Version 1 (`"takte": [["A7"], ["C", "G"]]`, nur Namen) werden beim
-  Laden umgerechnet (gleichmäßig geteilt, wie sie bisher klangen), `moll` Tongeschlecht der Tonart (Moll bzw. Dur; fehlt es, gilt der erste Akkord), `deutsch` die
+  `grundton` 0–11 (C = 0, Tonart der Folge), `taktart` die Taktart des Felds „Taktart“ (gilt bis zum
+  ersten Vermerk), `tempo` in gezählten Schlägen pro Minute, `takte` je Takt seine **Taktart** und
+  die Akkorde mit ihrer **Dauer in gezählten Schlägen** (`schlaege`; 6/8: punktierte Viertel, 7/8:
+  Achtel; ohne Punkte gleichmäßig geteilt, z. B. drei Akkorde in 4/4 je 4/3). Abspielen, Mitleuchten
+  und Hervorhebung lesen nur diese Felder. Beim Laden entsteht der Text daraus wieder: ein Vermerk,
+  wo die Taktart wechselt, Punkte, wo die Dauer ungleich verteilt ist. **Ältere Versionen** werden
+  beim Laden umgerechnet (alle Takte 4/4): Version 2 (17.12.2026, `"takte": [[{ "akkord": "A7",
+  "schlaege": 4 }], …]`, ohne Taktart je Takt) und Version 1 (`"takte": [["A7"], ["C", "G"]]`, nur
+  Namen, gleichmäßig geteilt, wie sie bisher klangen), `moll` Tongeschlecht der Tonart (Moll bzw. Dur; fehlt es, gilt der erste Akkord), `deutsch` die
   Schreibweise der Namen (`true`: H, B = B♭, Fis; `false`: B, B♭, F♯), `kapo` Bund des
   Kapodasters (0 = ohne, 1–9; die Akkorde stehen immer klingend; Folgen ohne `kapo`, von vor
   Stufe 3, laden ohne Kapo). Folgen ohne `deutsch` (von
   vor dieser Version) gelten als in der Schreibweise der App und werden beim Laden einmal sauber
   geschrieben. Der Eintrag `akkordfolgen-v1` enthält dazu den Arbeitsstand (`text`, `grundton`,
-  `moll`, `deutsch`, `kapo`, `erster` (erster Akkord, aus dem die Tonart zuletzt bestimmt wurde), `name`,
+  `moll`, `deutsch`, `kapo`, `taktart`, `erster` (erster Akkord, aus dem die Tonart zuletzt bestimmt wurde), `name`,
   `wiederholen`, `index`) und `gespeichert` (Liste solcher Folgen); das frühere Feld `offen`
   (Bereich aufgeklappt) entfällt.
 - **Code:** eigener Baustein `Akkordfolge` im Skript (Eingabe, Vorlagen, Abspielen, Speichern,
@@ -357,7 +392,8 @@ aufklappbarer Bereich im Reiter „Akkorde“.
   bekommt (Akkord wählen, anschlagen, Tempo, Ton an, Namen prüfen, Tonnamen, Schreibweise
   „Deutsch“, Akkordnamen umschreiben bzw. verschieben, Texte, wahlweise der Abspielknopf der
   Fußleiste; seit Stufe 3 `istGaengig`, `kapoPruefbar`, der Block der Griffbilder `bilder` und
-  `zeichneBilder`). Vor jedem Zeichnen ruft die App `Akkordfolge.abgleichen()` auf (Schreibweise). Der Akkord der Folge steht in `state.lied`.
+  `zeichneBilder`; seit Stufe 4 `taktart` (Taktart lesen), `taktarten` (Auswahl), `spieleTakte` und
+  `stoppeTakte` (Abspielen über den Taktgeber der App)). Vor jedem Zeichnen ruft die App `Akkordfolge.abgleichen()` auf (Schreibweise). Der Akkord der Folge steht in `state.lied`.
 
 ### Einstieg „Griffbrett lernen“ (früher Reiter „Skalen“)
 
@@ -420,11 +456,33 @@ Die Tonhöhe ergibt sich aus Stimmung und Bund.
   Anschlagpunkt des Hammers, zweistufiges Abklingen (hohe Teiltöne und hohe Töne schneller),
   kurzer Anschlag mit leisem Hammergeräusch. Jeder Ton wird beim ersten Spielen berechnet und dann
   zwischengespeichert.
-- **Ein Tempo:** Der Tempo-Regler in der Fußleiste (60–200 bpm) gilt für alles, was im Takt läuft:
-  „▶ Skala“ und „▶ Arpeggio“ (ein Ton je Achtel) und „▶ Folge abspielen“ (ein Takt = 4 Schläge).
+- **Ein Tempo:** Der Tempo-Regler in der Fußleiste (40–300, in Schritten von 1; bis Stufe 4 60–200
+  in Fünfern) gilt für alles, was im Takt läuft: Metronom, „▶ Skala“ und „▶ Arpeggio“ (ein Ton je
+  Achtel) und „▶ Folge abspielen“. Er zählt die **gezählten Schläge** der Taktart, die Anzeige nennt
+  den Notenwert: „100 ♩“ (x/4: Viertel), „60 ♩.“ (6/8, 9/8, 12/8: punktierte Viertel), „180 ♪“
+  (übrige x/8: Achtel). Maßgeblich ist die Taktart des Metronoms (im Lied die des ersten Takts,
+  beim Abspielen die des laufenden Takts).
+- **„Tap“** neben dem Regler: im Takt mindestens dreimal antippen; aus den letzten Tipps (bis zu
+  acht, Abstand unter 2 s, sonst beginnt das Zählen neu) wird das Tempo gemittelt und übernommen,
+  begrenzt auf 40–300.
+- **Metronom** (Umbau Stufe 4, auf jedem Bildschirm und in jeder Ansichtsstufe): Knopf „Metronom“
+  (an/aus; beim Start der App aus, weil Safari Ton erst nach einer Berührung erlaubt), Taktart
+  (Auswahl wie im Lied, „andere …“ für freie Eingabe; gespeichert; im Lied steht hier „Taktart … (Lied)“,
+  dort gilt die Taktart der Folge) und die **Schlaganzeige**: ein Kreis je Klick, Gruppenanfänge
+  groß, die 1 rot umrandet, der laufende Klick gefüllt. Klick (selbst erzeugt, über die Weiche
+  „Instrument“): kräftig auf der 1, mittel auf Gruppenanfängen, leise auf den übrigen Klicks; ein
+  Klick je Zählzeit des Notenwerts (6/8: sechs Klicks, kräftig auf 1, mittel auf 4). An läuft es
+  frei; „▶ Skala“, „▶ Arpeggio“ und „▶ Folge abspielen“ beginnen mit einem neuen Takt, das
+  Metronom klickt im selben Takt mit und läuft danach weiter. „▶ Anschlag“ (ein einzelner Akkord)
+  ändert am Metronom nichts.
+- **„Wiederholen“** neben dem Abspielknopf: im Lied für die Folge (wie bisher, gespeichert mit dem
+  Arbeitsstand), in „Griffbrett lernen“ für die Skala, im Einstieg „Akkord“ für das Arpeggio (beide
+  gespeichert, Standard aus); in „Nachschlagen“ nicht. Skala und Arpeggio beginnen jeden Durchgang
+  auf einer neuen 1.
 - **Antippen:** Ein Tipp auf einen angezeigten Punkt spielt diesen Ton. Bei „Griff eingeben“ setzt
   ein Tipp wie bisher den Ton und spielt ihn; Entfernen bleibt still.
-- **„▶ Skala“** (in „Griffbrett lernen“) spielt auf- und abwärts, ein Ton je Achtel. Mit gewählter
+- **„▶ Skala“** (in „Griffbrett lernen“) spielt auf- und abwärts, ein Ton je Achtel, beginnend auf
+  einer 1 (Taktart des Metronoms). Mit gewählter
   Position bzw. Box deren Töne von der tiefen zur hohen Saite (nur der erste Bundbereich, falls sich
   die Box weiter oben wiederholt), bei „ganze Skala“ eine Oktave ab dem tiefsten Grundton auf dem
   Griffbrett. Nochmal tippen („■ Stopp“) hält an, ein Wechsel des Einstiegs ebenso.
@@ -457,8 +515,15 @@ Im Umbau Stufe 1 angelegt, noch nicht genutzt (Rahmen in `docs/anforderungen.md`
   Namen und Artikel `anzeige` (später Vorführmodus).
 - **Schmale Bildschirme:** Kopfzeile, Fußleiste und Bedienreihen brechen um; ein eigenes
   Handy-Layout gibt es nicht.
+- **Taktart an einer Stelle** (Umbau Stufe 4): `taktart(text)` rechnet aus einer Taktart Klicks je
+  Takt, Betonungen, gezählte Schläge, Notenwert und Dauer eines Klicks im Tempo; Metronom,
+  Vorzähler, Abspielen und Akkordfolge nutzen nur sie. Ein **Taktgeber** (`Uhr`) plant Klicks und
+  Töne kurz voraus auf der Uhr der Audio-Schnittstelle (genauer als Zeitgeber, das Tempo wird je
+  Klick gelesen); eine Quelle (Akkordfolge, Skala, Arpeggio) sagt Takt für Takt, welche Taktart gilt
+  und was erklingt. Spätere Schlagmuster und Backing Tracks hängen sich als Quelle an.
 - **Klang über eine Stelle** (für Samples in der Umbau-Stufe „Klang“, Anforderung A-04): Nur die
-  Instrumente in `INSTRUMENTE` (heute `gitarre` und `klavier`, beide synthetisch) erzeugen Klang.
+  Instrumente in `INSTRUMENTE` (heute `gitarre` und `klavier`, beide synthetisch, dazu `klick` für
+  das Metronom) erzeugen Klang.
   Ein Instrument hat `spiele(midi, wann, laut, dauer)` (liefert einen Ton mit `stopp()`) und
   `anschlag(n)` (wie ein Akkord aus n Tönen angeschlagen wird: je Ton Zeitversatz und Lautstärke).
   Abspielen, Mitleuchten, Tempo und Akkordfolge spielen nur über `ton()` bzw. `instrument()`; das
@@ -526,4 +591,9 @@ Speichern mit Kapo, Stufen; mit Griffstil „Standard“ Lied und übrige Tests 
 8 800 Fälle gleich); Laptop (Andreas, 15.12.2026). Befunde 1–5 (17.12.2026): Edge, automatisch
 (Kapo-Balken mit Bundzahl, Blue Note in Zieltönen und Überlagerung, „Kapo n:“ in fünf Schreibweisen
 mit echten Tastendrücken, „1 Takt“, Dauer je Akkord, Umrechnung alter Folgen, Abspielen nach Dauer);
-iPad-Safari offen.
+Laptop und iPad-Safari (Andreas, 17.12.2026). Umbau Stufe 4 „Metronom und Taktarten“ (17.12.2026):
+Edge, automatisch (Taktarten lesen, Punkte, Meldungen, Taktwechsel, Umschreiben mit Punkten und
+Vermerken, Datenformat 3 und Umrechnung von 1 und 2, Klickmuster und Abstände auf der Audio-Uhr
+gemessen: Vorzähler 5/4 (3+2), 6/8 bei 60 ♩., Golden Brown 3/4 → 4/4, Akkorde genau auf dem
+Schlag, Skala auf der 1, Wiederholen, Tap bei 90; alle Einstiege und Stufen ohne Skriptfehler);
+Laptop und iPad-Safari offen.
