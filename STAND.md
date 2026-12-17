@@ -181,7 +181,7 @@ erledigte Aufgaben in `ARCHIV.md`.
         `input`-Handler. Weitere doppelte Stellen gefunden: `akkordTeile` wiederholt die Suche nach
         Grund- und Basston aus `parseChordName`; `parseName` (Stimmung) ist eine zweite, schlichtere
         Lesart von Tonnamen neben `parseNoteSpelled`
-  - [ ] Befund 2 beheben (Entscheidung Chat, 17.12.2026):
+  - [x] Befund 2 beheben (Entscheidung Chat, 17.12.2026):
         - **Eine Stelle für die Regeln der Akkord-Eingabe** in der App (nicht im Baustein): Sie
           vereinheitlicht einen Namen, erkennt den einzelnen Kleinbuchstaben und liefert, was sie
           geändert hat. Die Akkordfolge und das Feld „Akkordname“ nutzen sie beide; jedes künftige
@@ -198,14 +198,41 @@ erledigte Aufgaben in `ARCHIV.md`.
           unten unter „Fragen an den Chat“. Zusammenführen nur, wo es eindeutig ist; sonst erst fragen
         - Nachweis: dieselben Eingaben (`am`, `FIS7`, `cmaj7`, `a`, `c/e`) ergeben in beiden Feldern
           dasselbe; alle bisherigen Tests grün
+        - Erledigt (Claude Code, 17.12.2026, Commit `ad5ff28`, PR #16 „Nachtrag 2“ mit
+          Testschritt 8): Regeln in der App (`einheitlicherName`, `vereinheitlicheEingabe`,
+          `korrekturBaustein`), Folge und Akkordname nutzen sie; `zerlegeAkkord` für
+          `parseChordName` und `akkordTeile` (22 680 Fälle wie vorher); `parseName` ersetzt durch
+          `parseNoteSpelled(name, false)` (Saitennamen aller Stimmungen gleich); dazu eindeutig
+          zusammengeführt: Tempo-Grenzen (`tempoInGrenzen`, Regler und Zahlenfeld aus den
+          Konstanten), Fehlertexte für Akkordnamen in `TEXTE`, `esc` maskiert auch `"`. Nachweis:
+          `am`, `FIS7`, `cmaj7`, `c/e`, `a`, `X9`, `Bb7`, `hm7/fis` deutsch und international in
+          beiden Feldern gleich; alle Tests grün; README ergänzt. Übrige Funde unten als Fragen
   - [x] Nachtest Schritt 5 (Rückweg aus dem Artikel, Commit `770c486`) durch Andreas am Laptop
         (17.12.2026): in Ordnung; einziger neuer Befund ist Befund 2
-  - [ ] Nach Befund 2: Nachtest Schritt „Akkordname“ am Laptop, mergen, dann Test auf dem iPad
-- **Nächster Handgriff:** Claude Code: Befund 2 im PR #16; danach Andreas: Nachtest Schritt „Akkordname“, mergen, iPad
-- **Wartet auf Andreas:** –
+  - [ ] Nach Befund 2: Nachtest Schritt 8 „Akkordname“ am Laptop, mergen, dann Test auf dem iPad
+- **Nächster Handgriff:** Andreas: Nachtest Schritt 8 „Akkordname“ (PR #16, „Nachtrag 2“); dann mergen und iPad (Schritte 1, 3, 5, 8)
+- **Wartet auf Andreas:** Nachtest Schritt 8 PR #16
 - **Wo:** Branch `eingabe-hilfe` (ausgecheckt), PR #16; `pentatonik/index.html`, `README.md`
 - **Nicht gesichert:** –
-- **Auftrag:** (Chat, 17.12.2026) Befund 2 beheben wie unter „Punkte“, im selben Branch und PR #16;
-  Testanleitung um einen Schritt „Akkordname“ ergänzen; Funde der Durchsicht unten eintragen
+- **Auftrag:**
 - **Fragen an den Chat:**
-
+  1. **Tonart-Namen an drei Stellen, uneinheitlich** (Durchsicht Befund 2): Das Feld „Tonart“ der
+     Folge schreibt „A-Moll“ (`TEXTE.folge.tonartName`). „Skala erklärt“ schreibt bei „Deutsch“
+     Moll klein, „a-Moll“ (eigene `tonartName` und Kleinschreibung im Code), die Rückfrage zum
+     Kleinbuchstaben ebenfalls „a-Moll“. Soll es eine Stelle mit einer Regel geben, und welche:
+     Moll klein (a-Moll, fis-Moll) wie im Deutschen üblich, oder überall groß?
+  2. **Akkordtypen → Töne an zwei Stellen:** `parseChordSuffix` (Name → Intervalle) und
+     `builderIntervals` (Baukasten: Terz und Quinte je Grundform, Septime, Optionstöne) legen
+     beide fest, welche Terz und Quinte zu Dur, Moll, vermindert, übermäßig, sus gehören;
+     `analyzeChord` geht den umgekehrten Weg (Töne → Name). Zusammenführen, z. B. eine Tabelle der
+     Grundformen, die alle drei lesen? Das berührt die Akkorderkennung und braucht eigene Tests
+  3. **Maskieren für HTML zweimal:** global `esc`, im Baustein Akkordfolge eine eigene Funktion `e`
+     (der Baustein berührt die App nur über `app`). So lassen, oder `app.esc` übergeben?
+  4. **Rückfall-Taktart „4/4“** steht an etwa 15 Stellen als Text (Metronom, Folge, Umrechnung
+     alter Folgen). Eine Konstante dafür? Ändert nichts am Verhalten
+  5. **`app.setzeTempo` verwirft** ein Tempo außerhalb 40–300 (eine geladene Folge mit Tempo 20
+     behält das bisherige Tempo); Tap, Zahlenfeld und Taktartwechsel setzen dagegen auf die Grenze.
+     Einheitlich auf die Grenze setzen?
+  6. **Hinweis:** Die Schreibweisen in der Hilfe „?“ zum Akkordnamen (`TEXTE.hilfe`) sind von Hand
+     geschrieben; was `parseChordSuffix` versteht, steht nur im Code. Bei neuen Schreibweisen
+     beide nachziehen
