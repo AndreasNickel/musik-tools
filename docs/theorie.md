@@ -121,3 +121,91 @@ steht, ist nicht geprüft.
 Harmonisierungsprogramme (regelbasiert oder mit maschinellem Lernen) liefern ebenfalls nur
 wahrscheinliche Lösungen, nicht *die* Lösung. Vertiefung geplant: Artikel „Melodie und Akkord:
 harmonisieren“ (`docs/wissen/README.md`).
+
+### Warum gibt es zwischen E und F (und H und C) keinen Zwischenton – und woher kommen Quinte, sieben Töne und Terzschichtung? (17.12.2026)
+
+**Zuerst die Physik, dann die Namen.** Eine schwingende Saite klingt nicht nur mit ihrer
+Grundfrequenz f, sondern zugleich mit den Obertönen 2f, 3f, 4f, 5f, 6f … Daraus ergeben sich die
+einfachsten Frequenzverhältnisse: 2:1 (Oktave), 3:2 (Quinte), 4:3 (Quarte), 5:4 (große Terz),
+6:5 (kleine Terz). Töne in solchen Verhältnissen teilen viele Obertöne und erzeugen kaum
+Schwebungen – sie klingen konsonant (Erklärung nach Helmholtz; neuere Studien zeigen, dass auch
+Klangfarbe und Gewohnheit mitspielen).
+
+**Das Verhältnis 3:2 ist Physik, nur der Name „Quinte“ ist Konvention:** Er zählt die Stufen der
+siebenstufigen Tonleiter (5. Ton). In einem System mit 53 Tönen hieße dasselbe Intervall anders, es
+wäre aber immer noch 3:2.
+
+**Warum 7 und 12 Töne:** Stapelt man reine Quinten (3:2), kommt man nie exakt auf eine Oktave
+zurück, weil Potenzen von 3 nie Potenzen von 2 sind. Es gibt aber Stellen, an denen sich der Kreis
+fast schließt: nach 5 Quinten (Pentatonik), nach 7 (die sieben Stammtöne, F–C–G–D–A–E–H), nach
+12 (12 Quinten ≈ 7 Oktaven, Rest: das pythagoreische Komma, ca. 23,5 Cent), dann erst wieder nach
+41 und 53 (53 Quinten ≈ 31 Oktaven, schon vom chinesischen Theoretiker Jing Fang im 1. Jh. v. Chr.
+bemerkt). 12 ist der beste Kompromiss aus „Quinten fast rein“ und „Anzahl noch spielbar“. Aus den
+12 Tönen nimmt eine Tonleiter 7 – mit ungleichen Schritten (Ganz- und Halbtöne), sodass jeder Ton
+eine eigene Lage hat und man ein „Zuhause“ hört (Deutung des Chats). 7 und 12 sind nicht universal:
+Andere Musikkulturen teilen anders (z. B. arabische Maqam-Musik mit Vierteltönen).
+
+**Darum E–F und H–C:** Die Tonbuchstaben (seit etwa dem Jahr 1000: A B C D E F G) wurden für
+die siebenstufige Leiter vergeben, die aus dem Quintenstapel entsteht und von Natur aus zwei
+Halbtonschritte hat. Die übrigen fünf Töne kamen später als „abgeleitete“ Töne dazu (Cis, Es …,
+schwarze Tasten). Auf der Gitarre gibt es diese Unterscheidung nicht: Jeder Bund ist ein Halbton.
+
+**Warum Terzschichtung:** Der Dur-Dreiklang steckt in der Obertonreihe: der 4., 5. und 6. Oberton
+stehen im Verhältnis 4:5:6 – Grundton, große Terz, Quinte. In der pythagoreischen Stimmung (nur
+Quinten) war die große Terz aber 81:64 und galt als dissonant; erst als man sie als 5:4 stimmte
+(spätes Mittelalter, Renaissance), wurde sie konsonant, und die Harmonie baute sich aus Terzen auf.
+Terzschichtung ist dennoch nur eine Möglichkeit: Im Jazz gibt es Akkorde aus Quarten, in moderner
+Musik Cluster.
+
+**Ausprobieren auf der Gitarre (Flageolett):** Den Finger leicht über den Bund legen, nicht
+drücken, anschlagen. 12. Bund = 2. Oberton (Oktave), 7. Bund = 3. Oberton (Oktave + Quinte),
+5. Bund = 4. Oberton (zwei Oktaven), knapp vor dem 4. Bund = 5. Oberton (zwei Oktaven + große Terz).
+Der Ton am 4. Bund klingt etwas tiefer als die gegriffene Terz: Die gleichstufige Stimmung macht die
+große Terz 400 Cent breit, die reine Terz hat 386 Cent (Vertiefung im geplanten Artikel „Stimmung
+und Klang“).
+
+Quellen: Wikipedia (Pythagorean comma; 53 equal temperament; Major third), J. Baez (Tuning-
+Notizen, Jing Fang), Plomp/Levelt 1965 und SFU Handbook for Acoustic Ecology (Konsonanz nach
+Helmholtz), Nature Communications 2024 (Klangfarbe und Konsonanz), Bayerische Akademie der
+Wissenschaften (Buchstabenreihe um 1000), Univ. of Connecticut (Terz 81:64 und 5:4).
+
+### Was unterscheidet das A einer Flöte vom A einer Oboe – was ist Klangfarbe? (17.12.2026)
+
+**Kurz:** Gleiche Grundfrequenz, aber andere Obertöne in anderer Stärke – und vor allem ein anderer
+**Verlauf** dieser Obertöne über die Zeit. Klangfarbe ist das Spektrum **in Bewegung**, nicht ein
+Standbild.
+
+1. **Obertonspektrum.** Welche Obertöne kräftig sind, bestimmen die Form des Klangkörpers und die
+   Art der Anregung. Rohrform: offener Zylinder (Flöte) und Kegel (Oboe) haben gerade und ungerade
+   Obertöne, der geschlossene Zylinder (Klarinette) im tiefen Register fast nur ungerade – daher
+   ihr hohler Klang. Anregung: Die Flöte (Luftstrahl gegen eine Kante) hat schwache höhere
+   Obertöne und Atemrauschen, also weich; die Oboe (Doppelrohrblatt) viele kräftige höhere, also
+   hell und näselnd.
+2. **Feste Resonanzen des Instruments** (Korpus, Resonanzboden, Rohr): Sie verstärken bestimmte
+   Frequenzbereiche bei **jedem** Ton gleich. Darum klingt jeder Ton einer Gitarre nach Gitarre,
+   egal welche Tonhöhe.
+3. **Zeitlicher Verlauf.** Wie sich die Obertöne aufbauen und wieder abklingen (jeder Oberton auf
+   seine Weise). Ältere Versuche: Ohne den Anfang erkennen Hörer Instrumente deutlich schlechter.
+   Neuere Studie (Siedenburg 2019): Ohne die schnellen Einschwinganteile nur 6 % schlechter, mit
+   einem Ausschnitt aus der Mitte statt vom Anfang 25 % – wichtig ist vor allem der Aufbau der
+   Obertöne in den ersten Momenten.
+4. **Dazu:** Geräuschanteile (Luft, Bogen, Hammer), Vibrato, Raum.
+
+**Warum aus der Gitarre kein Klavier wird, egal wie man anschlägt:** Anregung (Zupfen statt
+Hammer) und Resonanzkörper legen fest, welche Obertöne möglich sind und wie sie verlaufen; der
+Anschlag verschiebt das nur innerhalb dieses Rahmens. Das Klavier hat außerdem Eigenheiten, die die
+Gitarre nicht hat: Hammerschlag, Dämpfer, mitschwingende Saiten und Obertöne, die wegen der steifen
+Saiten leicht zu hoch liegen (Inharmonizität). Umgekehrt gilt: Wer Obertöne samt Verlauf und
+Geräusch exakt nachbildet (additive Synthese, Samples), kann jedes Instrument nachahmen – es steckt
+also tatsächlich alles im Spektrum und seinem Verlauf.
+
+**Auf der Gitarre ausprobieren:** Anschlagen oder Abnehmen nahe am Steg = mehr hohe Obertöne,
+hell; nahe am Hals = warm; genau über dem 12. Bund (Saitenmitte) fehlen die geraden Obertöne fast,
+der Ton klingt hohl wie eine Klarinette. Gleiche Tonhöhe, andere Farbe.
+
+Quellen: UNSW Music Acoustics (Rohrformen Flöte, Oboe, Klarinette), Wikipedia „Bore (wind
+instruments)“ (geschlossener Zylinder: ungerade Obertöne), Siedenburg 2019 (JASA 145, 1078),
+Saldanha/Corso 1964 und Berger 1964 (Einschwingvorgang), zitiert nach Perception & Psychophysics.
+Anregung Flöte/Oboe, Resonanzkörper, Inharmonizität beim Klavier und Anschlagort auf der Gitarre:
+allgemeines Lehrbuchwissen, nicht eigens belegt.
+
