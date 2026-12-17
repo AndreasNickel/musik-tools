@@ -173,11 +173,39 @@ erledigte Aufgaben in `ARCHIV.md`.
           Verlauf, den ein Wechsel über die Leiste wieder entfernt. Edge automatisch (alle Fälle,
           übrige Tests grün); README ergänzt
   - [x] Test durch Andreas am Laptop (17.12.2026): alle Schritte durch, einziger Befund ist Befund 1
-  - [ ] Nach Befund 1: kurzer Nachtest Schritt 5 am Laptop, mergen, dann Test auf dem iPad
-- **Nächster Handgriff:** Andreas: Nachtest Schritt 5 am Laptop (PR #16); dann mergen und iPad-Test
-- **Wartet auf Andreas:** Nachtest Schritt 5 PR #16
+  - [x] Befund 2 (Andreas, 17.12.2026, beim Nachtest): Im Einstieg „Akkord“ wird `am` im Feld
+        „Akkordname“ nicht zu `Am` vereinheitlicht. Prüfung im Chat (Code-Stand nach `770c486`):
+        Das Lesen der Akkordnamen ist gemeinsam (`parseChordName`), aber die Regeln der Eingabe
+        (Vereinheitlichen, einzelner Kleinbuchstabe, „korrigiert … rückgängig“) stecken nur im
+        Baustein Akkordfolge (`istKlein`, `einheitlich`, `vereinheitlichen`); `cNameIn` hat nur einen
+        `input`-Handler. Weitere doppelte Stellen gefunden: `akkordTeile` wiederholt die Suche nach
+        Grund- und Basston aus `parseChordName`; `parseName` (Stimmung) ist eine zweite, schlichtere
+        Lesart von Tonnamen neben `parseNoteSpelled`
+  - [ ] Befund 2 beheben (Entscheidung Chat, 17.12.2026):
+        - **Eine Stelle für die Regeln der Akkord-Eingabe** in der App (nicht im Baustein): Sie
+          vereinheitlicht einen Namen, erkennt den einzelnen Kleinbuchstaben und liefert, was sie
+          geändert hat. Die Akkordfolge und das Feld „Akkordname“ nutzen sie beide; jedes künftige
+          Eingabefeld für Akkordnamen ebenso
+        - **Feld „Akkordname“:** beim Bestätigen (Enter, Verlassen) wie die Folge: `am` → `Am`,
+          darunter „korrigiert: am → Am“ mit „rückgängig“. Einzelner Kleinbuchstabe (`a`): dieselbe
+          Rückfrage A-Dur / a-Moll; die Wahl gilt nur für diesen Namen (nicht gespeichert), bis zur
+          Antwort Dur. Hilfe „?“ zum Akkordnamen um die Zeile zur Kleinschreibung ergänzen
+        - **Doppelte Lesarten zusammenführen:** `akkordTeile` und `parseChordName` auf eine
+          gemeinsame Zerlegung (Grundton, Rest, Basston) stützen; `parseName` durch
+          `parseNoteSpelled` ersetzen, wenn sich dabei nichts ändert
+        - **Durchsicht:** Claude Code prüft den ganzen Code auf weitere doppelt definierte Regeln
+          oder Daten (Tonnamen, Akkordtypen, Schreibweisen, Taktarten, Texte) und listet die Funde
+          unten unter „Fragen an den Chat“. Zusammenführen nur, wo es eindeutig ist; sonst erst fragen
+        - Nachweis: dieselben Eingaben (`am`, `FIS7`, `cmaj7`, `a`, `c/e`) ergeben in beiden Feldern
+          dasselbe; alle bisherigen Tests grün
+  - [x] Nachtest Schritt 5 (Rückweg aus dem Artikel, Commit `770c486`) durch Andreas am Laptop
+        (17.12.2026): in Ordnung; einziger neuer Befund ist Befund 2
+  - [ ] Nach Befund 2: Nachtest Schritt „Akkordname“ am Laptop, mergen, dann Test auf dem iPad
+- **Nächster Handgriff:** Claude Code: Befund 2 im PR #16; danach Andreas: Nachtest Schritt „Akkordname“, mergen, iPad
+- **Wartet auf Andreas:** –
 - **Wo:** Branch `eingabe-hilfe` (ausgecheckt), PR #16; `pentatonik/index.html`, `README.md`
 - **Nicht gesichert:** –
-- **Auftrag:**
+- **Auftrag:** (Chat, 17.12.2026) Befund 2 beheben wie unter „Punkte“, im selben Branch und PR #16;
+  Testanleitung um einen Schritt „Akkordname“ ergänzen; Funde der Durchsicht unten eintragen
 - **Fragen an den Chat:**
 
