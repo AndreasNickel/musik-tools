@@ -91,6 +91,12 @@ festen Text und jeder festen „6“ im Code, Layout ein zweites Mal umbauen).
   und Metronom –, damit ich mein Übungstempo nur einmal einstelle. (Andreas, 15.12.2026)
 - **A-04 Natürlicher Klang (Soll).** Ich möchte, dass Gitarre und Klavier natürlich klingen, damit
   Üben mit Begleitung Spaß macht. (Andreas, 15.12.2026; Umsetzung mit Samples, siehe Rahmen „Klang“)
+- **A-05 Rhythmus in der Akkordfolge (Muss, spätestens für Backing Tracks).** Ich möchte festlegen,
+  wie lange ein Akkord im Takt dauert (z. B. nur die erste Viertel), andere Taktarten (3/4, 6/8)
+  nutzen und ein Lied in Teile (Strophe, Refrain) mit Wiederholungen und Stopps gliedern, damit
+  Begleitung und Backing Tracks zum Lied passen. (Andreas, 15.12.2026) Stufen: Dauer je Akkord im
+  Datenformat sofort (Umbau Stufe 3); Punkt-Schreibweise `| C . . G |` und 3/4, 6/8 mit dem
+  Metronom (Stufe 4); Teile, Wiederholungen, Stopps mit den Backing Tracks
 
 ### Je Person
 
