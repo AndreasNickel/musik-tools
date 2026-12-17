@@ -11,7 +11,7 @@ erledigte Aufgaben in `ARCHIV.md`.
 
 | Tool | Status | Nächster Schritt | Wo |
 |---|---|---|---|
-| Skalen & Akkorde – Griffbrett | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz; Akkordname und Griffliste gemergt (PR #1), iPad getestet; Erklär-Knöpfe gemergt (PR #2, 07.12.2026); Positionen-Text und Funktionstexte gemergt (PR #3, 09.12.2026); Skala erklärt gemergt (PR #4, 09.12.2026), iPad getestet; Töne abspielen gemergt (PR #5, 09.12.2026), iPad getestet; Skala über Akkord nach Position gemergt (PR #6, 14.12.2026), iPad getestet; Doppel- und Zwischendominanten gemergt (PR #7, 14.12.2026), iPad getestet; Dur-Dominante in Moll und Moll-Skalennamen gemergt (PR #8, 14.12.2026), iPad getestet; Klavierklang und gemeinsames Tempo gemergt (PR #9, 14.12.2026), iPad getestet; Umbau Stufe 1 „Neuer Rahmen“ mit Akkordfolge, Tonart/Transponieren und Moll-Blues gemergt (PR #11, enthält PR #10, 15.12.2026), Laptop und iPad getestet; Nacharbeit Stufe 1 und Umbau Stufe 2 „Akkord Einfach“ (gängige Akkorde, senkrechtes Griffbild, Fingersatz, Ansichtsstufen) gemergt (PR #12, #13, 15.12.2026), Laptop und iPad getestet; Umbau Stufe 3 „Lied“ (Griffbilder, Kapo, Zieltöne, Tonart korrigieren) gemergt (PR #14, 17.12.2026), Laptop und iPad getestet; Umbau Stufe 4 „Metronom und Taktarten“ gemergt (PR #15, 17.12.2026), Laptop und iPad getestet | „Eingabe der Folge: Korrektur und Hilfe“ (Block unter „Geplant“), dann Stufe 5 | `pentatonik/` |
+| Skalen & Akkorde – Griffbrett | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz; Akkordname und Griffliste gemergt (PR #1), iPad getestet; Erklär-Knöpfe gemergt (PR #2, 07.12.2026); Positionen-Text und Funktionstexte gemergt (PR #3, 09.12.2026); Skala erklärt gemergt (PR #4, 09.12.2026), iPad getestet; Töne abspielen gemergt (PR #5, 09.12.2026), iPad getestet; Skala über Akkord nach Position gemergt (PR #6, 14.12.2026), iPad getestet; Doppel- und Zwischendominanten gemergt (PR #7, 14.12.2026), iPad getestet; Dur-Dominante in Moll und Moll-Skalennamen gemergt (PR #8, 14.12.2026), iPad getestet; Klavierklang und gemeinsames Tempo gemergt (PR #9, 14.12.2026), iPad getestet; Umbau Stufe 1 „Neuer Rahmen“ mit Akkordfolge, Tonart/Transponieren und Moll-Blues gemergt (PR #11, enthält PR #10, 15.12.2026), Laptop und iPad getestet; Nacharbeit Stufe 1 und Umbau Stufe 2 „Akkord Einfach“ (gängige Akkorde, senkrechtes Griffbild, Fingersatz, Ansichtsstufen) gemergt (PR #12, #13, 15.12.2026), Laptop und iPad getestet; Umbau Stufe 3 „Lied“ (Griffbilder, Kapo, Zieltöne, Tonart korrigieren) gemergt (PR #14, 17.12.2026), Laptop und iPad getestet; Umbau Stufe 4 „Metronom und Taktarten“ gemergt (PR #15, 17.12.2026), Laptop und iPad getestet; Eingabe der Folge (Vereinheitlichen, Kleinbuchstaben, Hilfe „?“) in PR #16 | Andreas: Test PR #16 „Eingabe der Folge“ (siehe Block); dann Stufe 5 | `pentatonik/` |
 
 ## Geplant
 
@@ -35,50 +35,6 @@ erledigte Aufgaben in `ARCHIV.md`.
 - **Wo:** `docs/akkordtypen.md`
 - **Nicht gesichert:** –
 - **Auftrag:**
-- **Fragen an den Chat:**
-
-### Skalen & Akkorde – Eingabe der Folge: Korrektur und Hilfe
-- **Zustand:** geplant
-- **Tool:** Skalen & Akkorde – Griffbrett
-- **Seit:** 17.12.2026 · **Zuletzt:** 17.12.2026
-- **Schlagworte:** Eingabe, Akkordfolge, Schreibweise, Korrektur, Hilfe, Fragezeichen, Liederbuch
-- **Ziel:** Die Eingabe der Akkordfolge vereinheitlicht sich selbst und erklärt sich; dazu ein
-  einheitliches Hilfe-Muster („?“) für die ganze App
-- **Fertig, wenn:**
-  - **Nach Stufe 4**, vor Stufe 5
-  - **Vereinheitlichen:** Beim Bestätigen (Enter oder Verlassen des Feldes) schreibt die App jeden
-    erkannten Akkord in einheitlicher Form zurück (`am` → `Am`, `FIS7` → `Fis7` bzw. `F♯7` nach dem
-    Schalter „Deutsch“, `cmaj7` → `Cmaj7`); Takte, Punkte und Vermerke bleiben. Darunter kurz
-    „korrigiert: am → Am, …“ mit Knopf „rückgängig“. Die Akkordreihe und die Griffbilder zeigen jeden
-    Akkord nur einmal (Befund: `c` und `C` erschienen als zwei Akkorde)
-  - **Einzelner Kleinbuchstabe ohne Zusatz** (`c`, `a`, `fis`): mehrdeutig, weil in alten
-    Liederbüchern Moll klein geschrieben wird. Die App fragt einmal je Folge: „‚a‘: [A-Dur]
-    [a-Moll (alte Liederbuch-Schreibweise)]“; die Wahl gilt für alle Kleinbuchstaben dieser Folge und
-    wird mit ihr gespeichert. Bis zur Antwort gilt Dur (wie heute)
-  - **Hilfe, Stufe 1:** Platzhaltertext im leeren Feld (z. B. `z. B. C | Am | F G`); der lange graue
-    Text neben dem Feld entfällt
-  - **Hilfe, Stufe 2:** kleiner Knopf **?** am Feld öffnet einen aufklappbaren Hilfebereich (wie die
-    Erklärbereiche, kein Fenster darüber): Schreibweise mit Beispielen (Takte `|`, Punkte, Vermerke
-    `[3/4]`, „Kapo 2:“, deutsche Namen, Bass `C/E`, Kleinbuchstaben), Link in den Artikel
-    „Taktarten“. Gleiches Muster für das Feld „Akkordname“ im Einstieg „Akkord“
-  - **Muster für später:** Das „?“ ist ein Baustein (Knopf + Text aus der Sammlung der
-    Oberflächentexte), den jedes Bedienelement bekommen kann; in dieser Stufe nur die zwei Felder
-  - **Nachschlagewerk:** neue Artikel seit Stufe 4 einbetten (Stand 17.12.2026:
-    `docs/wissen/tonleitern-und-tonarten.md`, Nr. 7; maßgeblich ist `docs/wissen/README.md`)
-  - Funktioniert in Edge und iPad-Safari; README ergänzt
-- **Grenzen:** keine Tooltips beim Darüberfahren (gibt es auf dem iPad nicht); keine weiteren
-  „?“ außer den zwei Feldern
-- **Punkte:**
-  - [x] Befund und Entscheidungen im Chat (17.12.2026, Andreas): Vereinheitlichen beim Bestätigen;
-        Rückfrage beim einzelnen Kleinbuchstaben; Hilfe zweistufig (Platzhalter, „?“ mit
-        aufklappbarem Bereich) als einheitliches Muster für die App
-  - [ ] Umsetzen (Claude Code), nach Stufe 4
-  - [ ] Test durch Andreas am Laptop und auf dem iPad, danach mergen
-- **Nächster Handgriff:** Claude Code: nach dem Merge von Stufe 4 umsetzen
-- **Wartet auf Andreas:** –
-- **Wo:** `pentatonik/index.html`, `README.md`
-- **Nicht gesichert:** –
-- **Auftrag:** (Chat, 17.12.2026) wie unter „Fertig, wenn“, nach Stufe 4 und vor Stufe 5
 - **Fragen an den Chat:**
 
 ### Skalen & Akkorde – Umbau Stufe 5 – Klang
@@ -139,4 +95,58 @@ erledigte Aufgaben in `ARCHIV.md`.
 - **Fragen an den Chat:**
 
 ## Unterbrochen
+
+### Skalen & Akkorde – Eingabe der Folge: Korrektur und Hilfe
+- **Zustand:** unterbrochen
+- **Tool:** Skalen & Akkorde – Griffbrett
+- **Seit:** 17.12.2026 · **Zuletzt:** 17.12.2026
+- **Schlagworte:** Eingabe, Akkordfolge, Schreibweise, Korrektur, Hilfe, Fragezeichen, Liederbuch
+- **Ziel:** Die Eingabe der Akkordfolge vereinheitlicht sich selbst und erklärt sich; dazu ein
+  einheitliches Hilfe-Muster („?“) für die ganze App
+- **Fertig, wenn:**
+  - **Nach Stufe 4**, vor Stufe 5
+  - **Vereinheitlichen:** Beim Bestätigen (Enter oder Verlassen des Feldes) schreibt die App jeden
+    erkannten Akkord in einheitlicher Form zurück (`am` → `Am`, `FIS7` → `Fis7` bzw. `F♯7` nach dem
+    Schalter „Deutsch“, `cmaj7` → `Cmaj7`); Takte, Punkte und Vermerke bleiben. Darunter kurz
+    „korrigiert: am → Am, …“ mit Knopf „rückgängig“. Die Akkordreihe und die Griffbilder zeigen jeden
+    Akkord nur einmal (Befund: `c` und `C` erschienen als zwei Akkorde)
+  - **Einzelner Kleinbuchstabe ohne Zusatz** (`c`, `a`, `fis`): mehrdeutig, weil in alten
+    Liederbüchern Moll klein geschrieben wird. Die App fragt einmal je Folge: „‚a‘: [A-Dur]
+    [a-Moll (alte Liederbuch-Schreibweise)]“; die Wahl gilt für alle Kleinbuchstaben dieser Folge und
+    wird mit ihr gespeichert. Bis zur Antwort gilt Dur (wie heute)
+  - **Hilfe, Stufe 1:** Platzhaltertext im leeren Feld (z. B. `z. B. C | Am | F G`); der lange graue
+    Text neben dem Feld entfällt
+  - **Hilfe, Stufe 2:** kleiner Knopf **?** am Feld öffnet einen aufklappbaren Hilfebereich (wie die
+    Erklärbereiche, kein Fenster darüber): Schreibweise mit Beispielen (Takte `|`, Punkte, Vermerke
+    `[3/4]`, „Kapo 2:“, deutsche Namen, Bass `C/E`, Kleinbuchstaben), Link in den Artikel
+    „Taktarten“. Gleiches Muster für das Feld „Akkordname“ im Einstieg „Akkord“
+  - **Muster für später:** Das „?“ ist ein Baustein (Knopf + Text aus der Sammlung der
+    Oberflächentexte), den jedes Bedienelement bekommen kann; in dieser Stufe nur die zwei Felder
+  - **Nachschlagewerk:** neue Artikel seit Stufe 4 einbetten (Stand 17.12.2026:
+    `docs/wissen/tonleitern-und-tonarten.md`, Nr. 7; maßgeblich ist `docs/wissen/README.md`)
+  - Funktioniert in Edge und iPad-Safari; README ergänzt
+- **Grenzen:** keine Tooltips beim Darüberfahren (gibt es auf dem iPad nicht); keine weiteren
+  „?“ außer den zwei Feldern
+- **Punkte:**
+  - [x] Befund und Entscheidungen im Chat (17.12.2026, Andreas): Vereinheitlichen beim Bestätigen;
+        Rückfrage beim einzelnen Kleinbuchstaben; Hilfe zweistufig (Platzhalter, „?“ mit
+        aufklappbarem Bereich) als einheitliches Muster für die App
+  - [x] Umgesetzt (Claude Code, 17.12.2026, Commit `76d06d3`, Branch `eingabe-hilfe`, PR #16 mit
+        Testanleitung): Vereinheitlichen bei Enter bzw. Verlassen (Grund- und Basston wie in der App,
+        Akkordtyp bleibt) mit „korrigiert: …“ und „rückgängig“; Reihe und Griffbilder schon vorher
+        mit einheitlichen Namen; Rückfrage einmal je Folge (Wahl im Datenformat als `klein`,
+        zurückgesetzt bei Vorlage, Laden ohne Wahl und leerem Feld; „rückgängig“ nimmt sie zurück;
+        bei Moll folgt die Tonart); Platzhalter, „?“ als Baustein `hilfeBaustein` mit Text in
+        `TEXTE.hilfe` an „Akkorde“ und „Akkordname“ (dort statt des Hinweises in „Mehr“), Link zum
+        Artikel „Taktarten“; Artikel 7 eingebettet. Edge automatisch, 820 und 390 px, alle Einstiege
+        ohne Skriptfehler, Tests aus Stufe 4 weiter grün; README ergänzt. Entscheidungen von Claude
+        Code (vorläufig): bei „Kapo 2: …“ keine Rückfrage (Wahl der Folge, sonst Dur); der
+        Akkordtyp wird nicht vereinheitlicht (`Amin` bleibt `Amin`)
+  - [ ] Test durch Andreas am Laptop und auf dem iPad (PR #16), danach mergen
+- **Nächster Handgriff:** Andreas: Test am Laptop und auf dem iPad (PR #16, Testanleitung Schritte 0–7)
+- **Wartet auf Andreas:** Test PR #16
+- **Wo:** Branch `eingabe-hilfe` (ausgecheckt), PR #16; `pentatonik/index.html`, `README.md`
+- **Nicht gesichert:** –
+- **Auftrag:**
+- **Fragen an den Chat:**
 
