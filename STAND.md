@@ -242,15 +242,22 @@ erledigte Aufgaben in `ARCHIV.md`.
            dann „1 2 3 4“), gut lesbar auch auf dem iPad aus Spielabstand. Schalter bleibt
            „Vorzähler an/aus“. Taktart des Vorzählers = Taktart des ersten Takts
         Sonst passt alles (Andreas, 17.12.2026)
-  - [ ] Antwort 3 und Befunde A–D umsetzen (Claude Code, auf `lied-stufe4`)
-  - [ ] Test durch Andreas am Laptop und auf dem iPad, danach mergen
-- **Nächster Handgriff:** Andreas: Laptop-Test PR #15 zu Ende; Claude Code: Antwort 3 und Befund A
-  umsetzen; danach mergen und iPad-Test
-- **Wartet auf Andreas:** Laptop-Test PR #15 (läuft)
+  - [x] Antwort 3 und Befunde A–D umgesetzt (Claude Code, 17.12.2026, Commit `108feb5`, PR #15,
+        Testanleitung um „Nachtrag“ ergänzt): 3 Betonungen ohne Gruppierung 4/4 = 2+2, 5/4 = 3+2,
+        7/4 = 4+3, übrige x/4 nur die 1; A Feld „Taktart“ zeigt den Vermerk am Anfang, ausgegraut,
+        „festgelegt in der Folge“; B mit echten Tastendrücken geprüft: getippt wird schon bisher erst
+        bei Enter bzw. Verlassen umgerechnet, beim Einfügen sofort – keine Änderung nötig; C Zahlenfeld
+        neben dem Regler (40–300, Grenzen); D Vorzähler zwei Takte (erst 1 und Gruppenanfänge, dann
+        jeder Klick) mit großer Zahl über der Fußleiste. Edge automatisch, alle Einstiege ohne
+        Skriptfehler; README ergänzt
+  - [ ] Kurzer Test durch Andreas am Laptop (Testanleitung PR #15, „Nachtrag“), dann mergen
+  - [ ] Test iPad (Andreas, nach dem Merge)
+- **Nächster Handgriff:** Andreas: kurzer Laptop-Test (PR #15, „Nachtrag“ Schritte 0–5); dann mergen
+  und iPad-Test; danach Block „Eingabe der Folge: Korrektur und Hilfe“
+- **Wartet auf Andreas:** kurzer Laptop-Test PR #15
 - **Wo:** Branch `lied-stufe4` (ausgecheckt), PR #15; `pentatonik/index.html`, `README.md`, `pentatonik/README.md`, `docs/wissen/taktarten.md`
 - **Nicht gesichert:** –
-- **Auftrag:** (Chat, 17.12.2026) Antwort 3 und Befunde A–D wie unter „Punkte“; Testanleitung
-  ergänzen; danach kurzer Test durch Andreas, dann mergen
+- **Auftrag:**
 - **Fragen an den Chat:** (Claude Code, 17.12.2026; vorläufig so umgesetzt, gemergt wird erst nach
   der Antwort)
   1. **Taktart des Metronoms im Lied:** Die Fußleiste hat im Lied keine eigene Taktart; das Metronom
