@@ -779,3 +779,137 @@ Erledigte, zurückgestellte und verworfene Aufgaben. Format wie die Blöcke unte
      Tabelle für jeden Griff alle Töne verlangen?
   5. **„Ton für Ton“:** In „Einfach“ heißt „▶ Arpeggio“ im Einstieg „Akkord“ „▶ Ton für Ton“ (B-11,
      keine Fachbegriffe); in „Mehr“, „Alles“ und im Lied weiter „Arpeggio“. Passt das?
+
+### Skalen & Akkorde – Umbau Stufe 3 – Lied
+- **Zustand:** erledigt
+- **Tool:** Skalen & Akkorde – Griffbrett
+- **Seit:** 15.12.2026 · **Zuletzt:** 17.12.2026
+- **Schlagworte:** Umbau, Lied, Akkordfolge, Kapo, Zieltöne, Griffbilder, Tonart, Ansichtsstufe
+- **Ziel:** Der Einstieg „Lied / Akkordfolge“ dient Anfänger (Lied begleiten, Kapo), Bandgitarrist
+  und Umsteiger (Zieltöne beim Solieren). Anforderungen B-07, B-08, C-05, C-07, D-05 aus
+  `docs/anforderungen.md`; Skizze https://claude.ai/artifact/6RtvUEwqQXit24FZnwotMS (Bildschirm 2)
+- **Fertig, wenn:**
+  - **Griffbilder nebeneinander:** unter der Folge je vorkommendem Akkord (einmal, in der Reihenfolge
+    des ersten Auftretens) ein senkrechtes Griffbild wie im Einstieg „Akkord“ (Griffstil, Finger/Ton,
+    Fingersatz aus der Tabelle, sonst Hinweis); darunter der Name. Der aktuelle Akkord ist
+    hervorgehoben (auch beim Abspielen); ein Tipp macht ihn zum aktuellen Akkord. Bei wenig Platz
+    umbrechen. Griffstil und Finger/Ton gelten gemeinsam mit dem Einstieg „Akkord“
+  - **Kapo (Variante A, entschieden 15.12.2026):** Eingegeben wird, **was klingt**. Auswahl „Kapo“
+    (kein, 1.–9. Bund, „− / +“), gespeichert mit der Folge (Datenformat um `kapo` ergänzen,
+    README). Mit Kapo zeigen Griffbilder und Griffliste die **Griffe, die man greift** (klingender
+    Akkord um die Kapo-Halbtöne tiefer), Name groß als Griff, klein der klingende Akkord: „C (klingt
+    D)“. Das Griffbrett zeichnet den Kapo als Balken im Bund; Griffe und Zieltöne liegen darüber an
+    ihrer wirklichen Stelle. Abspielen klingt in der klingenden Tonart
+  - **Kapo-Vorschlag:** Die App prüft Kapo 0 bis 7: Bei wie vielen Akkorden der Folge ist der Griff
+    ein gängiger Griff aus `docs/griffe-gaengig.md` (Standardstimmung, Grundstellung)? Gibt es eine
+    Kapo-Lage mit mehr gängigen Griffen als die eingestellte, steht ein antippbarer Hinweis da, z. B.
+    „Mit Kapo im 2. Bund greifst du nur gängige Griffe: C, F, G“. Bei Gleichstand die niedrigste
+    Lage. Ein Tipp stellt den Kapo ein
+  - **Eingabe „Kapo n: …“:** Beginnt die Eingabe mit „Kapo 2:“ (auch „Capo 2:“), gelten die folgenden
+    Akkorde als **Griffe**: Die App stellt Kapo 2 ein, rechnet die Folge in klingende Akkorde um
+    (zwei Halbtöne höher), schreibt sie so ins Eingabefeld und zeigt kurz „umgerechnet: Kapo 2,
+    klingend D | G | A“
+  - **Zieltöne:** Schalter „Zieltöne“ (gespeichert). Auf dem Griffbrett für den aktuellen Akkord:
+    Akkordtöne gefüllt in den Rollenfarben (1 orange, 3 blau, 5 grün, 7 violett, übrige dunkelgrau,
+    mit Zahl), dazu die übrigen Töne der passenden Skala als Ring. Nur im Lage-Bereich des gezeigten
+    Griffs (offen–4., 5.–8., 9.–11., ab 12.), Legende „gefüllt: Akkordton, landet sicher · Ring: passt
+    dazwischen“. **Skala wählt die App:** Tonart in Dur → Dur-Pentatonik, in Moll →
+    Moll-Pentatonik; **Blues** (Dur-Tonart und der Akkord auf der I. Stufe ist ein Septakkord, z. B. A7
+    in A-Dur; oder Moll-Blues) → Moll-Pentatonik mit Blue Note auf dem Grundton der Tonart. Der
+    Skalenname steht nur in „Alles“ („Zieltöne aus A-Moll-Pentatonik mit Blue Note“). Wechselt der
+    Akkord, wechseln die Akkordtöne, die Skala bleibt (gilt für die ganze Folge)
+  - **Tonart korrigieren, ohne zu verschieben:** neben „Tonart“ ein Knopf „Tonart stimmt nicht?“; er
+    öffnet eine Auswahl aller 24 Tonarten, die Wahl ändert nur die Tonart (Beschriftung, Stufen,
+    Zieltöne), nicht die Akkorde. Gespeichert mit der Folge. Danach verschieben Tonart-Liste und
+    „− / +“ wie bisher, ausgehend von der korrigierten Tonart
+  - **Ansichtsstufen im Einstieg „Lied“** (`data-ab`):
+    - **Einfach:** Eingabe, Vorlagen, Tonart mit „− / +“, Kapo mit Vorschlag, Griffbilder,
+      Durchschalten, Abspielen, Speichern/Laden
+    - **Mehr:** dazu Griffbrett und Zieltöne, „Tonart stimmt nicht?“
+    - **Alles:** dazu Griffliste mit Filtern, ★/✕, Skalenname bei den Zieltönen
+  - Wechsel der Stufe verliert keinen Zustand; gespeicherte Folgen von vorher laden ohne Kapo
+  - Funktioniert in Edge und iPad-Safari (quer und hoch), offline; README ergänzt
+- **Grenzen:** kein Schlagmuster (kommt mit der Stufe „Klang“), keine Begleitfiguren/Tab, keine
+  Skalenwahl von Hand bei den Zieltönen im Lied (dafür gibt es die Überlagerung im Einstieg
+  „Akkord“), keine eigene Skala je Akkord
+- **Punkte:**
+  - [x] Entscheidungen im Chat (15.12.2026, Andreas): Umfang wie unter „Fertig, wenn“; Kapo nach
+        Variante A (Eingabe klingend, App zeigt Griffe, Kapo-Vorschlag; „Kapo n:“ als Hilfe für
+        Liederbuch-Angaben); Zieltöne mit automatischer Skala; Schlagmuster in die Stufe „Klang“
+  - [x] Umgesetzt (Claude Code, 15.12.2026, Branch `lied-stufe3`, Commit `9f20115`, PR #14): alles
+        unter „Fertig, wenn“. Zusätzlich: Im Lied gilt bei „Lagerfeuer“ jetzt der Tabellengriff (wie
+        im Einstieg „Akkord“), sonst „nah am vorigen“; großer Akkordname im Lied erst ab „Mehr“.
+        Fragen 1–3 vorläufig nach Vorschlag, Frage 4 neu (siehe unten). Edge automatisch (neuer
+        Test Lied; bisherige Tests mit „Standard“ und Kern 8 800 Fälle unverändert), Bildschirmfotos
+        1280/820 px; README und Steckbrief ergänzt
+  - [x] Antworten des Chats auf Fragen 1–4 (15.12.2026): **alle vier passen wie vorläufig
+        umgesetzt** (1 Schreibweise nach gegriffener Tonart; 2 Moll-Blues = Moll-Tonart mit Im7 und
+        IVm7; 3 Akkorde ohne gängigen Griff zählen nicht mit, Hinweis nennt nur die gängigen; 4 nur
+        die 17 ★-Akkorde zählen – Barré-Griffe wie Fism und Hm will der Kapo ja gerade vermeiden)
+  - [x] Laptop-Test durch Andreas (15.12.2026), Befunde:
+        1. **Kapo im senkrechten Griffbild** sieht aus wie ein Sattel. Gewünscht (Andreas): Balken
+           deutlich breiter (etwa doppelt so dick wie der Sattel, über die äußeren Saiten hinaus, wie
+           ein echter Kapo); oberhalb eine **Andeutung des Griffbretts** (kurzes Stück Saiten mit
+           einem Bundstäbchen, blass, nach oben auslaufend); die **Bundzahl neben dem Kapo** (links,
+           z. B. „3“). Die Bünde darunter bleiben unbeschriftet; der Satz „Bund 1 = erster Bund
+           hinter dem Kapo“ entfällt dann
+        2. **Blue Note kennzeichnen** (Zieltöne beim Blues): eigener Ring, z. B. gestrichelt, mit
+           der Beschriftung „♭5“ (bei Beschriftung „Tonnamen“ der Tonname), dazu ein Eintrag in der
+           Legende „Blue Note – Spannungston, kurz anspielen oder ziehen“. Gilt auch, wo dieselbe
+           Skala sonst gezeigt wird, falls die Blue Note dort noch nicht auffällt
+        3. **„Kapo n:“ + Enter:** Nach Eingabe von z. B. `Kapo 2: C F G` und Enter erscheint keine
+           Meldung (und offenbar keine Umrechnung). Erwartet: Umrechnung und Meldung „umgerechnet:
+           Kapo 2, klingend D | G | A“ – bei Enter genauso wie beim Verlassen des Feldes
+        4. (Beobachtung Chat auf Andreas' Bild) „1 Takte“ → „1 Takt“ (Einzahl)
+  - [x] Übriger Laptop-Test passt (Andreas, 15.12.2026, 23:36)
+  - [x] Anmerkung Andreas (15.12.2026): Bisher nur 4/4, zwei Akkorde im Takt teilen ihn gleich – was,
+        wenn der erste Akkord nur eine Viertel dauert? Entscheidung (Chat, 15.12.2026, Andreas):
+        5. **Weiche jetzt (mit den Befunden):** Das Datenformat der Akkordfolge speichert je Akkord
+           seine **Dauer in Schlägen** (statt nur „Akkorde im Takt“); heute ergibt sie sich weiter
+           aus der gleichmäßigen Aufteilung. Gespeicherte Folgen von vorher werden beim Laden
+           umgerechnet. Abspielen, Mitleuchten und Hervorhebung lesen die Dauer aus diesem Feld.
+           README (Datenformat) ergänzen. Sonst keine sichtbare Änderung
+        - Punkt-Schreibweise (`| C . . G |` = C drei Schläge, G einer; ein Punkt je Schlag; `/` geht
+          nicht, steht schon für den Bass) und Taktarten 3/4 und 6/8: in Umbau Stufe 4 (Metronom)
+        - Teile (Strophe, Refrain), Wiederholungen, Stopps („N.C.“): Anforderung für die Backing
+          Tracks (A-05 in `docs/anforderungen.md`)
+  - [x] Befunde 1–5 umgesetzt (Claude Code, 17.12.2026, Branch `lied-stufe3`, Commit `20087ed`,
+        PR #14, Testanleitung um „Befunde 1–5“ ergänzt): 1 Kapo als breiter Balken mit Bundzahl
+        links, darüber blass ein Stück Griffbrett, Satz „Bund 1 = …“ entfernt; 2 Blue Note als
+        gestrichelter blauer Ring „♭5“ (Tonnamen: klingender Name, z. B. Es in A) mit Legende, auch
+        in der Überlagerung im Einstieg „Akkord“ (dort bisher ein grauer Ring wie die übrigen; in
+        „Griffbrett lernen“ war sie schon blau gefüllt); 3 „Kapo 2: C F G“ + Enter ließ sich mit
+        echten Tastendrücken in Edge **nicht** nachstellen (Umrechnung und Meldung kamen in allen
+        Stufen, mit „Deutsch“, Vorlage, `file://`). Nachstellbar war: **ohne Doppelpunkt**
+        („Kapo 2 C F G“) geschah bei Enter nichts. Jetzt nachsichtig (Doppelpunkt wahlweise, auch
+        „Kapo: 2 …“, „Kapo 2. Bund: …“), eine unlesbare Angabe meldet bei Enter die richtige Form;
+        4 „1 Takt“; 5 Datenformat Version 2: `takte` je Akkord `{ akkord, schlaege }`, Version 1
+        wird beim Laden umgerechnet, Abspielen liest die Dauer (gemessen 1200/600 ms bei Tempo 200),
+        README ergänzt. Edge automatisch, alle Einstiege ohne Skriptfehler
+  - [x] Kurzer Test durch Andreas am Laptop (17.12.2026, Testanleitung PR #14, „Befunde 1–5“): passt
+  - [x] PR #14 gemergt (17.12.2026, auf Wunsch von Andreas, Merge-Commit `2943b2a`); GitHub Pages
+        neu gebaut, veröffentlichte `pentatonik/index.html` gleich `main`
+  - [x] Test iPad durch Andreas (17.12.2026, Testanleitung PR #14, quer und hoch): passt
+- **Nächster Handgriff:** – (erledigt, abgelegt am 17.12.2026; weiter mit Umbau Stufe 4
+  „Metronom und Taktarten“, Block unter „Geplant“ in `STAND.md`)
+- **Wartet auf Andreas:** –
+- **Wo:** `main` (PR #14 gemergt), `pentatonik/index.html`, `README.md`, `pentatonik/README.md`
+- **Nicht gesichert:** –
+- **Auftrag:**
+- **Fragen an den Chat:** (Claude Code, 15.12.2026; vorläufig nach dem Vorschlag umgesetzt, je an
+  einer Stelle im Code, gemergt wird erst nach der Antwort)
+  1. **Schreibweise der Griffe mit Kapo:** Klingend E mit Kapo 1 ist als Griff Dis oder Es. Vorschlag:
+     Griffe heißen wie in der gegriffenen Tonart (Tonart der Folge minus Kapo), nach derselben Regel
+     wie beim Transponieren (z. B. Es-Dur mit Kapo 1 → D-Dur: Griffe D, G, A; E-Dur mit Kapo 1 →
+     Es-Dur: Griffe Es, As, B). Passt das?
+  2. **Moll-Blues erkennen** (für die Zieltöne mit Blue Note): Aus der Vorlage „Moll-Blues“ ist es
+     klar. Bei eigener Eingabe Vorschlag: Moll-Tonart und die Folge enthält Im7 und IVm7 (z. B. Am7
+     und Dm7 in a-Moll). Passt das, oder anders?
+  3. **Kapo-Vorschlag und Akkorde ohne gängigen Griff** (z. B. Cmaj9): Vorschlag: Sie zählen in keiner
+     Kapo-Lage mit; der Hinweis nennt nur die gängigen Griffe („… greifst du gängige Griffe: C, F,
+     G“). Passt das?
+  4. **Was zählt beim Kapo-Vorschlag als „gängiger Griff“?** (neu beim Umsetzen) „Fertig, wenn“
+     nennt `docs/griffe-gaengig.md`; die Tabelle hat aber 38 Zeilen, darunter Barré-Griffe wie Fism
+     und Hm. Damit gäbe es bei `A | E | Fism | D` (Pop in A) keinen Vorschlag, weil schon ohne Kapo
+     alle vier in der Tabelle stehen. Umgesetzt (vorläufig): Es zählen nur die 17 ★-Akkorde (die Liste
+     „Gängige Akkorde“); dann schlägt die App Kapo 2 vor (G, D, Em, C). Passt das?
