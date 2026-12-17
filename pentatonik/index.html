@@ -176,6 +176,7 @@
   .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; vertical-align: -1px; margin-right: 6px; }
   .legend i.ring { background: transparent !important; border: 2px solid var(--muted); }
   .legend i.fremd { background: transparent !important; border: 2px dashed var(--fremd); width: 14px; height: 14px; }
+  .legend i.blauring { background: transparent !important; border: 2px dashed var(--blue); width: 14px; height: 14px; }
   .hint { color: var(--muted); font-size: 13px; margin-top: 16px; max-width: 860px; }
   /* Erklär-Knöpfe unter dem Griffbrett, je Knopf ein aufklappbarer Bereich */
   .erklbar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
@@ -2307,7 +2308,7 @@ const TEXTE = {
            vorlageName: (kurz, tonart) => `${kurz} in ${tonart}`,
            zurueck: 'vorheriger Akkord der Folge', vor: 'nächster Akkord der Folge',
            spielen: '▶ Folge abspielen', stopp: '■ Stopp', wiederholen: 'Wiederholen',
-           tempo: (bpm, takte) => `Tempo ${bpm} bpm (Regler unten) · ${takte ? takte + ' Takte' : 'keine Akkorde'}`,
+           tempo: (bpm, takte) => `Tempo ${bpm} bpm (Regler unten) · ${takte ? takte + (takte === 1 ? ' Takt' : ' Takte') : 'keine Akkorde'}`,
            name: 'Name', namePh: 'z. B. Blues in A', nameAria: 'Name der Folge', speichern: 'Speichern',
            gespeichert: 'Gespeichert', listeAria: 'gespeicherte Folgen', keine: '(noch keine)', laden: 'Laden',
            umbenennen: 'Umbenennen', loeschen: 'Löschen', nichtErkannt: 'Nicht erkannt: ', unerkannt: 'Name nicht erkannt',
@@ -2324,13 +2325,15 @@ const TEXTE = {
            kapoVorschlagTitel: 'Antippen stellt den Kapo so ein',
            kapoWartet: 'Kapo-Angabe aus dem Liederbuch: Griffe dahinter eintippen, dann Enter – die App rechnet sie in klingende Akkorde um.',
            kapoFalsch: 'Kapo bitte zwischen 1 und 9.',
+           kapoSo: 'Kapo-Angabe bitte so: „Kapo 2: C F G“ (Bund, dann die Griffe).',
            umgerechnet: (k, text) => `umgerechnet: Kapo ${k}, klingend ${text}`,
            tonartFalsch: 'Tonart stimmt nicht?', tonartFalschTitel: 'Nur die Tonart ändern, die Akkorde bleiben',
            tonartWaehlen: '– richtige Tonart wählen –', tonartFalschAria: 'richtige Tonart der Folge (die Akkorde bleiben)',
            ohneFinger: 'Bilder ohne Zahlen: kein gängiger Griff, Fingersatz gibt es nur für gängige Griffe.',
-           nichtGaengig: 'Nicht unter den gängigen Griffen: ', kapoBilder: k => `Griffe mit Kapo im ${k}. Bund (Bund 1 = erster Bund hinter dem Kapo).`,
+           nichtGaengig: 'Nicht unter den gängigen Griffen: ', kapoBilder: k => `Griffe mit Kapo im ${k}. Bund.`,
            zieltoene: 'Zieltöne', zielHinweis: 'Töne für ein Solo über den aktuellen Akkord, in der Lage des Griffs',
            zielGefuellt: 'gefüllt: Akkordton, landet sicher', zielRing: 'Ring: passt dazwischen',
+           zielBlue: 'Blue Note – Spannungston, kurz anspielen oder ziehen',
            zielSkala: n => `Zieltöne aus ${n}`, blueNote: ' mit Blue Note', kapoLegende: k => `Kapo im ${k}. Bund` }
 };
 const T = pfad => pfad.split('.').reduce((o, k) => o == null ? o : o[k], TEXTE) ?? pfad;
@@ -3004,11 +3007,12 @@ function ueberlagerung() {
   const { scale, tones } = currentScaleTones();
   const open = TUNING[state.tuning].open;
   const pcs = new Set(tones.map(t => mod12(state.root + t.iv)));
+  const blau = new Set(tones.filter(t => t.blue).map(t => mod12(state.root + t.iv)));   // Blue Note(s) der Skala
   const box = state.box ? computeBox(state.box - 1, scale, open) : null;
   const base = scale.boxBase || scale.ints;
   const imBereich = (s, f) => !box || (base.includes(mod12(open[s] + f - state.root))
     ? box.set.has(s + ':' + f) : box.ranges.some(([a, b]) => f >= a && f <= b));
-  return { pcs, box, imBereich };
+  return { pcs, blau, box, imBereich };
 }
 
 function currentScaleTones() {
@@ -3086,7 +3090,18 @@ function drawBoard(marks, opts = {}) {
 
   for (const m of marks) {
     const { x, y } = punktXY(m.s, m.f);
-    if (m.kind === 'ghost') { el('circle', { cx: x, cy: y, r: 6, fill: 'none', stroke: c('--muted'), 'stroke-width': 1.5 }); continue; }
+    // Blue Note in der Überlagerung: gestrichelt in Blau (Befund 2, Stufe 3)
+    if (m.kind === 'ghost') { el('circle', { cx: x, cy: y, r: m.blue ? 7 : 6, fill: 'none', stroke: c(m.blue ? '--blue' : '--muted'), 'stroke-width': m.blue ? 2 : 1.5,
+                                             ...(m.blue ? { 'stroke-dasharray': '3 2', class: 'blue-ghost' } : {}) }); continue; }
+    // Zieltöne: Blue Note als eigener Ring, gestrichelt in Blau, mit „♭5“ bzw. dem Tonnamen (Befund 2, Stufe 3)
+    if (m.kind === 'blauring') {
+      const r = el('circle', { cx: x, cy: y, r: 12, fill: c('--bg'), stroke: c('--blue'), 'stroke-width': 2.5, 'stroke-dasharray': '4 3',
+                               class: 'punkt blauring' + (state.ton ? ' spielbar' : ''), 'data-s': m.s, 'data-f': m.f });
+      r.addEventListener('click', () => spieleEinzelton(m.s, m.f));
+      const t = m.text || '';
+      el('text', { x, y: y + 4, 'text-anchor': 'middle', 'font-size': t.length > 2 ? 9 : 11, 'font-weight': 700, fill: c('--blue'), 'pointer-events': 'none' }, t);
+      continue;
+    }
     // Zieltöne: übrige Skalentöne als Ring (antippbar)
     if (m.kind === 'ring') {
       const r = el('circle', { cx: x, cy: y, r: 11, fill: c('--bg'), stroke: c('--ink'), 'stroke-width': 2, class: 'punkt ring' + (state.ton ? ' spielbar' : ''), 'data-s': m.s, 'data-f': m.f });
@@ -3434,13 +3449,15 @@ function renderChords() {
     marks = []; muted = [];
     for (let s = 0; s < open.length; s++) for (let f = a; f <= Math.min(b, state.frets - k); f++) {
       const pc = mod12(open[s] + f), t = tonVon(pc);
+      const iv = mod12(pc + k - zs.root);
       if (t) marks.push({ s, f, kind: 'rolle', rolle: rolle(t), text: t.label });
-      else if (zs.ints.includes(mod12(pc + k - zs.root))) marks.push({ s, f, kind: 'ring' });
+      else if (zs.blues && iv === 6) marks.push({ s, f, kind: 'blauring', text: state.label === 'note' ? zs.blueName : '♭5' });
+      else if (zs.ints.includes(iv)) marks.push({ s, f, kind: 'ring' });
     }
   }
   // Kapo: alles um k Bünde nach oben an die wirkliche Stelle; Tonnamen klingend
   if (k) {
-    marks = marks.map(m => ({ ...m, f: m.f + k, text: m.kind !== 'rolle' && m.text && state.label === 'note' ? plainName(mod12(open[m.s] + m.f + k)) : m.text }))
+    marks = marks.map(m => ({ ...m, f: m.f + k, text: m.kind !== 'rolle' && m.kind !== 'blauring' && m.text && state.label === 'note' ? plainName(mod12(open[m.s] + m.f + k)) : m.text }))
       .filter(m => m.f <= state.frets);
   }
   // Überlagerung (alle Eingabearten): Skalentöne als Ringe, nur in der gewählten Box bzw. Position und nur dort,
@@ -3451,7 +3468,8 @@ function renderChords() {
     const belegt = new Set(marks.map(m => m.s + ':' + m.f));
     const ringe = [];
     for (let s = 0; s < open.length; s++) for (let f = 0; f <= state.frets; f++)
-      if (!belegt.has(s + ':' + f) && ue.pcs.has(mod12(open[s] + f)) && ue.imBereich(s, f)) ringe.push({ s, f, kind: 'ghost' });
+      if (!belegt.has(s + ':' + f) && ue.pcs.has(mod12(open[s] + f)) && ue.imBereich(s, f))
+        ringe.push({ s, f, kind: 'ghost', blue: ue.blau.has(mod12(open[s] + f)) });
     marks.forEach(m => { if (m.kind !== 'dim' && !ue.pcs.has(mod12(open[m.s] + m.f))) { m.fremd = true; fremde = true; } });
     marks = ringe.concat(marks);
   }
@@ -3528,13 +3546,15 @@ function renderChords() {
   if (zs) {
     const R = T('akkord.rollen'), da = new Set(marks.filter(m => m.kind === 'rolle').map(m => m.rolle));
     return setLegend([[null, F.zielGefuellt]].concat(['r1', 'r3', 'r5', 'r7', 'rx'].filter(r => da.has(r)).map(r => [r, R[r]]),
-      [['ghost', F.zielRing], state.stufe === 'alles' && [null, F.zielSkala(zs.name)], k && [null, F.kapoLegende(k)]]));
+      [['ghost', F.zielRing], marks.some(m => m.kind === 'blauring') && ['blauring', F.zielBlue],
+       state.stufe === 'alles' && [null, F.zielSkala(zs.name)], k && [null, F.kapoLegende(k)]]));
   }
   setLegend([
     k && [null, F.kapoLegende(k)],
     ['root', L.root], ['note', L.note], ['char', L.char],
     voice && ['dim', L.dim],
     ueberlagern && pick && ['ghost', L.ghost + $('title').textContent + (state.box ? ` (${boxText(state.box)})` : '')],
+    ueberlagern && pick && marks.some(m => m.kind === 'ghost' && m.blue) && ['blauring', F.zielBlue],
     fremde && ['fremd', L.fremd]
   ]);
 }
@@ -3622,8 +3642,12 @@ function zeichneGriffbild(sv, frets, finger, tonVon, opts = {}) {
   const start = max <= 5 ? 1 : min;                  // bis zum 5. Bund vom Sattel aus, sonst ab dem tiefsten Bund
   const reihen = Math.max(4, max - start + 1);
   const W = koordSenk(n - 1, 0).x + GS.RECHTS, H = koordSenk(0, reihen).y + 24;
+  // Kapo (Lied, Befund 1): statt des Sattels ein breiter Balken, links die Bundzahl, darüber blass das Griffbrett;
+  // dafür Platz oben und links (viewBox beginnt im Negativen, die Koordinaten bleiben)
+  const kp = opts.kapo || 0, mitKapo = kp > 0 && start === 1;
+  const OBEN = mitKapo ? 26 : 0, LINKS = mitKapo ? 14 : 0;
   sv.innerHTML = '';
-  sv.setAttribute('width', W); sv.setAttribute('height', H); sv.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  sv.setAttribute('width', W + LINKS); sv.setAttribute('height', H + OBEN); sv.setAttribute('viewBox', `${-LINKS} ${-OBEN} ${W + LINKS} ${H + OBEN}`);
   const cs = getComputedStyle(document.documentElement), c = v => cs.getPropertyValue(v).trim();
   const e = (tag, attrs, text) => {
     const x = document.createElementNS('http://www.w3.org/2000/svg', tag);
@@ -3635,10 +3659,22 @@ function zeichneGriffbild(sv, frets, finger, tonVon, opts = {}) {
   const klasse = 'punkt' + (state.ton ? ' spielbar' : '') + (opts.neben ? ' nebenbild' : '');
   // Kapo (Lied): das Bild zeigt den Griff hinter dem Kapo; es klingt k Bünde höher, data-f ist der wirkliche Bund
   // (Mitleuchten wie auf dem Griffbrett)
-  const kp = opts.kapo || 0;
   const antippen = (x, s, f) => { x.setAttribute('data-f', f + kp); x.addEventListener('click', () => spieleEinzelton(s, f + kp)); };
-  // Bünde waagrecht (oben der Sattel, dick), Saiten senkrecht, Saitennamen unten
+  // Kapo: Andeutung des Griffbretts darüber (Saiten und ein Bundstäbchen, blass, nach oben auslaufend)
+  if (mitKapo) {
+    const id = 'kapoVerlauf' + (++zeichneGriffbild.zaehler);
+    const defs = e('defs', {}), lg = document.createElementNS('http://www.w3.org/2000/svg', 'linearGradient');
+    [['id', id], ['gradientUnits', 'userSpaceOnUse'], ['x1', 0], ['y1', GS.Y0], ['x2', 0], ['y2', -OBEN]].forEach(([k, v]) => lg.setAttribute(k, v));
+    [[0, 0.55], [1, 0]].forEach(([o, a]) => { const st = document.createElementNS('http://www.w3.org/2000/svg', 'stop');
+      st.setAttribute('offset', o); st.setAttribute('stop-color', c('--string')); st.setAttribute('stop-opacity', a); lg.appendChild(st); });
+    defs.appendChild(lg);
+    for (let s = 0; s < n; s++) { const o = koordSenk(s, 0); e('line', { x1: o.x, y1: o.y, x2: o.x, y2: -OBEN, stroke: `url(#${id})`, 'stroke-width': 1 + (n - 1 - s) * 0.35 }); }
+    const l = koordSenk(0, -1), r = koordSenk(n - 1, -1);
+    e('line', { x1: l.x - 1, y1: l.y, x2: r.x + 1, y2: r.y, stroke: c('--fret'), 'stroke-width': 2, opacity: 0.35 });
+  }
+  // Bünde waagrecht (oben der Sattel, dick; mit Kapo der Kapo), Saiten senkrecht, Saitennamen unten
   for (let b = 0; b <= reihen; b++) {
+    if (b === 0 && mitKapo) continue;
     const l = koordSenk(0, b), r = koordSenk(n - 1, b), sattel = b === 0 && start === 1;
     e('line', { x1: l.x - 1, y1: l.y, x2: r.x + 1, y2: r.y, stroke: sattel ? c('--ink') : c('--fret'), 'stroke-width': sattel ? 6 : 2 });
   }
@@ -3646,6 +3682,12 @@ function zeichneGriffbild(sv, frets, finger, tonVon, opts = {}) {
     const o = koordSenk(s, 0), u = koordSenk(s, reihen);
     e('line', { x1: o.x, y1: o.y, x2: u.x, y2: u.y, stroke: c('--string'), 'stroke-width': 1 + (n - 1 - s) * 0.35 });
     e('text', { x: u.x, y: u.y + 17, 'text-anchor': 'middle', 'font-size': 11, fill: c('--muted') }, saitenName(s));
+  }
+  // Kapo als Balken (doppelt so dick wie der Sattel, über die äußeren Saiten hinaus), links daneben der Bund
+  if (mitKapo) {
+    const l = koordSenk(0, 0), r = koordSenk(n - 1, 0);
+    e('rect', { x: l.x - 9, y: l.y - 6, width: r.x - l.x + 18, height: 12, rx: 4, fill: c('--ink'), class: 'kapo-balken' });
+    e('text', { x: l.x - 12, y: l.y + 5, 'text-anchor': 'end', 'font-size': 14, 'font-weight': 700, fill: c('--ink'), class: 'kapo-bund' }, kp);
   }
   if (start > 1) {
     const p = koordSenk(n - 1, 0.5);
@@ -3687,6 +3729,7 @@ function zeichneGriffbild(sv, frets, finger, tonVon, opts = {}) {
   }
   return { start, rollen: frets.map((f, s) => f === null ? null : rolle(tonVon(mod12(open[s] + f)))).filter(Boolean) };
 }
+zeichneGriffbild.zaehler = 0;     // für eindeutige ids der Verläufe (mehrere Griffbilder auf der Seite)
 let weitereListe = [];             // „Weitere Griffe“ (Ansicht „Einfach“): Griffe des Griffstils zum Blättern
 // Einstieg „Akkord“: gängige Akkorde, Griffstil, senkrechtes Griffbild mit Finger/Ton, leichte Form, andere Fingersätze,
 // weitere Griffe. Gezeigt wird der gewählte Griff (bei „Lagerfeuer“ für einen neuen Akkord der aus der Tabelle);
@@ -3877,7 +3920,8 @@ function zielSkala() {
                        : teile.some(x => x.r === g && x.I.has(4) && x.I.has(10));
   const sc = SCALE[blues || z.moll ? 'pent-minor' : 'pent-major'];
   const rs = spellRoot(g, z.moll ? SCALE.minor : SCALE.major);
-  return { root: g, ints: sc.ints.concat(blues ? [6] : []), blues,
+  const bn = spellTones(rs.letter, g, [6], ['♭5'])[0];
+  return { root: g, ints: sc.ints.concat(blues ? [6] : []), blues, blueName: fmt(bn.letter, bn.acc),
            name: skalaName(fmt(rs.letter, rs.acc), sc) + (blues ? TEXTE.folge.blueNote : '') };
 }
 
@@ -4581,7 +4625,9 @@ function arpeggio() {
 // Eigener Baustein (Stufe 1 der Idee „Backing Tracks“): Eingabe, Vorlagen, Durchschalten, Abspielen, Speichern.
 // Datenformat einer Folge (eigenständig, in der README beschrieben):
 //   { format: 'akkordfolge', version: 1, name, grundton: 0–11 (C = 0, Tonart der Folge), taktart: '4/4',
-//     tempo: Schläge/min, takte: [['Am'], ['F'], ['C', 'G'], ['E7']],  // je Takt die Akkordnamen; mehrere teilen den Takt
+//     tempo: Schläge/min, takte: [[{ akkord: 'Am', schlaege: 4 }], [{ akkord: 'C', schlaege: 2 }, { akkord: 'G', schlaege: 2 }]],
+//            // je Takt die Akkorde mit ihrer Dauer in Schlägen (seit Version 2, Befund 5 Stufe 3); heute ergibt sie sich
+//            // aus der gleichmäßigen Aufteilung des Takts. Version 1 hatte nur Namen ([['Am'], ['C', 'G']]): beim Laden umgerechnet
 //     moll: true/false (Tongeschlecht der Tonart: Moll bzw. Dur),
 //     deutsch: true/false (Schreibweise der Namen: deutsch H/B/Fis oder international B/B♭/F♯),
 //     kapo: 0–9 (Bund des Kapodasters, 0 = ohne; seit Umbau Stufe 3, fehlt bei Folgen von vorher = ohne) }
@@ -4599,7 +4645,12 @@ const Akkordfolge = (() => {
   try { Object.assign(z, JSON.parse(localStorage.getItem(SPEICHER) || '{}')); } catch (e) {}
   delete z.offen;                  // früher: Bereich auf- bzw. zugeklappt (vor dem eigenen Einstieg)
   if (!Array.isArray(z.gespeichert)) z.gespeichert = [];
-  z.gespeichert = z.gespeichert.filter(f => f && f.format === 'akkordfolge' && Array.isArray(f.takte));
+  // Version 1 → 2: Takte als Namen → Akkorde mit Dauer in Schlägen (gleichmäßig geteilt, wie bisher gespielt)
+  const SCHLAEGE = 4;                                    // Schläge je Takt (4/4; Taktarten kommen mit Stufe 4)
+  const mitDauer = takte => takte.filter(t => Array.isArray(t) && t.length).map(t => t.map(x =>
+    typeof x === 'string' ? { akkord: x, schlaege: SCHLAEGE / t.length } : { akkord: String(x && x.akkord || ''), schlaege: +(x && x.schlaege) || SCHLAEGE / t.length }));
+  const umrechnen = f => { if (f.version !== 2) { f.takte = mitDauer(f.takte); f.version = 2; } return f; };
+  z.gespeichert = z.gespeichert.filter(f => f && f.format === 'akkordfolge' && Array.isArray(f.takte)).map(umrechnen);
   if (!(z.grundton >= 0 && z.grundton <= 11)) z.grundton = 9;
   z.moll = z.moll === true;
   const kapoOk = k => Number.isInteger(k) && k >= 0 && k <= 9;
@@ -4611,15 +4662,18 @@ const Akkordfolge = (() => {
 
   // Text -> Takte: „|“ trennt Takte, Leerzeichen die Akkorde eines Takts; leere Takte fallen weg
   const takteAus = text => text.split('|').map(t => t.trim().split(/\s+/).filter(Boolean)).filter(t => t.length);
-  const textAus = takte => takte.map(t => t.join(' ')).join(' | ');
+  const textAus = takte => takte.map(t => t.map(x => typeof x === 'string' ? x : x.akkord).join(' ')).join(' | ');
+  // Text -> Takte mit Dauer: [[{ akkord, schlaege }]]; die einzige Stelle, die die Dauer festlegt (heute: der Takt
+  // gleichmäßig geteilt; die Punkt-Schreibweise kommt mit Stufe 4). Abspielen und Hervorhebung lesen nur „schlaege“
+  const takteDaten = text => mitDauer(takteAus(text));
   // Griff zum klingenden Akkord bei Kapo k: k Halbtöne tiefer, geschrieben wie in der gegriffenen Tonart (Tonart − k),
   // nach derselben Regel wie beim Transponieren (Frage an den Chat 1, vorläufig)
   const griffName = (name, k = z.kapo) => k ? app.umschreiben(name, -k, app.deutsch(), z.grundton, z.moll) : name;
   // alle Akkorde der Reihe nach: { name (klingend), griff (mit Kapo gegriffen), takt, dauer (Schläge), ok }
-  const akkorde = () => takteAus(z.text).flatMap((t, takt) =>
-    t.map(name => { const ok = app.gueltig(name); return { name, griff: ok ? griffName(name) : name, takt, dauer: 4 / t.length, ok }; }));
-  const folge = () => ({ format: 'akkordfolge', version: 1, name: z.name.trim(), grundton: z.grundton,
-                         taktart: '4/4', tempo: app.tempo(), takte: takteAus(z.text), moll: z.moll, deutsch: z.deutsch, kapo: z.kapo });
+  const akkorde = () => takteDaten(z.text).flatMap((t, takt) =>
+    t.map(({ akkord: name, schlaege }) => { const ok = app.gueltig(name); return { name, griff: ok ? griffName(name) : name, takt, dauer: schlaege, ok }; }));
+  const folge = () => ({ format: 'akkordfolge', version: 2, name: z.name.trim(), grundton: z.grundton,
+                         taktart: '4/4', tempo: app.tempo(), takte: takteDaten(z.text), moll: z.moll, deutsch: z.deutsch, kapo: z.kapo });
   // klingender Akkord zu einem gegriffenen (für den großen Namen „C (klingt D)“)
   const klingt = griff => { const a = akkorde().find(a => a.griff === griff); return a ? a.name : null; };
 
@@ -4707,11 +4761,14 @@ const Akkordfolge = (() => {
     if (best.g.length <= jetzt.g.length) return null;
     return { k: best.k, text: T.kapoVorschlag(best.k, best.g.length === namen.length, best.g.join(', '), best.g.length, namen.length) };
   }
-  // „Kapo 2: C F G“ (auch „Capo“): die Akkorde dahinter sind Griffe; Kapo einstellen und in klingende Akkorde umrechnen
-  const KAPO_RE = /^\s*[kc]apo\s*(\d+)\s*:\s*(.*)$/i;
-  function kapoEingabe() {
+  // „Kapo 2: C F G“ (auch „Capo“): die Akkorde dahinter sind Griffe; Kapo einstellen und in klingende Akkorde umrechnen.
+  // Nachsichtig (Befund 3, 17.12.2026): Doppelpunkt nach der Zahl optional, auch „Kapo: 2 …“ und „Kapo 2. Bund: …“.
+  // enter: bei Enter meldet eine nicht lesbare Kapo-Angabe, wie sie aussehen soll (sonst bliebe nur die Wartemeldung)
+  const KAPO_RE = /^\s*[kc]apo\s*:?\s*(\d+)\s*(?:\.\s*)?(?:bund\b\s*)?:?\s*(.*)$/i;
+  const KAPO_ANFANG = /^\s*[kc]apo\b/i;
+  function kapoEingabe(enter = false) {
     const m = d.text.value.match(KAPO_RE);
-    if (!m) return false;
+    if (!m) { if (enter && KAPO_ANFANG.test(d.text.value)) d.meldung.textContent = T.kapoSo; return false; }
     const k = +m[1], rest = m[2];
     if (k < 1 || k > 9) { d.meldung.textContent = T.kapoFalsch; return true; }
     const takte = takteAus(rest);
@@ -4754,7 +4811,7 @@ const Akkordfolge = (() => {
     app.waehleAkkord(l[i].griff, i === 0 ? null : app.lage());
   }
   const manuell = i => { stopp(); waehle(i); };
-  // Abspielen: ein Anschlag je Akkord, Dauer 4 Schläge je Takt geteilt durch die Zahl der Akkorde im Takt; das Tempo
+  // Abspielen: ein Anschlag je Akkord, Dauer aus dem Feld „schlaege“ des Akkords (takteDaten); das Tempo
   // wird bei jedem Akkord neu gelesen (Regler wirkt sofort). Zeitplan ohne Aufsummieren von Verzögerungen
   function spiele() {
     if (lauf) return stopp();
@@ -4803,6 +4860,7 @@ const Akkordfolge = (() => {
   function setze(f) {
     if (!f || !Array.isArray(f.takte)) return;
     stopp();
+    umrechnen(f);                                          // Folgen von vorher (Version 1): Dauer ergänzen
     z.text = textAus(f.takte); z.name = f.name || '';
     if (f.grundton >= 0 && f.grundton <= 11) z.grundton = f.grundton;
     z.moll = f.moll === true;
@@ -4903,14 +4961,14 @@ const Akkordfolge = (() => {
     // Einfügen sofort), damit nicht schon der erste Griff umgerechnet wird
     d.text.addEventListener('input', ev => {
       d.meldung.textContent = '';
-      if (/^\s*[kc]apo\b/i.test(d.text.value)) {
+      if (KAPO_ANFANG.test(d.text.value)) {
         if (ev.inputType === 'insertFromPaste' && kapoEingabe()) return;
         d.meldung.textContent = T.kapoWartet; return;
       }
       stopp(); z.text = d.text.value; tonartBestimmen(); sichern(); zeige();
     });
     d.text.addEventListener('change', () => kapoEingabe());
-    d.text.addEventListener('keydown', ev => { if (ev.key === 'Enter') kapoEingabe(); });
+    d.text.addEventListener('keydown', ev => { if (ev.key === 'Enter' && !ev.isComposing) { ev.preventDefault(); kapoEingabe(true); } });
     d.name.addEventListener('input', () => { z.name = d.name.value; sichern(); });
     // Wert „Grundton:m“ bzw. „Grundton:d“; ohne Akkorde setzt eine Wahl nur die Tonart, sonst wird verschoben
     d.grundton.onchange = () => {
@@ -5109,7 +5167,7 @@ const $ = id => document.getElementById(id);
 function setLegend(items) {
   $('legend').innerHTML = items.filter(Boolean).map(([k, t]) => {
     if (!k) return `<span>${t}</span>`;               // Text ohne Zeichen (Zieltöne, Kapo)
-    const st = k === 'ghost' ? 'class="ring"' : k === 'fremd' ? 'class="fremd"' : `style="background:var(--${k === 'note' ? 'note' : k})"`;
+    const st = k === 'ghost' ? 'class="ring"' : k === 'fremd' ? 'class="fremd"' : k === 'blauring' ? 'class="blauring"' : `style="background:var(--${k === 'note' ? 'note' : k})"`;
     return `<span><i ${st}></i>${t}</span>`;
   }).join('');
 }

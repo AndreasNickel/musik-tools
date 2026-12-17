@@ -94,7 +94,8 @@ gespeichert und gilt dort wieder.
 
 - **Skala über dem Akkord (Überlagerung):** Schalter „Skala aus ‚Griffbrett lernen‘ einblenden“ neben
   der Eingabe, wirkt in allen vier Eingabearten und mit gewähltem Griff (gespeichert).
-  - Die Skala aus „Griffbrett lernen“ (Grundton, Skala, Blue Note wie dort) erscheint als Ringe,
+  - Die Skala aus „Griffbrett lernen“ (Grundton, Skala, Blue Note wie dort) erscheint als Ringe (die
+    Blue Note gestrichelt in Blau, mit Legende „Blue Note – Spannungston, kurz anspielen oder ziehen“),
     nur in der gewählten **Box bzw. Position** („ganze Skala“ = ganzer Hals) und nur, wo kein Akkordton
     steht. Mit gewähltem Griff: Griff kräftig, übrige Akkordtöne blass, Skala als Ringe.
   - Bei aktiver Überlagerung stehen die Box- bzw. Positionsknöpfe auch hier, mit der Überschrift
@@ -248,8 +249,10 @@ aufklappbarer Bereich im Reiter „Akkorde“.
   nach der gegriffenen Tonart (Tonart − Kapo) wie beim Verschieben (Es-Dur mit Kapo 1 → D, G, A;
   vorläufig, Frage an den Chat). Die Akkordreihe bleibt klingend. Das Griffbrett zeichnet den Kapo
   als Balken im Bund; Griff, Akkordtöne und Zieltöne liegen darüber an ihrer wirklichen Stelle
-  (Tonnamen klingend). Abspielen und Antippen klingen in der klingenden Tonart; Mitleuchten auch
-  im Griffbild.
+  (Tonnamen klingend). Im senkrechten Griffbild steht der Kapo statt des Sattels als breiter Balken
+  (doppelt so dick, über die äußeren Saiten hinaus), links daneben sein Bund (z. B. „2“), darüber
+  blass ein Stück Griffbrett; die Bünde darunter sind die Bünde hinter dem Kapo. Abspielen und
+  Antippen klingen in der klingenden Tonart; Mitleuchten auch im Griffbild.
   - **Kapo-Vorschlag:** Die App prüft Kapo 0 bis 7: Bei wie vielen Akkorden der Folge (je einmal) ist
     der Griff einer der **gängigen Akkorde** (★ in `docs/griffe-gaengig.md`, die Liste im Einstieg
     „Akkord“; Standardstimmung, Grundton im Bass)? Hat eine Lage mehr als die eingestellte, steht
@@ -258,11 +261,13 @@ aufklappbarer Bereich im Reiter „Akkorde“.
     die niedrigste Lage. Akkorde ohne gängigen Griff zählen in keiner Lage. Nur die ★-Akkorde, weil
     die übrigen Zeilen der Tabelle oft Barré-Griffe sind (Fism, Hm), die der Kapo ersparen soll
     (vorläufig, Frage an den Chat). Ein Tipp stellt den Kapo ein.
-  - **„Kapo 2: C F G“** (auch „Capo“) am Anfang der Eingabe: Die Akkorde dahinter sind **Griffe**
+  - **„Kapo 2: C F G“** (auch „Capo“; Doppelpunkt nach der Zahl wahlweise, auch „Kapo: 2 …“ und
+    „Kapo 2. Bund: …“) am Anfang der Eingabe: Die Akkorde dahinter sind **Griffe**
     (Liederbuch). Nach Enter bzw. beim Verlassen des Felds (eingefügt: sofort) stellt die App
     Kapo 2 ein, rechnet die Folge in klingende Akkorde um (Tonart aus dem ersten Griff, zwei
     Halbtöne höher), schreibt sie ins Feld und meldet „umgerechnet: Kapo 2, klingend D G A“. Bis
-    dahin steht ein Hinweis unter dem Feld, die Folge bleibt.
+    dahin steht ein Hinweis unter dem Feld, die Folge bleibt. Ist die Kapo-Angabe nicht lesbar
+    (z. B. „Kapo x“), meldet Enter, wie sie aussehen soll.
 - **Vorlagen** in der eingestellten Tonart: 12-Takt-Blues (I7 IV7 I7 I7 | IV7 IV7 I7 I7 |
   V7 IV7 I7 V7), Moll-Blues (Im7 IVm7 Im7 Im7 | IVm7 IVm7 Im7 Im7 | ♭VI7 V7 Im7 V7; auf A: Am7 Dm7
   … F7 E7 Am7 E7), Pop I–V–VIm–IV, Jazz IIm–V–I (IIm7 V7 Imaj7 Imaj7), Moll-Kadenz Im–IVm–V7–Im
@@ -285,7 +290,9 @@ aufklappbarer Bereich im Reiter „Akkorde“.
   3 blau, 5 grün, 7 violett, übrige dunkelgrau, mit Zahl), die übrigen Töne der Skala als Ring.
   Legende „gefüllt: Akkordton, landet sicher · Ring: passt dazwischen“. **Die Skala wählt die App**
   (gilt für die ganze Folge): Dur-Tonart → Dur-Pentatonik, Moll → Moll-Pentatonik der Tonart;
-  **Blues** → Moll-Pentatonik mit Blue Note (♭5) auf dem Grundton der Tonart. Blues: Dur-Tonart und
+  **Blues** → Moll-Pentatonik mit Blue Note (♭5) auf dem Grundton der Tonart; die Blue Note hat einen
+  eigenen Ring, gestrichelt in Blau, beschriftet „♭5“ (bei „Tonnamen“ der Tonname, klingend, z. B. Es
+  in A), Legende „Blue Note – Spannungston, kurz anspielen oder ziehen“. Blues: Dur-Tonart und
   ein Septakkord (große Terz, kleine Septime) auf der I. Stufe (A7 in A-Dur); Moll-Tonart mit Im7
   und IVm7 (Am7 und Dm7 in a-Moll; vorläufig, Frage an den Chat). Der Skalenname steht nur in
   „Alles“ („Zieltöne aus A-Moll-Pentatonik mit Blue Note“).
@@ -324,13 +331,19 @@ aufklappbarer Bereich im Reiter „Akkorde“.
   Speicher des Browsers unter `akkordfolgen-v1`:
 
   ```json
-  { "format": "akkordfolge", "version": 1, "name": "Blues in A", "grundton": 9,
-    "taktart": "4/4", "tempo": 100, "takte": [["A7"], ["D7"], ["A7"], ["A7"], ["C", "G"]],
+  { "format": "akkordfolge", "version": 2, "name": "Blues in A", "grundton": 9,
+    "taktart": "4/4", "tempo": 100,
+    "takte": [[{ "akkord": "A7", "schlaege": 4 }], [{ "akkord": "D7", "schlaege": 4 }],
+              [{ "akkord": "C", "schlaege": 2 }, { "akkord": "G", "schlaege": 2 }]],
     "moll": false, "deutsch": true, "kapo": 0 }
   ```
 
   `grundton` 0–11 (C = 0, Tonart der Folge), `tempo` in Schlägen pro Minute, `takte` je Takt die
-  Akkordnamen, `moll` Tongeschlecht der Tonart (Moll bzw. Dur; fehlt es, gilt der erste Akkord), `deutsch` die
+  Akkorde mit ihrer **Dauer in Schlägen** (`schlaege`; seit Version 2, 17.12.2026: heute ergibt sie
+  sich aus der gleichmäßigen Aufteilung des Takts, z. B. drei Akkorde je 4/3; Abspielen,
+  Mitleuchten und Hervorhebung lesen nur dieses Feld; die Punkt-Schreibweise `| C . . G |` kommt mit
+  Umbau Stufe 4). Folgen der Version 1 (`"takte": [["A7"], ["C", "G"]]`, nur Namen) werden beim
+  Laden umgerechnet (gleichmäßig geteilt, wie sie bisher klangen), `moll` Tongeschlecht der Tonart (Moll bzw. Dur; fehlt es, gilt der erste Akkord), `deutsch` die
   Schreibweise der Namen (`true`: H, B = B♭, Fis; `false`: B, B♭, F♯), `kapo` Bund des
   Kapodasters (0 = ohne, 1–9; die Akkorde stehen immer klingend; Folgen ohne `kapo`, von vor
   Stufe 3, laden ohne Kapo). Folgen ohne `deutsch` (von
@@ -510,4 +523,7 @@ und „Alles“ unverändert, 8 800 Fälle); Laptop und iPad-Safari (Andreas, 15
 Umbau Stufe 3 „Lied“ (15.12.2026): Edge, automatisch (Griffbilder, Kapo mit Vorschlag, Eingabe
 „Kapo n:“, Abspielen und Mitleuchten mit Kapo, Zieltöne mit Dur, Moll und Blues, Tonart korrigieren,
 Speichern mit Kapo, Stufen; mit Griffstil „Standard“ Lied und übrige Tests unverändert, Kern
-8 800 Fälle gleich); Laptop und iPad-Safari offen.
+8 800 Fälle gleich); Laptop (Andreas, 15.12.2026). Befunde 1–5 (17.12.2026): Edge, automatisch
+(Kapo-Balken mit Bundzahl, Blue Note in Zieltönen und Überlagerung, „Kapo n:“ in fünf Schreibweisen
+mit echten Tastendrücken, „1 Takt“, Dauer je Akkord, Umrechnung alter Folgen, Abspielen nach Dauer);
+iPad-Safari offen.
