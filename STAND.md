@@ -86,6 +86,28 @@ erledigte Aufgaben in `ARCHIV.md`.
   Testanleitung mit Schritt 0. Bei Zweifeln an Musiktheorie oder Schreibweise unten fragen
 - **Fragen an den Chat:**
 
+### Skalen & Akkorde – Texte in akkordtypen.md durchsehen
+- **Zustand:** geplant
+- **Tool:** Skalen & Akkorde – Griffbrett
+- **Seit:** 07.12.2026 · **Zuletzt:** 17.12.2026
+- **Schlagworte:** Texte, akkordtypen, Einsteiger, Erklärung
+- **Ziel:** Die übrigen Texte in `docs/akkordtypen.md` (Akkordtypen, Akkordlehre) sind nach
+  Entscheidung r) vom 07.12.2026 für Einsteiger verständlich: Fachbegriffe erklärt statt
+  vorausgesetzt (Funktionen sind schon erledigt)
+- **Fertig, wenn:** Der Chat hat alle Abschnitte durchgesehen und überarbeitet, Andreas hat
+  stichprobenartig gelesen; Claude Code hat die Texte mit `werkzeuge/akkordtypen_einbauen.py`
+  eingebaut
+- **Punkte:**
+  - [ ] Texte überarbeiten (Chat)
+  - [ ] Einbauen (Claude Code)
+- **Nächster Handgriff:** Chat: bei Gelegenheit, nicht dringend (aus dem Block „Griffe nach Lage
+  und Eingabe per Akkordname“ übernommen)
+- **Wartet auf Andreas:** –
+- **Wo:** `docs/akkordtypen.md`
+- **Nicht gesichert:** –
+- **Auftrag:**
+- **Fragen an den Chat:**
+
 ## Unterbrochen
 
 ### Skalen & Akkorde – Griffe nach Lage und Eingabe per Akkordname
@@ -402,7 +424,8 @@ erledigte Aufgaben in `ARCHIV.md`.
   - [x] PR #2 gemergt (07.12.2026, auf Wunsch von Andreas über den Auftrag, Merge-Commit `dd645c1`);
         GitHub Pages neu gebaut, veröffentlichte `pentatonik/index.html` gleich `main`
   - [x] PR #1 gemergt (07.12.2026, auf Wunsch von Andreas, Merge-Commit `5795a15`)
-- **Nächster Handgriff:** Chat: übrige Texte in `docs/akkordtypen.md` durchsehen
+- **Nächster Handgriff:** Claude Code: Block archivieren (alles erledigt bis auf einen Punkt des
+  Chats, der als eigener Block „Texte in akkordtypen.md durchsehen“ unter „Geplant“ steht)
 - **Ungeprüft / unsicher:** iPad-Safari (Touch, Breite der Griffliste); welche Griffe „die
   besten“ und welche „ungewohnt“ sind, ist eine Bewertung (Formel in `findGrips`); Daumen-Griffe
   nur grob begrenzt (Daumen höchstens 2 Bünde vom Zeigefinger entfernt); per Doppelklick
@@ -413,5 +436,7 @@ erledigte Aufgaben in `ARCHIV.md`.
   `README.md`, `docs/akkordtypen.md`, `werkzeuge/akkordtypen_einbauen.py`
 - **Nicht gesichert:** –
 - **Chats:** https://claude.ai/chat/f6239a54-6cce-4100-a2ce-972dac427489
-- **Auftrag:**
+- **Auftrag:** (Chat, 17.12.2026) Diesen Block nach `ARCHIV.md` verschieben. Der offene Punkt
+  „Übrige Texte in `docs/akkordtypen.md` nach r) durchsehen“ ist Arbeit des Chats und steht jetzt
+  im Block „Texte in akkordtypen.md durchsehen“
 - **Fragen an den Chat:**
