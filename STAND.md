@@ -11,7 +11,7 @@ erledigte Aufgaben in `ARCHIV.md`.
 
 | Tool | Status | Nächster Schritt | Wo |
 |---|---|---|---|
-| Skalen & Akkorde – Griffbrett | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz; Akkordname und Griffliste gemergt (PR #1), iPad getestet; Erklär-Knöpfe gemergt (PR #2, 07.12.2026); Positionen-Text und Funktionstexte gemergt (PR #3, 09.12.2026); Skala erklärt gemergt (PR #4, 09.12.2026), iPad getestet; Töne abspielen gemergt (PR #5, 09.12.2026), iPad getestet; Skala über Akkord nach Position gemergt (PR #6, 14.12.2026), iPad getestet; Doppel- und Zwischendominanten gemergt (PR #7, 14.12.2026), iPad getestet; Dur-Dominante in Moll und Moll-Skalennamen gemergt (PR #8, 14.12.2026), iPad getestet; Klavierklang und gemeinsames Tempo gemergt (PR #9, 14.12.2026), iPad getestet; Umbau Stufe 1 „Neuer Rahmen“ mit Akkordfolge, Tonart/Transponieren und Moll-Blues gemergt (PR #11, enthält PR #10, 15.12.2026), Laptop und iPad getestet; Nacharbeit Stufe 1 und Umbau Stufe 2 „Akkord Einfach“ (gängige Akkorde, senkrechtes Griffbild, Fingersatz, Ansichtsstufen) gemergt (PR #12, #13, 15.12.2026), Laptop und iPad getestet; Umbau Stufe 3 „Lied“ (Griffbilder, Kapo, Zieltöne, Tonart korrigieren) gemergt (PR #14, 17.12.2026), Laptop getestet | Andreas: iPad-Test Umbau Stufe 3 (PR #14) und Test Umbau Stufe 4 „Metronom“ (PR #15, siehe Block); danach „Eingabe der Folge: Korrektur und Hilfe“, dann Stufe 5 | `pentatonik/` |
+| Skalen & Akkorde – Griffbrett | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz; Akkordname und Griffliste gemergt (PR #1), iPad getestet; Erklär-Knöpfe gemergt (PR #2, 07.12.2026); Positionen-Text und Funktionstexte gemergt (PR #3, 09.12.2026); Skala erklärt gemergt (PR #4, 09.12.2026), iPad getestet; Töne abspielen gemergt (PR #5, 09.12.2026), iPad getestet; Skala über Akkord nach Position gemergt (PR #6, 14.12.2026), iPad getestet; Doppel- und Zwischendominanten gemergt (PR #7, 14.12.2026), iPad getestet; Dur-Dominante in Moll und Moll-Skalennamen gemergt (PR #8, 14.12.2026), iPad getestet; Klavierklang und gemeinsames Tempo gemergt (PR #9, 14.12.2026), iPad getestet; Umbau Stufe 1 „Neuer Rahmen“ mit Akkordfolge, Tonart/Transponieren und Moll-Blues gemergt (PR #11, enthält PR #10, 15.12.2026), Laptop und iPad getestet; Nacharbeit Stufe 1 und Umbau Stufe 2 „Akkord Einfach“ (gängige Akkorde, senkrechtes Griffbild, Fingersatz, Ansichtsstufen) gemergt (PR #12, #13, 15.12.2026), Laptop und iPad getestet; Umbau Stufe 3 „Lied“ (Griffbilder, Kapo, Zieltöne, Tonart korrigieren) gemergt (PR #14, 17.12.2026), Laptop und iPad getestet; Umbau Stufe 4 „Metronom und Taktarten“ gemergt (PR #15, 17.12.2026), Laptop getestet | Andreas: iPad-Test Umbau Stufe 4 „Metronom“ (PR #15, siehe Block); danach „Eingabe der Folge: Korrektur und Hilfe“, dann Stufe 5 | `pentatonik/` |
 
 ## Geplant
 
@@ -281,12 +281,13 @@ erledigte Aufgaben in `ARCHIV.md`.
         gezählten Schläge (4/4, 3/4, 6/8, 7/8 geprüft). Edge automatisch, alle Einstiege ohne
         Skriptfehler; README ergänzt
   - [x] Kurzer Test durch Andreas am Laptop (17.12.2026, PR #15, „Nachtrag 2“): passt
-  - [ ] PR #15 mergen (nach Bestätigung durch Andreas)
+  - [x] PR #15 gemergt (17.12.2026, auf Wunsch von Andreas, Merge-Commit `3e3fe11`); GitHub Pages
+        neu gebaut, veröffentlichte `pentatonik/index.html` gleich `main`
   - [ ] Test iPad (Andreas, nach dem Merge)
-- **Nächster Handgriff:** PR #15 mergen (Andreas bestätigt), dann iPad-Test; danach Block „Eingabe
-  der Folge: Korrektur und Hilfe“
-- **Wartet auf Andreas:** Freigabe zum Mergen von PR #15
-- **Wo:** Branch `lied-stufe4` (ausgecheckt), PR #15; `pentatonik/index.html`, `README.md`, `pentatonik/README.md`, `docs/wissen/taktarten.md`
+- **Nächster Handgriff:** Andreas: iPad-Test (Testanleitung PR #15 mit beiden Nachträgen, quer und
+  hoch); danach Block archivieren und Block „Eingabe der Folge: Korrektur und Hilfe“
+- **Wartet auf Andreas:** iPad-Test PR #15
+- **Wo:** `main` (PR #15 gemergt; Branch `lied-stufe4` besteht noch); `pentatonik/index.html`, `README.md`, `pentatonik/README.md`, `docs/wissen/taktarten.md`
 - **Nicht gesichert:** –
 - **Auftrag:**
 - **Fragen an den Chat:** (Claude Code, 17.12.2026; vorläufig so umgesetzt, gemergt wird erst nach
