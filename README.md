@@ -243,7 +243,12 @@ aufklappbarer Bereich im Reiter „Akkorde“.
     Der Knopf **„?“** am Feld klappt darunter eine Hilfe auf (Beispiele für Takte, Punkte, Vermerke,
     „Kapo 2:“, deutsche Namen, Bass, Kleinbuchstaben; Link zum Artikel „Taktarten“ im Einstieg
     „Nachschlagen“). Dasselbe „?“ hat das Feld „Akkordname“ im Einstieg „Akkord“ (Schreibweisen der
-    Akkordtypen; ersetzt den früheren Hinweis in „Mehr“).
+    Akkordtypen und Kleinschreibung; ersetzt den früheren Hinweis in „Mehr“).
+  - **Feld „Akkordname“** (Befund 2, 17.12.2026): dieselben Regeln wie die Folge, aus derselben Stelle
+    im Code. Bei Enter bzw. Verlassen `am` → `Am` mit „korrigiert: am → Am“ und „rückgängig“; bei einem
+    einzelnen Kleinbuchstaben (`a`) dieselbe Rückfrage, die Wahl gilt nur für diesen Namen und wird
+    nicht gespeichert (bis zur Antwort Dur). Ein anderer Name (z. B. ein gängiger Akkord angetippt)
+    blendet Korrektur und Rückfrage aus.
 - **Tonart** (Auswahlfeld mit Tongeschlecht, „C-Dur“, „A-Moll“, Schreibweise nach „Deutsch“;
   daneben „−“ / „+“ für einen Halbton tiefer/höher; Transponieren, aus Stufe 3 vorgezogen):
   - **Woher:** Beim Eintippen gilt die Tonart des **ersten Akkords**: Akkordtyp mit kleiner Terz
@@ -546,6 +551,13 @@ Die Tonhöhe ergibt sich aus Stimmung und Bund.
 
 Im Umbau Stufe 1 angelegt, noch nicht genutzt (Rahmen in `docs/anforderungen.md`):
 
+- **Eine Stelle je Regel** (Befund 2, 17.12.2026): Akkordnamen zerlegt nur `zerlegeAkkord`
+  (Grundton, Akkordtyp, Basston; `parseChordName` und `akkordTeile` lesen ihr Ergebnis), Tonnamen
+  liest nur `parseNoteSpelled` (auch die Namen der Stimmungen, dort international), die Regeln der
+  Akkord-Eingabe (einheitliche Schreibweise, einzelner Kleinbuchstabe) stehen nur in
+  `einheitlicherName` / `vereinheitlicheEingabe`, Korrektur und Rückfrage zeigt nur
+  `korrekturBaustein`; Tempo-Grenzen nur `TEMPO_MIN` / `TEMPO_MAX` mit `tempoInGrenzen` (auch Regler
+  und Zahlenfeld). Jedes künftige Eingabefeld für Akkordnamen nutzt diese Stellen.
 - **Saiten und Stimmung als Daten:** Die Saitenzahl kommt aus der Stimmung (`saiten()`), keine
   feste 6 in Griffsuche, Positionen, Griffbrett und Abspielen.
 - **Texte an einer Stelle:** alle Texte der Bedienung in `TEXTE` im Skript; im HTML nur Schlüssel
@@ -654,5 +666,8 @@ Felds bestätigt, „Kapo n:“ unverändert, Unlesbares bleibt; Hilfe „?“ a
 Artikel, 820 und 390 px breit; Artikel 7 eingebettet; alle Einstiege ohne Skriptfehler); Laptop
 (Andreas, 17.12.2026); Befund 1 Rücksprung aus dem Artikel (17.12.2026): Edge, automatisch (Knopf
 oben und unten, zurück an dieselbe Scrollposition mit offener Hilfe, Browser-Zurück, Umweg über
-Übersicht und anderen Artikel, Leiste beendet den Rücksprung); Nachtest Schritt 5 und iPad-Safari
-offen.
+Übersicht und anderen Artikel, Leiste beendet den Rücksprung); Nachtest Schritt 5 (Andreas,
+17.12.2026); Befund 2 Akkordname (17.12.2026): Edge, automatisch (acht Eingaben in beiden
+Schreibweisen ergeben in Folge und Akkordname dasselbe; Korrektur, rückgängig, Rückfrage, Verlassen
+bestätigt; gemeinsame Zerlegung in 22 680 Fällen gleich wie vorher; Saitennamen aller Stimmungen
+unverändert; alle Einstiege ohne Skriptfehler); Nachtest „Akkordname“ und iPad-Safari offen.
