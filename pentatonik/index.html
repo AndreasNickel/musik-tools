@@ -290,6 +290,11 @@
   .artikel code { font-family: ui-monospace, Menlo, Consolas, monospace; }
   .artikel a { color: var(--blue); overflow-wrap: anywhere; }
   .zurueck { margin: 0 0 10px; min-height: 44px; touch-action: manipulation; }
+  .artikel-knoepfe { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .artikel-knoepfe .zurueck { margin: 0; }
+  .rueck-artikel { min-height: 44px; margin: 0 0 10px; touch-action: manipulation; font-weight: 650; }
+  .artikel-knoepfe .rueck-artikel { margin: 0; }
+  .artikel + .artikel-knoepfe { margin: 16px 0 0; }
 </style>
 </head>
 <body>
@@ -3471,7 +3476,8 @@ const TEXTE = {
             liedTakt: t => `Taktart ${t} (Lied)`, tempoZahlAria: 'Tempo als Zahl (40–300), Enter übernimmt', schlagAria: 'Schlaganzeige: ein Kreis je Klick, große Kreise beginnen eine Gruppe',
             klang: 'Klang', gitarre: 'Gitarre', klavier: 'Klavier', ton: 'Ton an',
             tonTitel: 'Töne abspielen: Punkte antippen, Abspielen' },
-  wissen: { uebersicht: '← Übersicht', stand: 'Stand: ', leer: 'Noch keine Artikel eingebaut.' },
+  wissen: { uebersicht: '← Übersicht', stand: 'Stand: ', leer: 'Noch keine Artikel eingebaut.',
+            zurueckZu: einstieg => `← zurück zu ${einstieg}` },
   // Hilfe „?“ an einem Bedienelement (Baustein hilfeBaustein): Knopf, Überschrift, Zeilen [Beispiel, Erklärung],
   // wahlweise Link in einen Artikel [Text, Datei]
   hilfe: {
@@ -6081,10 +6087,38 @@ function hilfeBaustein(schluessel) {
   bereich.addEventListener('click', ev => {
     const a = ev.target.closest('[data-datei]');
     if (!a) return;
-    ev.preventDefault(); state.tab = 'wissen'; state.wissen = a.dataset.datei; render(); window.scrollTo(0, 0);
+    ev.preventDefault(); zuArtikel(a.dataset.datei);
   });
   return { knopf, bereich };
 }
+
+// ================= Rücksprung aus einem Artikel =================
+// (Befund 1, Block „Eingabe der Folge“; Muster für jeden Link aus der App in einen Artikel): zuArtikel() merkt sich
+// Einstieg, Scrollposition und den zuvor in „Nachschlagen“ geöffneten Artikel. Im Artikel steht dann oben und am Ende
+// „← zurück zu …“; zurück heißt derselbe Einstieg an derselben Stelle (sein Zustand und ein aufgeklappter
+// Hilfebereich bleiben ohnehin). Am Laptop tut die Zurück-Taste des Browsers dasselbe: nur für diesen Sprung legt die
+// App einen Eintrag in den Verlauf. Ein Wechsel des Einstiegs über die Leiste beendet den Rücksprung. Nicht gespeichert
+let rueckweg = null, verlaufLeeren = false;          // rueckweg: { tab, y, wissen }
+function zuArtikel(datei) {
+  if (!rueckweg) { rueckweg = { tab: state.tab, y: window.scrollY, wissen: state.wissen }; history.pushState({ rueckweg: true }, ''); }
+  state.tab = 'wissen'; state.wissen = datei; render(); window.scrollTo(0, 0);
+}
+function zurueckSpringen() {
+  const w = rueckweg;
+  if (!w) return;
+  rueckweg = null;
+  state.tab = w.tab; state.wissen = w.wissen; render();
+  window.scrollTo(0, w.y); requestAnimationFrame(() => window.scrollTo(0, w.y));
+}
+// Knopf „← zurück zu …“: über den Verlauf, damit er stimmt (popstate springt zurück)
+function rueckKnopf() { if (history.state && history.state.rueckweg) history.back(); else zurueckSpringen(); }
+// Wechsel über die Leiste: Rücksprung verlassen, den eigenen Eintrag im Verlauf wieder entfernen
+function verlasseRueckweg() {
+  if (!rueckweg) return;
+  rueckweg = null;
+  if (history.state && history.state.rueckweg) { verlaufLeeren = true; history.back(); }
+}
+window.addEventListener('popstate', () => { if (verlaufLeeren) { verlaufLeeren = false; return; } zurueckSpringen(); });
 
 // ================= Akkordfolge =================
 // Eigener Baustein (Stufe 1 der Idee „Backing Tracks“): Eingabe, Vorlagen, Durchschalten, Abspielen, Speichern.
@@ -6773,15 +6807,19 @@ function mdArtikel(text) {
 }
 function renderWissen() {
   const box = $('wissen'), a = WISSEN.find(x => x.datei === state.wissen);
-  if (a && box.dataset.gezeigt === a.datei) return;   // Artikel nicht bei jedem Zeichnen neu aufbauen
-  box.dataset.gezeigt = a ? a.datei : '';
+  const schluessel = (a ? a.datei : '') + (rueckweg ? '|' + rueckweg.tab : '');
+  if (a && box.dataset.gezeigt === schluessel) return;   // Artikel nicht bei jedem Zeichnen neu aufbauen
+  box.dataset.gezeigt = schluessel;
+  // nach einem Sprung aus der App (zuArtikel): „← zurück zu …“ oben und am Ende des Artikels
+  const rk = rueckweg ? `<button class="btn rueck-artikel">${esc(TEXTE.wissen.zurueckZu(TEXTE.einstieg[rueckweg.tab] || ''))}</button>` : '';
   if (!a) {
-    box.innerHTML = WISSEN.length ? '<div class="wissen-liste">' + WISSEN.map(x => `<button data-datei="${esc(x.datei)}"><b>${esc(x.titel)}</b>`
+    box.innerHTML = rk + (WISSEN.length ? '<div class="wissen-liste">' + WISSEN.map(x => `<button data-datei="${esc(x.datei)}"><b>${esc(x.titel)}</b>`
       + (x.stand ? `<small>${esc(T('wissen.stand') + x.stand)}</small>` : '') + '</button>').join('') + '</div>'
-      : `<p class="muted">${esc(T('wissen.leer'))}</p>`;
+      : `<p class="muted">${esc(T('wissen.leer'))}</p>`);
     return;
   }
-  box.innerHTML = `<button class="btn zurueck">${esc(T('wissen.uebersicht'))}</button><article class="artikel">${mdArtikel(a.text)}</article>`;
+  box.innerHTML = `<div class="artikel-knoepfe">${rk}<button class="btn zurueck">${esc(T('wissen.uebersicht'))}</button></div>`
+    + `<article class="artikel">${mdArtikel(a.text)}</article>` + (rk ? `<div class="artikel-knoepfe">${rk}</div>` : '');
 }
 
 // ================= Anzeigezustand =================
@@ -7144,11 +7182,12 @@ document.addEventListener('keydown', e => {
   else blaettern(e.key === 'ArrowLeft' ? -1 : 1);
 });
 [['tabs', 'tab'], ['label', 'label'], ['cmode', 'cmode']].forEach(([id, key]) =>
-  document.querySelectorAll(`#${id} button`).forEach(b => b.onclick = () => { state[key] = b.dataset.v; state.cPick = 0; render(); }));
+  document.querySelectorAll(`#${id} button`).forEach(b => b.onclick = () => { if (id === 'tabs') verlasseRueckweg(); state[key] = b.dataset.v; state.cPick = 0; render(); }));
 document.querySelectorAll('#stufe button').forEach(b => b.onclick = () => { state.stufe = b.dataset.v; render(); });
 $('zahnrad').onclick = () => { einstellungenOffen = !einstellungenOffen; render(); };
 // Nachschlagen: Artikel öffnen (Übersicht, Links zwischen Artikeln), zurück zur Übersicht
 $('wissen').addEventListener('click', e => {
+  if (e.target.closest('.rueck-artikel')) { e.preventDefault(); rueckKnopf(); return; }
   const z = e.target.closest('.zurueck'), a = e.target.closest('[data-datei]');
   if (!z && !a) return;
   e.preventDefault();

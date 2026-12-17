@@ -472,7 +472,15 @@ Das Nachschlagewerk Musiktheorie aus `docs/wissen/` in der App, offline: Übersi
 Stand jedes Artikels, ein Tipp öffnet den Artikel, „← Übersicht“ führt zurück. Links auf andere
 Artikel öffnen diese in der App, Quellen-Links öffnen ein neues Fenster. Angezeigt werden
 Überschriften, Absätze, Listen, Tabellen, Kästen (Zitatblöcke), fett, kursiv und Code. Der
-geöffnete Artikel wird gespeichert. Reihenfolge wie in der Tabelle „Inhalt“ in
+geöffnete Artikel wird gespeichert. **Rücksprung** (Befund 1, Block „Eingabe der Folge“, Muster für
+jeden Link aus der App in einen Artikel): Wer über einen Link der App (z. B. aus der Hilfe „?“) in
+einen Artikel springt, sieht oben und am Ende „← zurück zu Lied / Akkordfolge“ (bzw. dem Einstieg,
+aus dem er kam), neben „← Übersicht“; auch nach einem Umweg über die Übersicht oder andere Artikel.
+Zurück heißt: derselbe Einstieg an derselben Scrollposition, mit seinem Zustand (aufgeklappte Hilfe
+bleibt offen); „Nachschlagen“ zeigt danach wieder den Artikel von vorher. Am Laptop tut die
+Zurück-Taste des Browsers (Alt+←) dasselbe; nur dieser Sprung legt einen Eintrag in den Verlauf.
+Ein Wechsel des Einstiegs über die Leiste beendet den Rücksprung (der Knopf verschwindet). Nicht
+gespeichert; im Skript `zuArtikel(datei)`. Reihenfolge wie in der Tabelle „Inhalt“ in
 `docs/wissen/README.md`. Neue oder geänderte Artikel kommen mit
 `python werkzeuge/akkordtypen_einbauen.py` in die App.
 
@@ -643,5 +651,8 @@ Edge, automatisch mit echten Tastendrücken (Vereinheitlichen deutsch und intern
 und „rückgängig“, `c` und `C` ein Akkord, Rückfrage Kleinbuchstabe mit Dur und Moll, Tonart folgt,
 Wahl gilt weiter, gespeichert und geladen, zurückgesetzt bei Vorlage und leerem Feld, Verlassen des
 Felds bestätigt, „Kapo n:“ unverändert, Unlesbares bleibt; Hilfe „?“ an beiden Feldern, Link in den
-Artikel, 820 und 390 px breit; Artikel 7 eingebettet; alle Einstiege ohne Skriptfehler); Laptop und
-iPad-Safari offen.
+Artikel, 820 und 390 px breit; Artikel 7 eingebettet; alle Einstiege ohne Skriptfehler); Laptop
+(Andreas, 17.12.2026); Befund 1 Rücksprung aus dem Artikel (17.12.2026): Edge, automatisch (Knopf
+oben und unten, zurück an dieselbe Scrollposition mit offener Hilfe, Browser-Zurück, Umweg über
+Übersicht und anderen Artikel, Leiste beendet den Rücksprung); Nachtest Schritt 5 und iPad-Safari
+offen.
