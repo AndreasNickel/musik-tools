@@ -398,3 +398,13 @@ Fingersatz fest hinterlegt in `docs/griffe-gaengig.md` (nicht berechnet). Neue N
 - Schlagmuster (B-10) kommt mit der Umbau-Stufe „Klang“.
 - Ansichtsstufen: Einfach = Eingabe, Vorlagen, Tonart, Kapo, Griffbilder, Abspielen, Speichern;
   Mehr = dazu Griffbrett, Zieltöne, Tonart korrigieren; Alles = dazu Griffliste, Filter, Skalenname.
+
+### Metronom und Taktarten (entschieden 17.12.2026, Umbau Stufe 4)
+
+- Metronom in der Fußleiste überall, mit Schlaganzeige, Vorzähler (Standard an, auch für Backing
+  Tracks) und „Tap“ zum Tempo-Tippen.
+- Taktarten allgemein als Daten (Zähler, Notenwert, Gruppierung), nicht als feste Liste – für
+  Stücke wie „Money“ (7/4) oder „Take Five“ (5/4). Taktwechsel im Stück per Vermerk `[3/4]` in der
+  Folge (z. B. „Golden Brown“).
+- Tempo zählt bei x/4 Viertel, bei 6/8, 9/8, 12/8 punktierte Viertel, bei übrigen x/8 Achtel.
+- Dauer je Akkord in der Folge per Punkt-Schreibweise `| C . . G |`.
