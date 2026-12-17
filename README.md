@@ -22,14 +22,14 @@ Abschnitte 5 und 6). Sie kann dasselbe wie vorher.
   Akkordfolge“, „Griffbrett lernen“, „Nachschlagen“, rechts die **Ansichtsstufe** und das
   **Zahnrad**. Der gewählte Einstieg wird gespeichert.
 - **Ansichtsstufe „Einfach | Mehr | Alles“:** gilt für die ganze App und wird gespeichert. Seit
-  dem Umbau Stufe 2 wirkt sie im Einstieg „Akkord“ (siehe dort); die übrigen Einstiege zeigen in
-  jeder Stufe alles, das kommt mit den nächsten Stufen des Umbaus. Wechsel der Stufe verliert
+  dem Umbau Stufe 2 wirkt sie im Einstieg „Akkord“, seit Stufe 3 im Lied (siehe dort); die übrigen
+  Einstiege zeigen in jeder Stufe alles, das kommt mit den nächsten Stufen des Umbaus. Wechsel der Stufe verliert
   keinen Zustand. **Neue Nutzer** (nichts gespeichert) starten im Einstieg „Akkord“ mit „Einfach“
   und dem Akkord C; wer schon eine Stufe gespeichert hat, behält sie. Technisch: Ein Element mit
   `data-ab="mehr"` bzw. `data-ab="alles"` erscheint erst ab dieser Stufe (CSS über
-  `body[data-stufe]`); `data-ab-akkord` dasselbe nur im Einstieg „Akkord“ (für gemeinsame Teile wie
-  Griffbrett und Griffliste, die im Lied in jeder Stufe bleiben; CSS über `body[data-tab]`);
-  `data-nur="einfach"` nur in „Einfach“.
+  `body[data-stufe]`); `data-ab-akkord` bzw. `data-ab-lied` dasselbe nur im Einstieg „Akkord“ bzw.
+  im Lied (für gemeinsame Teile wie Griffbrett und Griffliste, die in den beiden Einstiegen ab
+  verschiedenen Stufen erscheinen; CSS über `body[data-tab]`); `data-nur="einfach"` nur in „Einfach“.
 - **Zahnrad (Einstellungen):** Stimmung (11), Bundzahl, Beschriftung Tonnamen/Intervalle, deutsche
   Tonnamen. Gelten für alle Einstiege; ein zweiter Tipp klappt sie wieder zu.
 - **Fußleiste** auf jedem Bildschirm (bleibt beim Blättern unten stehen): Abspielen für das, was im
@@ -94,7 +94,8 @@ gespeichert und gilt dort wieder.
 
 - **Skala über dem Akkord (Überlagerung):** Schalter „Skala aus ‚Griffbrett lernen‘ einblenden“ neben
   der Eingabe, wirkt in allen vier Eingabearten und mit gewähltem Griff (gespeichert).
-  - Die Skala aus „Griffbrett lernen“ (Grundton, Skala, Blue Note wie dort) erscheint als Ringe,
+  - Die Skala aus „Griffbrett lernen“ (Grundton, Skala, Blue Note wie dort) erscheint als Ringe (die
+    Blue Note gestrichelt in Blau, mit Legende „Blue Note – Spannungston, kurz anspielen oder ziehen“),
     nur in der gewählten **Box bzw. Position** („ganze Skala“ = ganzer Hals) und nur, wo kein Akkordton
     steht. Mit gewähltem Griff: Griff kräftig, übrige Akkordtöne blass, Skala als Ringe.
   - Bei aktiver Überlagerung stehen die Box- bzw. Positionsknöpfe auch hier, mit der Überschrift
@@ -236,8 +237,37 @@ aufklappbarer Bereich im Reiter „Akkorde“.
     A-Dur wird Gis in H-Dur, `Pop in Es`: Es B Cm As; Moll-Kadenz in a-Moll, + → `Bm Esm F7 Bm`);
     ergäbe das ein Doppelvorzeichen, gilt die übliche Schreibweise des Tons. Ein von einer Vorlage
     gesetzter Name geht mit („Pop in D“). Während des Abspielens hält ein Wechsel an.
-  - Die Tonart korrigieren, ohne zu verschieben (Lieder, die nicht auf dem Grundakkord beginnen),
-    und Kapo kommen in Stufe 3.
+  - **„Tonart stimmt nicht?“** (ab „Mehr“, Umbau Stufe 3): für Lieder, die nicht auf dem
+    Grundakkord beginnen. Der Knopf öffnet eine Auswahl aller 24 Tonarten; die Wahl ändert nur die
+    Tonart (Beschriftung, Stufen, Zieltöne, Schreibweise beim Verschieben), nicht die Akkorde. Sie
+    wird mit der Folge gespeichert und bleibt beim Weitertippen; erst ein anderer erster Akkord
+    bestimmt die Tonart neu. „− / +“ und die Liste verschieben danach von der korrigierten Tonart aus.
+- **Kapo** (Umbau Stufe 3, Variante A, entschieden 15.12.2026): Eingegeben wird, **was klingt**.
+  Auswahl „Kapo“ (kein, 1.–9. Bund) mit „− / +“, gespeichert mit der Folge. Mit Kapo zeigen
+  Griffbilder, Griffliste und großer Name die **Griffe, die man greift** (klingender Akkord um die
+  Kapo-Halbtöne tiefer), klein daneben der klingende Akkord: „G (klingt A)“. Schreibweise der Griffe
+  nach der gegriffenen Tonart (Tonart − Kapo) wie beim Verschieben (Es-Dur mit Kapo 1 → D, G, A;
+  vorläufig, Frage an den Chat). Die Akkordreihe bleibt klingend. Das Griffbrett zeichnet den Kapo
+  als Balken im Bund; Griff, Akkordtöne und Zieltöne liegen darüber an ihrer wirklichen Stelle
+  (Tonnamen klingend). Im senkrechten Griffbild steht der Kapo statt des Sattels als breiter Balken
+  (doppelt so dick, über die äußeren Saiten hinaus), links daneben sein Bund (z. B. „2“), darüber
+  blass ein Stück Griffbrett; die Bünde darunter sind die Bünde hinter dem Kapo. Abspielen und
+  Antippen klingen in der klingenden Tonart; Mitleuchten auch im Griffbild.
+  - **Kapo-Vorschlag:** Die App prüft Kapo 0 bis 7: Bei wie vielen Akkorden der Folge (je einmal) ist
+    der Griff einer der **gängigen Akkorde** (★ in `docs/griffe-gaengig.md`, die Liste im Einstieg
+    „Akkord“; Standardstimmung, Grundton im Bass)? Hat eine Lage mehr als die eingestellte, steht
+    ein antippbarer Hinweis da, z. B. bei `A | E | Fism | D`: „Mit Kapo im 2. Bund greifst du nur
+    gängige Griffe: G, D, Em, C“ (nicht alle: „… mehr gängige Griffe (3 von 4): …“). Bei Gleichstand
+    die niedrigste Lage. Akkorde ohne gängigen Griff zählen in keiner Lage. Nur die ★-Akkorde, weil
+    die übrigen Zeilen der Tabelle oft Barré-Griffe sind (Fism, Hm), die der Kapo ersparen soll
+    (vorläufig, Frage an den Chat). Ein Tipp stellt den Kapo ein.
+  - **„Kapo 2: C F G“** (auch „Capo“; Doppelpunkt nach der Zahl wahlweise, auch „Kapo: 2 …“ und
+    „Kapo 2. Bund: …“) am Anfang der Eingabe: Die Akkorde dahinter sind **Griffe**
+    (Liederbuch). Nach Enter bzw. beim Verlassen des Felds (eingefügt: sofort) stellt die App
+    Kapo 2 ein, rechnet die Folge in klingende Akkorde um (Tonart aus dem ersten Griff, zwei
+    Halbtöne höher), schreibt sie ins Feld und meldet „umgerechnet: Kapo 2, klingend D G A“. Bis
+    dahin steht ein Hinweis unter dem Feld, die Folge bleibt. Ist die Kapo-Angabe nicht lesbar
+    (z. B. „Kapo x“), meldet Enter, wie sie aussehen soll.
 - **Vorlagen** in der eingestellten Tonart: 12-Takt-Blues (I7 IV7 I7 I7 | IV7 IV7 I7 I7 |
   V7 IV7 I7 V7), Moll-Blues (Im7 IVm7 Im7 Im7 | IVm7 IVm7 Im7 Im7 | ♭VI7 V7 Im7 V7; auf A: Am7 Dm7
   … F7 E7 Am7 E7), Pop I–V–VIm–IV, Jazz IIm–V–I (IIm7 V7 Imaj7 Imaj7), Moll-Kadenz Im–IVm–V7–Im
@@ -245,8 +275,34 @@ aufklappbarer Bereich im Reiter „Akkorde“.
   (auf A: Am Dm E7 Am bzw. Am G F E; eine Moll-Vorlage bei Tonart „C-Dur“ ergibt C-Moll). Schreibweise nach der Tonart (Pop auf A: A E Fism D). Eine Vorlage setzt auch
   den Namen, z. B. „12-Takt-Blues in A“. Die Knöpfe schreiben die Stufen mit „m“ für Moll wie das
   Nachschlagewerk (VIm statt VI).
-- **Akkord der Folge:** Unter der Folge stehen Akkordname, ◀ ▶, ★/✕, Basston- und Lage-Filter,
-  Griffliste und Griffbrett des aktuellen Akkords, derselbe Code wie im Einstieg „Akkord“. Der
+- **Griffbilder** (Umbau Stufe 3, in jeder Stufe): unter der Akkordreihe je vorkommendem Akkord
+  ein senkrechtes Griffbild (einmal, in der Reihenfolge des ersten Auftretens), darunter der Name
+  (mit Kapo: Griff, klein „(klingt …)“). Griffstil „Lagerfeuer | Standard“ und „Finger | Ton“ wie im
+  Einstieg „Akkord“ und gemeinsam mit ihm; Fingersatz aus der Tabelle, sonst Punkte ohne Zahlen und
+  ein Hinweis („Nicht unter den gängigen Griffen: Cmaj9.“). Der aktuelle Akkord ist umrandet (auch
+  beim Abspielen) und zeigt den gewählten Griff (wie Griffbrett und Abspielen); nur er leuchtet mit.
+  Die übrigen zeigen den Griff, den das Lied für sie wählen würde (Lagerfeuer: Tabelle; sonst nah am
+  Griff des Bilds davor). Antippen macht einen Akkord zum aktuellen (sein erstes Vorkommen; ist er
+  schon aktuell, bleibt die Stelle). Bei wenig Platz brechen die Bilder um.
+- **Zieltöne** (ab „Mehr“, Schalter über dem Griffbrett, gespeichert als `lZiel`): auf dem
+  Griffbrett für den aktuellen Akkord, nur im Lage-Bereich des gezeigten Griffs (offen–4., 5.–8.,
+  9.–11., ab 12.; mit Kapo entsprechend höher): Akkordtöne gefüllt in den Rollenfarben (1 orange,
+  3 blau, 5 grün, 7 violett, übrige dunkelgrau, mit Zahl), die übrigen Töne der Skala als Ring.
+  Legende „gefüllt: Akkordton, landet sicher · Ring: passt dazwischen“. **Die Skala wählt die App**
+  (gilt für die ganze Folge): Dur-Tonart → Dur-Pentatonik, Moll → Moll-Pentatonik der Tonart;
+  **Blues** → Moll-Pentatonik mit Blue Note (♭5) auf dem Grundton der Tonart; die Blue Note hat einen
+  eigenen Ring, gestrichelt in Blau, beschriftet „♭5“ (bei „Tonnamen“ der Tonname, klingend, z. B. Es
+  in A), Legende „Blue Note – Spannungston, kurz anspielen oder ziehen“. Blues: Dur-Tonart und
+  ein Septakkord (große Terz, kleine Septime) auf der I. Stufe (A7 in A-Dur); Moll-Tonart mit Im7
+  und IVm7 (Am7 und Dm7 in a-Moll; vorläufig, Frage an den Chat). Der Skalenname steht nur in
+  „Alles“ („Zieltöne aus A-Moll-Pentatonik mit Blue Note“).
+- **Ansichtsstufen im Lied** (`data-ab-lied`): **Einfach:** Eingabe, Vorlagen, Tonart mit „− / +“,
+  Kapo mit Vorschlag, Griffbilder, Durchschalten, Abspielen, Speichern/Laden. **Mehr:** dazu großer
+  Akkordname, Griffbrett, Zieltöne, „Tonart stimmt nicht?“. **Alles:** dazu ◀ ▶ der Griffe, ★/✕,
+  Deutungen, Basston- und Lage-Filter, Griffliste, Skalenname bei den Zieltönen. Wechsel der Stufe
+  verliert keinen Zustand.
+- **Akkord der Folge:** Unter der Folge stehen (je nach Stufe) Akkordname, ◀ ▶, ★/✕, Basston- und
+  Lage-Filter, Griffliste und Griffbrett des aktuellen Akkords, derselbe Code wie im Einstieg „Akkord“. Der
   Akkord der Folge ist **getrennt** vom Einstieg „Akkord“: Durchschalten überschreibt den dort
   nachgeschlagenen Akkord nicht. Bewertungen ★/✕, Basston-Auswahl und „weitere Griffe“ gelten für
   beide. Hat der Akkordname einen ungewohnten Grund- oder Basston (Ces, Fes, Eis, His,
@@ -255,7 +311,9 @@ aufklappbarer Bereich im Reiter „Akkorde“.
   Eingabearten, keine Überlagerung, keine Erklär-Knöpfe. Solange kein Akkord gewählt
   ist, steht unter der Folge ein Hinweis statt des Griffbretts.
 - **Durchschalten** mit ◀ ▶ oder Antippen: Der Akkord wird zum aktuellen Akkord der Folge und ist in
-  der Reihe hervorgehoben. **Griffwahl nah am vorigen Griff:** der Griff, dessen Lage der des
+  der Reihe hervorgehoben. **Griffstil „Lagerfeuer“** (seit Umbau Stufe 3): Steht der Akkord in
+  der Tabelle der gängigen Griffe, gilt deren Griff (wie im Einstieg „Akkord“). Sonst und bei
+  „Standard“ **Griffwahl nah am vorigen Griff:** der Griff, dessen Lage der des
   vorigen Griffs am nächsten liegt (bei Gleichstand der vordere der Liste); der erste Akkord der
   Folge (und jeder ohne vorigen Griff) wie ein neuer Akkord (Lage „offen–4.“ bzw. der erste
   Bereich mit Griff, w). **Keine Box-Kopplung** (bis zum Umbau: mit Überlagerung und Box der Griff
@@ -267,30 +325,39 @@ aufklappbarer Bereich im Reiter „Akkorde“.
   Wechsel des Einstiegs, „Ton an“ aus, „▶ Arpeggio“. Das Tempo kann während des Abspielens
   geändert werden.
 - **Speichern:** Name eingeben, „Speichern“ (gleicher Name: Rückfrage vor dem Überschreiben); mit
-  Tonart, Schreibweise und Tempo. „Gespeichert“ wählt eine Folge: „Laden“ (setzt auch das Tempo),
+  Tonart, Schreibweise, Kapo und Tempo. „Gespeichert“ wählt eine Folge: „Laden“ (setzt auch das Tempo),
   „Umbenennen“ (neuer Name ins Feld „Name“), „Löschen“ (mit Rückfrage).
 - **Datenformat** (für Backing Tracks, Export oder Teilen), getrennt vom übrigen Zustand im
   Speicher des Browsers unter `akkordfolgen-v1`:
 
   ```json
-  { "format": "akkordfolge", "version": 1, "name": "Blues in A", "grundton": 9,
-    "taktart": "4/4", "tempo": 100, "takte": [["A7"], ["D7"], ["A7"], ["A7"], ["C", "G"]],
-    "moll": false, "deutsch": true }
+  { "format": "akkordfolge", "version": 2, "name": "Blues in A", "grundton": 9,
+    "taktart": "4/4", "tempo": 100,
+    "takte": [[{ "akkord": "A7", "schlaege": 4 }], [{ "akkord": "D7", "schlaege": 4 }],
+              [{ "akkord": "C", "schlaege": 2 }, { "akkord": "G", "schlaege": 2 }]],
+    "moll": false, "deutsch": true, "kapo": 0 }
   ```
 
   `grundton` 0–11 (C = 0, Tonart der Folge), `tempo` in Schlägen pro Minute, `takte` je Takt die
-  Akkordnamen, `moll` Tongeschlecht der Tonart (Moll bzw. Dur; fehlt es, gilt der erste Akkord), `deutsch` die
-  Schreibweise der Namen (`true`: H, B = B♭, Fis; `false`: B, B♭, F♯). Folgen ohne `deutsch` (von
+  Akkorde mit ihrer **Dauer in Schlägen** (`schlaege`; seit Version 2, 17.12.2026: heute ergibt sie
+  sich aus der gleichmäßigen Aufteilung des Takts, z. B. drei Akkorde je 4/3; Abspielen,
+  Mitleuchten und Hervorhebung lesen nur dieses Feld; die Punkt-Schreibweise `| C . . G |` kommt mit
+  Umbau Stufe 4). Folgen der Version 1 (`"takte": [["A7"], ["C", "G"]]`, nur Namen) werden beim
+  Laden umgerechnet (gleichmäßig geteilt, wie sie bisher klangen), `moll` Tongeschlecht der Tonart (Moll bzw. Dur; fehlt es, gilt der erste Akkord), `deutsch` die
+  Schreibweise der Namen (`true`: H, B = B♭, Fis; `false`: B, B♭, F♯), `kapo` Bund des
+  Kapodasters (0 = ohne, 1–9; die Akkorde stehen immer klingend; Folgen ohne `kapo`, von vor
+  Stufe 3, laden ohne Kapo). Folgen ohne `deutsch` (von
   vor dieser Version) gelten als in der Schreibweise der App und werden beim Laden einmal sauber
   geschrieben. Der Eintrag `akkordfolgen-v1` enthält dazu den Arbeitsstand (`text`, `grundton`,
-  `moll`, `deutsch`, `name`,
+  `moll`, `deutsch`, `kapo`, `erster` (erster Akkord, aus dem die Tonart zuletzt bestimmt wurde), `name`,
   `wiederholen`, `index`) und `gespeichert` (Liste solcher Folgen); das frühere Feld `offen`
   (Bereich aufgeklappt) entfällt.
 - **Code:** eigener Baustein `Akkordfolge` im Skript (Eingabe, Vorlagen, Abspielen, Speichern,
   eigene Bedienelemente). Er berührt die App nur über das Objekt, das `Akkordfolge.einbauen()`
   bekommt (Akkord wählen, anschlagen, Tempo, Ton an, Namen prüfen, Tonnamen, Schreibweise
   „Deutsch“, Akkordnamen umschreiben bzw. verschieben, Texte, wahlweise der Abspielknopf der
-  Fußleiste). Vor jedem Zeichnen ruft die App `Akkordfolge.abgleichen()` auf (Schreibweise). Der Akkord der Folge steht in `state.lied`.
+  Fußleiste; seit Stufe 3 `istGaengig`, `kapoPruefbar`, der Block der Griffbilder `bilder` und
+  `zeichneBilder`). Vor jedem Zeichnen ruft die App `Akkordfolge.abgleichen()` auf (Schreibweise). Der Akkord der Folge steht in `state.lied`.
 
 ### Einstieg „Griffbrett lernen“ (früher Reiter „Skalen“)
 
@@ -452,4 +519,11 @@ Umbau Stufe 2 „Akkord Einfach“ (15.12.2026): Edge, automatisch
 (alle 38 Griffe der Tabelle als Lagerfeuer-Griff, Finger/Ton, Barré, Bundangabe, leichte Form,
 andere Fingersätze als Griffbild,
 Stufen ohne Zustandsverlust, Lied unverändert, Mitleuchten; Griffe und Griffbrett mit „Standard“
-und „Alles“ unverändert, 8 800 Fälle); Laptop und iPad-Safari offen.
+und „Alles“ unverändert, 8 800 Fälle); Laptop und iPad-Safari (Andreas, 15.12.2026).
+Umbau Stufe 3 „Lied“ (15.12.2026): Edge, automatisch (Griffbilder, Kapo mit Vorschlag, Eingabe
+„Kapo n:“, Abspielen und Mitleuchten mit Kapo, Zieltöne mit Dur, Moll und Blues, Tonart korrigieren,
+Speichern mit Kapo, Stufen; mit Griffstil „Standard“ Lied und übrige Tests unverändert, Kern
+8 800 Fälle gleich); Laptop (Andreas, 15.12.2026). Befunde 1–5 (17.12.2026): Edge, automatisch
+(Kapo-Balken mit Bundzahl, Blue Note in Zieltönen und Überlagerung, „Kapo n:“ in fünf Schreibweisen
+mit echten Tastendrücken, „1 Takt“, Dauer je Akkord, Umrechnung alter Folgen, Abspielen nach Dauer);
+iPad-Safari offen.
