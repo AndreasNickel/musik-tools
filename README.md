@@ -224,6 +224,26 @@ aufklappbarer Bereich im Reiter „Akkorde“.
   `B` ↔ `B♭`), samt einem von einer Vorlage gesetzten Namen („… in H“ ↔ „… in B“). Unbekannte Namen stehen unter dem Feld („Nicht
   erkannt: Xm“) und sind in der Reihe durchgestrichen. Darunter die Folge als Reihe antippbarer
   Akkorde, nach Takten gruppiert.
+  - **Vereinheitlichen** (Block „Eingabe der Folge“, 17.12.2026): Bei Enter bzw. beim Verlassen des
+    Felds schreibt die App jeden erkannten Akkord einheitlich zurück: Grund- und Basston wie in der
+    App geschrieben (`am` → `Am`, `FIS7` → `Fis7` bzw. `F♯7` ohne „Deutsch“, `cmaj7` → `Cmaj7`,
+    `G/h` → `G/H`), der Akkordtyp bleibt, wie er getippt ist; Takte, Punkte, Vermerke und Unlesbares
+    bleiben. Darunter steht „korrigiert: am → Am, …“ mit Knopf **„rückgängig“** (bis zum nächsten
+    Tippen). Akkordreihe und Griffbilder zeigen schon vor dem Bestätigen die einheitlichen Namen,
+    `c` und `C` sind also ein Akkord. Ändert sich dabei die Bedeutung des ersten Akkords nicht, bleibt
+    eine von Hand korrigierte Tonart.
+  - **Einzelner Kleinbuchstabe** ohne Zusatz (`c`, `a`, `fis`, auch `es`, `b`): mehrdeutig, weil alte
+    Liederbücher Moll klein schreiben. Beim Bestätigen fragt die App einmal je Folge: „„a“ klein
+    geschrieben: [A-Dur] [a-Moll (alte Liederbuch-Schreibweise)]“. Die Wahl gilt für alle einzelnen
+    Kleinbuchstaben der Folge (auch später getippte) und wird mit ihr gespeichert (`klein`); bis zur
+    Antwort gilt Dur, und die Buchstaben bleiben klein im Feld. Eine Vorlage, eine geladene Folge
+    oder ein geleertes Feld beginnen ohne Wahl. „rückgängig“ nimmt auch die Wahl zurück. Bei
+    „Kapo 2: …“ gilt die Wahl der Folge, ohne Wahl Dur (keine Rückfrage).
+  - **Hilfe:** Im leeren Feld steht `z. B. C | Am | F G`; der lange Hinweis daneben ist entfallen.
+    Der Knopf **„?“** am Feld klappt darunter eine Hilfe auf (Beispiele für Takte, Punkte, Vermerke,
+    „Kapo 2:“, deutsche Namen, Bass, Kleinbuchstaben; Link zum Artikel „Taktarten“ im Einstieg
+    „Nachschlagen“). Dasselbe „?“ hat das Feld „Akkordname“ im Einstieg „Akkord“ (Schreibweisen der
+    Akkordtypen; ersetzt den früheren Hinweis in „Mehr“).
 - **Tonart** (Auswahlfeld mit Tongeschlecht, „C-Dur“, „A-Moll“, Schreibweise nach „Deutsch“;
   daneben „−“ / „+“ für einen Halbton tiefer/höher; Transponieren, aus Stufe 3 vorgezogen):
   - **Woher:** Beim Eintippen gilt die Tonart des **ersten Akkords**: Akkordtyp mit kleiner Terz
@@ -380,7 +400,7 @@ aufklappbarer Bereich im Reiter „Akkorde“.
     "takte": [{ "taktart": "3/4", "akkorde": [{ "akkord": "Am", "schlaege": 3 }] },
               { "taktart": "3/4", "akkorde": [{ "akkord": "Am", "schlaege": 2 }, { "akkord": "G", "schlaege": 1 }] },
               { "taktart": "4/4", "akkorde": [{ "akkord": "C", "schlaege": 4 }] }],
-    "moll": true, "deutsch": true, "kapo": 0 }
+    "moll": true, "deutsch": true, "kapo": 0, "klein": "moll" }
   ```
 
   `grundton` 0–11 (C = 0, Tonart der Folge), `taktart` die Taktart des Felds „Taktart“ (gilt bis zum
@@ -394,10 +414,11 @@ aufklappbarer Bereich im Reiter „Akkorde“.
   Namen, gleichmäßig geteilt, wie sie bisher klangen), `moll` Tongeschlecht der Tonart (Moll bzw. Dur; fehlt es, gilt der erste Akkord), `deutsch` die
   Schreibweise der Namen (`true`: H, B = B♭, Fis; `false`: B, B♭, F♯), `kapo` Bund des
   Kapodasters (0 = ohne, 1–9; die Akkorde stehen immer klingend; Folgen ohne `kapo`, von vor
-  Stufe 3, laden ohne Kapo). Folgen ohne `deutsch` (von
+  Stufe 3, laden ohne Kapo), `klein` (wahlweise, `"dur"` oder `"moll"`): Antwort auf die Rückfrage,
+  was ein einzelner Kleinbuchstabe heißt; fehlt = noch nicht gefragt (Dur). Folgen ohne `deutsch` (von
   vor dieser Version) gelten als in der Schreibweise der App und werden beim Laden einmal sauber
   geschrieben. Der Eintrag `akkordfolgen-v1` enthält dazu den Arbeitsstand (`text`, `grundton`,
-  `moll`, `deutsch`, `kapo`, `taktart`, `erster` (erster Akkord, aus dem die Tonart zuletzt bestimmt wurde), `name`,
+  `moll`, `deutsch`, `kapo`, `taktart`, `klein`, `erster` (erster Akkord, aus dem die Tonart zuletzt bestimmt wurde), `name`,
   `wiederholen`, `index`) und `gespeichert` (Liste solcher Folgen); das frühere Feld `offen`
   (Bereich aufgeklappt) entfällt.
 - **Code:** eigener Baustein `Akkordfolge` im Skript (Eingabe, Vorlagen, Abspielen, Speichern,
@@ -617,4 +638,10 @@ bzw. Verlassen, Tempo als Zahl mit Grenzen, Vorzähler zwei Takte mit großen Za
 Laptop (Andreas, 17.12.2026); Befunde E–G (17.12.2026): Edge, automatisch (Feld deaktiviert ohne
 Pfeil, gleiche Zeilenhöhe; Tempo-Umrechnung 3/4 ↔ 6/8, 4/4 ↔ 7/8, Grenzen, kein Umrechnen bei
 Vermerken, Achtel nachgemessen gleich schnell; Zahlen des Vorzählers in 4/4, 3/4, 6/8, 7/8);
-kurzer Laptop-Test und iPad-Safari offen.
+Laptop und iPad-Safari (Andreas, 17.12.2026). Eingabe der Folge: Korrektur und Hilfe (17.12.2026):
+Edge, automatisch mit echten Tastendrücken (Vereinheitlichen deutsch und international, Korrektur
+und „rückgängig“, `c` und `C` ein Akkord, Rückfrage Kleinbuchstabe mit Dur und Moll, Tonart folgt,
+Wahl gilt weiter, gespeichert und geladen, zurückgesetzt bei Vorlage und leerem Feld, Verlassen des
+Felds bestätigt, „Kapo n:“ unverändert, Unlesbares bleibt; Hilfe „?“ an beiden Feldern, Link in den
+Artikel, 820 und 390 px breit; Artikel 7 eingebettet; alle Einstiege ohne Skriptfehler); Laptop und
+iPad-Safari offen.
