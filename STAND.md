@@ -11,7 +11,7 @@ erledigte Aufgaben in `ARCHIV.md`.
 
 | Tool | Status | Nächster Schritt | Wo |
 |---|---|---|---|
-| Skalen & Akkorde – Griffbrett | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz; Akkordname und Griffliste gemergt (PR #1), iPad getestet; Erklär-Knöpfe gemergt (PR #2, 07.12.2026); Positionen-Text und Funktionstexte gemergt (PR #3, 09.12.2026); Skala erklärt gemergt (PR #4, 09.12.2026), iPad getestet; Töne abspielen gemergt (PR #5, 09.12.2026), iPad getestet; Skala über Akkord nach Position gemergt (PR #6, 14.12.2026), iPad getestet; Doppel- und Zwischendominanten gemergt (PR #7, 14.12.2026), iPad getestet; Dur-Dominante in Moll und Moll-Skalennamen gemergt (PR #8, 14.12.2026), iPad getestet; Klavierklang und gemeinsames Tempo gemergt (PR #9, 14.12.2026), iPad getestet; Umbau Stufe 1 „Neuer Rahmen“ mit Akkordfolge, Tonart/Transponieren und Moll-Blues gemergt (PR #11, enthält PR #10, 15.12.2026), Laptop und iPad getestet; Nacharbeit Stufe 1 und Umbau Stufe 2 „Akkord Einfach“ (gängige Akkorde, senkrechtes Griffbild, Fingersatz, Ansichtsstufen) gemergt (PR #12, #13, 15.12.2026), Laptop und iPad getestet; Umbau Stufe 3 „Lied“ (Griffbilder, Kapo, Zieltöne, Tonart korrigieren) gemergt (PR #14, 17.12.2026), Laptop getestet | Andreas: iPad-Test Umbau Stufe 3 „Lied“ (PR #14); danach Umbau Stufe 4 „Metronom“ (siehe Block) | `pentatonik/` |
+| Skalen & Akkorde – Griffbrett | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz; Akkordname und Griffliste gemergt (PR #1), iPad getestet; Erklär-Knöpfe gemergt (PR #2, 07.12.2026); Positionen-Text und Funktionstexte gemergt (PR #3, 09.12.2026); Skala erklärt gemergt (PR #4, 09.12.2026), iPad getestet; Töne abspielen gemergt (PR #5, 09.12.2026), iPad getestet; Skala über Akkord nach Position gemergt (PR #6, 14.12.2026), iPad getestet; Doppel- und Zwischendominanten gemergt (PR #7, 14.12.2026), iPad getestet; Dur-Dominante in Moll und Moll-Skalennamen gemergt (PR #8, 14.12.2026), iPad getestet; Klavierklang und gemeinsames Tempo gemergt (PR #9, 14.12.2026), iPad getestet; Umbau Stufe 1 „Neuer Rahmen“ mit Akkordfolge, Tonart/Transponieren und Moll-Blues gemergt (PR #11, enthält PR #10, 15.12.2026), Laptop und iPad getestet; Nacharbeit Stufe 1 und Umbau Stufe 2 „Akkord Einfach“ (gängige Akkorde, senkrechtes Griffbild, Fingersatz, Ansichtsstufen) gemergt (PR #12, #13, 15.12.2026), Laptop und iPad getestet; Umbau Stufe 3 „Lied“ (Griffbilder, Kapo, Zieltöne, Tonart korrigieren) gemergt (PR #14, 17.12.2026), Laptop getestet | Andreas: iPad-Test Umbau Stufe 3 (PR #14) und Test Umbau Stufe 4 „Metronom“ (PR #15, siehe Block); danach „Eingabe der Folge: Korrektur und Hilfe“, dann Stufe 5 | `pentatonik/` |
 
 ## Geplant
 
@@ -37,6 +37,48 @@ erledigte Aufgaben in `ARCHIV.md`.
 - **Auftrag:**
 - **Fragen an den Chat:**
 
+### Skalen & Akkorde – Eingabe der Folge: Korrektur und Hilfe
+- **Zustand:** geplant
+- **Tool:** Skalen & Akkorde – Griffbrett
+- **Seit:** 17.12.2026 · **Zuletzt:** 17.12.2026
+- **Schlagworte:** Eingabe, Akkordfolge, Schreibweise, Korrektur, Hilfe, Fragezeichen, Liederbuch
+- **Ziel:** Die Eingabe der Akkordfolge vereinheitlicht sich selbst und erklärt sich; dazu ein
+  einheitliches Hilfe-Muster („?“) für die ganze App
+- **Fertig, wenn:**
+  - **Nach Stufe 4**, vor Stufe 5
+  - **Vereinheitlichen:** Beim Bestätigen (Enter oder Verlassen des Feldes) schreibt die App jeden
+    erkannten Akkord in einheitlicher Form zurück (`am` → `Am`, `FIS7` → `Fis7` bzw. `F♯7` nach dem
+    Schalter „Deutsch“, `cmaj7` → `Cmaj7`); Takte, Punkte und Vermerke bleiben. Darunter kurz
+    „korrigiert: am → Am, …“ mit Knopf „rückgängig“. Die Akkordreihe und die Griffbilder zeigen jeden
+    Akkord nur einmal (Befund: `c` und `C` erschienen als zwei Akkorde)
+  - **Einzelner Kleinbuchstabe ohne Zusatz** (`c`, `a`, `fis`): mehrdeutig, weil in alten
+    Liederbüchern Moll klein geschrieben wird. Die App fragt einmal je Folge: „‚a‘: [A-Dur]
+    [a-Moll (alte Liederbuch-Schreibweise)]“; die Wahl gilt für alle Kleinbuchstaben dieser Folge und
+    wird mit ihr gespeichert. Bis zur Antwort gilt Dur (wie heute)
+  - **Hilfe, Stufe 1:** Platzhaltertext im leeren Feld (z. B. `z. B. C | Am | F G`); der lange graue
+    Text neben dem Feld entfällt
+  - **Hilfe, Stufe 2:** kleiner Knopf **?** am Feld öffnet einen aufklappbaren Hilfebereich (wie die
+    Erklärbereiche, kein Fenster darüber): Schreibweise mit Beispielen (Takte `|`, Punkte, Vermerke
+    `[3/4]`, „Kapo 2:“, deutsche Namen, Bass `C/E`, Kleinbuchstaben), Link in den Artikel
+    „Taktarten“. Gleiches Muster für das Feld „Akkordname“ im Einstieg „Akkord“
+  - **Muster für später:** Das „?“ ist ein Baustein (Knopf + Text aus der Sammlung der
+    Oberflächentexte), den jedes Bedienelement bekommen kann; in dieser Stufe nur die zwei Felder
+  - Funktioniert in Edge und iPad-Safari; README ergänzt
+- **Grenzen:** keine Tooltips beim Darüberfahren (gibt es auf dem iPad nicht); keine weiteren
+  „?“ außer den zwei Feldern
+- **Punkte:**
+  - [x] Befund und Entscheidungen im Chat (17.12.2026, Andreas): Vereinheitlichen beim Bestätigen;
+        Rückfrage beim einzelnen Kleinbuchstaben; Hilfe zweistufig (Platzhalter, „?“ mit
+        aufklappbarem Bereich) als einheitliches Muster für die App
+  - [ ] Umsetzen (Claude Code), nach Stufe 4
+  - [ ] Test durch Andreas am Laptop und auf dem iPad, danach mergen
+- **Nächster Handgriff:** Claude Code: nach dem Merge von Stufe 4 umsetzen
+- **Wartet auf Andreas:** –
+- **Wo:** `pentatonik/index.html`, `README.md`
+- **Nicht gesichert:** –
+- **Auftrag:** (Chat, 17.12.2026) wie unter „Fertig, wenn“, nach Stufe 4 und vor Stufe 5
+- **Fragen an den Chat:**
+
 ### Skalen & Akkorde – Umbau Stufe 5 – Klang
 - **Zustand:** geplant
 - **Tool:** Skalen & Akkorde – Griffbrett
@@ -46,7 +88,7 @@ erledigte Aufgaben in `ARCHIV.md`.
   abspielbar, eigene Aufnahmen von Andreas lassen sich einbauen. Die App wird dafür auf mehrere
   Dateien umgestellt (Rahmen „Klang“ in `docs/anforderungen.md`)
 - **Fertig, wenn:**
-  - **Erst nach Stufe 4**
+  - **Erst nach Stufe 4** und dem Block „Eingabe der Folge: Korrektur und Hilfe“
   - **Mehrere Dateien:** Code, Ordner mit Samples und Service Worker, der alles für den
     Offline-Betrieb speichert; Update-Erkennung wie bisher. GitHub Pages und iPad (Home-Bildschirm)
     funktionieren offline. Testen am Laptop über einen lokalen Server (`file://` kann keine Samples
@@ -166,13 +208,49 @@ erledigte Aufgaben in `ARCHIV.md`.
         Anschläge auf der Audio-Uhr gemessen, alle Testfälle oben erfüllt, Tap bei 90 → 88–92), alle
         Einstiege ohne Skriptfehler, Bildschirmfotos 1280/820 px; README ergänzt. Neun vorläufige
         Entscheidungen siehe „Fragen an den Chat“
+  - [x] Antworten des Chats auf Fragen 1–9 (17.12.2026):
+        1. Passt (Metronom im Lied nimmt die Taktart des ersten Takts). Dazu Befund A unten
+        2. Passt
+        3. **Ändern:** Ohne angegebene Gruppierung gilt 4/4 als 2 + 2 (kräftig – leise – mittel –
+           leise), 2/4 und 3/4 nur die 1 betont (kräftig – leise …), 5/4 als 3 + 2, 7/4 als 4 + 3.
+           Andere x/4 ohne Angabe: nur die 1 betont. Eine angegebene Gruppierung hat immer Vorrang.
+           README (Regel) anpassen
+        4. Passt
+        5. Passt
+        6. Passt
+        7. Passt
+        8. Passt (Fehler mit Meldung). `%` für „Takt wiederholen“ kommt mit den Wiederholungen der
+           Backing Tracks (A-05)
+        9. Passt (Taktart schon in „Einfach“)
+  - [x] Laptop-Test durch Andreas (17.12.2026, läuft), Befund:
+        A. **Taktart-Auswahl ohne Wirkung:** Beginnt die Folge mit einem Vermerk, z. B.
+           `[7/4] Am . . . . . G`, hat die Auswahl „Taktart“ keine Wirkung mehr. Dann soll sie den
+           Wert aus der Folge anzeigen (hier 7/4), ausgegraut sein und darunter kurz „festgelegt in
+           der Folge“ stehen. Ohne Vermerk am Anfang bleibt sie bedienbar und gilt bis zum ersten
+           Vermerk
+        B. **„Kapo n:“ wirkt sofort beim Einfügen** (ohne Enter) – beim Einfügen gut. Beim
+           **Eintippen** aber erst beim Bestätigen (Enter oder Verlassen des Feldes) umrechnen, sonst
+           wird mitten im Tippen umgeschrieben (gleiche Regel wie im Block „Eingabe der Folge“)
+        C. **Tempo direkt eingeben:** Die ausgegraute Zahl rechts neben dem Temporegler wird ein
+           Eingabefeld (Zahl, 40–300, Enter oder Verlassen übernimmt; außerhalb des Bereichs auf die
+           Grenze setzen). Regler und Feld zeigen immer denselben Wert
+        D. **Vorzähler zu kurz:** Gerade wenn der erste Ton auf der Eins liegt, reicht ein Takt nicht
+           Entscheidung (Chat, 17.12.2026, Andreas): **zwei Takte wie beim Einzählen einer Band** –
+           erster Takt nur auf der 1 und auf jedem Gruppenanfang (4/4 als 2 + 2: 1 und 3; 6/8: 1 und
+           4; 3/4: nur 1), zweiter Takt jeder Schlag nach den üblichen Betonungen. Während des
+           Vorzählers zeigt die Schlaganzeige **große Zahlen** (gezählter Schlag, z. B. „1 … 3 …“
+           dann „1 2 3 4“), gut lesbar auch auf dem iPad aus Spielabstand. Schalter bleibt
+           „Vorzähler an/aus“. Taktart des Vorzählers = Taktart des ersten Takts
+        Sonst passt alles (Andreas, 17.12.2026)
+  - [ ] Antwort 3 und Befunde A–D umsetzen (Claude Code, auf `lied-stufe4`)
   - [ ] Test durch Andreas am Laptop und auf dem iPad, danach mergen
-- **Nächster Handgriff:** Andreas: Laptop-Test (Testanleitung PR #15, Schritte 0–18); Chat: Fragen
-  1–9 beantworten; danach mergen und iPad-Test (Pages = main)
-- **Wartet auf Andreas:** Laptop-Test PR #15
+- **Nächster Handgriff:** Andreas: Laptop-Test PR #15 zu Ende; Claude Code: Antwort 3 und Befund A
+  umsetzen; danach mergen und iPad-Test
+- **Wartet auf Andreas:** Laptop-Test PR #15 (läuft)
 - **Wo:** Branch `lied-stufe4` (ausgecheckt), PR #15; `pentatonik/index.html`, `README.md`, `pentatonik/README.md`, `docs/wissen/taktarten.md`
 - **Nicht gesichert:** –
-- **Auftrag:**
+- **Auftrag:** (Chat, 17.12.2026) Antwort 3 und Befunde A–D wie unter „Punkte“; Testanleitung
+  ergänzen; danach kurzer Test durch Andreas, dann mergen
 - **Fragen an den Chat:** (Claude Code, 17.12.2026; vorläufig so umgesetzt, gemergt wird erst nach
   der Antwort)
   1. **Taktart des Metronoms im Lied:** Die Fußleiste hat im Lied keine eigene Taktart; das Metronom
