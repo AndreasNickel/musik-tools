@@ -142,11 +142,28 @@ erledigte Aufgaben in `ARCHIV.md`.
         ohne Skriptfehler, Tests aus Stufe 4 weiter grün; README ergänzt. Entscheidungen von Claude
         Code (vorläufig): bei „Kapo 2: …“ keine Rückfrage (Wahl der Folge, sonst Dur); der
         Akkordtyp wird nicht vereinheitlicht (`Amin` bleibt `Amin`)
-  - [ ] Test durch Andreas am Laptop und auf dem iPad (PR #16), danach mergen
-- **Nächster Handgriff:** Andreas: Test am Laptop und auf dem iPad (PR #16, Testanleitung Schritte 0–7)
+  - [x] Befund 1 aus dem Test (Andreas, 17.12.2026, Testschritt 5): Der Link aus dem „?“ in den
+        Artikel ist eine Einbahnstraße; aus dem Artikel kommt man nicht auf demselben Weg zurück
+        (auf dem iPad als Home-Bildschirm-App gibt es keine Zurück-Taste des Browsers)
+  - [ ] Befund 1 beheben (Entscheidung Chat, 17.12.2026):
+        - Wer über einen Link in einen Artikel springt, sieht im Artikel oben **und** am Ende einen
+          Knopf „← zurück zu Lied / Akkordfolge“ (bzw. „… zu Akkord“, Name des Einstiegs aus den
+          Oberflächentexten), zusätzlich zum Knopf „Übersicht“
+        - Zurück heißt: derselbe Einstieg, derselbe Zustand, dieselbe Scrollposition, der
+          Hilfebereich „?“ ist weiter aufgeklappt
+        - Wer den Einstieg über die Leiste wechselt, verlässt den Rücksprung (der Knopf verschwindet)
+        - Am Laptop tut die Zurück-Taste des Browsers (bzw. Alt+←) dasselbe; nur für diesen Sprung,
+          nicht für jeden Wechsel des Einstiegs
+        - Muster für später: Jeder künftige Link in einen Artikel (Stufe 7 Nachschlagewerk) nutzt
+          denselben Rücksprung; README ergänzen
+  - [x] Test durch Andreas am Laptop (17.12.2026): alle Schritte durch, einziger Befund ist Befund 1
+  - [ ] Nach Befund 1: kurzer Nachtest Schritt 5 am Laptop, mergen, dann Test auf dem iPad
+- **Nächster Handgriff:** Claude Code: Befund 1 (Rückweg aus dem Artikel); danach Andreas: Nachtest Schritt 5, mergen, iPad
 - **Wartet auf Andreas:** Test PR #16
 - **Wo:** Branch `eingabe-hilfe` (ausgecheckt), PR #16; `pentatonik/index.html`, `README.md`
 - **Nicht gesichert:** –
-- **Auftrag:**
+- **Auftrag:** (Chat, 17.12.2026) Befund 1 beheben wie unter „Punkte“, im selben Branch und PR #16;
+  danach Testschritt 5 in der Testanleitung um den Rückweg ergänzen. Die übrigen Schritte hat
+  Andreas ohne Befund getestet; nur Schritt 5 wird nachgetestet.
 - **Fragen an den Chat:**
 
