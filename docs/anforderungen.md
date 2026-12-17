@@ -408,3 +408,11 @@ Fingersatz fest hinterlegt in `docs/griffe-gaengig.md` (nicht berechnet). Neue N
   Folge (z. B. „Golden Brown“).
 - Tempo zählt bei x/4 Viertel, bei 6/8, 9/8, 12/8 punktierte Viertel, bei übrigen x/8 Achtel.
 - Dauer je Akkord in der Folge per Punkt-Schreibweise `| C . . G |`.
+
+### Klang (entschieden 17.12.2026, Umbau Stufe 5)
+
+- Instrumente: Akustikgitarre (Stahlsaiten), E-Gitarre, Klavier; Nylon vorerst nicht.
+- Erst sparsame Klangsätze; höhere Qualität als nachladbarer Satz vorgesehen.
+- Eigene Aufnahmen von Andreas (Gitarre über den Kemper) werden fester Bestandteil: Anleitung
+  `docs/eigene-samples.md`, Werkzeug zum Einbauen.
+- Schlagmuster (B-10) und Shuffle gehören in diese Stufe.

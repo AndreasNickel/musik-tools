@@ -63,7 +63,7 @@ erledigte Aufgaben in `ARCHIV.md`.
     Taktzahl („3 Takte“) bleibt bei der Folge. In anderen Einstiegen erscheint „Wiederholen“ nur, wo
     Wiederholen sinnvoll ist (Skala, Arpeggio), sonst nicht
   - **Nachschlagewerk:** neue Artikel `docs/wissen/taktarten.md` (Nr. 3) und
-    `docs/wissen/geliehene-akkorde-und-modulation.md` (Nr. 4) und `docs/wissen/der-blues.md` (Nr. 5) (Chat, 17.12.2026, in
+    `docs/wissen/geliehene-akkorde-und-modulation.md` (Nr. 4) und `docs/wissen/der-blues.md` (Nr. 5) und `docs/wissen/intervalle.md` (Nr. 6) (Chat, 17.12.2026, in
     `docs/wissen/README.md` eingetragen) per Skript einbetten; Artikel 3 sein Abschnitt 7 beschreibt
     das Ausprobieren mit dem Metronom – Schreibweisen dort bei Bedarf an die Umsetzung anpassen und
     Abweichungen unten melden
@@ -106,6 +106,63 @@ erledigte Aufgaben in `ARCHIV.md`.
 - **Wo:** `docs/akkordtypen.md`
 - **Nicht gesichert:** –
 - **Auftrag:**
+- **Fragen an den Chat:**
+
+### Skalen & Akkorde – Umbau Stufe 5 – Klang
+- **Zustand:** geplant
+- **Tool:** Skalen & Akkorde – Griffbrett
+- **Seit:** 17.12.2026 · **Zuletzt:** 17.12.2026
+- **Schlagworte:** Umbau, Klang, Samples, Service Worker, mehrere Dateien, Schlagmuster, Shuffle, eigene Aufnahmen
+- **Ziel:** Gitarre und Klavier klingen natürlich (A-04), Schlagmuster (B-10) und Shuffle sind
+  abspielbar, eigene Aufnahmen von Andreas lassen sich einbauen. Die App wird dafür auf mehrere
+  Dateien umgestellt (Rahmen „Klang“ in `docs/anforderungen.md`)
+- **Fertig, wenn:**
+  - **Erst nach Stufe 4**
+  - **Mehrere Dateien:** Code, Ordner mit Samples und Service Worker, der alles für den
+    Offline-Betrieb speichert; Update-Erkennung wie bisher. GitHub Pages und iPad (Home-Bildschirm)
+    funktionieren offline. Testen am Laptop über einen lokalen Server (`file://` kann keine Samples
+    nachladen); die Testanleitung nennt den Befehl und die Adresse
+  - **Instrumente:** Akustikgitarre (Stahlsaiten), E-Gitarre, Klavier. Quellen: tonejs-instruments
+    (Samples CC-BY 3.0; E-Gitarre ursprünglich Karoryfer, CC-BY 4.0), Klavier Salamander Grand Piano
+    (seit 2022 gemeinfrei) oder die Klavier-Samples aus tonejs-instruments. Lizenz jeder Quelle vor
+    dem Einbau prüfen und in `README.md` festhalten; in den Einstellungen „Klänge und Urheber“ mit
+    Namensnennung
+  - **Sparsam:** ein Ton je kleiner Terz, eine Lautstärkestufe, komprimiert (Format, das
+    iPad-Safari und Edge abspielen). Größe je Instrument in der README. **Qualität nachladbar:**
+    Klangsätze sind als Daten beschrieben (Instrument, Stufe, Töne, Dateien); eine Einstellung
+    „Klangqualität: sparsam | hoch“ lädt einen größeren Satz bei Bedarf nach und speichert ihn
+    offline. In dieser Stufe nur „sparsam“ liefern, „hoch“ nur vorsehen
+  - **Rückfall:** Bis die Samples geladen sind (und wenn sie fehlen), spielt der heutige
+    synthetische Klang. Alles läuft weiter über die Weiche „Instrument“
+  - **Eigene Aufnahmen:** Ablauf nach `docs/eigene-samples.md` (Chat, 17.12.2026): Andreas legt
+    WAV-Dateien in `samples-roh/` (nicht veröffentlicht), ein Werkzeug in `werkzeuge/` schneidet die
+    Töne, normalisiert, wandelt um und legt einen neuen Klangsatz an (z. B. „Strat clean“). Eigene
+    Klänge erscheinen in der Klangauswahl neben den mitgelieferten. Zuerst ein Probeeinbau mit drei
+    Tönen
+  - **Schlagmuster (B-10):** ↓↑ im Takt-Raster (Schläge der Taktart aus Stufe 4, Unterteilung in
+    Achtel), Vorlagen Pop, Reggae, Funk, Walzer, Shuffle; eigene Eingabe als Text (z. B.
+    `↓ ↓↑ ↑↓↑` oder `D DU UDU`); Abschlag von tief nach hoch, Aufschlag umgekehrt, leicht versetzt;
+    Anzeige wie in der Skizze (Bildschirm 2). Im Einstieg „Lied“ spielt die Folge mit dem Muster
+  - **Shuffle:** Schalter „gerade | Shuffle“ für Schlagmuster, Akkordfolge und Metronom (Achtel
+    lang–kurz im Triolenverhältnis)
+  - Funktioniert in Edge und iPad-Safari, offline; README ergänzt
+- **Grenzen:** kein Schlagzeug, kein Bass, keine Begleitfiguren (Backing Tracks); keine
+  Effektkette außer ggf. einfachem Hall; Nylongitarre nicht nötig
+- **Punkte:**
+  - [x] Entscheidungen im Chat (17.12.2026, Andreas): Stahlsaiten, E-Gitarre und Klavier (Nylon
+        vorerst nicht); erst sparsam, wenn sich höhere Qualität unkompliziert nachladen lässt;
+        eigene Aufnahmen unbedingt vorsehen (Anleitung `docs/eigene-samples.md`); Schlagmuster und
+        Shuffle gehören in diese Stufe
+  - [ ] Umsetzen (Claude Code), nach Stufe 4
+  - [ ] Probeaufnahme mit drei Tönen (Andreas)
+  - [ ] Test durch Andreas am Laptop (lokaler Server) und auf dem iPad, danach mergen
+- **Nächster Handgriff:** Claude Code: nach Stufe 4 umsetzen; Andreas: Probeaufnahme nach
+  `docs/eigene-samples.md`, sobald das Werkzeug steht
+- **Wartet auf Andreas:** –
+- **Wo:** `pentatonik/`, `samples-roh/`, `werkzeuge/`, `README.md`
+- **Nicht gesichert:** –
+- **Auftrag:** (Chat, 17.12.2026) Stufe 5 wie unter „Fertig, wenn“, erst nach dem Merge von Stufe 4.
+  Bei Lizenzzweifeln oder wenn eine Quelle nicht passt: unten fragen statt selbst wählen
 - **Fragen an den Chat:**
 
 ## Unterbrochen
