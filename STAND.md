@@ -15,77 +15,6 @@ erledigte Aufgaben in `ARCHIV.md`.
 
 ## Geplant
 
-### Skalen & Akkorde – Umbau Stufe 4 – Metronom und Taktarten
-- **Zustand:** geplant
-- **Tool:** Skalen & Akkorde – Griffbrett
-- **Seit:** 17.12.2026 · **Zuletzt:** 17.12.2026
-- **Schlagworte:** Umbau, Metronom, Tempo, Vorzähler, Tap, Taktart, Taktwechsel, Rhythmus
-- **Ziel:** Metronom überall (A-02), ein Tempo für alles (A-03) und Rhythmus in der Akkordfolge
-  (A-05, Teil 2: Dauer per Punkt-Schreibweise, beliebige Taktarten, Taktwechsel im Stück)
-- **Fertig, wenn:**
-  - **Erst nach Stufe 3** (PR #14 gemergt; baut auf der Dauer je Akkord aus Befund 5 auf)
-  - **Taktart als Daten:** Zähler (2–15), Notenwert (4 oder 8) und Gruppierung der Betonungen,
-    z. B. `4/4`, `3/4`, `6/8`, `5/4 (3+2)`, `7/4`, `7/8 (2+2+3)`, `9/8 (2+2+2+3)`, `12/8`. Ohne
-    Gruppierung gilt: x/4 jeder Schlag einzeln, 6/8 · 9/8 · 12/8 in Dreiergruppen, übrige x/8 in
-    Zweiergruppen mit einer Dreiergruppe am Ende (5/8 = 2+3, 7/8 = 2+2+3). Eine Stelle im Code
-    rechnet daraus Schläge, Betonungen und Dauer in Sekunden; Abspielen, Metronom und Mitleuchten
-    nutzen nur sie
-  - **Tempo zählt** (Regel, entschieden 17.12.2026): x/4 → Viertel; 6/8, 9/8, 12/8 → punktierte
-    Viertel (die gefühlten Schläge); übrige x/8 (5/8, 7/8 …) → Achtel. Die Tempoanzeige nennt den
-    Notenwert („100 ♩“, „60 ♩.“, „180 ♪“)
-  - **Metronom in der Fußleiste** auf jedem Bildschirm und in jeder Ansichtsstufe: an/aus, Taktart
-    (Auswahl der üblichen plus freie Eingabe), Schlaganzeige (● ○ ○ ○, Gruppenanfänge betont).
-    Klick über die Weiche „Instrument“: kräftig auf der 1, mittel auf Gruppenanfängen, leise auf den
-    übrigen Schlägen (bei 6/8 usw. leise auf jeder Achtel). Gemeinsamer Temporegler. Läuft beim
-    Abspielen (Folge, Skala, Arpeggio, Akkord) im selben Takt mit, sonst frei. Einstellungen gespeichert
-  - **Tempo tippen:** Knopf „Tap“ neben dem Temporegler; aus den letzten Tipps (mindestens 3, Abstand
-    unter 2 s) wird das Tempo gemittelt und übernommen, im erlaubten Bereich
-  - **Vorzähler:** vor dem Abspielen einer Folge ein Takt Klick in der Taktart des ersten Takts
-    (Schlaganzeige zählt mit); Schalter „Vorzähler“ (gespeichert, Standard an). Gilt auch später
-    für Backing Tracks
-  - **Akkordfolge – Punkt-Schreibweise:** In einem Takt steht jedes Zeichen für einen Schlag, wenn
-    Punkte vorkommen: `| C . . G |` = C drei Schläge, G einer; `| C G . . |` = C einer, G drei. Ohne
-    Punkte wie bisher gleichmäßige Aufteilung. Passen die Zeichen nicht zur Zahl der Schläge, eine
-    verständliche Meldung am Takt (nicht still korrigieren). Bei 6/8 usw. zählen die Punkte die
-    gezählten Schläge (zwei je Takt), bei 7/8 die Achtel
-  - **Akkordfolge – Taktart und Taktwechsel:** Feld „Taktart“ beim Lied (gespeichert mit der Folge,
-    Standard 4/4; Vorlagen 4/4). In der Folge ändert ein Vermerk in eckigen Klammern die Taktart ab
-    dem folgenden Takt bis zum nächsten Vermerk: `[3/4] Am | F | C | [4/4] G |`. Datenformat: jeder
-    Takt trägt seine Taktart. Abspielen, Metronom, Vorzähler und Hervorhebung folgen dem Takt.
-    Anzeige „12 Takte“ zählt weiter Takte
-  - Transponieren, Kapo, Deutsch-Umschaltung und Speichern lassen Punkte und Vermerke unverändert
-  - Testfälle: `Take Five`-artig `[5/4 (3+2)] Ebm . . Bbm7 . |` (Klickmuster stark-leise-leise-mittel-
-    leise); `[7/4]` sieben Schläge; `[3/4] Am | Am | Am | [4/4] Am |` Wechsel hörbar und in der
-    Schlaganzeige sichtbar; Tap bei ca. 90 ergibt 88–92
-  - **Wiederholen** (Wunsch Andreas, 17.12.2026): Das Kästchen „Wiederholen“ der Akkordfolge
-    wandert aus dem Lied-Bereich in die Fußleiste neben den Abspielknopf (im Einstieg „Lied“ also
-    neben „Folge abspielen“). Der Hinweis „Tempo … (Regler unten)“ neben den Pfeilen entfällt, die
-    Taktzahl („3 Takte“) bleibt bei der Folge. In anderen Einstiegen erscheint „Wiederholen“ nur, wo
-    Wiederholen sinnvoll ist (Skala, Arpeggio), sonst nicht
-  - **Nachschlagewerk:** neue Artikel `docs/wissen/taktarten.md` (Nr. 3) und
-    `docs/wissen/geliehene-akkorde-und-modulation.md` (Nr. 4) und `docs/wissen/der-blues.md` (Nr. 5) und `docs/wissen/intervalle.md` (Nr. 6) (Chat, 17.12.2026, in
-    `docs/wissen/README.md` eingetragen) per Skript einbetten; Artikel 3 sein Abschnitt 7 beschreibt
-    das Ausprobieren mit dem Metronom – Schreibweisen dort bei Bedarf an die Umsetzung anpassen und
-    Abweichungen unten melden
-  - Funktioniert in Edge und iPad-Safari, offline; README (Bedienung und Datenformat) ergänzt
-- **Grenzen:** keine Teile/Wiederholungen/Stopps (Backing Tracks), keine Schlagmuster, keine
-  Triolen/Swing, keine Lautstärke-Einstellung je Klick
-- **Punkte:**
-  - [x] Entscheidungen im Chat (17.12.2026, Andreas): Vorzähler ja (auch für Backing Tracks), Tempo
-        tippen ja, 6/8 zählt punktierte Viertel; allgemeine Taktarten statt fester Liste (Beispiele
-        „Money“ 7/4, „Take Five“ 5/4) und Taktwechsel im Stück gleich mit einbauen (Beispiel „Golden
-        Brown“), weil Nachrüsten teurer wäre
-  - [ ] Umsetzen (Claude Code), nach dem Merge von Stufe 3
-  - [ ] Test durch Andreas am Laptop und auf dem iPad, danach mergen
-- **Nächster Handgriff:** Claude Code: nach Stufe 3 umsetzen, Branch zum Testen ausgecheckt lassen,
-  Fragen zur Umsetzung unten eintragen
-- **Wartet auf Andreas:** –
-- **Wo:** `pentatonik/index.html`, `README.md`
-- **Nicht gesichert:** –
-- **Auftrag:** (Chat, 17.12.2026) Stufe 4 wie unter „Fertig, wenn“, erst nach dem Merge von Stufe 3.
-  Testanleitung mit Schritt 0. Bei Zweifeln an Musiktheorie oder Schreibweise unten fragen
-- **Fragen an den Chat:**
-
 ### Skalen & Akkorde – Texte in akkordtypen.md durchsehen
 - **Zustand:** geplant
 - **Tool:** Skalen & Akkorde – Griffbrett
@@ -166,6 +95,107 @@ erledigte Aufgaben in `ARCHIV.md`.
 - **Fragen an den Chat:**
 
 ## Unterbrochen
+
+### Skalen & Akkorde – Umbau Stufe 4 – Metronom und Taktarten
+- **Zustand:** unterbrochen
+- **Tool:** Skalen & Akkorde – Griffbrett
+- **Seit:** 17.12.2026 · **Zuletzt:** 17.12.2026
+- **Schlagworte:** Umbau, Metronom, Tempo, Vorzähler, Tap, Taktart, Taktwechsel, Rhythmus
+- **Ziel:** Metronom überall (A-02), ein Tempo für alles (A-03) und Rhythmus in der Akkordfolge
+  (A-05, Teil 2: Dauer per Punkt-Schreibweise, beliebige Taktarten, Taktwechsel im Stück)
+- **Fertig, wenn:**
+  - **Erst nach Stufe 3** (PR #14 gemergt; baut auf der Dauer je Akkord aus Befund 5 auf)
+  - **Taktart als Daten:** Zähler (2–15), Notenwert (4 oder 8) und Gruppierung der Betonungen,
+    z. B. `4/4`, `3/4`, `6/8`, `5/4 (3+2)`, `7/4`, `7/8 (2+2+3)`, `9/8 (2+2+2+3)`, `12/8`. Ohne
+    Gruppierung gilt: x/4 jeder Schlag einzeln, 6/8 · 9/8 · 12/8 in Dreiergruppen, übrige x/8 in
+    Zweiergruppen mit einer Dreiergruppe am Ende (5/8 = 2+3, 7/8 = 2+2+3). Eine Stelle im Code
+    rechnet daraus Schläge, Betonungen und Dauer in Sekunden; Abspielen, Metronom und Mitleuchten
+    nutzen nur sie
+  - **Tempo zählt** (Regel, entschieden 17.12.2026): x/4 → Viertel; 6/8, 9/8, 12/8 → punktierte
+    Viertel (die gefühlten Schläge); übrige x/8 (5/8, 7/8 …) → Achtel. Die Tempoanzeige nennt den
+    Notenwert („100 ♩“, „60 ♩.“, „180 ♪“)
+  - **Metronom in der Fußleiste** auf jedem Bildschirm und in jeder Ansichtsstufe: an/aus, Taktart
+    (Auswahl der üblichen plus freie Eingabe), Schlaganzeige (● ○ ○ ○, Gruppenanfänge betont).
+    Klick über die Weiche „Instrument“: kräftig auf der 1, mittel auf Gruppenanfängen, leise auf den
+    übrigen Schlägen (bei 6/8 usw. leise auf jeder Achtel). Gemeinsamer Temporegler. Läuft beim
+    Abspielen (Folge, Skala, Arpeggio, Akkord) im selben Takt mit, sonst frei. Einstellungen gespeichert
+  - **Tempo tippen:** Knopf „Tap“ neben dem Temporegler; aus den letzten Tipps (mindestens 3, Abstand
+    unter 2 s) wird das Tempo gemittelt und übernommen, im erlaubten Bereich
+  - **Vorzähler:** vor dem Abspielen einer Folge ein Takt Klick in der Taktart des ersten Takts
+    (Schlaganzeige zählt mit); Schalter „Vorzähler“ (gespeichert, Standard an). Gilt auch später
+    für Backing Tracks
+  - **Akkordfolge – Punkt-Schreibweise:** In einem Takt steht jedes Zeichen für einen Schlag, wenn
+    Punkte vorkommen: `| C . . G |` = C drei Schläge, G einer; `| C G . . |` = C einer, G drei. Ohne
+    Punkte wie bisher gleichmäßige Aufteilung. Passen die Zeichen nicht zur Zahl der Schläge, eine
+    verständliche Meldung am Takt (nicht still korrigieren). Bei 6/8 usw. zählen die Punkte die
+    gezählten Schläge (zwei je Takt), bei 7/8 die Achtel
+  - **Akkordfolge – Taktart und Taktwechsel:** Feld „Taktart“ beim Lied (gespeichert mit der Folge,
+    Standard 4/4; Vorlagen 4/4). In der Folge ändert ein Vermerk in eckigen Klammern die Taktart ab
+    dem folgenden Takt bis zum nächsten Vermerk: `[3/4] Am | F | C | [4/4] G |`. Datenformat: jeder
+    Takt trägt seine Taktart. Abspielen, Metronom, Vorzähler und Hervorhebung folgen dem Takt.
+    Anzeige „12 Takte“ zählt weiter Takte
+  - Transponieren, Kapo, Deutsch-Umschaltung und Speichern lassen Punkte und Vermerke unverändert
+  - Testfälle: `Take Five`-artig `[5/4 (3+2)] Ebm . . Bbm7 . |` (Klickmuster stark-leise-leise-mittel-
+    leise); `[7/4]` sieben Schläge; `[3/4] Am | Am | Am | [4/4] Am |` Wechsel hörbar und in der
+    Schlaganzeige sichtbar; Tap bei ca. 90 ergibt 88–92
+  - **Wiederholen** (Wunsch Andreas, 17.12.2026): Das Kästchen „Wiederholen“ der Akkordfolge
+    wandert aus dem Lied-Bereich in die Fußleiste neben den Abspielknopf (im Einstieg „Lied“ also
+    neben „Folge abspielen“). Der Hinweis „Tempo … (Regler unten)“ neben den Pfeilen entfällt, die
+    Taktzahl („3 Takte“) bleibt bei der Folge. In anderen Einstiegen erscheint „Wiederholen“ nur, wo
+    Wiederholen sinnvoll ist (Skala, Arpeggio), sonst nicht
+  - **Nachschlagewerk:** neue Artikel `docs/wissen/taktarten.md` (Nr. 3) und
+    `docs/wissen/geliehene-akkorde-und-modulation.md` (Nr. 4) und `docs/wissen/der-blues.md` (Nr. 5) und `docs/wissen/intervalle.md` (Nr. 6) (Chat, 17.12.2026, in
+    `docs/wissen/README.md` eingetragen) per Skript einbetten; Artikel 3 sein Abschnitt 7 beschreibt
+    das Ausprobieren mit dem Metronom – Schreibweisen dort bei Bedarf an die Umsetzung anpassen und
+    Abweichungen unten melden
+  - Funktioniert in Edge und iPad-Safari, offline; README (Bedienung und Datenformat) ergänzt
+- **Grenzen:** keine Teile/Wiederholungen/Stopps (Backing Tracks), keine Schlagmuster, keine
+  Triolen/Swing, keine Lautstärke-Einstellung je Klick
+- **Punkte:**
+  - [x] Entscheidungen im Chat (17.12.2026, Andreas): Vorzähler ja (auch für Backing Tracks), Tempo
+        tippen ja, 6/8 zählt punktierte Viertel; allgemeine Taktarten statt fester Liste (Beispiele
+        „Money“ 7/4, „Take Five“ 5/4) und Taktwechsel im Stück gleich mit einbauen (Beispiel „Golden
+        Brown“), weil Nachrüsten teurer wäre
+  - [x] Umgesetzt (Claude Code, 17.12.2026, Branch `lied-stufe4`, Commit `f0852f4`, PR #15 mit
+        Testanleitung): alles unter „Fertig, wenn“. Taktart an einer Stelle (`taktart()`), Taktgeber
+        `Uhr` auf der Audio-Uhr für Metronom, Vorzähler, Folge, Skala, Arpeggio; Tap; Tempo 40–300 in
+        Einerschritten; Datenformat Version 3 (Taktart je Takt), Version 1 und 2 werden umgerechnet;
+        Artikel 3–6 eingebettet. In `docs/wissen/taktarten.md` Abschnitt 7 Punkt 2 ein Satz ergänzt
+        (Regler zählt bei 6/8 punktierte Viertel: gleich schnelle Achtel z. B. 3/4 bei 90 ♩ und 6/8
+        bei 60 ♩.); sonst passen die Schreibweisen des Artikels. Edge automatisch (Klicks und
+        Anschläge auf der Audio-Uhr gemessen, alle Testfälle oben erfüllt, Tap bei 90 → 88–92), alle
+        Einstiege ohne Skriptfehler, Bildschirmfotos 1280/820 px; README ergänzt. Neun vorläufige
+        Entscheidungen siehe „Fragen an den Chat“
+  - [ ] Test durch Andreas am Laptop und auf dem iPad, danach mergen
+- **Nächster Handgriff:** Andreas: Laptop-Test (Testanleitung PR #15, Schritte 0–18); Chat: Fragen
+  1–9 beantworten; danach mergen und iPad-Test (Pages = main)
+- **Wartet auf Andreas:** Laptop-Test PR #15
+- **Wo:** Branch `lied-stufe4` (ausgecheckt), PR #15; `pentatonik/index.html`, `README.md`, `pentatonik/README.md`, `docs/wissen/taktarten.md`
+- **Nicht gesichert:** –
+- **Auftrag:**
+- **Fragen an den Chat:** (Claude Code, 17.12.2026; vorläufig so umgesetzt, gemergt wird erst nach
+  der Antwort)
+  1. **Taktart des Metronoms im Lied:** Die Fußleiste hat im Lied keine eigene Taktart; das Metronom
+     nimmt die des ersten Takts der Folge (wie der Vorzähler), Anzeige „Taktart 5/4 (3+2) (Lied)“.
+     Zwei Taktart-Felder auf einem Bildschirm wären verwirrend. Passt das?
+  2. **Metronom an/aus nicht gespeichert:** Es startet aus (Safari gibt Ton erst nach einer
+     Berührung frei, ein „an“ beim Start bliebe stumm). Gespeichert werden Taktart, Vorzähler und
+     Wiederholen. Passt das?
+  3. **Betonung in 4/4, 3/4:** Nach der Regel „x/4 jeder Schlag einzeln“ ist jeder Schlag ein
+     Gruppenanfang: kräftig-mittel-mittel-mittel. Oder lieber kräftig-leise-mittel-leise (4/4 als
+     2+2)?
+  4. **Wann punktierte Viertel zählen:** nur wenn alle Gruppen Dreier sind (6/8, 9/8, 12/8, auch
+     `15/8`); `9/8 (2+2+2+3)` und `3/8` zählen Achtel. Passt das?
+  5. **Tempobereich 40–300** (bisher 60–200 in Fünfern): 7/8 in Achteln braucht mehr als 200, Tap
+     braucht Einerschritte. Passt das?
+  6. **„▶ Anschlag“** (ein einzelner Akkord) setzt das laufende Metronom nicht neu; Skala, Arpeggio
+     und Folge beginnen mit einem neuen Takt. Passt das?
+  7. **Wiederholen im Lied** gilt nur für die Folge; „▶ Arpeggio“ im Lied wiederholt nicht (im
+     Einstieg „Akkord“ schon). Passt das?
+  8. **Takt nur aus Punkten** (`| Am | . . . . |`) ist ein Fehler mit Meldung, nicht „vorigen Akkord
+     weiter halten“. Passt das, oder soll das gehen (wie `%` im Leadsheet)?
+  9. **Feld „Taktart“ im Lied** steht schon in „Einfach“ (Walzer sind auch für Einsteiger häufig).
+     Passt das, oder erst ab „Mehr“?
 
 ### Skalen & Akkorde – Griffe nach Lage und Eingabe per Akkordname
 - **Zustand:** unterbrochen
