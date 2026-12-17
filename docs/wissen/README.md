@@ -31,6 +31,7 @@ Strg+Umschalt+V).
 | 4 | [Geliehene Akkorde und Modulation](geliehene-akkorde-und-modulation.md) | mit Quellen |
 | 5 | [Der Blues](der-blues.md) | mit Quellen |
 | 6 | [Intervalle](intervalle.md) | mit Quellen |
+| 7 | [Tonleitern und Tonarten](tonleitern-und-tonarten.md) | mit Quellen |
 
 ## Geplante Themen (logische Reihenfolge)
 
@@ -39,8 +40,8 @@ Einsteiger, dann Vertiefung.
 
 | Nr. | Thema | Warum jetzt |
 |---|---|---|
-| 5 | **Tonleitern und Tonarten** – Dur/Moll, Vorzeichen, Quintenzirkel, Paralleltonarten | erklärt, warum die App bestimmte Töne zeigt |
 | 6 | **Wie ein Akkord gebaut ist** – Dreiklänge, Septakkorde, Erweiterungen, Umkehrungen, Akkordsymbole lesen | ergänzt „Akkordlehre“ in der App |
+| 6a | **Melodie und Akkord: harmonisieren** – Akkordtöne und Nichtakkordtöne (Durchgang, Vorhalt), betonte Zählzeiten, Auswahl nach Funktion, typische Ersatzakkorde (Dm ↔ D, F ↔ Fm, C ↔ Am), Begleiten nach Gehör | Frage von Andreas 17.12.2026 (Beispiel „Rhinestone Cowboy“, Dm oder D) |
 | 7 | **Rhythmus und Groove** – gerade und Shuffle, Synkopen, Notenwerte (Taktarten: siehe Artikel 3) | Grundlage für Stilmuster der Backing Tracks |
 | 8 | **Kirchentonarten in der Praxis** – wann Dorisch, Mixolydisch, Lydisch klingen | vertieft „Skala erklärt“ |
 | 10 | **Stimmung und Klang** – Obertöne, gleichstufige Stimmung, warum Gitarren nie ganz rein stimmen | Hintergrund, auch für den Klavierklang |

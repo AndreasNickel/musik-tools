@@ -63,6 +63,8 @@ erledigte Aufgaben in `ARCHIV.md`.
     „Taktarten“. Gleiches Muster für das Feld „Akkordname“ im Einstieg „Akkord“
   - **Muster für später:** Das „?“ ist ein Baustein (Knopf + Text aus der Sammlung der
     Oberflächentexte), den jedes Bedienelement bekommen kann; in dieser Stufe nur die zwei Felder
+  - **Nachschlagewerk:** neue Artikel seit Stufe 4 einbetten (Stand 17.12.2026:
+    `docs/wissen/tonleitern-und-tonarten.md`, Nr. 7; maßgeblich ist `docs/wissen/README.md`)
   - Funktioniert in Edge und iPad-Safari; README ergänzt
 - **Grenzen:** keine Tooltips beim Darüberfahren (gibt es auf dem iPad nicht); keine weiteren
   „?“ außer den zwei Feldern
@@ -250,14 +252,35 @@ erledigte Aufgaben in `ARCHIV.md`.
         neben dem Regler (40–300, Grenzen); D Vorzähler zwei Takte (erst 1 und Gruppenanfänge, dann
         jeder Klick) mit großer Zahl über der Fußleiste. Edge automatisch, alle Einstiege ohne
         Skriptfehler; README ergänzt
-  - [ ] Kurzer Test durch Andreas am Laptop (Testanleitung PR #15, „Nachtrag“), dann mergen
+  - [x] Kurzer Test durch Andreas am Laptop (17.12.2026, „Nachtrag“): sonst passt alles, Befunde
+        (Entscheidungen im Chat, 17.12.2026, Andreas):
+        E. **Feld „Taktart“ bei Vermerk:** wirkt nicht ausgegraut, und der Hinweis darunter schiebt die
+           Zeile aus der Flucht. Neu: Feld sichtbar deaktiviert (grauer Hintergrund und Text, ohne
+           Pfeil); der Hinweis nicht darunter, sondern in der Beschriftung: „TAKTART · AUS DER FOLGE“.
+           Die Zeile bleibt gleich hoch wie ohne Vermerk
+        F. **6/8 klingt viel schneller als 3/4** bei gleicher Reglerzahl (Folge der Regel „6/8 zählt
+           punktierte Viertel“: bei 90 sind es 270 statt 180 Achtel). Neu: Beim **Wechsel der
+           Taktart** zwischen einer Taktart, die Viertel zählt, und einer, die punktierte Viertel oder
+           Achtel zählt, rechnet die App die Tempozahl so um, dass die **Achtel gleich schnell
+           bleiben** (90 ♩ in 3/4 → 60 ♩. in 6/8; 90 ♩ in 4/4 → 180 ♪ in 7/8; zurück ebenso; auf
+           ganze Zahlen runden, Grenzen 40–300). Gilt für die Auswahl „Taktart“ (Metronom und Lied),
+           nicht für Taktwechsel innerhalb einer Folge (dort zählt der Takt am Anfang). Falls 6/8 bei
+           gleicher Zahl tatsächlich **exakt doppelt** so schnell war wie 3/4, ist das zusätzlich ein
+           Fehler – bitte prüfen
+        G. **Zahlen beim Vorzähler wie ein Schlagzeuger:** Klick bleibt (erster Takt auf der 1 und den
+           Gruppenanfängen, zweiter jeder Schlag), aber die große Zahl zählt im ersten Takt die
+           **Gruppen durch** („1“ … „2“ …), im zweiten die Schläge: 4/4 „1 – 2 – | 1 2 3 4“,
+           3/4 „1 – – | 1 2 3“, 6/8 „1 – 2 – | 1 2“ (punktierte Viertel; leise Achtel-Klicks),
+           7/8 (2+2+3) „1 – 2 – 3 – – | 1 2 3 4 5 6 7“ (Achtel)
+  - [ ] Befunde E–G umsetzen (Claude Code, auf `lied-stufe4`); kurzer Test durch Andreas, dann mergen
   - [ ] Test iPad (Andreas, nach dem Merge)
-- **Nächster Handgriff:** Andreas: kurzer Laptop-Test (PR #15, „Nachtrag“ Schritte 0–5); dann mergen
-  und iPad-Test; danach Block „Eingabe der Folge: Korrektur und Hilfe“
-- **Wartet auf Andreas:** kurzer Laptop-Test PR #15
+- **Nächster Handgriff:** Claude Code: Befunde E–G umsetzen; dann kurzer Test durch Andreas, mergen,
+  iPad; danach Block „Eingabe der Folge: Korrektur und Hilfe“
+- **Wartet auf Andreas:** –
 - **Wo:** Branch `lied-stufe4` (ausgecheckt), PR #15; `pentatonik/index.html`, `README.md`, `pentatonik/README.md`, `docs/wissen/taktarten.md`
 - **Nicht gesichert:** –
-- **Auftrag:**
+- **Auftrag:** (Chat, 17.12.2026) Befunde E–G wie unter „Punkte“; Testanleitung ergänzen; danach
+  kurzer Test durch Andreas, dann mergen
 - **Fragen an den Chat:** (Claude Code, 17.12.2026; vorläufig so umgesetzt, gemergt wird erst nach
   der Antwort)
   1. **Taktart des Metronoms im Lied:** Die Fußleiste hat im Lied keine eigene Taktart; das Metronom

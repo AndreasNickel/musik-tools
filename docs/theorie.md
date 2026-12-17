@@ -96,3 +96,28 @@ nimmt man bei Cmaj13 statt F lieber Fis (♯11, lydisch).
 
 Gegenprobe zur Terzschichtung: 1–3–5–7–9–11–13 ergibt alle sieben Buchstaben genau einmal,
 deshalb ist ein vollständiger 13er-Akkord immer eine komplette Tonleiter.
+
+### Gibt es eine eindeutige Regel von der Melodie zur Akkordfolge? (17.12.2026)
+
+Anlass: In „Rhinestone Cowboy“ spielt Andreas an einer Stelle F – Dm – G, andere spielen
+F – D – G. Beides klingt, aber anders.
+
+**Kurz:** Es gibt Regeln, aber keine eindeutige Lösung.
+
+1. **Der Melodieton soll zum Akkord passen, vor allem auf betonten Zählzeiten.** Ein Ton steckt in
+   mehreren Akkorden (C ist in C, Am, F, Dm7 …), deshalb lässt schon ein einziger Ton mehrere
+   Akkorde zu. Eine Melodie führt also nicht zwingend auf genau eine Akkordfolge.
+2. **Nicht jeder Ton muss im Akkord stehen:** Töne auf unbetonten Zählzeiten sind oft
+   Durchgänge; ein „falscher“ Ton auf der Eins, der sich auflöst, ist ein Vorhalt.
+3. **Unter den passenden Akkorden entscheiden Funktion, Bass und Stil** – hier beginnt die
+   künstlerische Freiheit.
+
+**Das Beispiel** (angenommen in C-Dur): F ist IV, G ist V. **Dm** (IIm, leitereigen) führt weich
+zum G. **D-Dur** ist die **Doppeldominante** (Dominante der Dominante): Sein Fis zieht als Leitton
+stark zum G – deshalb klingt es heller und drängender. Beides geht, solange die Melodie dort kein
+F auf einer betonten Zählzeit singt (es würde sich mit dem Fis reiben). Welche Fassung im Original
+steht, ist nicht geprüft.
+
+Harmonisierungsprogramme (regelbasiert oder mit maschinellem Lernen) liefern ebenfalls nur
+wahrscheinliche Lösungen, nicht *die* Lösung. Vertiefung geplant: Artikel „Melodie und Akkord:
+harmonisieren“ (`docs/wissen/README.md`).
