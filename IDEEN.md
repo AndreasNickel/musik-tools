@@ -98,3 +98,9 @@ Die beiden Ideen vom 06.12.2026 sind seit 07.12.2026 eine Aufgabe in `STAND.md`
   öffnen die Griffbrett-App, „Akkord erklärt“ verweist mit „mehr dazu“ ins Nachschlagewerk);
   nach Themen geordnet, jeder Artikel nennt oben die Voraussetzungen mit Link; `docs/theorie.md`
   bleibt Eingang für Fragen, Bewährtes wandert in die Artikel.
+
+- **17.12.2026 – Melodieton → passende Akkorde.** Anlass: Frage von Andreas, wie Melodie und
+  Akkord zusammenhängen (Dm oder D in „Rhinestone Cowboy“). Idee: Melodieton (oder mehrere Töne
+  einer Stelle) auf dem Griffbrett antippen, die App zeigt, welche Akkorde der Tonart ihn enthalten
+  und welche Funktion sie hätten (leitereigen, Zwischendominante, geliehen), mit Klangbeispiel. Passt
+  zum Artikel „Melodie und Akkord: harmonisieren“ (geplant).
