@@ -275,9 +275,13 @@ aufklappbarer Bereich im Reiter „Akkorde“.
     4/4): die üblichen zur Auswahl (2/4, 3/4, 4/4, 5/4 (3+2), 6/8, 7/4, 7/8 (2+2+3), 9/8,
     9/8 (2+2+2+3), 12/8), „andere …“ öffnet ein Feld für freie Eingabe. Schreibweise
     „Zähler/Notenwert“, wahlweise mit Gruppierung der Betonungen in Klammern: Zähler 2–15,
-    Notenwert 4 oder 8, z. B. `11/8 (3+3+3+2)`. Ohne Gruppierung: x/4 jeder Schlag einzeln; 6/8,
-    9/8, 12/8 in Dreiergruppen; übrige x/8 in Zweiergruppen mit einer Dreiergruppe am Ende
-    (5/8 = 2+3, 7/8 = 2+2+3). Eine unlesbare Angabe meldet die richtige Form.
+    Notenwert 4 oder 8, z. B. `11/8 (3+3+3+2)`. Ohne Gruppierung (Antwort des Chats, 17.12.2026):
+    4/4 als 2+2 (kräftig – leise – mittel – leise), 5/4 als 3+2, 7/4 als 4+3, übrige x/4 (2/4, 3/4,
+    6/4 …) nur die 1 betont; 6/8, 9/8, 12/8 in Dreiergruppen; übrige x/8 in Zweiergruppen mit einer
+    Dreiergruppe am Ende (5/8 = 2+3, 7/8 = 2+2+3). Eine angegebene Gruppierung hat immer Vorrang.
+    Eine unlesbare Angabe meldet die richtige Form. **Beginnt die Folge mit einem Vermerk**
+    (`[7/4] Am …`), zeigt das Feld dessen Taktart, ist ausgegraut, und darunter steht „festgelegt in
+    der Folge“ (Befund A); sonst ist es bedienbar und gilt bis zum ersten Vermerk.
   - **Was gezählt wird** (Tempo, Punkte): x/4 Viertel; x/8 aus lauter Dreiergruppen (6/8, 9/8,
     12/8) punktierte Viertel, also zwei Schläge je 6/8-Takt; übrige x/8 (5/8, 7/8,
     9/8 (2+2+2+3) …) Achtel.
@@ -348,9 +352,11 @@ aufklappbarer Bereich im Reiter „Akkorde“.
 - **„▶ Folge abspielen“** (Fußleiste): von vorn, ein Anschlag je Akkord genau auf seinem Schlag,
   Takt für Takt in seiner Taktart im gemeinsamen Tempo (4/4 bei 100 ♩: ein Akkord je Takt alle
   2,4 s), Instrument laut „Gitarre | Klavier“. Akkord, Griffbrett und Hervorhebung wechseln mit
-  (kurz vor dem Schlag). **Vorzähler** (Schalter in der Fußleiste, gespeichert, Standard an): davor
-  ein Takt Klick in der Taktart des ersten Takts, auch bei ausgeschaltetem Metronom; die
-  Schlaganzeige zählt mit. **„Wiederholen“** (Fußleiste, neben dem Abspielknopf) beginnt am Ende
+  (kurz vor dem Schlag). **Vorzähler** (Schalter in der Fußleiste, gespeichert, Standard an; Befund
+  D): davor zwei Takte wie beim Einzählen einer Band, in der Taktart des ersten Takts, auch bei
+  ausgeschaltetem Metronom: im ersten Takt nur die 1 und die Gruppenanfänge (4/4: 1 und 3; 6/8: 1 und
+  4; 3/4: nur 1), im zweiten jeder Klick. Dazu steht groß über der Fußleiste die Zahl des Klicks
+  („1 … 3 …“, dann „1 2 3 4“), lesbar aus Spielabstand. **„Wiederholen“** (Fußleiste, neben dem Abspielknopf) beginnt am Ende
   von vorn (ohne Vorzähler). Nochmal tippen („■ Stopp“) hält an, ebenso Antippen, ◀ ▶, eine
   Änderung der Folge oder der Taktart, ein Wechsel des Einstiegs, „Ton an“ aus, „▶ Arpeggio“. Das
   Tempo kann während des Abspielens geändert werden. Ist das Metronom an, klickt es im Takt der
@@ -457,7 +463,8 @@ Die Tonhöhe ergibt sich aus Stimmung und Bund.
   kurzer Anschlag mit leisem Hammergeräusch. Jeder Ton wird beim ersten Spielen berechnet und dann
   zwischengespeichert.
 - **Ein Tempo:** Der Tempo-Regler in der Fußleiste (40–300, in Schritten von 1; bis Stufe 4 60–200
-  in Fünfern) gilt für alles, was im Takt läuft: Metronom, „▶ Skala“ und „▶ Arpeggio“ (ein Ton je
+  in Fünfern) mit einem Zahlenfeld daneben (Befund C: Enter oder Verlassen übernimmt, Werte außerhalb
+  werden auf 40 bzw. 300 gesetzt; Regler und Feld zeigen immer denselben Wert) gilt für alles, was im Takt läuft: Metronom, „▶ Skala“ und „▶ Arpeggio“ (ein Ton je
   Achtel) und „▶ Folge abspielen“. Er zählt die **gezählten Schläge** der Taktart, die Anzeige nennt
   den Notenwert: „100 ♩“ (x/4: Viertel), „60 ♩.“ (6/8, 9/8, 12/8: punktierte Viertel), „180 ♪“
   (übrige x/8: Achtel). Maßgeblich ist die Taktart des Metronoms (im Lied die des ersten Takts,
@@ -471,7 +478,8 @@ Die Tonhöhe ergibt sich aus Stimmung und Bund.
   dort gilt die Taktart der Folge) und die **Schlaganzeige**: ein Kreis je Klick, Gruppenanfänge
   groß, die 1 rot umrandet, der laufende Klick gefüllt. Klick (selbst erzeugt, über die Weiche
   „Instrument“): kräftig auf der 1, mittel auf Gruppenanfängen, leise auf den übrigen Klicks; ein
-  Klick je Zählzeit des Notenwerts (6/8: sechs Klicks, kräftig auf 1, mittel auf 4). An läuft es
+  Klick je Zählzeit des Notenwerts (6/8: sechs Klicks, kräftig auf 1, mittel auf 4; 4/4: kräftig,
+  leise, mittel, leise). An läuft es
   frei; „▶ Skala“, „▶ Arpeggio“ und „▶ Folge abspielen“ beginnen mit einem neuen Takt, das
   Metronom klickt im selben Takt mit und läuft danach weiter. „▶ Anschlag“ (ein einzelner Akkord)
   ändert am Metronom nichts.
@@ -596,4 +604,7 @@ Edge, automatisch (Taktarten lesen, Punkte, Meldungen, Taktwechsel, Umschreiben 
 Vermerken, Datenformat 3 und Umrechnung von 1 und 2, Klickmuster und Abstände auf der Audio-Uhr
 gemessen: Vorzähler 5/4 (3+2), 6/8 bei 60 ♩., Golden Brown 3/4 → 4/4, Akkorde genau auf dem
 Schlag, Skala auf der 1, Wiederholen, Tap bei 90; alle Einstiege und Stufen ohne Skriptfehler);
-Laptop und iPad-Safari offen.
+Laptop (Andreas, 17.12.2026): Befunde A–D und Antwort 3 des Chats umgesetzt (17.12.2026, Edge
+automatisch mit echten Tastendrücken: Taktart-Feld festgelegt durch Vermerk, „Kapo n:“ erst bei Enter
+bzw. Verlassen, Tempo als Zahl mit Grenzen, Vorzähler zwei Takte mit großen Zahlen, neue Betonungen);
+kurzer Laptop-Test und iPad-Safari offen.

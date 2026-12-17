@@ -142,7 +142,16 @@
   .nav.play button.laeuft { border-color: var(--root); color: var(--root); font-weight: 650; }
   .tempo { display: flex; align-items: center; gap: 8px; }
   .tempo input[type=range] { width: 140px; min-height: 36px; accent-color: var(--root); }
-  .tempo output { min-width: 3.5em; color: var(--muted); font-size: 13px; }
+  .tempo output { min-width: 1.5em; color: var(--muted); font-size: 15px; }
+  .tempo-zahl { display: inline-flex; align-items: center; gap: 3px; }
+  .tempo-zahl input { font: inherit; width: 4.2em; min-height: 36px; padding: 4px 6px; border-radius: 8px; border: 1px solid var(--line);
+                      background: var(--bg); color: var(--ink); text-align: right; }
+  /* Vorzähler (Befund D): große Zahl des gezählten Schlags, gut lesbar aus Spielabstand */
+  .vorzahl { position: fixed; left: 50%; bottom: max(190px, 22vh); transform: translateX(-50%); z-index: 20; pointer-events: none;
+             min-width: 1.6em; padding: 0 .25em; text-align: center; font-size: 120px; line-height: 1.1; font-weight: 750;
+             color: var(--root); background: var(--panel); border: 2px solid var(--line); border-radius: 24px;
+             box-shadow: 0 6px 24px rgba(0,0,0,.18); font-variant-numeric: tabular-nums; }
+  .folge-taktart-fest { font-size: 12px; }
   .tempo { flex-wrap: wrap; }
   .seg.klang button { min-height: 36px; }
   svg circle.punkt.spielbar { cursor: pointer; }
@@ -496,6 +505,7 @@
   <section id="pWissen" class="anzeige"><div id="wissen"></div></section>
 </main>
 
+<div class="vorzahl hidden" id="vorzahl" aria-live="off"></div>
 <!-- Fußleiste: Abspielen (je Einstieg) mit Wiederholen und Vorzähler, Tempo mit Tap, Metronom, Klang, Ton -->
 <footer class="leiste bedienung" id="leiste">
   <div class="leiste-innen">
@@ -504,7 +514,7 @@
     </div>
     <label class="chk" id="wdhWrap" data-t-title="leiste.wiederholenTitel"><input type="checkbox" id="wdh"> <span data-t="leiste.wiederholen"></span></label>
     <label class="chk" id="vorzaehlerWrap" data-t-title="leiste.vorzaehlerTitel"><input type="checkbox" id="vorzaehler"> <span data-t="leiste.vorzaehler"></span></label>
-    <div class="tempo"><span class="titel" data-t="leiste.tempo"></span><input type="range" id="tempo" min="40" max="300" step="1" data-t-aria="leiste.tempoAria"><output id="tempoOut"></output>
+    <div class="tempo"><span class="titel" data-t="leiste.tempo"></span><input type="range" id="tempo" min="40" max="300" step="1" data-t-aria="leiste.tempoAria"><span class="tempo-zahl"><input type="number" id="tempoZahl" min="40" max="300" step="1" inputmode="numeric" data-t-aria="leiste.tempoZahlAria" data-t-title="leiste.tempoZahlAria"><output id="tempoOut"></output></span>
       <button class="btn tap" id="tap" data-t="leiste.tap" data-t-title="leiste.tapTitel"></button></div>
     <div class="metronom" id="metronom">
       <button class="btn metronom-knopf" id="mAn" data-t="leiste.metronom" data-t-title="leiste.metronomTitel" aria-pressed="false"></button>
@@ -3225,11 +3235,11 @@ const TEXTE = {
             tempo: 'Tempo', tempoAria: 'Tempo in gezählten Schlägen pro Minute (♩ Viertel; bei 6/8, 9/8, 12/8 ♩. punktierte Viertel; bei 5/8, 7/8 … ♪ Achtel); gilt für alles, was abgespielt wird',
             tap: 'Tap', tapTitel: 'Im Takt mindestens dreimal antippen: übernimmt das Tempo',
             wiederholen: 'Wiederholen', wiederholenTitel: 'Am Ende wieder von vorn (Skala, Arpeggio bzw. Folge)',
-            vorzaehler: 'Vorzähler', vorzaehlerTitel: 'Vor der Folge ein Takt Klick in der Taktart des ersten Takts',
+            vorzaehler: 'Vorzähler', vorzaehlerTitel: 'Vor der Folge zwei Takte einzählen (erst 1 und Gruppenanfänge, dann jeder Schlag) in der Taktart des ersten Takts',
             metronom: 'Metronom', metronomTitel: 'Metronom an/aus: Klick im Tempo, die 1 kräftig; läuft beim Abspielen im Takt mit',
             taktartAria: 'Taktart des Metronoms', taktartPh: 'z. B. 7/8 (2+2+3)', andere: 'andere …',
             taktartSo: 'Taktart bitte so: „7/8“ oder „7/8 (2+2+3)“ (Zähler 2–15, Notenwert 4 oder 8)',
-            liedTakt: t => `Taktart ${t} (Lied)`, schlagAria: 'Schlaganzeige: ein Kreis je Klick, große Kreise beginnen eine Gruppe',
+            liedTakt: t => `Taktart ${t} (Lied)`, tempoZahlAria: 'Tempo als Zahl (40–300), Enter übernimmt', schlagAria: 'Schlaganzeige: ein Kreis je Klick, große Kreise beginnen eine Gruppe',
             klang: 'Klang', gitarre: 'Gitarre', klavier: 'Klavier', ton: 'Ton an',
             tonTitel: 'Töne abspielen: Punkte antippen, Abspielen' },
   wissen: { uebersicht: '← Übersicht', stand: 'Stand: ', leer: 'Noch keine Artikel eingebaut.' },
@@ -3247,7 +3257,7 @@ const TEXTE = {
            takte: takte => takte ? takte + (takte === 1 ? ' Takt' : ' Takte') : 'keine Akkorde',
            // Umbau Stufe 4: Taktart, Punkt-Schreibweise, Taktwechsel
            taktart: 'Taktart', taktartAria: 'Taktart der Folge (gilt ab dem ersten Takt; „[3/4]“ in der Folge wechselt sie)',
-           taktartPh: 'z. B. 7/8 (2+2+3)', andere: 'andere …',
+           taktartPh: 'z. B. 7/8 (2+2+3)', andere: 'andere …', taktartFest: 'festgelegt in der Folge',
            taktartSo: 'Taktart bitte so: „7/8“ oder „7/8 (2+2+3)“ (Zähler 2–15, Notenwert 4 oder 8)',
            taktZeichen: (nr, n, ta, s, punktiert) => `Takt ${nr}: ${n} Zeichen, ${ta} hat ${s} ${s === 1 ? 'Schlag' : 'Schläge'}${punktiert ? ' (punktierte Viertel)' : ''} – je Schlag ein Akkord oder „.“`,
            taktPunktVorn: nr => `Takt ${nr}: beginnt mit „.“ – zuerst ein Akkord, dann ein Punkt je weiterer Schlag`,
@@ -3290,9 +3300,10 @@ function texteEinsetzen(wurzel = document) {
 // ================= Taktart =================
 // Die eine Stelle, die aus einer Taktart Schläge, Betonungen und Dauer rechnet (Umbau Stufe 4); Metronom,
 // Vorzähler, Abspielen und Mitleuchten nutzen nur sie. Schreibweise „Zähler/Notenwert“, wahlweise mit Gruppierung
-// der Betonungen: „5/4 (3+2)“, „7/8 (2+2+3)“. Zähler 2–15, Notenwert 4 oder 8. Ohne Gruppierung: x/4 jeder Schlag
-// einzeln; 6/8, 9/8, 12/8 in Dreiergruppen; übrige x/8 in Zweiergruppen, bei ungeradem Zähler mit einer
-// Dreiergruppe am Ende (5/8 = 2+3, 7/8 = 2+2+3).
+// der Betonungen: „5/4 (3+2)“, „7/8 (2+2+3)“. Zähler 2–15, Notenwert 4 oder 8. Ohne Gruppierung (Antwort des
+// Chats 3, 17.12.2026): 4/4 = 2+2, 5/4 = 3+2, 7/4 = 4+3, übrige x/4 (2/4, 3/4, 6/4 …) nur die 1 betont;
+// 6/8, 9/8, 12/8 in Dreiergruppen; übrige x/8 in Zweiergruppen, bei ungeradem Zähler mit einer Dreiergruppe am
+// Ende (5/8 = 2+3, 7/8 = 2+2+3). Eine angegebene Gruppierung hat immer Vorrang.
 // Gezählt wird (Tempo, Punkte in der Akkordfolge; Regel 17.12.2026): x/4 in Vierteln; x/8 aus lauter Dreiergruppen
 // (6/8, 9/8, 12/8) in punktierten Vierteln; übrige x/8 (5/8, 7/8, 9/8 (2+2+2+3) …) in Achteln.
 // Ergebnis: { text (sauber geschrieben), zaehler, nenner, gruppen, einheiten (Klicks je Takt: einer je Zählzeit
@@ -3315,7 +3326,7 @@ function taktartLesen(s) {
   let gruppen = m[3] ? m[3].split('+').map(Number) : null;
   const eigene = !!gruppen;
   if (gruppen && (gruppen.some(g => g < 1) || gruppen.reduce((a, b) => a + b, 0) !== zaehler)) return null;
-  if (!gruppen) gruppen = nenner === 4 ? Array(zaehler).fill(1)
+  if (!gruppen) gruppen = nenner === 4 ? ({ 4: [2, 2], 5: [3, 2], 7: [4, 3] }[zaehler] || [zaehler])
     : zaehler % 3 === 0 && zaehler >= 6 && zaehler <= 12 ? Array(zaehler / 3).fill(3)
     : [...Array(Math.floor(zaehler / 2) - zaehler % 2).fill(2), ...(zaehler % 2 ? [3] : [])];
   const punktiert = nenner === 8 && gruppen.length > 1 && gruppen.every(g => g === 3);
@@ -5550,7 +5561,7 @@ function spieleFolge(art, toene) {
   const wdh = () => art === 'skala' ? state.wdhSkala : state.tab === 'akkord' && state.wdhArp;
   const quelle = {
     takt: n => n > 0 && n % takteJe === 0 && !wdh() ? null : tk.text,
-    klick: () => false,
+    klick: () => null,
     einheit(n, u, wann, dauer) {
       const pos = ((n % takteJe) * tk.einheiten + u) * proKlick;
       for (let a = 0; a < proKlick; a++) {
@@ -5655,14 +5666,15 @@ const metronomTaktart = () => state.tab === 'lied' ? Akkordfolge.startTaktart() 
 // Ereignisse kurz voraus auf der Uhr des AudioContext (genauer als Zeitgeber); das Tempo wird je Klick neu gelesen,
 // der Regler wirkt also sofort. Eine Quelle bestimmt Takt für Takt, was läuft:
 //   takt(n)                    Taktart (Text) des Takts n (ab 0) oder null: die Quelle ist zu Ende
-//   klick(n)                   Klick in Takt n auch ohne Metronom (Vorzähler)
+//   klick(n, u, takt)          Klick u in Takt n: true/false legt fest (Vorzähler), null: wie das Metronom
+//   zahl(n, u, takt)           wahlweise: große Zahl in der Schlaganzeige (Vorzähler), null: keine, false: bleibt
 //   einheit(n, u, wann, dauer) Klick u des Takts n beginnt zur Audiozeit wann und dauert dauer Sekunden
 //   ende()                     die Quelle ist durchgelaufen (nicht nach stoppeQuelle)
 // Ohne Quelle läuft der Taktgeber frei in der Taktart des Metronoms, solange das Metronom an ist.
 const Uhr = (() => {
   const VORLAUF = 0.15, SCHRITT_MS = 25;
   let lauf = null;   // { ctx, naechste (Audiozeit des nächsten Klicks), n, u, takt, quelle, timer: Map id → Quelle, zeiger, quellen }
-  const frei = () => ({ frei: true, takt: () => metronomTaktart(), klick: () => false, einheit() {} });
+  const frei = () => ({ frei: true, takt: () => metronomTaktart(), klick: () => null, einheit() {} });
   // fn zur Audiozeit wann ausführen (Bildschirm); Zeitgeber einer Quelle fallen mit ihr weg
   function zu(wann, fn, quelle = null) {
     const id = setTimeout(() => { if (lauf) lauf.timer.delete(id); fn(); }, Math.max(0, (wann - lauf.ctx.currentTime) * 1000));
@@ -5700,8 +5712,11 @@ const Uhr = (() => {
     while (lauf.naechste < ctx.currentTime + VORLAUF) {
       if (!lauf.takt || lauf.u >= lauf.takt.einheiten) { if (!neuerTakt()) return; }
       const { takt, n, u, quelle } = lauf, wann = lauf.naechste, dauer = takt.dauer(state.tempo);
-      if (metronomAn || quelle.klick(n)) klick(takt.betonung[u], wann);
-      zu(wann, () => zeigeSchlag(takt, u));
+      // quelle.klick: true/false legt fest (Vorzähler), null: wie das Metronom
+      const k = quelle.klick(n, u, takt);
+      if (k === true || (k == null && metronomAn)) klick(takt.betonung[u], wann);
+      const zahl = quelle.zahl ? quelle.zahl(n, u, takt) : null;
+      zu(wann, () => zeigeSchlag(takt, u, zahl));
       quelle.einheit(n, u, wann, dauer);
       lauf.naechste += dauer; lauf.u++;
     }
@@ -5752,15 +5767,18 @@ function setzeMetronom(an) {
 // Schlaganzeige: ein Kreis je Klick, Gruppenanfänge groß, die 1 rot umrandet, der laufende Klick gefüllt;
 // takt = null: in Ruhe (Taktart des Metronoms); schreibt auch das Tempo mit Notenwert („100 ♩“, „60 ♩.“)
 let schlagGezeigt = '';
-function zeigeSchlag(takt, u = -1) {
+// zahl: große Zahl des Vorzählers (null: keine; false: die bisherige bleibt stehen)
+function zeigeSchlag(takt, u = -1, zahl = null) {
   const t = takt || taktart(metronomTaktart()) || taktart('4/4'), box = $('mSchlag');
   if (!box) return;
+  if (u !== -2 && zahl !== false) { $('vorzahl').textContent = zahl === null ? '' : zahl; $('vorzahl').classList.toggle('hidden', zahl === null); }
   if (schlagGezeigt !== t.text) {
     schlagGezeigt = t.text;
     box.innerHTML = t.betonung.map(b => `<span class="${b === 0 ? 'gruppe eins' : b === 1 ? 'gruppe' : ''}"></span>`).join('');
   }
   if (u !== -2) [...box.children].forEach((c, i) => c.classList.toggle('jetzt', i === u));   // -2: nur Tempo neu
-  $('tempoOut').textContent = state.tempo + ' ' + t.zeichen;
+  $('tempoOut').textContent = t.zeichen;
+  if (document.activeElement !== $('tempoZahl')) $('tempoZahl').value = state.tempo;
 }
 // Tempo tippen: aus den letzten Tipps (mindestens 3, Abstand unter 2 s) gemittelt, im erlaubten Bereich
 const tipps = [];
@@ -5838,7 +5856,7 @@ const Akkordfolge = (() => {
   // jedes Zeichen für einen Schlag und ihre Zahl muss zur Taktart passen, sonst eine Meldung am Takt (nicht still
   // korrigieren; gespielt wird der Takt dann gleichmäßig geteilt)
   function analyse(text = z.text, basis = z.taktart) {
-    let ta = app.taktart(basis) || app.taktart('4/4'), danach = null, zeichen = [], nr = 0;
+    let ta = app.taktart(basis) || app.taktart('4/4'), danach = null, zeichen = [], nr = 0, vorgabe = null;
     const takte = [], fehler = [];
     const abschliessen = () => {
       if (zeichen.length) {
@@ -5864,11 +5882,11 @@ const Akkordfolge = (() => {
         const neu = app.taktart(w.replace(/^\[|\]$/g, ''));
         if (!neu || !w.endsWith(']')) fehler.push(T.vermerkFalsch(w));
         else if (zeichen.length) danach = neu;
-        else ta = neu;
+        else { ta = neu; if (!nr) vorgabe = neu.text; }
       } else zeichen.push(w);
     });
     abschliessen();
-    return { takte, fehler };
+    return { takte, fehler, vorgabe };   // vorgabe: Taktart aus einem Vermerk vor dem ersten Takt (Befund A)
   }
   // Takte (Daten, Version 3) -> Text: Vermerk, wo die Taktart wechselt; Punkte, wo die Dauer ungleich verteilt ist
   function textAus(takte, basis = z.taktart) {
@@ -6143,7 +6161,8 @@ const Akkordfolge = (() => {
           <button class="btn folge-tonart-knopf" data-ab="mehr" title="${e(T.tonartFalschTitel)}">${e(T.tonartFalsch)}</button>
           <select class="folge-tonart-fix hidden" aria-label="${e(T.tonartFalschAria)}"></select>
           <div class="ctl"><span>${e(T.taktart)}</span><div class="folge-taktart-wahl"><select class="folge-taktart" aria-label="${e(T.taktartAria)}" title="${e(T.taktartAria)}"></select>
-            <input type="text" class="folge-taktart-frei taktart-frei hidden" placeholder="${e(T.taktartPh)}" aria-label="${e(T.taktartAria)}" autocomplete="off" spellcheck="false" autocapitalize="off"></div></div>
+            <input type="text" class="folge-taktart-frei taktart-frei hidden" placeholder="${e(T.taktartPh)}" aria-label="${e(T.taktartAria)}" autocomplete="off" spellcheck="false" autocapitalize="off"></div>
+            <span class="muted folge-taktart-fest hidden">${e(T.taktartFest)}</span></div>
           <div class="folge-paar"><div class="ctl"><span>${e(T.kapo)}</span><select class="folge-kapo" aria-label="${e(T.kapoAria)}" title="${e(T.kapoAria)}"></select></div>
           <div class="nav"><button class="folge-kapo-tiefer" aria-label="${e(T.kapoTiefer)}" title="${e(T.kapoTiefer)}">−</button><button class="folge-kapo-hoeher" aria-label="${e(T.kapoHoeher)}" title="${e(T.kapoHoeher)}">+</button></div></div>
           <div class="vorlagen"></div>
@@ -6170,7 +6189,7 @@ const Akkordfolge = (() => {
           vor: q('folge-vor'), spielen: a.spielknopf || q('folge-spielen'), wdh: q('folge-wdh'), tempo: q('folge-tempo'),
           name: q('folge-name'), liste: q('folge-liste'), hinweis: q('folge-hinweis'), meldung: q('folge-meldung'),
           kapo: q('folge-kapo'), vorschlag: q('kapo-vorschlag'), tonartKnopf: q('folge-tonart-knopf'), tonartFix: q('folge-tonart-fix'),
-          taktart: q('folge-taktart'), taktartFrei: q('folge-taktart-frei') };
+          taktart: q('folge-taktart'), taktartFrei: q('folge-taktart-frei'), taktartFest: q('folge-taktart-fest') };
     // Taktart: die üblichen zur Auswahl, „andere …“ öffnet ein Feld für freie Eingabe (z. B. 11/8 (3+3+3+2))
     [...a.taktarten, ''].forEach(t => { const o = document.createElement('option'); o.value = t; o.textContent = t || T.andere; d.taktart.appendChild(o); });
     d.taktart.onchange = () => {
@@ -6306,12 +6325,15 @@ const Akkordfolge = (() => {
     d.spielen.classList.toggle('laeuft', !!lauf);
     if (d.wdh) d.wdh.checked = z.wiederholen;
     d.tempo.textContent = T.takte(l.length ? an.takte.length : 0);
-    // Taktart: aus der Liste, sonst „andere …“ mit Feld
-    const inListe = app.taktarten.includes(z.taktart);
-    if (document.activeElement !== d.taktartFrei) {
-      d.taktart.value = inListe ? z.taktart : '';
+    // Taktart: aus der Liste, sonst „andere …“ mit Feld. Beginnt die Folge mit einem Vermerk, zeigt das Feld
+    // dessen Taktart, ausgegraut, darunter „festgelegt in der Folge“ (Befund A)
+    const fest = an.vorgabe, wert = fest || z.taktart, inListe = app.taktarten.includes(wert);
+    d.taktart.disabled = d.taktartFrei.disabled = !!fest;
+    d.taktartFest.classList.toggle('hidden', !fest);
+    if (document.activeElement !== d.taktartFrei || fest) {
+      d.taktart.value = inListe ? wert : '';
       d.taktartFrei.classList.toggle('hidden', inListe);
-      d.taktartFrei.value = z.taktart;
+      d.taktartFrei.value = wert;
     }
     const vorher = d.liste.value;
     d.liste.innerHTML = '';
@@ -6601,6 +6623,14 @@ on('char', 'change', e => state.char = e.target.checked);
 on('german', 'change', e => state.german = e.target.checked);
 on('ton', 'change', e => { state.ton = e.target.checked; if (!state.ton) { stoppe(); Akkordfolge.stopp(); } });
 on('tempo', 'input', e => state.tempo = +e.target.value);
+// Tempo als Zahl (Befund C): Enter oder Verlassen übernimmt, außerhalb des Bereichs auf die Grenze
+$('tempoZahl').addEventListener('change', () => {
+  const v = Math.round(+$('tempoZahl').value);
+  if (Number.isFinite(v) && $('tempoZahl').value !== '') state.tempo = Math.max(TEMPO_MIN, Math.min(TEMPO_MAX, v));
+  $('tempoZahl').value = state.tempo;
+  render();
+});
+$('tempoZahl').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); $('tempoZahl').blur(); } });
 // Fußleiste (Umbau Stufe 4): Wiederholen, Vorzähler, Tap, Metronom
 on('wdh', 'change', e => {
   const an = e.target.checked;
@@ -6791,10 +6821,13 @@ Akkordfolge.einbauen($('folge'), {
   // p.akkord(i, wann) kurz vor dem Schlag (wann() = Sekunden bis zum Schlag), p.wiederholen(), p.ende(). Davor auf
   // Wunsch (Schalter „Vorzähler“) ein Takt Klick in der Taktart des ersten Takts. Liefert die Kennung für stoppeTakte
   spieleTakte(p) {
-    const vz = state.vorzaehler ? 1 : 0, zahl = p.takte.length;
+    // Vorzähler (Befund D): zwei Takte wie beim Einzählen einer Band, erster Takt nur auf der 1 und den
+    // Gruppenanfängen, zweiter auf jedem Klick; die Schlaganzeige zeigt dazu groß die Zahl des Klicks
+    const vz = state.vorzaehler ? 2 : 0, zahl = p.takte.length;
     const quelle = {
       takt: n => n < vz ? p.takte[0].taktart : n - vz >= zahl && (n - vz) % zahl === 0 && !p.wiederholen() ? null : p.takte[(n - vz) % zahl].taktart,
-      klick: n => n < vz,
+      klick: (n, u, ta) => n < vz ? (n === vz - 1 || ta.betonung[u] < 2) : null,
+      zahl: (n, u, ta) => n >= vz ? null : n === vz - 1 || ta.betonung[u] < 2 ? u + 1 : false,
       einheit(n, u, wann, dauer) {
         if (n < vz) return;
         const tk = p.takte[(n - vz) % zahl], ta = taktart(tk.taktart);
