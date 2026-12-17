@@ -272,15 +272,22 @@ erledigte Aufgaben in `ARCHIV.md`.
            **Gruppen durch** („1“ … „2“ …), im zweiten die Schläge: 4/4 „1 – 2 – | 1 2 3 4“,
            3/4 „1 – – | 1 2 3“, 6/8 „1 – 2 – | 1 2“ (punktierte Viertel; leise Achtel-Klicks),
            7/8 (2+2+3) „1 – 2 – 3 – – | 1 2 3 4 5 6 7“ (Achtel)
-  - [ ] Befunde E–G umsetzen (Claude Code, auf `lied-stufe4`); kurzer Test durch Andreas, dann mergen
+  - [x] Befunde E–G umgesetzt (Claude Code, 17.12.2026, Commit `d30fa66`, PR #15, Testanleitung
+        „Nachtrag 2“): E Feld grau ohne Pfeil, Beschriftung „Taktart · aus der Folge“, Zeile gleich
+        hoch; F Tempo beim Wechsel über die Auswahl umgerechnet (Metronom und Lied, nicht bei
+        Vermerken). Prüffrage: bei gleicher Zahl waren die Achtel in 6/8 1,5-mal so schnell wie in
+        3/4 (gemessen 0,222 s statt 0,333 s), nicht doppelt – kein zusätzlicher Fehler; die Klicks kamen
+        dreimal so oft (in 6/8 klickt jede Achtel); G große Zahl zählt erst die Gruppen, dann die
+        gezählten Schläge (4/4, 3/4, 6/8, 7/8 geprüft). Edge automatisch, alle Einstiege ohne
+        Skriptfehler; README ergänzt
+  - [ ] Kurzer Test durch Andreas am Laptop (PR #15, „Nachtrag 2“), dann mergen
   - [ ] Test iPad (Andreas, nach dem Merge)
-- **Nächster Handgriff:** Claude Code: Befunde E–G umsetzen; dann kurzer Test durch Andreas, mergen,
-  iPad; danach Block „Eingabe der Folge: Korrektur und Hilfe“
-- **Wartet auf Andreas:** –
+- **Nächster Handgriff:** Andreas: kurzer Laptop-Test (PR #15, „Nachtrag 2“ Schritte 0–3); dann
+  mergen und iPad-Test; danach Block „Eingabe der Folge: Korrektur und Hilfe“
+- **Wartet auf Andreas:** kurzer Laptop-Test PR #15 („Nachtrag 2“)
 - **Wo:** Branch `lied-stufe4` (ausgecheckt), PR #15; `pentatonik/index.html`, `README.md`, `pentatonik/README.md`, `docs/wissen/taktarten.md`
 - **Nicht gesichert:** –
-- **Auftrag:** (Chat, 17.12.2026) Befunde E–G wie unter „Punkte“; Testanleitung ergänzen; danach
-  kurzer Test durch Andreas, dann mergen
+- **Auftrag:**
 - **Fragen an den Chat:** (Claude Code, 17.12.2026; vorläufig so umgesetzt, gemergt wird erst nach
   der Antwort)
   1. **Taktart des Metronoms im Lied:** Die Fußleiste hat im Lied keine eigene Taktart; das Metronom
