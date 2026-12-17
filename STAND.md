@@ -46,7 +46,14 @@ erledigte Aufgaben in `ARCHIV.md`.
   abspielbar, eigene Aufnahmen von Andreas lassen sich einbauen. Die App wird dafür auf mehrere
   Dateien umgestellt (Rahmen „Klang“ in `docs/anforderungen.md`)
 - **Fertig, wenn:**
-  - **Erst nach Stufe 4** und dem Block „Eingabe der Folge: Korrektur und Hilfe“
+  - **Erst nach Stufe 4** und dem Block „Eingabe der Folge: Korrektur und Hilfe“ (PR #16 gemergt)
+  - **In drei Teilstufen**, jede mit eigenem Branch, PR, Testanleitung und Test durch Andreas
+    (Entscheidung Chat, 17.12.2026, damit kein Riesen-PR entsteht):
+    - **5a Mehrere Dateien und Samples:** Punkte „Mehrere Dateien“, „Instrumente“, „Sparsam“,
+      „Rückfall“. Die App klingt danach natürlich, sonst ändert sich nichts an der Bedienung
+    - **5b Schlagmuster und Shuffle:** Punkte „Schlagmuster“ und „Shuffle“, auf dem Klang von 5a
+    - **5c Eigene Aufnahmen:** Punkt „Eigene Aufnahmen“ mit Werkzeug und Probeeinbau; die
+      Probeaufnahme kann Andreas schon während 5a/5b machen
   - **Mehrere Dateien:** Code, Ordner mit Samples und Service Worker, der alles für den
     Offline-Betrieb speichert; Update-Erkennung wie bisher. GitHub Pages und iPad (Home-Bildschirm)
     funktionieren offline. Testen am Laptop über einen lokalen Server (`file://` kann keine Samples
@@ -82,15 +89,18 @@ erledigte Aufgaben in `ARCHIV.md`.
         vorerst nicht); erst sparsam, wenn sich höhere Qualität unkompliziert nachladen lässt;
         eigene Aufnahmen unbedingt vorsehen (Anleitung `docs/eigene-samples.md`); Schlagmuster und
         Shuffle gehören in diese Stufe
-  - [ ] Umsetzen (Claude Code), nach Stufe 4
-  - [ ] Probeaufnahme mit drei Tönen (Andreas)
-  - [ ] Test durch Andreas am Laptop (lokaler Server) und auf dem iPad, danach mergen
-- **Nächster Handgriff:** Claude Code: nach Stufe 4 umsetzen; Andreas: Probeaufnahme nach
-  `docs/eigene-samples.md`, sobald das Werkzeug steht
+  - [ ] 5a umsetzen (Claude Code), Test Laptop (lokaler Server) und iPad, mergen
+  - [ ] 5b umsetzen (Claude Code), Test, mergen
+  - [ ] Probeaufnahme mit drei Tönen (Andreas, jederzeit)
+  - [ ] 5c umsetzen (Claude Code), Test, mergen
+- **Nächster Handgriff:** Claude Code: nach Merge von PR #16 Teilstufe 5a; Andreas: Probeaufnahme
+  nach `docs/eigene-samples.md` (drei Töne E2, E4, E5)
 - **Wartet auf Andreas:** –
 - **Wo:** `pentatonik/`, `samples-roh/`, `werkzeuge/`, `README.md`
 - **Nicht gesichert:** –
-- **Auftrag:** (Chat, 17.12.2026) Stufe 5 wie unter „Fertig, wenn“, erst nach dem Merge von Stufe 4.
+- **Auftrag:** (Chat, 17.12.2026) Erst Befund 1 in PR #16 (Block „Eingabe der Folge“). Nach dessen
+  Merge Teilstufe 5a wie unter „Fertig, wenn“ (eigener Branch, z. B. `klang-5a`, PR mit Testanleitung
+  inkl. Befehl für den lokalen Server); 5b und 5c erst nach Merge der vorigen Teilstufe.
   Bei Lizenzzweifeln oder wenn eine Quelle nicht passt: unten fragen statt selbst wählen
 - **Fragen an den Chat:**
 
@@ -145,7 +155,7 @@ erledigte Aufgaben in `ARCHIV.md`.
   - [x] Befund 1 aus dem Test (Andreas, 17.12.2026, Testschritt 5): Der Link aus dem „?“ in den
         Artikel ist eine Einbahnstraße; aus dem Artikel kommt man nicht auf demselben Weg zurück
         (auf dem iPad als Home-Bildschirm-App gibt es keine Zurück-Taste des Browsers)
-  - [ ] Befund 1 beheben (Entscheidung Chat, 17.12.2026):
+  - [x] Befund 1 beheben (Entscheidung Chat, 17.12.2026):
         - Wer über einen Link in einen Artikel springt, sieht im Artikel oben **und** am Ende einen
           Knopf „← zurück zu Lied / Akkordfolge“ (bzw. „… zu Akkord“, Name des Einstiegs aus den
           Oberflächentexten), zusätzlich zum Knopf „Übersicht“
@@ -156,14 +166,18 @@ erledigte Aufgaben in `ARCHIV.md`.
           nicht für jeden Wechsel des Einstiegs
         - Muster für später: Jeder künftige Link in einen Artikel (Stufe 7 Nachschlagewerk) nutzt
           denselben Rücksprung; README ergänzen
+        - Erledigt (Claude Code, 17.12.2026, Commit `770c486`, PR #16 „Nachtrag: Befund 1“,
+          Testschritt 5 ergänzt): `zuArtikel(datei)` merkt Einstieg, Scrollposition und den
+          zuvor in „Nachschlagen“ geöffneten Artikel; Knopf oben und am Ende, bleibt auch nach
+          Umweg über Übersicht oder andere Artikel; Browser-Zurück über einen eigenen Eintrag im
+          Verlauf, den ein Wechsel über die Leiste wieder entfernt. Edge automatisch (alle Fälle,
+          übrige Tests grün); README ergänzt
   - [x] Test durch Andreas am Laptop (17.12.2026): alle Schritte durch, einziger Befund ist Befund 1
   - [ ] Nach Befund 1: kurzer Nachtest Schritt 5 am Laptop, mergen, dann Test auf dem iPad
-- **Nächster Handgriff:** Claude Code: Befund 1 (Rückweg aus dem Artikel); danach Andreas: Nachtest Schritt 5, mergen, iPad
-- **Wartet auf Andreas:** Test PR #16
+- **Nächster Handgriff:** Andreas: Nachtest Schritt 5 am Laptop (PR #16); dann mergen und iPad-Test
+- **Wartet auf Andreas:** Nachtest Schritt 5 PR #16
 - **Wo:** Branch `eingabe-hilfe` (ausgecheckt), PR #16; `pentatonik/index.html`, `README.md`
 - **Nicht gesichert:** –
-- **Auftrag:** (Chat, 17.12.2026) Befund 1 beheben wie unter „Punkte“, im selben Branch und PR #16;
-  danach Testschritt 5 in der Testanleitung um den Rückweg ergänzen. Die übrigen Schritte hat
-  Andreas ohne Befund getestet; nur Schritt 5 wird nachgetestet.
+- **Auftrag:**
 - **Fragen an den Chat:**
 
