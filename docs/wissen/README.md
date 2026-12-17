@@ -30,6 +30,7 @@ Strg+Umschalt+V).
 | 3 | [Taktarten](taktarten.md) | mit Quellen |
 | 4 | [Geliehene Akkorde und Modulation](geliehene-akkorde-und-modulation.md) | mit Quellen |
 | 5 | [Der Blues](der-blues.md) | mit Quellen |
+| 6 | [Intervalle](intervalle.md) | mit Quellen |
 
 ## Geplante Themen (logische Reihenfolge)
 
@@ -38,7 +39,6 @@ Einsteiger, dann Vertiefung.
 
 | Nr. | Thema | Warum jetzt |
 |---|---|---|
-| 4 | **Intervalle** – Namen, Abstände in Bünden, Klang, Eselsbrücken mit Liedanfängen | Basis für alles; wichtig für Einsteiger |
 | 5 | **Tonleitern und Tonarten** – Dur/Moll, Vorzeichen, Quintenzirkel, Paralleltonarten | erklärt, warum die App bestimmte Töne zeigt |
 | 6 | **Wie ein Akkord gebaut ist** – Dreiklänge, Septakkorde, Erweiterungen, Umkehrungen, Akkordsymbole lesen | ergänzt „Akkordlehre“ in der App |
 | 7 | **Rhythmus und Groove** – gerade und Shuffle, Synkopen, Notenwerte (Taktarten: siehe Artikel 3) | Grundlage für Stilmuster der Backing Tracks |
