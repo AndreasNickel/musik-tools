@@ -151,7 +151,9 @@
              min-width: 1.6em; padding: 0 .25em; text-align: center; font-size: 120px; line-height: 1.1; font-weight: 750;
              color: var(--root); background: var(--panel); border: 2px solid var(--line); border-radius: 24px;
              box-shadow: 0 6px 24px rgba(0,0,0,.18); font-variant-numeric: tabular-nums; }
-  .folge-taktart-fest { font-size: 12px; }
+  /* Feld „Taktart“, wenn ein Vermerk am Anfang der Folge sie festlegt (Befund E): sichtbar deaktiviert, ohne Pfeil */
+  .folge-taktart-wahl select:disabled, .folge-taktart-wahl input:disabled { background: var(--dim); color: var(--muted);
+      border-color: transparent; -webkit-appearance: none; appearance: none; opacity: 1; cursor: default; }
   .tempo { flex-wrap: wrap; }
   .seg.klang button { min-height: 36px; }
   svg circle.punkt.spielbar { cursor: pointer; }
@@ -3257,7 +3259,7 @@ const TEXTE = {
            takte: takte => takte ? takte + (takte === 1 ? ' Takt' : ' Takte') : 'keine Akkorde',
            // Umbau Stufe 4: Taktart, Punkt-Schreibweise, Taktwechsel
            taktart: 'Taktart', taktartAria: 'Taktart der Folge (gilt ab dem ersten Takt; „[3/4]“ in der Folge wechselt sie)',
-           taktartPh: 'z. B. 7/8 (2+2+3)', andere: 'andere …', taktartFest: 'festgelegt in der Folge',
+           taktartPh: 'z. B. 7/8 (2+2+3)', andere: 'andere …', taktartFest: 'Taktart · aus der Folge',
            taktartSo: 'Taktart bitte so: „7/8“ oder „7/8 (2+2+3)“ (Zähler 2–15, Notenwert 4 oder 8)',
            taktZeichen: (nr, n, ta, s, punktiert) => `Takt ${nr}: ${n} Zeichen, ${ta} hat ${s} ${s === 1 ? 'Schlag' : 'Schläge'}${punktiert ? ' (punktierte Viertel)' : ''} – je Schlag ein Akkord oder „.“`,
            taktPunktVorn: nr => `Takt ${nr}: beginnt mit „.“ – zuerst ein Akkord, dann ein Punkt je weiterer Schlag`,
@@ -5780,6 +5782,15 @@ function zeigeSchlag(takt, u = -1, zahl = null) {
   $('tempoOut').textContent = t.zeichen;
   if (document.activeElement !== $('tempoZahl')) $('tempoZahl').value = state.tempo;
 }
+// Wechsel der Taktart über die Auswahl (Befund F): Tempo so umrechnen, dass die Achtel gleich schnell bleiben
+// (90 ♩ in 3/4 → 60 ♩. in 6/8; 90 ♩ in 4/4 → 180 ♪ in 7/8), ganzzahlig, im erlaubten Bereich. Nicht bei
+// Taktwechseln innerhalb einer Folge
+const achtelJeSchlag = t => t.nenner === 4 ? 2 : t.jeSchlag;
+function tempoFuer(alt, neu) {
+  const a = taktart(alt), b = taktart(neu);
+  if (!a || !b || achtelJeSchlag(a) === achtelJeSchlag(b)) return;
+  state.tempo = Math.max(TEMPO_MIN, Math.min(TEMPO_MAX, Math.round(state.tempo * achtelJeSchlag(a) / achtelJeSchlag(b))));
+}
 // Tempo tippen: aus den letzten Tipps (mindestens 3, Abstand unter 2 s) gemittelt, im erlaubten Bereich
 const tipps = [];
 function tippeTempo() {
@@ -5979,11 +5990,14 @@ const Akkordfolge = (() => {
     sichern();
     if (z.index >= 0 && z.index < akkorde().length) waehle(z.index); else app.neuZeichnen();
   }
+  // Taktart des ersten Takts (Metronom im Lied, Vorzähler)
+  function startTaktart() { const t = analyse().takte[0]; return t ? t.taktart.text : z.taktart; }
   // Taktart der Folge (Feld „Taktart“): gilt ab dem ersten Takt bis zum ersten Vermerk
+  // (Befund F: die App rechnet dabei das Tempo um, damit die Achtel gleich schnell bleiben)
   function setzeTaktart(text) {
     const ta = app.taktart(text);
     if (!ta || ta.text === z.taktart) return;
-    stopp(); z.taktart = ta.text; sichern(); app.neuZeichnen();
+    stopp(); app.tempoFuer(startTaktart(), ta.text); z.taktart = ta.text; sichern(); app.neuZeichnen();
   }
   // Kapo einstellen (0–9): die Folge klingt gleich, gezeigt werden die Griffe dahinter
   function setzeKapo(k) {
@@ -6160,9 +6174,8 @@ const Akkordfolge = (() => {
           <div class="nav folge-transp"><button class="folge-tiefer" aria-label="${e(T.tieferAria)}" title="${e(T.tieferAria)}">−</button><button class="folge-hoeher" aria-label="${e(T.hoeherAria)}" title="${e(T.hoeherAria)}">+</button></div>
           <button class="btn folge-tonart-knopf" data-ab="mehr" title="${e(T.tonartFalschTitel)}">${e(T.tonartFalsch)}</button>
           <select class="folge-tonart-fix hidden" aria-label="${e(T.tonartFalschAria)}"></select>
-          <div class="ctl"><span>${e(T.taktart)}</span><div class="folge-taktart-wahl"><select class="folge-taktart" aria-label="${e(T.taktartAria)}" title="${e(T.taktartAria)}"></select>
-            <input type="text" class="folge-taktart-frei taktart-frei hidden" placeholder="${e(T.taktartPh)}" aria-label="${e(T.taktartAria)}" autocomplete="off" spellcheck="false" autocapitalize="off"></div>
-            <span class="muted folge-taktart-fest hidden">${e(T.taktartFest)}</span></div>
+          <div class="ctl"><span class="folge-taktart-titel">${e(T.taktart)}</span><div class="folge-taktart-wahl"><select class="folge-taktart" aria-label="${e(T.taktartAria)}" title="${e(T.taktartAria)}"></select>
+            <input type="text" class="folge-taktart-frei taktart-frei hidden" placeholder="${e(T.taktartPh)}" aria-label="${e(T.taktartAria)}" autocomplete="off" spellcheck="false" autocapitalize="off"></div></div>
           <div class="folge-paar"><div class="ctl"><span>${e(T.kapo)}</span><select class="folge-kapo" aria-label="${e(T.kapoAria)}" title="${e(T.kapoAria)}"></select></div>
           <div class="nav"><button class="folge-kapo-tiefer" aria-label="${e(T.kapoTiefer)}" title="${e(T.kapoTiefer)}">−</button><button class="folge-kapo-hoeher" aria-label="${e(T.kapoHoeher)}" title="${e(T.kapoHoeher)}">+</button></div></div>
           <div class="vorlagen"></div>
@@ -6189,7 +6202,7 @@ const Akkordfolge = (() => {
           vor: q('folge-vor'), spielen: a.spielknopf || q('folge-spielen'), wdh: q('folge-wdh'), tempo: q('folge-tempo'),
           name: q('folge-name'), liste: q('folge-liste'), hinweis: q('folge-hinweis'), meldung: q('folge-meldung'),
           kapo: q('folge-kapo'), vorschlag: q('kapo-vorschlag'), tonartKnopf: q('folge-tonart-knopf'), tonartFix: q('folge-tonart-fix'),
-          taktart: q('folge-taktart'), taktartFrei: q('folge-taktart-frei'), taktartFest: q('folge-taktart-fest') };
+          taktart: q('folge-taktart'), taktartFrei: q('folge-taktart-frei'), taktartTitel: q('folge-taktart-titel') };
     // Taktart: die üblichen zur Auswahl, „andere …“ öffnet ein Feld für freie Eingabe (z. B. 11/8 (3+3+3+2))
     [...a.taktarten, ''].forEach(t => { const o = document.createElement('option'); o.value = t; o.textContent = t || T.andere; d.taktart.appendChild(o); });
     d.taktart.onchange = () => {
@@ -6326,10 +6339,10 @@ const Akkordfolge = (() => {
     if (d.wdh) d.wdh.checked = z.wiederholen;
     d.tempo.textContent = T.takte(l.length ? an.takte.length : 0);
     // Taktart: aus der Liste, sonst „andere …“ mit Feld. Beginnt die Folge mit einem Vermerk, zeigt das Feld
-    // dessen Taktart, ausgegraut, darunter „festgelegt in der Folge“ (Befund A)
+    // dessen Taktart, sichtbar deaktiviert, die Beschriftung sagt „Taktart · aus der Folge“ (Befunde A, E)
     const fest = an.vorgabe, wert = fest || z.taktart, inListe = app.taktarten.includes(wert);
     d.taktart.disabled = d.taktartFrei.disabled = !!fest;
-    d.taktartFest.classList.toggle('hidden', !fest);
+    d.taktartTitel.textContent = fest ? T.taktartFest : T.taktart;
     if (document.activeElement !== d.taktartFrei || fest) {
       d.taktart.value = inListe ? wert : '';
       d.taktartFrei.classList.toggle('hidden', inListe);
@@ -6345,7 +6358,7 @@ const Akkordfolge = (() => {
     ['folge-laden', 'folge-umbenennen', 'folge-loeschen'].forEach(c => d.inhalt.querySelector('.' + c).disabled = !z.gespeichert.length);
   }
   return { einbauen, zeige, stopp, spiele, setze, abgleichen, verschiebe, laeuft: () => !!lauf, folge, akkorde, klingt, zustand: z, VORLAGEN,
-           analyse, setzeTaktart, startTaktart: () => { const t = analyse().takte[0]; return t ? t.taktart.text : z.taktart; }, wiederholen: () => z.wiederholen, setzeWiederholen: an => { z.wiederholen = !!an; sichern(); } };
+           analyse, setzeTaktart, startTaktart, wiederholen: () => z.wiederholen, setzeWiederholen: an => { z.wiederholen = !!an; sichern(); } };
 })();
 
 // ================= Nachschlagen =================
@@ -6649,13 +6662,13 @@ $('mAn').addEventListener('click', () => setzeMetronom(!metronomAn));
 [...TAKTARTEN, ''].forEach(t => { const o = document.createElement('option'); o.value = t; o.textContent = t || T('leiste.andere'); $('mTakt').appendChild(o); });
 $('mTakt').addEventListener('change', () => {
   const v = $('mTakt').value;
-  if (v) { state.mTakt = v; render(); return; }
+  if (v) { tempoFuer(state.mTakt, v); state.mTakt = v; render(); return; }
   $('mTaktFrei').classList.remove('hidden'); $('mTaktFrei').value = state.mTakt; $('mTaktFrei').focus(); $('mTaktFrei').select();
 });
 $('mTaktFrei').addEventListener('change', () => {
   const ta = taktart($('mTaktFrei').value);
   if (!ta) { $('mTaktFrei').setCustomValidity(T('leiste.taktartSo')); $('mTaktFrei').reportValidity(); return; }
-  $('mTaktFrei').setCustomValidity(''); state.mTakt = ta.text; $('mTaktFrei').blur(); render();
+  $('mTaktFrei').setCustomValidity(''); tempoFuer(state.mTakt, ta.text); state.mTakt = ta.text; $('mTaktFrei').blur(); render();
 });
 $('mTaktFrei').addEventListener('input', () => $('mTaktFrei').setCustomValidity(''));
 $('mTaktFrei').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); $('mTaktFrei').dispatchEvent(new Event('change')); } });
@@ -6817,6 +6830,7 @@ Akkordfolge.einbauen($('folge'), {
   // Taktarten (Umbau Stufe 4): lesen (taktart), übliche zur Auswahl
   taktart: text => taktart(text),
   taktarten: TAKTARTEN,
+  tempoFuer: (alt, neu) => tempoFuer(alt, neu),
   // Folge im Takt abspielen (Taktgeber der App): p.takte = [{ taktart: Text, akkorde: [{ i, start (gezählte Schläge) }] }],
   // p.akkord(i, wann) kurz vor dem Schlag (wann() = Sekunden bis zum Schlag), p.wiederholen(), p.ende(). Davor auf
   // Wunsch (Schalter „Vorzähler“) ein Takt Klick in der Taktart des ersten Takts. Liefert die Kennung für stoppeTakte
@@ -6827,7 +6841,11 @@ Akkordfolge.einbauen($('folge'), {
     const quelle = {
       takt: n => n < vz ? p.takte[0].taktart : n - vz >= zahl && (n - vz) % zahl === 0 && !p.wiederholen() ? null : p.takte[(n - vz) % zahl].taktart,
       klick: (n, u, ta) => n < vz ? (n === vz - 1 || ta.betonung[u] < 2) : null,
-      zahl: (n, u, ta) => n >= vz ? null : n === vz - 1 || ta.betonung[u] < 2 ? u + 1 : false,
+      // große Zahl wie ein Schlagzeuger (Befund G): im ersten Takt die Gruppen („1 – 2 –“), im zweiten die gezählten
+      // Schläge (4/4 „1 2 3 4“, 6/8 „1 2“, 7/8 „1 … 7“); dazwischen bleibt die Zahl stehen
+      zahl: (n, u, ta) => n >= vz ? null
+        : n < vz - 1 ? (ta.betonung[u] < 2 ? ta.betonung.slice(0, u + 1).filter(b => b < 2).length : false)
+        : u % ta.jeSchlag === 0 ? u / ta.jeSchlag + 1 : false,
       einheit(n, u, wann, dauer) {
         if (n < vz) return;
         const tk = p.takte[(n - vz) % zahl], ta = taktart(tk.taktart);

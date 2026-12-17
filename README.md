@@ -280,8 +280,13 @@ aufklappbarer Bereich im Reiter „Akkorde“.
     6/4 …) nur die 1 betont; 6/8, 9/8, 12/8 in Dreiergruppen; übrige x/8 in Zweiergruppen mit einer
     Dreiergruppe am Ende (5/8 = 2+3, 7/8 = 2+2+3). Eine angegebene Gruppierung hat immer Vorrang.
     Eine unlesbare Angabe meldet die richtige Form. **Beginnt die Folge mit einem Vermerk**
-    (`[7/4] Am …`), zeigt das Feld dessen Taktart, ist ausgegraut, und darunter steht „festgelegt in
-    der Folge“ (Befund A); sonst ist es bedienbar und gilt bis zum ersten Vermerk.
+    (`[7/4] Am …`), zeigt das Feld dessen Taktart, sichtbar deaktiviert (grau, ohne Pfeil), und die
+    Beschriftung lautet „Taktart · aus der Folge“ (Befunde A, E; die Zeile bleibt gleich hoch); sonst
+    ist es bedienbar und gilt bis zum ersten Vermerk. **Tempo beim Wechsel** (Befund F): Wählt man
+    hier oder beim Metronom eine Taktart, die anders zählt (Viertel, punktierte Viertel, Achtel),
+    rechnet die App die Tempozahl so um, dass die Achtel gleich schnell bleiben (90 ♩ in 3/4 → 60 ♩.
+    in 6/8; 90 ♩ in 4/4 → 180 ♪ in 7/8; zurück ebenso; ganzzahlig, 40–300). Taktwechsel per Vermerk
+    rechnen nicht um.
   - **Was gezählt wird** (Tempo, Punkte): x/4 Viertel; x/8 aus lauter Dreiergruppen (6/8, 9/8,
     12/8) punktierte Viertel, also zwei Schläge je 6/8-Takt; übrige x/8 (5/8, 7/8,
     9/8 (2+2+2+3) …) Achtel.
@@ -355,8 +360,10 @@ aufklappbarer Bereich im Reiter „Akkorde“.
   (kurz vor dem Schlag). **Vorzähler** (Schalter in der Fußleiste, gespeichert, Standard an; Befund
   D): davor zwei Takte wie beim Einzählen einer Band, in der Taktart des ersten Takts, auch bei
   ausgeschaltetem Metronom: im ersten Takt nur die 1 und die Gruppenanfänge (4/4: 1 und 3; 6/8: 1 und
-  4; 3/4: nur 1), im zweiten jeder Klick. Dazu steht groß über der Fußleiste die Zahl des Klicks
-  („1 … 3 …“, dann „1 2 3 4“), lesbar aus Spielabstand. **„Wiederholen“** (Fußleiste, neben dem Abspielknopf) beginnt am Ende
+  4; 3/4: nur 1), im zweiten jeder Klick. Dazu steht groß über der Fußleiste eine Zahl wie beim
+  Einzählen eines Schlagzeugers (Befund G): im ersten Takt die Gruppen, im zweiten die gezählten
+  Schläge – 4/4 „1 – 2 – | 1 2 3 4“, 3/4 „1 – – | 1 2 3“, 6/8 „1 – 2 – | 1 2“ (dazwischen leise
+  Achtel-Klicks), 7/8 (2+2+3) „1 – 2 – 3 – – | 1 2 3 4 5 6 7“; lesbar aus Spielabstand. **„Wiederholen“** (Fußleiste, neben dem Abspielknopf) beginnt am Ende
   von vorn (ohne Vorzähler). Nochmal tippen („■ Stopp“) hält an, ebenso Antippen, ◀ ▶, eine
   Änderung der Folge oder der Taktart, ein Wechsel des Einstiegs, „Ton an“ aus, „▶ Arpeggio“. Das
   Tempo kann während des Abspielens geändert werden. Ist das Metronom an, klickt es im Takt der
@@ -607,4 +614,7 @@ Schlag, Skala auf der 1, Wiederholen, Tap bei 90; alle Einstiege und Stufen ohne
 Laptop (Andreas, 17.12.2026): Befunde A–D und Antwort 3 des Chats umgesetzt (17.12.2026, Edge
 automatisch mit echten Tastendrücken: Taktart-Feld festgelegt durch Vermerk, „Kapo n:“ erst bei Enter
 bzw. Verlassen, Tempo als Zahl mit Grenzen, Vorzähler zwei Takte mit großen Zahlen, neue Betonungen);
+Laptop (Andreas, 17.12.2026); Befunde E–G (17.12.2026): Edge, automatisch (Feld deaktiviert ohne
+Pfeil, gleiche Zeilenhöhe; Tempo-Umrechnung 3/4 ↔ 6/8, 4/4 ↔ 7/8, Grenzen, kein Umrechnen bei
+Vermerken, Achtel nachgemessen gleich schnell; Zahlen des Vorzählers in 4/4, 3/4, 6/8, 7/8);
 kurzer Laptop-Test und iPad-Safari offen.
