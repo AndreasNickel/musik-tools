@@ -27,6 +27,7 @@ Strg+Umschalt+V).
 |---|---|---|
 | 1 | [Wie Akkorde zusammenspielen](wie-akkorde-zusammenspielen.md) | mit Quellen |
 | 2 | [Typische Akkordfolgen](typische-akkordfolgen.md) | mit Quellen |
+| 3 | [Taktarten](taktarten.md) | mit Quellen |
 
 ## Geplante Themen (logische Reihenfolge)
 
@@ -39,7 +40,7 @@ Einsteiger, dann Vertiefung.
 | 4 | **Intervalle** – Namen, Abstände in Bünden, Klang, Eselsbrücken mit Liedanfängen | Basis für alles; wichtig für Einsteiger |
 | 5 | **Tonleitern und Tonarten** – Dur/Moll, Vorzeichen, Quintenzirkel, Paralleltonarten | erklärt, warum die App bestimmte Töne zeigt |
 | 6 | **Wie ein Akkord gebaut ist** – Dreiklänge, Septakkorde, Erweiterungen, Umkehrungen, Akkordsymbole lesen | ergänzt „Akkordlehre“ in der App |
-| 7 | **Rhythmus, Takt und Groove** – Taktarten, gerade und Shuffle, Synkopen | Grundlage für Stilmuster der Backing Tracks |
+| 7 | **Rhythmus und Groove** – gerade und Shuffle, Synkopen, Notenwerte (Taktarten: siehe Artikel 3) | Grundlage für Stilmuster der Backing Tracks |
 | 8 | **Kirchentonarten in der Praxis** – wann Dorisch, Mixolydisch, Lydisch klingen | vertieft „Skala erklärt“ |
 | 9 | **Geliehene Akkorde und Modulation** – Fm in C-Dur, ♭VII, Tonartwechsel | häufig im Pop, oft unverstanden |
 | 10 | **Stimmung und Klang** – Obertöne, gleichstufige Stimmung, warum Gitarren nie ganz rein stimmen | Hintergrund, auch für den Klavierklang |

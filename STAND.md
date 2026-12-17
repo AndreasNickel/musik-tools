@@ -1,6 +1,6 @@
 # Stand musik-tools
 
-Stand: 15.12.2026
+Stand: 17.12.2026
 
 Arbeitsstand des Repos: was fertig ist, was als Nächstes kommt, was zurückgestellt ist.
 Aufbau und Regeln wie in `cad_tools` (siehe `cad_tools/docs/sitzungsende.md`). Ideen, die noch
@@ -11,7 +11,7 @@ erledigte Aufgaben in `ARCHIV.md`.
 
 | Tool | Status | Nächster Schritt | Wo |
 |---|---|---|---|
-| Skalen & Akkorde – Griffbrett | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz; Akkordname und Griffliste gemergt (PR #1), iPad getestet; Erklär-Knöpfe gemergt (PR #2, 07.12.2026); Positionen-Text und Funktionstexte gemergt (PR #3, 09.12.2026); Skala erklärt gemergt (PR #4, 09.12.2026), iPad getestet; Töne abspielen gemergt (PR #5, 09.12.2026), iPad getestet; Skala über Akkord nach Position gemergt (PR #6, 14.12.2026), iPad getestet; Doppel- und Zwischendominanten gemergt (PR #7, 14.12.2026), iPad getestet; Dur-Dominante in Moll und Moll-Skalennamen gemergt (PR #8, 14.12.2026), iPad getestet; Klavierklang und gemeinsames Tempo gemergt (PR #9, 14.12.2026), iPad getestet; Umbau Stufe 1 „Neuer Rahmen“ mit Akkordfolge, Tonart/Transponieren und Moll-Blues gemergt (PR #11, enthält PR #10, 15.12.2026), Laptop und iPad getestet; Nacharbeit Stufe 1 und Umbau Stufe 2 „Akkord Einfach“ (gängige Akkorde, senkrechtes Griffbild, Fingersatz, Ansichtsstufen) gemergt (PR #12, #13, 15.12.2026), Laptop und iPad getestet | Claude Code: Befunde 1–5 zu Umbau Stufe 3 „Lied“ (PR #14), dann kurzer Test durch Andreas; danach Umbau Stufe 4 „Metronom“ (siehe Block) | `pentatonik/` |
+| Skalen & Akkorde – Griffbrett | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz; Akkordname und Griffliste gemergt (PR #1), iPad getestet; Erklär-Knöpfe gemergt (PR #2, 07.12.2026); Positionen-Text und Funktionstexte gemergt (PR #3, 09.12.2026); Skala erklärt gemergt (PR #4, 09.12.2026), iPad getestet; Töne abspielen gemergt (PR #5, 09.12.2026), iPad getestet; Skala über Akkord nach Position gemergt (PR #6, 14.12.2026), iPad getestet; Doppel- und Zwischendominanten gemergt (PR #7, 14.12.2026), iPad getestet; Dur-Dominante in Moll und Moll-Skalennamen gemergt (PR #8, 14.12.2026), iPad getestet; Klavierklang und gemeinsames Tempo gemergt (PR #9, 14.12.2026), iPad getestet; Umbau Stufe 1 „Neuer Rahmen“ mit Akkordfolge, Tonart/Transponieren und Moll-Blues gemergt (PR #11, enthält PR #10, 15.12.2026), Laptop und iPad getestet; Nacharbeit Stufe 1 und Umbau Stufe 2 „Akkord Einfach“ (gängige Akkorde, senkrechtes Griffbild, Fingersatz, Ansichtsstufen) gemergt (PR #12, #13, 15.12.2026), Laptop und iPad getestet | Andreas: kurzer Test Befunde 1–5 zu Umbau Stufe 3 „Lied“ (PR #14), dann mergen und iPad; danach Umbau Stufe 4 „Metronom“ (siehe Block) | `pentatonik/` |
 
 ## Geplant
 
@@ -57,6 +57,10 @@ erledigte Aufgaben in `ARCHIV.md`.
   - Testfälle: `Take Five`-artig `[5/4 (3+2)] Ebm . . Bbm7 . |` (Klickmuster stark-leise-leise-mittel-
     leise); `[7/4]` sieben Schläge; `[3/4] Am | Am | Am | [4/4] Am |` Wechsel hörbar und in der
     Schlaganzeige sichtbar; Tap bei ca. 90 ergibt 88–92
+  - **Nachschlagewerk:** neuer Artikel `docs/wissen/taktarten.md` (Chat, 17.12.2026, in
+    `docs/wissen/README.md` als Nr. 3 eingetragen) per Skript einbetten; sein Abschnitt 7 beschreibt
+    das Ausprobieren mit dem Metronom – Schreibweisen dort bei Bedarf an die Umsetzung anpassen und
+    Abweichungen unten melden
   - Funktioniert in Edge und iPad-Safari, offline; README (Bedienung und Datenformat) ergänzt
 - **Grenzen:** keine Teile/Wiederholungen/Stopps (Backing Tracks), keine Schlagmuster, keine
   Triolen/Swing, keine Lautstärke-Einstellung je Klick
@@ -81,7 +85,7 @@ erledigte Aufgaben in `ARCHIV.md`.
 ### Skalen & Akkorde – Umbau Stufe 3 – Lied
 - **Zustand:** unterbrochen
 - **Tool:** Skalen & Akkorde – Griffbrett
-- **Seit:** 15.12.2026 · **Zuletzt:** 15.12.2026
+- **Seit:** 15.12.2026 · **Zuletzt:** 17.12.2026
 - **Schlagworte:** Umbau, Lied, Akkordfolge, Kapo, Zieltöne, Griffbilder, Tonart, Ansichtsstufe
 - **Ziel:** Der Einstieg „Lied / Akkordfolge“ dient Anfänger (Lied begleiten, Kapo), Bandgitarrist
   und Umsteiger (Zieltöne beim Solieren). Anforderungen B-07, B-08, C-05, C-07, D-05 aus
@@ -171,16 +175,28 @@ erledigte Aufgaben in `ARCHIV.md`.
           nicht, steht schon für den Bass) und Taktarten 3/4 und 6/8: in Umbau Stufe 4 (Metronom)
         - Teile (Strophe, Refrain), Wiederholungen, Stopps („N.C.“): Anforderung für die Backing
           Tracks (A-05 in `docs/anforderungen.md`)
-  - [ ] Befunde 1–5 umsetzen (Claude Code, auf `lied-stufe3`); kurzer Test durch Andreas, dann
-        mergen, danach iPad
-- **Nächster Handgriff:** Claude Code: Befunde 1–5 umsetzen, Branch ausgecheckt lassen; dann
-  Andreas kurz testen lassen. Chat (Stand „pause“, 15.12.2026, 23:40): nach Stufe 3 die Stufe 4
-  „Metronom“ planen (mit Punkt-Schreibweise und 3/4, 6/8); Reihenfolge danach 5 Klang ·
-  6 Griffbrett lernen · 7 Nachschlagewerk
-- **Wartet auf Andreas:** –
+  - [x] Befunde 1–5 umgesetzt (Claude Code, 17.12.2026, Branch `lied-stufe3`, Commit `20087ed`,
+        PR #14, Testanleitung um „Befunde 1–5“ ergänzt): 1 Kapo als breiter Balken mit Bundzahl
+        links, darüber blass ein Stück Griffbrett, Satz „Bund 1 = …“ entfernt; 2 Blue Note als
+        gestrichelter blauer Ring „♭5“ (Tonnamen: klingender Name, z. B. Es in A) mit Legende, auch
+        in der Überlagerung im Einstieg „Akkord“ (dort bisher ein grauer Ring wie die übrigen; in
+        „Griffbrett lernen“ war sie schon blau gefüllt); 3 „Kapo 2: C F G“ + Enter ließ sich mit
+        echten Tastendrücken in Edge **nicht** nachstellen (Umrechnung und Meldung kamen in allen
+        Stufen, mit „Deutsch“, Vorlage, `file://`). Nachstellbar war: **ohne Doppelpunkt**
+        („Kapo 2 C F G“) geschah bei Enter nichts. Jetzt nachsichtig (Doppelpunkt wahlweise, auch
+        „Kapo: 2 …“, „Kapo 2. Bund: …“), eine unlesbare Angabe meldet bei Enter die richtige Form;
+        4 „1 Takt“; 5 Datenformat Version 2: `takte` je Akkord `{ akkord, schlaege }`, Version 1
+        wird beim Laden umgerechnet, Abspielen liest die Dauer (gemessen 1200/600 ms bei Tempo 200),
+        README ergänzt. Edge automatisch, alle Einstiege ohne Skriptfehler
+  - [ ] Kurzer Test durch Andreas (Testanleitung PR #14, Abschnitt „Befunde 1–5“), dann mergen,
+        danach iPad
+- **Nächster Handgriff:** Andreas: Befunde 1–5 kurz testen (Branch `lied-stufe3` ist ausgecheckt);
+  bei Befund 3 bitte sagen, was genau eingetippt war, falls es wieder nicht geht; danach mergen,
+  iPad. Dann Umbau Stufe 4 „Metronom und Taktarten“ (Block unter „Geplant“)
+- **Wartet auf Andreas:** kurzer Test Befunde 1–5 (PR #14)
 - **Wo:** Branch `lied-stufe3` (PR #14), `pentatonik/index.html`, `README.md`, `pentatonik/README.md`
 - **Nicht gesichert:** –
-- **Auftrag:** (Chat, 15.12.2026) Befunde 1–5 wie unter „Punkte“; Testanleitung ergänzen
+- **Auftrag:**
 - **Fragen an den Chat:** (Claude Code, 15.12.2026; vorläufig nach dem Vorschlag umgesetzt, je an
   einer Stelle im Code, gemergt wird erst nach der Antwort)
   1. **Schreibweise der Griffe mit Kapo:** Klingend E mit Kapo 1 ist als Griff Dis oder Es. Vorschlag:
