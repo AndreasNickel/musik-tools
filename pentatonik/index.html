@@ -237,6 +237,17 @@
   .folge-inhalt { padding: 14px 16px; display: flex; flex-direction: column; gap: 12px; }
   .folge-zeile { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: flex-end; }
   .folge input.folge-text { width: 460px; }
+  /* Hilfe-Baustein „?“ (Block „Eingabe der Folge“): Feld mit Knopf daneben, Bereich darunter aufklappbar */
+  .feld-hilfe { display: flex; gap: 6px; align-items: center; max-width: 100%; }
+  .feld-hilfe > input { min-width: 0; max-width: calc(100vw - 110px); }   /* Platz für den Knopf, auch auf schmalen Bildschirmen */
+  .hilfe-knopf { font: inherit; font-weight: 650; flex: none; width: 40px; height: 40px; border-radius: 50%;
+      border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; touch-action: manipulation; }
+  .hilfe-knopf[aria-expanded="true"] { border-color: var(--root); box-shadow: inset 0 0 0 1px var(--root); }
+  .hilfe-bereich { flex-basis: 100%; box-sizing: border-box; }
+  .hilfe-liste { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 6px 0; }
+  .hilfe-liste code { white-space: pre; }
+  @media (max-width: 600px) { .hilfe-liste { grid-template-columns: 1fr; gap: 2px; } .hilfe-liste span { margin-bottom: 6px; } }
+  .eingabe-korrektur, .eingabe-frage { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 13px; }
   .folge input.folge-name { width: 200px; }
   .folge .vorlagen { display: flex; flex-wrap: wrap; gap: 6px; }
   .folge .btn { min-height: 36px; touch-action: manipulation; }
@@ -279,6 +290,11 @@
   .artikel code { font-family: ui-monospace, Menlo, Consolas, monospace; }
   .artikel a { color: var(--blue); overflow-wrap: anywhere; }
   .zurueck { margin: 0 0 10px; min-height: 44px; touch-action: manipulation; }
+  .artikel-knoepfe { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .artikel-knoepfe .zurueck { margin: 0; }
+  .rueck-artikel { min-height: 44px; margin: 0 0 10px; touch-action: manipulation; font-weight: 650; }
+  .artikel-knoepfe .rueck-artikel { margin: 0; }
+  .artikel + .artikel-knoepfe { margin: 16px 0 0; }
 </style>
 </head>
 <body>
@@ -353,9 +369,8 @@
 
     <div class="controls" id="cChord">
       <div class="ctl"><span data-t="akkord.nameTitel"></span>
-        <input type="text" id="cNameIn" data-t-ph="akkord.namePh" autocomplete="off" spellcheck="false" autocapitalize="off">
+        <div class="feld-hilfe"><input type="text" id="cNameIn" data-t-ph="akkord.namePh" autocomplete="off" spellcheck="false" autocapitalize="off"></div>
       </div>
-      <div class="muted" style="font-size:13px; padding-bottom:8px;" data-t="akkord.nameHinweis" data-ab="mehr"></div>
       <!-- gängige Akkorde zum Antippen (★ in docs/griffe-gaengig.md), Schreibweise nach „Deutsch“ -->
       <div class="gaengig" id="cGaengig"></div>
     </div>
@@ -3097,6 +3112,224 @@ für die Quinte, der Name „Tredezime“, die Tabellen zum
 Griffbrett und die Merkregel „zusammen 9“ stammen aus dem Wissen des Chats bzw. sind daraus
 abgeleitet und nicht eigens belegt.
 </script>
+<script type="text/markdown" class="mdWissen" data-datei="tonleitern-und-tonarten.md">
+# Tonleitern und Tonarten
+
+*Nachschlagewerk Musiktheorie · Artikel 7 · geschrieben im Chat am 17.12.2026 · Stand: mit Quellen*
+
+**Vorher hilfreich:** [Intervalle](intervalle.md) (Halbtöne, Ganztöne, Terzen).
+**Danach passt:** [Wie Akkorde zusammenspielen](wie-akkorde-zusammenspielen.md), Kirchentonarten in
+der Praxis (geplant).
+
+---
+
+## Worum es geht
+
+Zwei Wörter, die oft verwechselt werden:
+
+- Eine **Tonleiter** ist ein **Vorrat an Tönen**, der Reihe nach aufgeschrieben – etwa die sieben
+  Töne C D E F G A H.
+- Eine **Tonart** ist eine Tonleiter **mit einem Zuhause**: Ein Ton ist der Grundton, auf dem die
+  Musik zur Ruhe kommt, und dazu gehört ein Tongeschlecht (Dur oder Moll).
+
+C-Dur und a-Moll benutzen genau dieselben sieben Töne – aber in C-Dur ist C das Zuhause, in a-Moll
+das A. Deshalb klingen sie verschieden. Dieser Artikel erklärt, wie Tonleitern gebaut sind, wie man
+Tonarten erkennt und was der Quintenzirkel damit zu tun hat.
+
+---
+
+## 1. Der Rohstoff: zwölf Halbtöne
+
+Unsere Musik teilt die Oktave in **zwölf Halbtöne** – auf der Gitarre zwölf Bünde, danach wiederholt
+sich alles eine Oktave höher (am 12. Bund).
+
+```
+C  Cis/Des  D  Dis/Es  E  F  Fis/Ges  G  Gis/As  A  Ais/B  H  C
+```
+
+Zwischen E und F sowie zwischen H und C liegt **kein** Ton dazwischen – dort sind nur Halbtonschritte.
+Ein Ton mit zwei Namen (Fis = Ges) klingt gleich; welchen Namen er bekommt, hängt von der Tonart ab.
+
+**Deutsch und Englisch:** Der Ton, den Englischsprachige „B“ nennen, heißt auf Deutsch **H**; das
+deutsche **B** ist das englische B♭. Die App folgt dem Schalter „Deutsch“.
+
+---
+
+## 2. Die Dur-Tonleiter
+
+Jede Dur-Tonleiter hat dieselbe Folge aus Ganz- und Halbtonschritten:
+
+**Ganz – Ganz – Halb – Ganz – Ganz – Ganz – Halb**
+
+Auf der Gitarre heißt das, in Bünden gezählt: **2 – 2 – 1 – 2 – 2 – 2 – 1**.
+
+| Stufe | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|
+| C-Dur | C | D | E | F | G | A | H | C |
+| G-Dur | G | A | H | C | D | E | **Fis** | G |
+| D-Dur | D | E | **Fis** | G | A | H | **Cis** | D |
+
+**Ausprobieren:** Auf **einer** Saite, z. B. der A-Saite, vom 3. Bund (C) aus 2 – 2 – 1 – 2 – 2 – 2 – 1
+Bünde weiterrücken – das ist C-Dur. Vom 5. Bund (D) aus mit demselben Muster – D-Dur. Das Muster
+bleibt, nur der Anfang wandert.
+
+C-Dur ist die einzige Dur-Tonleiter **ohne Vorzeichen** – am Klavier die weißen Tasten. Jede andere
+braucht Kreuze (♯) oder Bs (♭), damit das Muster stimmt.
+
+---
+
+## 3. Moll-Tonleitern
+
+### Natürliches Moll
+
+**Ganz – Halb – Ganz – Ganz – Halb – Ganz – Ganz**, in Bünden **2 – 1 – 2 – 2 – 1 – 2 – 2**.
+
+a-Moll: A H C D E F G A – dieselben Töne wie C-Dur, nur von A aus. Gegenüber A-Dur sind Terz, Sexte und
+Septime einen Halbton tiefer (♭3, ♭6, ♭7). Die kleine Terz macht den Moll-Klang aus.
+
+### Harmonisches Moll
+
+Wie natürliches Moll, aber mit **großer Septime** (in a-Moll Gis statt G). Dadurch gibt es einen
+Leitton, der stark zum Grundton zieht, und die Dominante wird ein Dur-Akkord (E bzw. E7 statt Em).
+Darum spielt man in a-Moll fast immer **E7 vor Am** – siehe „Moll, Dur-Dominante“ in der App.
+
+### Melodisches Moll
+
+Aufwärts mit großer Sexte **und** großer Septime (in a-Moll Fis und Gis), damit die Melodie ohne
+großen Sprung zum Grundton steigt; klassisch abwärts wie natürliches Moll. Im Jazz meist in beide
+Richtungen gleich.
+
+Alle drei Moll-Arten erklärt die App unter „Skala erklärt“ im Einstieg „Griffbrett lernen“.
+
+---
+
+## 4. Die Pentatonik: fünf Töne, kaum falsche
+
+Lässt man aus Dur oder Moll die beiden Töne weg, die Halbtonschritte bilden, bleiben **fünf** Töne:
+
+| | Stufen | in C bzw. A |
+|---|---|---|
+| **Dur-Pentatonik** | 1 2 3 5 6 | C D E G A |
+| **Moll-Pentatonik** | 1 ♭3 4 5 ♭7 | A C D E G |
+
+Beide haben **dieselben Töne** (wie C-Dur und a-Moll), nur einen anderen Grundton. Weil die
+reibenden Halbtonschritte fehlen, klingt fast jeder Ton über fast jedem Akkord der Tonart gut – der
+Grund, warum man mit der Pentatonik das Solieren beginnt.
+
+---
+
+## 5. Tonart, Parallele, Variante
+
+**Vorzeichen** stehen in Noten am Zeilenanfang und gelten für das ganze Stück: ein Kreuz (Fis) =
+G-Dur oder e-Moll, zwei Kreuze (Fis, Cis) = D-Dur oder h-Moll, ein B = F-Dur oder d-Moll.
+
+Jede Vorzeichnung passt zu **zwei** Tonarten:
+
+- **Parallele:** gleiche Vorzeichen, gleiche Töne, anderer Grundton. Die Moll-Parallele liegt
+  **drei Halbtöne (drei Bünde) unter** dem Dur-Grundton: C-Dur ↔ a-Moll, G-Dur ↔ e-Moll, D-Dur ↔
+  h-Moll, F-Dur ↔ d-Moll.
+- **Variante:** gleicher Grundton, anderes Tongeschlecht: C-Dur ↔ c-Moll. Die Variante hat andere
+  Vorzeichen (c-Moll hat drei Bs). Aus der Variante leiht man sich Akkorde – siehe „Geliehene
+  Akkorde und Modulation“.
+
+Welche der beiden Tonarten gemeint ist, verrät die Musik: Wo kommt sie zur Ruhe? Endet ein Lied mit
+Vorzeichen „ein Kreuz“ auf Em und kommt oft H7 vor, ist es e-Moll; endet es auf G, ist es G-Dur.
+
+---
+
+## 6. Der Quintenzirkel
+
+Ordnet man die Tonarten so, dass jede eine **Quinte** über der vorigen liegt, kommt mit jedem
+Schritt genau **ein Kreuz** dazu:
+
+**C (0) → G (1♯) → D (2♯) → A (3♯) → E (4♯) → H (5♯) → Fis (6♯)**
+
+In die andere Richtung, jeweils eine Quinte tiefer, kommt je **ein B** dazu:
+
+**C (0) → F (1♭) → B (2♭) → Es (3♭) → As (4♭) → Des (5♭) → Ges (6♭)**
+
+Fis-Dur und Ges-Dur klingen gleich, sind nur anders geschrieben – dort schließt sich der Kreis. Die
+Moll-Parallelen stehen im Kreis jeweils daneben (a, e, h … bzw. d, g, c …).
+
+**Merksätze** (für die Reihenfolge der Dur-Tonarten):
+
+- Kreuz-Tonarten: **G**eh **D**u **A**lter **E**sel **H**ole **Fis**che
+- B-Tonarten: **F**rische **B**rötchen **Es**sen **As**se **Des** **Ges**angvereins
+
+**Wozu er nützt:**
+
+- **Verwandtschaft:** Nachbarn im Kreis haben fast dieselben Töne. Darum liegen die drei Dur-Akkorde
+  einer Tonart (I, IV, V) im Kreis nebeneinander – F, C, G für C-Dur – und die drei Moll-Akkorde
+  (Dm, Am, Em) daneben.
+- **Dominanten:** Gegen den Uhrzeigersinn gelesen ist jeder Ton die Dominante des nächsten
+  (G → C, D → G …). Ketten von Dominanten (Quintfall) folgen genau dem Kreis.
+- **Transponieren und Kapo:** Die gitarrenfreundlichen Tonarten C, G, D, A, E liegen im Kreis
+  direkt hintereinander.
+
+**Geschichte:** Den Kreis beschrieb zuerst der ukrainisch-russische Komponist **Nikolai Dilezki**
+in seiner Musiklehre (Moskau, 1679). Unabhängig davon, ohne Dilezki zu kennen, zeichnete ihn der
+deutsche Komponist **Johann David Heinichen** 1711 als „Musicalischen Circul“; ausführlicher behandelte
+er ihn 1728 in seinem Buch über den Generalbass.
+
+---
+
+## 7. Die Tonart eines Liedes erkennen – ohne Noten
+
+1. **Der Schlussakkord** ist meist die Tonika. Endet das Lied auf G, steht es sehr wahrscheinlich in
+   G-Dur.
+2. **Der häufigste Akkord**, vor allem am Anfang von Strophe und Refrain, ist oft die Tonika.
+3. **Akkordvorrat prüfen:** Passen alle Akkorde (fast) in eine Zeile der Tabelle unten? Dann ist das
+   die Tonart; einzelne Fremde sind meist Zwischendominanten oder geliehene Akkorde.
+4. **Dur oder Moll?** Gleicher Vorrat, anderes Zuhause: Wo fühlt sich das Lied „angekommen“ an?
+
+| Tonart | I | IIm | IIIm | IV | V | VIm | Moll-Parallele |
+|---|---|---|---|---|---|---|---|
+| **C-Dur** | C | Dm | Em | F | G | Am | a-Moll |
+| **G-Dur** | G | Am | Hm | C | D | Em | e-Moll |
+| **D-Dur** | D | Em | Fism | G | A | Hm | h-Moll |
+| **A-Dur** | A | Hm | Cism | D | E | Fism | fis-Moll |
+| **E-Dur** | E | Fism | Gism | A | H | Cism | cis-Moll |
+| **F-Dur** | F | Gm | Am | B | C | Dm | d-Moll |
+
+In Moll sind es dieselben Akkorde mit der VIm als Tonika – plus meist die **Dur-Dominante** (in a-Moll
+E bzw. E7).
+
+---
+
+## 8. Zum Ausprobieren in der App
+
+1. **„Griffbrett lernen“:** C-Dur über den ganzen Hals, dann a-Moll – dieselben Punkte, nur der
+   Grundton (orange) wechselt. Mit Beschriftung „Intervalle“ sieht man die Stufen.
+2. **Harmonisches Moll:** a-Moll natürlich und harmonisch im Wechsel – nur ein Ton wandert (G → Gis).
+3. **„Lied / Akkordfolge“:** Die App leitet die Tonart aus dem ersten Akkord ab; mit „Tonart stimmt
+   nicht?“ lässt sie sich korrigieren, z. B. wenn ein Lied nicht auf der Tonika beginnt.
+4. **„Akkord erklärt“** zeigt zu jedem Akkord, in welchen Tonarten er vorkommt und welche Stufe er dort
+   ist – das ist die Tabelle aus Abschnitt 7, nur rückwärts gelesen.
+
+---
+
+## Quellen
+
+- Universität Bamberg, Notenlehre-Basics: Tonleitern Dur und Moll, Kreuz- und B-Tonarten,
+  Eselsbrücken.
+- Lernhelfer: Tonarten – eine Quinte aufwärts ein Kreuz mehr, Merksätze.
+  https://www.lernhelfer.de/schuelerlexikon/musik/artikel/tonarten
+- Wikibooks: Musiklehre – Der Quintenzirkel (Merksätze, Bestimmen der Dur-Tonart).
+  https://de.wikibooks.org/wiki/Musiklehre:_Der_Quintenzirkel
+- Studyflix: Quintenzirkel – Merksprüche, Reihenfolge. https://studyflix.de/allgemeinwissen/quintenzirkel-3994
+- bonedo: Quintenzirkel einfach erklärt – Kreuz rechts, B links, Moll-Parallelen; Fis- und Ges-Dur
+  klingen gleich. https://www.bonedo.de/artikel/quintenzirkel-einfach-erklaert/
+- Wikipedia (englisch): Circle of fifths – Reihenfolge, Darstellung von Dilezki (Moskau 1679) und
+  Heinichens „Musicalischer Circul“ (1711). https://en.wikipedia.org/wiki/Circle_of_fifths
+- Wikipedia (englisch): Johann David Heinichen – unabhängige Erfindung des Quintenzirkels, Dilezki
+  war ihm unbekannt. https://en.wikipedia.org/wiki/Johann_David_Heinichen
+- Encyclopedia.com: circle of fifths – Beschreibung durch Heinichen in „Der Generalbass“ (1728).
+- Wikibooks: Gitarre – Repertoire 1 (Tonart aus Vorzeichen und Akkordvorrat bestimmen).
+  https://de.wikibooks.org/wiki/Gitarre:_Repertoire_1
+
+Die Schrittfolgen der Tonleitern, die Pentatonik, die Tabelle der Tonarten und das Vorgehen beim
+Erkennen der Tonart sind allgemeines Lehrbuchwissen.
+</script>
 <!-- mdWissen-Ende -->
 
 <script>
@@ -3165,7 +3398,8 @@ const saiten = () => TUNING[state.tuning].open.length;
 const leererGriff = () => Array(saiten()).fill(null);
 // Name einer Saite in der aktuellen Schreibweise, die höchste klein (e)
 function saitenName(s) {
-  const tuning = TUNING[state.tuning], p = parseName(tuning.names[s]), n = fmt(p.letter, p.acc);
+  // Namen der Stimmungen stehen international (B = H): mit Schreibweise international lesen
+  const tuning = TUNING[state.tuning], p = parseNoteSpelled(tuning.names[s], false), n = fmt(p.letter, p.acc);
   return s === tuning.open.length - 1 ? n.toLowerCase() : n;
 }
 
@@ -3193,7 +3427,8 @@ const TEXTE = {
             ueberlagerung: 'Überlagerung', ueberlagerungText: 'Skala aus „Griffbrett lernen“ einblenden',
             boxTitel: (skala, art) => `Skala ${skala} (aus „Griffbrett lernen“) · ${art}`,
             nameTitel: 'Akkordname', namePh: 'z. B. F2  D°7  C/E  Am7  Cmaj7',
-            nameHinweis: 'Schreibweisen: m, maj7 bzw. Δ, 7, 9, 11, 13, 6, 6/9, sus2, sus4, add9, ° bzw. dim, °7, ø, + bzw. aug, ♭5, ♯9 …, Bass mit Schrägstrich (C/E). „Deutsch“ an: H = h, B = b (B♭), Fis, Es …',
+            fehlerGrundton: s => `„${s}“: Ein Akkordname beginnt mit einem Tonnamen (C, D, E, F, G, A, H bzw. B).`,
+            fehlerZusatz: s => `„${s}“: Den Zusatz nach dem Grundton verstehe ich nicht. Beispiele: m7, maj7, sus4, add9, °7, 7♭9.`,
             grundton: 'Grundton', dreiklang: 'Dreiklang', dur: 'Dur', moll: 'Moll', verm: 'vermindert', uebm: 'übermäßig',
             pow: 'Powerchord (1–5)', quinte: 'Quinte', quinteStd: 'Standard', quinteOmit: 'weglassen',
             sexteSeptime: 'Sexte / Septime', keine: 'keine', s7: '7 (kleine Septime)', smaj7: 'maj7 (große Septime)',
@@ -3244,9 +3479,42 @@ const TEXTE = {
             liedTakt: t => `Taktart ${t} (Lied)`, tempoZahlAria: 'Tempo als Zahl (40–300), Enter übernimmt', schlagAria: 'Schlaganzeige: ein Kreis je Klick, große Kreise beginnen eine Gruppe',
             klang: 'Klang', gitarre: 'Gitarre', klavier: 'Klavier', ton: 'Ton an',
             tonTitel: 'Töne abspielen: Punkte antippen, Abspielen' },
-  wissen: { uebersicht: '← Übersicht', stand: 'Stand: ', leer: 'Noch keine Artikel eingebaut.' },
-  folge: { akkorde: 'Akkorde', textPh: 'z. B. Am | F | C G | E7', textAria: 'Akkordfolge',
-           textHinweis: '„|“ trennt Takte; zwei Akkorde in einem Takt teilen ihn gleich, mit Punkten je Schlag ungleich: „C . . G“. Taktwechsel: „[3/4]“. Namen wie bei „Akkordname“.',
+  wissen: { uebersicht: '← Übersicht', stand: 'Stand: ', leer: 'Noch keine Artikel eingebaut.',
+            zurueckZu: einstieg => `← zurück zu ${einstieg}` },
+  // Hilfe „?“ an einem Bedienelement (Baustein hilfeBaustein): Knopf, Überschrift, Zeilen [Beispiel, Erklärung],
+  // wahlweise Link in einen Artikel [Text, Datei]
+  hilfe: {
+    folge: { knopf: 'Hilfe zur Eingabe der Akkorde', titel: 'So schreibt man eine Folge',
+      zeilen: [['C | Am | F G', '„|“ trennt Takte. Zwei Akkorde in einem Takt teilen ihn gleich.'],
+               ['C . . G', 'Ein Punkt verlängert den Akkord davor um einen Schlag: hier C drei Schläge, G einen. Mit Punkten steht jedes Zeichen für einen Schlag.'],
+               ['[3/4] C | G', 'Taktart ab hier, z. B. [3/4], [6/8], [7/8 (2+2+3)]. Ohne Angabe gilt das Feld „Taktart“.'],
+               ['Kapo 2: C F G', 'Griffe aus dem Liederbuch mit Kapo: nach Enter rechnet die App sie in klingende Akkorde um.'],
+               ['H7  B  Fis  Es', 'Deutsche Namen (Schalter „Deutsch“ an): H = h, B = b (B♭). Ohne „Deutsch“: B7, B♭ bzw. Bb, F♯ bzw. F#, E♭ bzw. Eb.'],
+               ['C/E', 'Basston nach dem Schrägstrich.'],
+               ['Am7  Cmaj7  D°', 'Akkordtypen wie im Feld „Akkordname“ (Einstieg „Akkord“, dort mit Beispielen).'],
+               ['am  fis7', 'Kleinschreibung geht: Bei Enter oder beim Verlassen des Felds schreibt die App alle Namen einheitlich (Am, Fis7) und zeigt, was sie geändert hat.'],
+               ['a  fis', 'Ein einzelner Kleinbuchstabe ist mehrdeutig: In alten Liederbüchern heißt er Moll. Die App fragt einmal je Folge; bis dahin gilt Dur.']],
+      artikel: ['Mehr zu Taktarten: Artikel „Taktarten“', 'taktarten.md'] },
+    akkordname: { knopf: 'Hilfe zur Eingabe des Akkordnamens', titel: 'So schreibt man einen Akkordnamen',
+      zeilen: [['C  Am', 'Dur ohne Zusatz, Moll mit m (auch min oder -).'],
+               ['G7  Cmaj7  CΔ', '7 = kleine Septime, maj7 bzw. Δ = große Septime.'],
+               ['C6  C6/9  C9  C11  C13', 'Sexte und Optionstöne (9, 11, 13 schließen die Septime ein).'],
+               ['Fsus2  Fsus4  F2', 'Vorhalt statt Terz; F2 zeigt Fsus2 und als zweiten Vorschlag Fadd9.'],
+               ['Cadd9  Cm(add9)', 'Zusatzton ohne Septime.'],
+               ['D°  D°7  Dø  C+', 'vermindert (° bzw. dim), verminderter Septakkord, halbvermindert (m7♭5), übermäßig (+ bzw. aug).'],
+               ['C7♭9  C7♯9  C7♭5', 'Alterierte Töne; b und # gehen auch.'],
+               ['C/E', 'Basston nach dem Schrägstrich.'],
+               ['H7  B  Fis  Es', 'Schalter „Deutsch“ an: H = h, B = b (B♭), Fis, Es. Ohne „Deutsch“: B7, B♭ bzw. Bb, F♯ bzw. F#, E♭ bzw. Eb.'],
+               ['am  fis7', 'Kleinschreibung geht: Bei Enter oder beim Verlassen des Felds schreibt die App den Namen einheitlich (Am, Fis7) und zeigt, was sie geändert hat.'],
+               ['a  fis', 'Ein einzelner Kleinbuchstabe ist mehrdeutig: In alten Liederbüchern heißt er Moll. Die App fragt; bis dahin gilt Dur.']] }
+  },
+  // Eingabe von Akkordnamen (Folge und Akkordname): Korrektur beim Bestätigen, Rückfrage beim einzelnen Kleinbuchstaben
+  eingabe: { korrigiert: paare => 'korrigiert: ' + paare.slice(0, 8).map(([a, b]) => `${a} → ${b}`).join(', ') + (paare.length > 8 ? ', …' : ''),
+             rueckgaengig: 'rückgängig', rueckgaengigTitel: { folge: 'Folge wieder so, wie sie eingetippt war', akkord: 'Name wieder so, wie er eingetippt war' },
+             kleinFrage: w => `„${w}“ klein geschrieben:`,
+             kleinDur: n => `${n}-Dur`, kleinMoll: n => `${n}-Moll (alte Liederbuch-Schreibweise)`,
+             kleinTitel: { folge: 'Gilt für alle einzelnen Kleinbuchstaben dieser Folge', akkord: 'Gilt nur für diesen Namen' } },
+  folge: { akkorde: 'Akkorde', textPh: 'z. B. C | Am | F G', textAria: 'Akkordfolge',
            tonart: 'Tonart', grundtonAria: 'Tonart der Folge (ein Wechsel verschiebt die ganze Folge)',
            tonartName: (ton, moll) => `${ton}-${moll ? 'Moll' : 'Dur'}`,
            tieferAria: 'ganze Folge einen Halbton tiefer', hoeherAria: 'ganze Folge einen Halbton höher',
@@ -3313,6 +3581,7 @@ function texteEinsetzen(wurzel = document) {
 // gezähltem Schlag: 1 bzw. 3), schlaege (gezählte Schläge je Takt), zeichen (Notenwert des Tempos ♩, ♩. oder ♪),
 // dauer(tempo) (Sekunden je Klick) } oder null, wenn der Text keine Taktart ist.
 const TEMPO_MIN = 40, TEMPO_MAX = 300;
+const tempoInGrenzen = t => Math.max(TEMPO_MIN, Math.min(TEMPO_MAX, Math.round(t)));   // ganzzahlig, im erlaubten Bereich
 const TAKTARTEN = ['2/4', '3/4', '4/4', '5/4 (3+2)', '6/8', '7/4', '7/8 (2+2+3)', '9/8', '9/8 (2+2+2+3)', '12/8'];
 const taktartSpeicher = {};
 function taktart(text) {
@@ -3435,11 +3704,6 @@ function fmt(letter, acc) {
   if (L === 'E' || L === 'A') return L + 's' + 'es'.repeat(-acc - 1);
   return L + 'es'.repeat(-acc);
 }
-function parseName(n) {
-  const letter = LETTERS.indexOf(n[0].toUpperCase());
-  const acc = n.slice(1) === '#' ? 1 : n.slice(1) === 'b' ? -1 : 0;
-  return { letter, acc };
-}
 function spellTones(rootLetter, rootPc, ints, labels) {
   return ints.map((iv, i) => {
     const letter = (rootLetter + degreeOf(labels[i]) - 1) % 7;
@@ -3500,14 +3764,15 @@ function parseNoteToken(tok) {
   const n = parseNoteSpelled(tok);
   return n ? n.pc : null;
 }
-// Wie parseNoteToken, liefert aber auch die Schreibweise: { letter, acc, pc } oder null
-function parseNoteSpelled(tok) {
+// Wie parseNoteToken, liefert aber auch die Schreibweise: { letter, acc, pc } oder null. Die einzige Stelle, die
+// Tonnamen liest; deutsch: Schreibweise (B allein = B♭), sonst die des Schalters „Deutsch“
+function parseNoteSpelled(tok, deutsch = state.german) {
   const m = tok.match(/^([A-Ha-h])(.*)$/);
   if (!m) return null;
   let L = m[1].toUpperCase(), rest = m[2].toLowerCase();
   let letter, acc = 0;
   if (L === 'H') { letter = 6; }
-  else if (L === 'B' && state.german && rest === '') { letter = 6; acc = -1; }
+  else if (L === 'B' && deutsch && rest === '') { letter = 6; acc = -1; }
   else letter = LETTERS.indexOf(L);
   if (letter < 0) return null;
   // Rest zerlegen: #, ♯, is (+1)  |  b, ♭, es, s (-1)
@@ -3598,10 +3863,12 @@ function parseChordSuffix(s) {
   return two ? [build(true), build(false)] : [build(false)];
 }
 
-// Ganzer Akkordname, z. B. "F#m7/E". Liefert { root, bass, sets } bzw. { error }.
-function parseChordName(text) {
+// Akkordname in Grundton, Rest (Akkordtyp, unverändert) und Basston zerlegen: die eine Stelle dafür (Befund 2);
+// parseChordName und akkordTeile lesen nur ihr Ergebnis. Längsten passenden Tonnamen zuerst versuchen ("Es7" = E♭7),
+// sonst kürzer ("Esus4" = E sus4). Ergebnis: { root, rest, bass, sets } oder { leer } bzw. { s, ohneGrundton }
+function zerlegeAkkord(text) {
   const s = text.trim();
-  if (!s) return { error: '' };
+  if (!s) return { leer: true };
   let body = s, bass = null;
   const k = s.lastIndexOf('/');
   if (k > 0) {
@@ -3609,32 +3876,51 @@ function parseChordName(text) {
     if (b) { bass = b; body = s.slice(0, k).trim(); }
   }
   let rootSeen = false;
-  // Längsten passenden Tonnamen zuerst versuchen ("Es7" = E♭7), sonst kürzer ("Esus4" = E sus4)
   for (let len = Math.min(body.length, 6); len >= 1; len--) {
     const root = parseNoteSpelled(body.slice(0, len));
     if (!root) continue;
     rootSeen = true;
     const sets = parseChordSuffix(body.slice(len));
-    if (sets) return { root, bass, sets };
+    if (sets) return { root, rest: body.slice(len), bass, sets };
   }
-  if (!rootSeen) return { error: `„${s}“: Ein Akkordname beginnt mit einem Tonnamen (C, D, E, F, G, A, H bzw. B).` };
-  return { error: `„${s}“: Den Zusatz nach dem Grundton verstehe ich nicht. Beispiele: m7, maj7, sus4, add9, °7, 7♭9.` };
+  return { s, ohneGrundton: !rootSeen };
+}
+// Ganzer Akkordname, z. B. "F#m7/E". Liefert { root, bass, sets } bzw. { error }.
+function parseChordName(text) {
+  const z = zerlegeAkkord(text);
+  if (z.leer) return { error: '' };
+  if (z.sets) return { root: z.root, bass: z.bass, sets: z.sets };
+  return { error: z.ohneGrundton ? TEXTE.akkord.fehlerGrundton(z.s) : TEXTE.akkord.fehlerZusatz(z.s) };
+}
+// Grundton, Rest und Basston (wie zerlegeAkkord); null, wenn unlesbar
+function akkordTeile(text) {
+  const z = zerlegeAkkord(text);
+  return z.sets ? { root: z.root, rest: z.rest, bass: z.bass } : null;
 }
 
-// Akkordname in Grundton, Rest (Akkordtyp, unverändert) und Basston zerlegen, wie parseChordName; null, wenn unlesbar
-function akkordTeile(text) {
-  const s = text.trim();
-  let body = s, bass = null;
-  const k = s.lastIndexOf('/');
-  if (k > 0) {
-    const b = parseNoteSpelled(s.slice(k + 1).trim());
-    if (b) { bass = b; body = s.slice(0, k).trim(); }
-  }
-  for (let len = Math.min(body.length, 6); len >= 1; len--) {
-    const root = parseNoteSpelled(body.slice(0, len));
-    if (root && parseChordSuffix(body.slice(len))) return { root, rest: body.slice(len), bass };
-  }
-  return null;
+// ================= Eingabe von Akkordnamen =================
+// Die eine Stelle für die Regeln der Akkord-Eingabe (Befund 2, Block „Eingabe der Folge“); die Akkordfolge und das
+// Feld „Akkordname“ nutzen sie, jedes künftige Eingabefeld für Akkordnamen ebenso.
+// Einheitlich: Grund- und Basston wie in der App geschrieben (am → Am, FIS7 → Fis7 bzw. F♯7), der Akkordtyp bleibt.
+// Ein einzelner Kleinbuchstabe ohne Zusatz (a, fis) ist mehrdeutig (alte Liederbücher schreiben Moll klein): Er gilt als
+// Dur, bis eine Wahl da ist (klein: 'dur' | 'moll' | null)
+const istKleinerTon = w => /^[a-h]/.test(w) && !w.includes('/') && parseNoteSpelled(w) !== null;
+function einheitlicherName(w, klein = null) {
+  const t = akkordTeile(istKleinerTon(w) && klein === 'moll' ? w + 'm' : w);
+  return t ? fmt(t.root.letter, t.root.acc) + t.rest + (t.bass ? '/' + fmt(t.bass.letter, t.bass.acc) : '') : w;
+}
+// Beim Bestätigen: alle Namen eines Textes vereinheitlichen. ersetze(text, fn): ruft fn für jeden Namen und setzt
+// dessen Ergebnis ein (die Folge: nur Akkorde, nicht Takte, Punkte, Vermerke). Ein einzelner Kleinbuchstabe bleibt
+// stehen, solange keine Wahl da ist. Liefert { text, paare: [[alt, neu]] (je Name einmal), kleine: [noch offen] }
+function vereinheitlicheEingabe(text, ersetze, klein = null) {
+  const paare = [], kleine = [];
+  const neu = ersetze(text, w => {
+    if (istKleinerTon(w) && !klein) { kleine.push(w); return w; }
+    const n = einheitlicherName(w, klein);
+    if (n !== w && !paare.some(p => p[0] === w)) paare.push([w, n]);
+    return n;
+  });
+  return { text: neu, paare, kleine };
 }
 
 // Deutung aus recognize() in der Schreibweise des eingegebenen Grundtons (Gb statt F♯)
@@ -4986,7 +5272,7 @@ const ROLLE = { '1': 'Grundton', '2': 'große Sekunde (Vorhalt)', '4': 'Quarte (
 const SCHRITT = { 1: 'kleine Sekunde', 2: 'große Sekunde', 3: 'kleine Terz', 4: 'große Terz', 5: 'Quarte', 6: 'Tritonus', 7: 'Quinte' };
 const UMK = { '3': 1, '♭3': 1, '5': 2, '♭5': 2, '♯5': 2, '7': 3, '♭7': 3, '°7': 3 };
 const ROEM = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
-const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');   // auch für Attribute
 const inline = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/`([^`]+)`/g, '<code>$1</code>');
 // „R“ steht in den Texten für den Grundton (nicht in Wörtern wie „R&B“)
 const mitR = (s, r) => s.replace(/(^|[^A-Za-zÄÖÜäöüß])R(?![A-Za-zÄÖÜäöüß&])/g, (x, v) => v + r);
@@ -5789,7 +6075,7 @@ const achtelJeSchlag = t => t.nenner === 4 ? 2 : t.jeSchlag;
 function tempoFuer(alt, neu) {
   const a = taktart(alt), b = taktart(neu);
   if (!a || !b || achtelJeSchlag(a) === achtelJeSchlag(b)) return;
-  state.tempo = Math.max(TEMPO_MIN, Math.min(TEMPO_MAX, Math.round(state.tempo * achtelJeSchlag(a) / achtelJeSchlag(b))));
+  state.tempo = tempoInGrenzen(state.tempo * achtelJeSchlag(a) / achtelJeSchlag(b));
 }
 // Tempo tippen: aus den letzten Tipps (mindestens 3, Abstand unter 2 s) gemittelt, im erlaubten Bereich
 const tipps = [];
@@ -5800,9 +6086,92 @@ function tippeTempo() {
   if (tipps.length > 8) tipps.shift();
   if (tipps.length < 3) return;
   const mittel = (tipps[tipps.length - 1] - tipps[0]) / (tipps.length - 1);
-  state.tempo = Math.max(TEMPO_MIN, Math.min(TEMPO_MAX, Math.round(60000 / mittel)));
+  state.tempo = tempoInGrenzen(60000 / mittel);
   render();
 }
+
+// ================= Hilfe „?“ =================
+// Baustein (Block „Eingabe der Folge“, Muster für die ganze App): kleiner Knopf „?“ am Bedienelement, der darunter
+// einen aufklappbaren Bereich öffnet (wie die Erklärbereiche, kein Fenster darüber). Der Text steht in der Sammlung
+// der Oberflächentexte (TEXTE.hilfe[schluessel]). Liefert { knopf, bereich }; der Aufrufer setzt beide an ihren Platz.
+// Bisher an zwei Feldern: Akkorde der Folge, Akkordname
+function hilfeBaustein(schluessel) {
+  const t = TEXTE.hilfe[schluessel], id = 'hilfe-' + schluessel;
+  const knopf = document.createElement('button');
+  knopf.type = 'button'; knopf.className = 'hilfe-knopf'; knopf.textContent = '?'; knopf.title = t.knopf;
+  knopf.setAttribute('aria-label', t.knopf); knopf.setAttribute('aria-expanded', 'false'); knopf.setAttribute('aria-controls', id);
+  const bereich = document.createElement('div');
+  bereich.className = 'panel hilfe-bereich hidden'; bereich.id = id;
+  bereich.innerHTML = `<h4>${esc(t.titel)}</h4><div class="hilfe-liste">`
+    + t.zeilen.map(([b, x]) => `<code>${esc(b)}</code><span>${esc(x)}</span>`).join('') + '</div>'
+    + (t.artikel ? `<p><a href="#" data-datei="${t.artikel[1]}">${esc(t.artikel[0])}</a></p>` : '');
+  knopf.onclick = () => { const auf = bereich.classList.toggle('hidden') === false; knopf.setAttribute('aria-expanded', String(auf)); };
+  // Link in einen Artikel: Einstieg „Nachschlagen“ mit diesem Artikel
+  bereich.addEventListener('click', ev => {
+    const a = ev.target.closest('[data-datei]');
+    if (!a) return;
+    ev.preventDefault(); zuArtikel(a.dataset.datei);
+  });
+  return { knopf, bereich };
+}
+
+// ================= Korrektur und Rückfrage =================
+// Baustein zur Eingabe von Akkordnamen (Befund 2): Zeile „korrigiert: am → Am“ mit „rückgängig“ und Rückfrage zum
+// einzelnen Kleinbuchstaben („a“: A-Dur / a-Moll). art: 'folge' | 'akkord' (Klassen, Titel). zeige(paare oder null,
+// offener Kleinbuchstabe oder null). Liefert { korrektur, frage, zeige }; der Aufrufer setzt beide an ihren Platz
+function korrekturBaustein(art, { rueckgaengig, waehleKlein }) {
+  const t = TEXTE.eingabe;
+  const korrektur = document.createElement('div');
+  korrektur.className = `eingabe-korrektur ${art}-korrektur hidden`;
+  korrektur.innerHTML = `<span class="muted ${art}-korrektur-text"></span><button class="btn ${art}-rueck" title="${esc(t.rueckgaengigTitel[art])}">${esc(t.rueckgaengig)}</button>`;
+  const frage = document.createElement('div');
+  frage.className = `eingabe-frage ${art}-frage hidden`; frage.title = t.kleinTitel[art];
+  frage.innerHTML = `<span class="${art}-frage-text"></span><button class="btn ${art}-dur"></button><button class="btn ${art}-moll"></button>`;
+  const [text, rueck] = korrektur.children, [frageText, dur, moll] = frage.children;
+  rueck.onclick = rueckgaengig;
+  dur.onclick = () => waehleKlein('dur');
+  moll.onclick = () => waehleKlein('moll');
+  function zeige(paare, kleinWort) {
+    korrektur.classList.toggle('hidden', !(paare && paare.length));
+    if (paare && paare.length) text.textContent = t.korrigiert(paare);
+    frage.classList.toggle('hidden', !kleinWort);
+    if (kleinWort) {
+      const n = einheitlicherName(kleinWort);
+      frageText.textContent = t.kleinFrage(kleinWort);
+      dur.textContent = t.kleinDur(n);
+      moll.textContent = t.kleinMoll(n[0].toLowerCase() + n.slice(1));
+    }
+  }
+  return { korrektur, frage, zeige };
+}
+
+// ================= Rücksprung aus einem Artikel =================
+// (Befund 1, Block „Eingabe der Folge“; Muster für jeden Link aus der App in einen Artikel): zuArtikel() merkt sich
+// Einstieg, Scrollposition und den zuvor in „Nachschlagen“ geöffneten Artikel. Im Artikel steht dann oben und am Ende
+// „← zurück zu …“; zurück heißt derselbe Einstieg an derselben Stelle (sein Zustand und ein aufgeklappter
+// Hilfebereich bleiben ohnehin). Am Laptop tut die Zurück-Taste des Browsers dasselbe: nur für diesen Sprung legt die
+// App einen Eintrag in den Verlauf. Ein Wechsel des Einstiegs über die Leiste beendet den Rücksprung. Nicht gespeichert
+let rueckweg = null, verlaufLeeren = false;          // rueckweg: { tab, y, wissen }
+function zuArtikel(datei) {
+  if (!rueckweg) { rueckweg = { tab: state.tab, y: window.scrollY, wissen: state.wissen }; history.pushState({ rueckweg: true }, ''); }
+  state.tab = 'wissen'; state.wissen = datei; render(); window.scrollTo(0, 0);
+}
+function zurueckSpringen() {
+  const w = rueckweg;
+  if (!w) return;
+  rueckweg = null;
+  state.tab = w.tab; state.wissen = w.wissen; render();
+  window.scrollTo(0, w.y); requestAnimationFrame(() => window.scrollTo(0, w.y));
+}
+// Knopf „← zurück zu …“: über den Verlauf, damit er stimmt (popstate springt zurück)
+function rueckKnopf() { if (history.state && history.state.rueckweg) history.back(); else zurueckSpringen(); }
+// Wechsel über die Leiste: Rücksprung verlassen, den eigenen Eintrag im Verlauf wieder entfernen
+function verlasseRueckweg() {
+  if (!rueckweg) return;
+  rueckweg = null;
+  if (history.state && history.state.rueckweg) { verlaufLeeren = true; history.back(); }
+}
+window.addEventListener('popstate', () => { if (verlaufLeeren) { verlaufLeeren = false; return; } zurueckSpringen(); });
 
 // ================= Akkordfolge =================
 // Eigener Baustein (Stufe 1 der Idee „Backing Tracks“): Eingabe, Vorlagen, Durchschalten, Abspielen, Speichern.
@@ -5816,7 +6185,9 @@ function tippeTempo() {
 //            // Version 1: nur Namen ([['Am'], ['C', 'G']]). Beide werden beim Laden umgerechnet
 //     moll: true/false (Tongeschlecht der Tonart: Moll bzw. Dur),
 //     deutsch: true/false (Schreibweise der Namen: deutsch H/B/Fis oder international B/B♭/F♯),
-//     kapo: 0–9 (Bund des Kapodasters, 0 = ohne; seit Umbau Stufe 3, fehlt bei Folgen von vorher = ohne) }
+//     kapo: 0–9 (Bund des Kapodasters, 0 = ohne; seit Umbau Stufe 3, fehlt bei Folgen von vorher = ohne),
+//     klein: 'dur' | 'moll' (wahlweise; Antwort auf die Rückfrage, was ein einzelner Kleinbuchstabe wie „a“ heißt,
+//            Block „Eingabe der Folge“; fehlt = noch nicht gefragt, gilt als Dur) }
 // Die Akkorde stehen immer so, wie sie klingen; mit Kapo zeigt die App die Griffe, die man greift (klingender Akkord
 // um kapo Halbtöne tiefer, Schreibweise nach der gegriffenen Tonart: griffName).
 // Gespeichert getrennt vom übrigen Zustand unter „akkordfolgen-v1“: { text, grundton, moll, deutsch, name, taktart,
@@ -5827,7 +6198,7 @@ function tippeTempo() {
 // Umbau Stufe 1 steht der Baustein im eigenen Einstieg „Lied / Akkordfolge“. Texte: app.texte (TEXTE.folge).
 const Akkordfolge = (() => {
   const SPEICHER = 'akkordfolgen-v1';
-  const z = { text: '', grundton: 9, moll: false, name: '', wiederholen: true, index: -1, gespeichert: [], kapo: 0, erster: '', taktart: '4/4' };
+  const z = { text: '', grundton: 9, moll: false, name: '', wiederholen: true, index: -1, gespeichert: [], kapo: 0, erster: '', taktart: '4/4', klein: null };
   try { Object.assign(z, JSON.parse(localStorage.getItem(SPEICHER) || '{}')); } catch (e) {}
   delete z.offen;                  // früher: Bereich auf- bzw. zugeklappt (vor dem eigenen Einstieg)
   if (!Array.isArray(z.gespeichert)) z.gespeichert = [];
@@ -5849,9 +6220,13 @@ const Akkordfolge = (() => {
   const kapoOk = k => Number.isInteger(k) && k >= 0 && k <= 9;
   if (!kapoOk(z.kapo)) z.kapo = 0;
   if (typeof z.erster !== 'string') z.erster = '';
+  const kleinOk = k => k === 'dur' || k === 'moll' ? k : null;
+  z.klein = kleinOk(z.klein);
   const sichern = () => { try { localStorage.setItem(SPEICHER, JSON.stringify(z)); } catch (e) {} };
   let app = null, d = null, lauf = null, T = null;   // d: Bedienelemente; lauf: { soll, timer } während des Abspielens; T: Texte
   let tonartOffen = false;                           // Auswahl „Tonart stimmt nicht?“ aufgeklappt
+  let frageOffen = false;                            // Rückfrage zum einzelnen Kleinbuchstaben steht (nach Bestätigen)
+  let korrektur = null;                              // letzte Vereinheitlichung: { vorher (Text), klein (Wahl vorher), paare: [[alt, neu]] }
 
   // Text der Folge lesen (Umbau Stufe 4). Zeichen: „|“ trennt Takte; „[3/4]“ ist ein Vermerk und ändert die Taktart
   // ab dem Takt, vor dessen erstem Akkord er steht (steht er mitten im Takt: ab dem folgenden); „.“ verlängert den
@@ -5861,6 +6236,35 @@ const Akkordfolge = (() => {
   const akkordNamen = text => (text.match(ZEICHEN) || []).filter(istAkkord);
   // nur die Akkordnamen umschreiben; Takte, Punkte, Vermerke und Abstände bleiben, wie sie sind
   const ersetzeAkkorde = (text, fn) => text.replace(ZEICHEN, w => istAkkord(w) ? fn(w) : w);
+  // Einheitliche Schreibweise und einzelner Kleinbuchstabe: Regeln der App (app.eingabe, eine Stelle für alle
+  // Eingabefelder für Akkordnamen); die Wahl für Kleinbuchstaben gilt je Folge (z.klein)
+  const istKlein = w => app.eingabe.istKlein(w);
+  const kleine = (text = z.text) => akkordNamen(text).filter(istKlein);
+  const einheitlich = w => app.eingabe.einheitlich(w, z.klein);
+  // beim Bestätigen (Enter, Verlassen des Felds, Antwort auf die Rückfrage): Text umschreiben, Änderungen merken
+  function vereinheitlichen(weiter = false, kleinVorher = z.klein) {
+    const { text: neu, paare, kleine: offen } = app.eingabe.vereinheitliche(z.text, ersetzeAkkorde, z.klein);
+    frageOffen = offen.length > 0;
+    if (neu !== z.text) {
+      korrektur = weiter && korrektur ? { ...korrektur, paare: korrektur.paare.concat(paare) } : { vorher: z.text, klein: kleinVorher, paare };
+      const alt = akkordNamen(z.text)[0], a = alt && app.tonartAus(alt), b = app.tonartAus(akkordNamen(neu)[0] || '');
+      z.text = neu;
+      // Tonart nur neu bestimmen, wenn der erste Akkord jetzt etwas anderes heißt (a → Am); sonst bleibt eine von Hand korrigierte
+      if (z.erster === alt && a && b && a.grundton === b.grundton && a.moll === b.moll) z.erster = akkordNamen(neu)[0];
+      else tonartBestimmen();
+      sichern();
+      if (d) d.text.value = z.text;
+    }
+    zeige();
+  }
+  function waehleKlein(art) { const vorher = z.klein; z.klein = art; sichern(); vereinheitlichen(true, vorher); }
+  function rueckgaengig() {
+    if (!korrektur) return;
+    stopp(); z.text = korrektur.vorher; z.klein = korrektur.klein; korrektur = null; frageOffen = false;
+    tonartBestimmen(); sichern(); d.text.value = z.text; zeige();
+  }
+  // Rückfrage und Korrektur vergessen (neue Folge: Vorlage, Laden, Feld geleert)
+  const neueFolge = () => { korrektur = null; frageOffen = false; };
   // Die einzige Stelle, die Dauer und Taktart der Akkorde festlegt; Abspielen und Hervorhebung lesen nur ihr Ergebnis.
   // Ergebnis: { takte: [{ taktart (Objekt aus app.taktart), akkorde: [{ akkord, schlaege, start }], fehler }], fehler: [] }
   // (schlaege, start in gezählten Schlägen). Ohne Punkte teilen die Akkorde den Takt gleichmäßig; mit Punkten steht
@@ -5921,9 +6325,11 @@ const Akkordfolge = (() => {
   // alle Akkorde der Reihe nach: { name (klingend), griff (mit Kapo gegriffen), takt, dauer und start (gezählte
   // Schläge im Takt), ok }
   const akkorde = () => analyse().takte.flatMap((t, takt) =>
-    t.akkorde.map(({ akkord: name, schlaege, start }) => { const ok = app.gueltig(name); return { name, griff: ok ? griffName(name) : name, takt, dauer: schlaege, start, ok }; }));
+    t.akkorde.map(({ akkord, schlaege, start }) => { const ok = app.gueltig(akkord), name = ok ? einheitlich(akkord) : akkord;
+      return { name, griff: ok ? griffName(name) : name, takt, dauer: schlaege, start, ok }; }));
   const folge = () => ({ format: 'akkordfolge', version: 3, name: z.name.trim(), grundton: z.grundton,
-                         taktart: z.taktart, tempo: app.tempo(), takte: takteDaten(), moll: z.moll, deutsch: z.deutsch, kapo: z.kapo });
+                         taktart: z.taktart, tempo: app.tempo(), takte: takteDaten(), moll: z.moll, deutsch: z.deutsch, kapo: z.kapo,
+                         ...(z.klein ? { klein: z.klein } : {}) });
   // klingender Akkord zu einem gegriffenen (für den großen Namen „C (klingt D)“)
   const klingt = griff => { const a = akkorde().find(a => a.griff === griff); return a ? a.name : null; };
 
@@ -6035,7 +6441,7 @@ const Akkordfolge = (() => {
     stopp();
     const ta = app.tonartAus(namen[0]) || { grundton: (z.grundton - z.kapo + 12) % 12, moll: z.moll };
     const deutsch = app.deutsch();
-    z.text = ersetzeAkkorde(rest.trim(), n => app.umschreiben(n, k, deutsch, ta.grundton, ta.moll));
+    z.text = ersetzeAkkorde(rest.trim(), n => app.umschreiben(istKlein(n) && z.klein === 'moll' ? n + 'm' : n, k, deutsch, ta.grundton, ta.moll));
     z.grundton = (ta.grundton + k) % 12; z.moll = ta.moll; z.deutsch = deutsch; z.kapo = k;
     z.erster = akkordNamen(z.text)[0] || '';
     sichern();
@@ -6091,6 +6497,7 @@ const Akkordfolge = (() => {
     stopp();
     z.text = v.takte.map(t => t.map(([stufe, ht, zus]) => app.stufenName(z.grundton, v.moll, stufe, ht, zus)).join(' ')).join(' | ');
     z.taktart = '4/4';                                     // Vorlagen stehen im 4/4-Takt
+    z.klein = null; neueFolge();
     z.moll = v.moll; z.deutsch = app.deutsch();
     z.erster = akkordNamen(z.text)[0] || '';
     z.name = vorlagenName(v, z.grundton, z.deutsch);
@@ -6121,6 +6528,7 @@ const Akkordfolge = (() => {
     z.moll = f.moll === true;
     z.deutsch = typeof f.deutsch === 'boolean' ? f.deutsch : undefined;
     z.kapo = kapoOk(f.kapo) ? f.kapo : 0;                // Folgen von vorher: ohne Kapo
+    z.klein = kleinOk(f.klein); neueFolge();
     z.erster = akkordNamen(z.text)[0] || '';
     sichern();
     if (d) { d.text.value = z.text; d.name.value = z.name; d.hinweis.textContent = ''; d.meldung.textContent = ''; }
@@ -6163,9 +6571,8 @@ const Akkordfolge = (() => {
       <div class="folge-inhalt">
         <div class="folge-zeile">
           <div class="ctl"><span>${e(T.akkorde)}</span>
-            <input type="text" class="folge-text" placeholder="${e(T.textPh)}" autocomplete="off" spellcheck="false" autocapitalize="off" aria-label="${e(T.textAria)}">
+            <div class="feld-hilfe"><input type="text" class="folge-text" placeholder="${e(T.textPh)}" autocomplete="off" spellcheck="false" autocapitalize="off" aria-label="${e(T.textAria)}"></div>
           </div>
-          <div class="muted" style="font-size:13px; padding-bottom:8px;">${e(T.textHinweis)}</div>
         </div>
         <div class="muted folge-meldung" style="font-size:13px;"></div>
         <div class="err folge-fehler hidden"></div>
@@ -6202,7 +6609,12 @@ const Akkordfolge = (() => {
           vor: q('folge-vor'), spielen: a.spielknopf || q('folge-spielen'), wdh: q('folge-wdh'), tempo: q('folge-tempo'),
           name: q('folge-name'), liste: q('folge-liste'), hinweis: q('folge-hinweis'), meldung: q('folge-meldung'),
           kapo: q('folge-kapo'), vorschlag: q('kapo-vorschlag'), tonartKnopf: q('folge-tonart-knopf'), tonartFix: q('folge-tonart-fix'),
-          taktart: q('folge-taktart'), taktartFrei: q('folge-taktart-frei'), taktartTitel: q('folge-taktart-titel') };
+          taktart: q('folge-taktart'), taktartFrei: q('folge-taktart-frei'), taktartTitel: q('folge-taktart-titel'),
+          km: a.eingabe.korrektur('folge', { rueckgaengig, waehleKlein }) };
+    d.meldung.before(d.km.korrektur, d.km.frage);
+    // Hilfe „?“ am Feld (Baustein der App), Bereich unter der Zeile
+    if (a.hilfe) { const h = a.hilfe('folge'); d.text.after(h.knopf); q('folge-zeile').after(h.bereich); }
+
     // Taktart: die üblichen zur Auswahl, „andere …“ öffnet ein Feld für freie Eingabe (z. B. 11/8 (3+3+3+2))
     [...a.taktarten, ''].forEach(t => { const o = document.createElement('option'); o.value = t; o.textContent = t || T.andere; d.taktart.appendChild(o); });
     d.taktart.onchange = () => {
@@ -6229,15 +6641,18 @@ const Akkordfolge = (() => {
     // eigene Eingabe: Tonart aus dem ersten Akkord. „Kapo 2: …“ wartet bis Enter bzw. Verlassen des Felds (beim
     // Einfügen sofort), damit nicht schon der erste Griff umgerechnet wird
     d.text.addEventListener('input', ev => {
-      d.meldung.textContent = '';
+      d.meldung.textContent = ''; korrektur = null;
+      if (!d.text.value.trim()) { z.klein = null; neueFolge(); }
       if (KAPO_ANFANG.test(d.text.value)) {
         if (ev.inputType === 'insertFromPaste' && kapoEingabe()) return;
         d.meldung.textContent = T.kapoWartet; return;
       }
       stopp(); z.text = d.text.value; tonartBestimmen(); sichern(); zeige();
     });
-    d.text.addEventListener('change', () => kapoEingabe());
-    d.text.addEventListener('keydown', ev => { if (ev.key === 'Enter' && !ev.isComposing) { ev.preventDefault(); kapoEingabe(true); } });
+    // Bestätigen (Enter, Verlassen des Felds): „Kapo 2: …“ umrechnen, sonst die Schreibweise vereinheitlichen
+    const bestaetigen = enter => { if (KAPO_ANFANG.test(d.text.value)) kapoEingabe(enter); else vereinheitlichen(); };
+    d.text.addEventListener('change', () => bestaetigen(false));
+    d.text.addEventListener('keydown', ev => { if (ev.key === 'Enter' && !ev.isComposing) { ev.preventDefault(); bestaetigen(true); } });
     d.name.addEventListener('input', () => { z.name = d.name.value; sichern(); });
     // Wert „Grundton:m“ bzw. „Grundton:d“; ohne Akkorde setzt eine Wahl nur die Tonart, sonst wird verschoben
     d.grundton.onchange = () => {
@@ -6343,6 +6758,8 @@ const Akkordfolge = (() => {
     const fest = an.vorgabe, wert = fest || z.taktart, inListe = app.taktarten.includes(wert);
     d.taktart.disabled = d.taktartFrei.disabled = !!fest;
     d.taktartTitel.textContent = fest ? T.taktartFest : T.taktart;
+    // Korrektur nach dem Bestätigen mit „rückgängig“; Rückfrage zum einzelnen Kleinbuchstaben
+    d.km.zeige(korrektur && korrektur.paare, frageOffen && !z.klein ? kleine()[0] : null);
     if (document.activeElement !== d.taktartFrei || fest) {
       d.taktart.value = inListe ? wert : '';
       d.taktartFrei.classList.toggle('hidden', inListe);
@@ -6424,15 +6841,19 @@ function mdArtikel(text) {
 }
 function renderWissen() {
   const box = $('wissen'), a = WISSEN.find(x => x.datei === state.wissen);
-  if (a && box.dataset.gezeigt === a.datei) return;   // Artikel nicht bei jedem Zeichnen neu aufbauen
-  box.dataset.gezeigt = a ? a.datei : '';
+  const schluessel = (a ? a.datei : '') + (rueckweg ? '|' + rueckweg.tab : '');
+  if (a && box.dataset.gezeigt === schluessel) return;   // Artikel nicht bei jedem Zeichnen neu aufbauen
+  box.dataset.gezeigt = schluessel;
+  // nach einem Sprung aus der App (zuArtikel): „← zurück zu …“ oben und am Ende des Artikels
+  const rk = rueckweg ? `<button class="btn rueck-artikel">${esc(TEXTE.wissen.zurueckZu(TEXTE.einstieg[rueckweg.tab] || ''))}</button>` : '';
   if (!a) {
-    box.innerHTML = WISSEN.length ? '<div class="wissen-liste">' + WISSEN.map(x => `<button data-datei="${esc(x.datei)}"><b>${esc(x.titel)}</b>`
+    box.innerHTML = rk + (WISSEN.length ? '<div class="wissen-liste">' + WISSEN.map(x => `<button data-datei="${esc(x.datei)}"><b>${esc(x.titel)}</b>`
       + (x.stand ? `<small>${esc(T('wissen.stand') + x.stand)}</small>` : '') + '</button>').join('') + '</div>'
-      : `<p class="muted">${esc(T('wissen.leer'))}</p>`;
+      : `<p class="muted">${esc(T('wissen.leer'))}</p>`);
     return;
   }
-  box.innerHTML = `<button class="btn zurueck">${esc(T('wissen.uebersicht'))}</button><article class="artikel">${mdArtikel(a.text)}</article>`;
+  box.innerHTML = `<div class="artikel-knoepfe">${rk}<button class="btn zurueck">${esc(T('wissen.uebersicht'))}</button></div>`
+    + `<article class="artikel">${mdArtikel(a.text)}</article>` + (rk ? `<div class="artikel-knoepfe">${rk}</div>` : '');
 }
 
 // ================= Anzeigezustand =================
@@ -6554,6 +6975,7 @@ function render() {
   if (state.tab !== letzterReiter) { letzterReiter = state.tab; stoppe(); Akkordfolge.stopp(); }   // Wechsel des Einstiegs hält die Wiedergabe an
   if (document.activeElement !== $('cTextIn')) $('cTextIn').value = state.cText;
   if (document.activeElement !== $('cNameIn')) $('cNameIn').value = state.cName;
+  zeigeAkkordEingabe();
   // °7 nur bei vermindert sinnvoll
   $('cSeventh').querySelector('[value=dim7]').disabled = state.cBase !== 'dim';
   if (state.cSeventh === 'dim7' && state.cBase !== 'dim') state.cSeventh = '7', $('cSeventh').value = '7';
@@ -6636,10 +7058,12 @@ on('char', 'change', e => state.char = e.target.checked);
 on('german', 'change', e => state.german = e.target.checked);
 on('ton', 'change', e => { state.ton = e.target.checked; if (!state.ton) { stoppe(); Akkordfolge.stopp(); } });
 on('tempo', 'input', e => state.tempo = +e.target.value);
+// Grenzen von Regler und Zahlenfeld aus TEMPO_MIN / TEMPO_MAX (eine Stelle)
+['tempo', 'tempoZahl'].forEach(id => { $(id).min = TEMPO_MIN; $(id).max = TEMPO_MAX; });
 // Tempo als Zahl (Befund C): Enter oder Verlassen übernimmt, außerhalb des Bereichs auf die Grenze
 $('tempoZahl').addEventListener('change', () => {
   const v = Math.round(+$('tempoZahl').value);
-  if (Number.isFinite(v) && $('tempoZahl').value !== '') state.tempo = Math.max(TEMPO_MIN, Math.min(TEMPO_MAX, v));
+  if (Number.isFinite(v) && $('tempoZahl').value !== '') state.tempo = tempoInGrenzen(v);
   $('tempoZahl').value = state.tempo;
   render();
 });
@@ -6686,7 +7110,26 @@ on('cSeventh', 'change', e => { state.cSeventh = e.target.value; state.cPick = 0
 on('cBass', 'change', e => { state.cBass = +e.target.value; state.cPick = 0; });
 on('cOverlay', 'change', e => state.cOverlay = e.target.checked);
 on('cTextIn', 'input', e => { state.cText = e.target.value; state.cPick = 0; });
-on('cNameIn', 'input', e => { state.cName = e.target.value; state.cPick = 0; });
+on('cNameIn', 'input', e => { state.cName = e.target.value; state.cPick = 0; akkEingabe = null; });
+// Feld „Akkordname“ beim Bestätigen (Enter, Verlassen) vereinheitlichen, nach denselben Regeln wie die Folge
+// (Befund 2): Korrektur mit „rückgängig“, Rückfrage zum einzelnen Kleinbuchstaben; die Wahl gilt nur für diesen
+// Namen und wird nicht gespeichert. akkEingabe: { vorher, klein, kleinVorher, paare, name (Ergebnis), frage }
+let akkEingabe = null, akkKm = null;
+function bestaetigeAkkordname(klein = akkEingabe && akkEingabe.name === state.cName ? akkEingabe.klein : null, weiter = false) {
+  const e = vereinheitlicheEingabe(state.cName, (t, f) => t.trim() ? f(t.trim()) : t, klein);
+  const alt = weiter && akkEingabe ? akkEingabe : { vorher: state.cName, kleinVorher: null, paare: [] };
+  akkEingabe = { ...alt, klein, paare: alt.paare.concat(e.paare.filter(p => !alt.paare.some(q => q[0] === p[0]))), name: e.text, frage: e.kleine[0] || null };
+  if (e.text !== state.cName) { state.cName = e.text; state.cPick = 0; }
+  $('cNameIn').value = state.cName;
+  render();
+}
+function zeigeAkkordEingabe() {
+  if (!akkKm) return;
+  const a = akkEingabe && akkEingabe.name === state.cName ? akkEingabe : null;   // anderer Name (gängiger Akkord …): vergessen
+  akkKm.zeige(a && a.paare, a && !a.klein ? a.frage : null);
+}
+$('cNameIn').addEventListener('change', () => bestaetigeAkkordname());
+$('cNameIn').addEventListener('keydown', ev => { if (ev.key === 'Enter' && !ev.isComposing) { ev.preventDefault(); bestaetigeAkkordname(); } });
 on('gripClear', 'click', () => { state.grip = leererGriff(); state.cPick = 0; });
 
 // Blättern durch die sichtbaren Griffe: „alle Akkordtöne“, dann die Griffe der Liste. Kein Umlauf: am Anfang
@@ -6795,11 +7238,12 @@ document.addEventListener('keydown', e => {
   else blaettern(e.key === 'ArrowLeft' ? -1 : 1);
 });
 [['tabs', 'tab'], ['label', 'label'], ['cmode', 'cmode']].forEach(([id, key]) =>
-  document.querySelectorAll(`#${id} button`).forEach(b => b.onclick = () => { state[key] = b.dataset.v; state.cPick = 0; render(); }));
+  document.querySelectorAll(`#${id} button`).forEach(b => b.onclick = () => { if (id === 'tabs') verlasseRueckweg(); state[key] = b.dataset.v; state.cPick = 0; render(); }));
 document.querySelectorAll('#stufe button').forEach(b => b.onclick = () => { state.stufe = b.dataset.v; render(); });
 $('zahnrad').onclick = () => { einstellungenOffen = !einstellungenOffen; render(); };
 // Nachschlagen: Artikel öffnen (Übersicht, Links zwischen Artikeln), zurück zur Übersicht
 $('wissen').addEventListener('click', e => {
+  if (e.target.closest('.rueck-artikel')) { e.preventDefault(); rueckKnopf(); return; }
   const z = e.target.closest('.zurueck'), a = e.target.closest('[data-datei]');
   if (!z && !a) return;
   e.preventDefault();
@@ -6807,6 +7251,17 @@ $('wissen').addEventListener('click', e => {
   render();
   window.scrollTo(0, 0);
 });
+// Hilfe „?“ am Feld „Akkordname“ (Einstieg „Akkord“), Bereich unter der Zeile
+{ const h = hilfeBaustein('akkordname'); $('cNameIn').after(h.knopf); $('cNameIn').closest('.ctl').after(h.bereich);
+  // Korrektur und Rückfrage unter der Hilfe
+  akkKm = korrekturBaustein('akkord', {
+    rueckgaengig() {
+      if (!akkEingabe) return;
+      state.cName = akkEingabe.vorher; state.cPick = 0; akkEingabe = null; $('cNameIn').value = state.cName; render();
+    },
+    waehleKlein: art => bestaetigeAkkordname(art, true)
+  });
+  h.bereich.after(akkKm.korrektur, akkKm.frage); }
 // Akkordfolge an die App binden (die einzigen Stellen, an denen der Baustein die App berührt); der Akkord der
 // Folge steht in state.lied, getrennt vom Einstieg „Akkord“
 Akkordfolge.einbauen($('folge'), {
@@ -6817,6 +7272,13 @@ Akkordfolge.einbauen($('folge'), {
   istGaengig: name => istGaengig(name),
   kapoPruefbar: () => state.tuning === 'std',
   gueltig: name => parseChordName(name).error === undefined,
+  // Block „Eingabe der Folge“: Tonname ohne Zusatz (für den einzelnen Kleinbuchstaben), einheitliche Schreibweise
+  // eines Akkordnamens (Grund- und Basston wie in der App, Akkordtyp unverändert), Hilfe „?“
+  // Regeln der Akkord-Eingabe (eine Stelle für alle Felder) und der Baustein für Korrektur und Rückfrage
+  eingabe: { istKlein: w => istKleinerTon(w), einheitlich: (w, klein) => einheitlicherName(w, klein),
+             vereinheitliche: (text, ersetze, klein) => vereinheitlicheEingabe(text, ersetze, klein),
+             korrektur: (art, h) => korrekturBaustein(art, h) },
+  hilfe: schluessel => hilfeBaustein(schluessel),
   waehleAkkord(name, lage) {
     state.tab = 'lied'; state.lied.cName = name; state.lied.cPick = 0;
     folgeGriff = { lage };

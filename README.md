@@ -224,6 +224,31 @@ aufklappbarer Bereich im Reiter „Akkorde“.
   `B` ↔ `B♭`), samt einem von einer Vorlage gesetzten Namen („… in H“ ↔ „… in B“). Unbekannte Namen stehen unter dem Feld („Nicht
   erkannt: Xm“) und sind in der Reihe durchgestrichen. Darunter die Folge als Reihe antippbarer
   Akkorde, nach Takten gruppiert.
+  - **Vereinheitlichen** (Block „Eingabe der Folge“, 17.12.2026): Bei Enter bzw. beim Verlassen des
+    Felds schreibt die App jeden erkannten Akkord einheitlich zurück: Grund- und Basston wie in der
+    App geschrieben (`am` → `Am`, `FIS7` → `Fis7` bzw. `F♯7` ohne „Deutsch“, `cmaj7` → `Cmaj7`,
+    `G/h` → `G/H`), der Akkordtyp bleibt, wie er getippt ist; Takte, Punkte, Vermerke und Unlesbares
+    bleiben. Darunter steht „korrigiert: am → Am, …“ mit Knopf **„rückgängig“** (bis zum nächsten
+    Tippen). Akkordreihe und Griffbilder zeigen schon vor dem Bestätigen die einheitlichen Namen,
+    `c` und `C` sind also ein Akkord. Ändert sich dabei die Bedeutung des ersten Akkords nicht, bleibt
+    eine von Hand korrigierte Tonart.
+  - **Einzelner Kleinbuchstabe** ohne Zusatz (`c`, `a`, `fis`, auch `es`, `b`): mehrdeutig, weil alte
+    Liederbücher Moll klein schreiben. Beim Bestätigen fragt die App einmal je Folge: „„a“ klein
+    geschrieben: [A-Dur] [a-Moll (alte Liederbuch-Schreibweise)]“. Die Wahl gilt für alle einzelnen
+    Kleinbuchstaben der Folge (auch später getippte) und wird mit ihr gespeichert (`klein`); bis zur
+    Antwort gilt Dur, und die Buchstaben bleiben klein im Feld. Eine Vorlage, eine geladene Folge
+    oder ein geleertes Feld beginnen ohne Wahl. „rückgängig“ nimmt auch die Wahl zurück. Bei
+    „Kapo 2: …“ gilt die Wahl der Folge, ohne Wahl Dur (keine Rückfrage).
+  - **Hilfe:** Im leeren Feld steht `z. B. C | Am | F G`; der lange Hinweis daneben ist entfallen.
+    Der Knopf **„?“** am Feld klappt darunter eine Hilfe auf (Beispiele für Takte, Punkte, Vermerke,
+    „Kapo 2:“, deutsche Namen, Bass, Kleinbuchstaben; Link zum Artikel „Taktarten“ im Einstieg
+    „Nachschlagen“). Dasselbe „?“ hat das Feld „Akkordname“ im Einstieg „Akkord“ (Schreibweisen der
+    Akkordtypen und Kleinschreibung; ersetzt den früheren Hinweis in „Mehr“).
+  - **Feld „Akkordname“** (Befund 2, 17.12.2026): dieselben Regeln wie die Folge, aus derselben Stelle
+    im Code. Bei Enter bzw. Verlassen `am` → `Am` mit „korrigiert: am → Am“ und „rückgängig“; bei einem
+    einzelnen Kleinbuchstaben (`a`) dieselbe Rückfrage, die Wahl gilt nur für diesen Namen und wird
+    nicht gespeichert (bis zur Antwort Dur). Ein anderer Name (z. B. ein gängiger Akkord angetippt)
+    blendet Korrektur und Rückfrage aus.
 - **Tonart** (Auswahlfeld mit Tongeschlecht, „C-Dur“, „A-Moll“, Schreibweise nach „Deutsch“;
   daneben „−“ / „+“ für einen Halbton tiefer/höher; Transponieren, aus Stufe 3 vorgezogen):
   - **Woher:** Beim Eintippen gilt die Tonart des **ersten Akkords**: Akkordtyp mit kleiner Terz
@@ -380,7 +405,7 @@ aufklappbarer Bereich im Reiter „Akkorde“.
     "takte": [{ "taktart": "3/4", "akkorde": [{ "akkord": "Am", "schlaege": 3 }] },
               { "taktart": "3/4", "akkorde": [{ "akkord": "Am", "schlaege": 2 }, { "akkord": "G", "schlaege": 1 }] },
               { "taktart": "4/4", "akkorde": [{ "akkord": "C", "schlaege": 4 }] }],
-    "moll": true, "deutsch": true, "kapo": 0 }
+    "moll": true, "deutsch": true, "kapo": 0, "klein": "moll" }
   ```
 
   `grundton` 0–11 (C = 0, Tonart der Folge), `taktart` die Taktart des Felds „Taktart“ (gilt bis zum
@@ -394,10 +419,11 @@ aufklappbarer Bereich im Reiter „Akkorde“.
   Namen, gleichmäßig geteilt, wie sie bisher klangen), `moll` Tongeschlecht der Tonart (Moll bzw. Dur; fehlt es, gilt der erste Akkord), `deutsch` die
   Schreibweise der Namen (`true`: H, B = B♭, Fis; `false`: B, B♭, F♯), `kapo` Bund des
   Kapodasters (0 = ohne, 1–9; die Akkorde stehen immer klingend; Folgen ohne `kapo`, von vor
-  Stufe 3, laden ohne Kapo). Folgen ohne `deutsch` (von
+  Stufe 3, laden ohne Kapo), `klein` (wahlweise, `"dur"` oder `"moll"`): Antwort auf die Rückfrage,
+  was ein einzelner Kleinbuchstabe heißt; fehlt = noch nicht gefragt (Dur). Folgen ohne `deutsch` (von
   vor dieser Version) gelten als in der Schreibweise der App und werden beim Laden einmal sauber
   geschrieben. Der Eintrag `akkordfolgen-v1` enthält dazu den Arbeitsstand (`text`, `grundton`,
-  `moll`, `deutsch`, `kapo`, `taktart`, `erster` (erster Akkord, aus dem die Tonart zuletzt bestimmt wurde), `name`,
+  `moll`, `deutsch`, `kapo`, `taktart`, `klein`, `erster` (erster Akkord, aus dem die Tonart zuletzt bestimmt wurde), `name`,
   `wiederholen`, `index`) und `gespeichert` (Liste solcher Folgen); das frühere Feld `offen`
   (Bereich aufgeklappt) entfällt.
 - **Code:** eigener Baustein `Akkordfolge` im Skript (Eingabe, Vorlagen, Abspielen, Speichern,
@@ -451,7 +477,15 @@ Das Nachschlagewerk Musiktheorie aus `docs/wissen/` in der App, offline: Übersi
 Stand jedes Artikels, ein Tipp öffnet den Artikel, „← Übersicht“ führt zurück. Links auf andere
 Artikel öffnen diese in der App, Quellen-Links öffnen ein neues Fenster. Angezeigt werden
 Überschriften, Absätze, Listen, Tabellen, Kästen (Zitatblöcke), fett, kursiv und Code. Der
-geöffnete Artikel wird gespeichert. Reihenfolge wie in der Tabelle „Inhalt“ in
+geöffnete Artikel wird gespeichert. **Rücksprung** (Befund 1, Block „Eingabe der Folge“, Muster für
+jeden Link aus der App in einen Artikel): Wer über einen Link der App (z. B. aus der Hilfe „?“) in
+einen Artikel springt, sieht oben und am Ende „← zurück zu Lied / Akkordfolge“ (bzw. dem Einstieg,
+aus dem er kam), neben „← Übersicht“; auch nach einem Umweg über die Übersicht oder andere Artikel.
+Zurück heißt: derselbe Einstieg an derselben Scrollposition, mit seinem Zustand (aufgeklappte Hilfe
+bleibt offen); „Nachschlagen“ zeigt danach wieder den Artikel von vorher. Am Laptop tut die
+Zurück-Taste des Browsers (Alt+←) dasselbe; nur dieser Sprung legt einen Eintrag in den Verlauf.
+Ein Wechsel des Einstiegs über die Leiste beendet den Rücksprung (der Knopf verschwindet). Nicht
+gespeichert; im Skript `zuArtikel(datei)`. Reihenfolge wie in der Tabelle „Inhalt“ in
 `docs/wissen/README.md`. Neue oder geänderte Artikel kommen mit
 `python werkzeuge/akkordtypen_einbauen.py` in die App.
 
@@ -517,6 +551,13 @@ Die Tonhöhe ergibt sich aus Stimmung und Bund.
 
 Im Umbau Stufe 1 angelegt, noch nicht genutzt (Rahmen in `docs/anforderungen.md`):
 
+- **Eine Stelle je Regel** (Befund 2, 17.12.2026): Akkordnamen zerlegt nur `zerlegeAkkord`
+  (Grundton, Akkordtyp, Basston; `parseChordName` und `akkordTeile` lesen ihr Ergebnis), Tonnamen
+  liest nur `parseNoteSpelled` (auch die Namen der Stimmungen, dort international), die Regeln der
+  Akkord-Eingabe (einheitliche Schreibweise, einzelner Kleinbuchstabe) stehen nur in
+  `einheitlicherName` / `vereinheitlicheEingabe`, Korrektur und Rückfrage zeigt nur
+  `korrekturBaustein`; Tempo-Grenzen nur `TEMPO_MIN` / `TEMPO_MAX` mit `tempoInGrenzen` (auch Regler
+  und Zahlenfeld). Jedes künftige Eingabefeld für Akkordnamen nutzt diese Stellen.
 - **Saiten und Stimmung als Daten:** Die Saitenzahl kommt aus der Stimmung (`saiten()`), keine
   feste 6 in Griffsuche, Positionen, Griffbrett und Abspielen.
 - **Texte an einer Stelle:** alle Texte der Bedienung in `TEXTE` im Skript; im HTML nur Schlüssel
@@ -617,4 +658,16 @@ bzw. Verlassen, Tempo als Zahl mit Grenzen, Vorzähler zwei Takte mit großen Za
 Laptop (Andreas, 17.12.2026); Befunde E–G (17.12.2026): Edge, automatisch (Feld deaktiviert ohne
 Pfeil, gleiche Zeilenhöhe; Tempo-Umrechnung 3/4 ↔ 6/8, 4/4 ↔ 7/8, Grenzen, kein Umrechnen bei
 Vermerken, Achtel nachgemessen gleich schnell; Zahlen des Vorzählers in 4/4, 3/4, 6/8, 7/8);
-kurzer Laptop-Test und iPad-Safari offen.
+Laptop und iPad-Safari (Andreas, 17.12.2026). Eingabe der Folge: Korrektur und Hilfe (17.12.2026):
+Edge, automatisch mit echten Tastendrücken (Vereinheitlichen deutsch und international, Korrektur
+und „rückgängig“, `c` und `C` ein Akkord, Rückfrage Kleinbuchstabe mit Dur und Moll, Tonart folgt,
+Wahl gilt weiter, gespeichert und geladen, zurückgesetzt bei Vorlage und leerem Feld, Verlassen des
+Felds bestätigt, „Kapo n:“ unverändert, Unlesbares bleibt; Hilfe „?“ an beiden Feldern, Link in den
+Artikel, 820 und 390 px breit; Artikel 7 eingebettet; alle Einstiege ohne Skriptfehler); Laptop
+(Andreas, 17.12.2026); Befund 1 Rücksprung aus dem Artikel (17.12.2026): Edge, automatisch (Knopf
+oben und unten, zurück an dieselbe Scrollposition mit offener Hilfe, Browser-Zurück, Umweg über
+Übersicht und anderen Artikel, Leiste beendet den Rücksprung); Nachtest Schritt 5 (Andreas,
+17.12.2026); Befund 2 Akkordname (17.12.2026): Edge, automatisch (acht Eingaben in beiden
+Schreibweisen ergeben in Folge und Akkordname dasselbe; Korrektur, rückgängig, Rückfrage, Verlassen
+bestätigt; gemeinsame Zerlegung in 22 680 Fällen gleich wie vorher; Saitennamen aller Stimmungen
+unverändert; alle Einstiege ohne Skriptfehler); Nachtest „Akkordname“ und iPad-Safari offen.
