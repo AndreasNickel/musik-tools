@@ -57,8 +57,14 @@ erledigte Aufgaben in `ARCHIV.md`.
   - Testfälle: `Take Five`-artig `[5/4 (3+2)] Ebm . . Bbm7 . |` (Klickmuster stark-leise-leise-mittel-
     leise); `[7/4]` sieben Schläge; `[3/4] Am | Am | Am | [4/4] Am |` Wechsel hörbar und in der
     Schlaganzeige sichtbar; Tap bei ca. 90 ergibt 88–92
-  - **Nachschlagewerk:** neuer Artikel `docs/wissen/taktarten.md` (Chat, 17.12.2026, in
-    `docs/wissen/README.md` als Nr. 3 eingetragen) per Skript einbetten; sein Abschnitt 7 beschreibt
+  - **Wiederholen** (Wunsch Andreas, 17.12.2026): Das Kästchen „Wiederholen“ der Akkordfolge
+    wandert aus dem Lied-Bereich in die Fußleiste neben den Abspielknopf (im Einstieg „Lied“ also
+    neben „Folge abspielen“). Der Hinweis „Tempo … (Regler unten)“ neben den Pfeilen entfällt, die
+    Taktzahl („3 Takte“) bleibt bei der Folge. In anderen Einstiegen erscheint „Wiederholen“ nur, wo
+    Wiederholen sinnvoll ist (Skala, Arpeggio), sonst nicht
+  - **Nachschlagewerk:** neue Artikel `docs/wissen/taktarten.md` (Nr. 3) und
+    `docs/wissen/geliehene-akkorde-und-modulation.md` (Nr. 4) und `docs/wissen/der-blues.md` (Nr. 5) (Chat, 17.12.2026, in
+    `docs/wissen/README.md` eingetragen) per Skript einbetten; Artikel 3 sein Abschnitt 7 beschreibt
     das Ausprobieren mit dem Metronom – Schreibweisen dort bei Bedarf an die Umsetzung anpassen und
     Abweichungen unten melden
   - Funktioniert in Edge und iPad-Safari, offline; README (Bedienung und Datenformat) ergänzt

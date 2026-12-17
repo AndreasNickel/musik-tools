@@ -28,6 +28,8 @@ Strg+Umschalt+V).
 | 1 | [Wie Akkorde zusammenspielen](wie-akkorde-zusammenspielen.md) | mit Quellen |
 | 2 | [Typische Akkordfolgen](typische-akkordfolgen.md) | mit Quellen |
 | 3 | [Taktarten](taktarten.md) | mit Quellen |
+| 4 | [Geliehene Akkorde und Modulation](geliehene-akkorde-und-modulation.md) | mit Quellen |
+| 5 | [Der Blues](der-blues.md) | mit Quellen |
 
 ## Geplante Themen (logische Reihenfolge)
 
@@ -36,12 +38,10 @@ Einsteiger, dann Vertiefung.
 
 | Nr. | Thema | Warum jetzt |
 |---|---|---|
-| 3 | **Der Blues** – 12-Takt-Schema, Shuffle, Blue Notes, Dur- und Moll-Pentatonik darüber | Grundlage für Blues-Begleitung und Solospiel |
 | 4 | **Intervalle** – Namen, Abstände in Bünden, Klang, Eselsbrücken mit Liedanfängen | Basis für alles; wichtig für Einsteiger |
 | 5 | **Tonleitern und Tonarten** – Dur/Moll, Vorzeichen, Quintenzirkel, Paralleltonarten | erklärt, warum die App bestimmte Töne zeigt |
 | 6 | **Wie ein Akkord gebaut ist** – Dreiklänge, Septakkorde, Erweiterungen, Umkehrungen, Akkordsymbole lesen | ergänzt „Akkordlehre“ in der App |
 | 7 | **Rhythmus und Groove** – gerade und Shuffle, Synkopen, Notenwerte (Taktarten: siehe Artikel 3) | Grundlage für Stilmuster der Backing Tracks |
 | 8 | **Kirchentonarten in der Praxis** – wann Dorisch, Mixolydisch, Lydisch klingen | vertieft „Skala erklärt“ |
-| 9 | **Geliehene Akkorde und Modulation** – Fm in C-Dur, ♭VII, Tonartwechsel | häufig im Pop, oft unverstanden |
 | 10 | **Stimmung und Klang** – Obertöne, gleichstufige Stimmung, warum Gitarren nie ganz rein stimmen | Hintergrund, auch für den Klavierklang |
 | 11 | **Stile, Teil 1: Funk-Gitarre** – Sechzehntel-Anschlag mit Dämpfen, kleine Akkordformen (9, 7♯9, m7), Slides und Verzierungen in der Griffform, Einzeltonlinien; Beispiele „im Stil von“ als Tabulatur | Beginn einer Reihe zu Stilen (danach z. B. Blues, Rock, Country, Reggae, Bossa Nova); Wunsch von Andreas 15.12.2026 |
