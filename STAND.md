@@ -11,7 +11,7 @@ erledigte Aufgaben in `ARCHIV.md`.
 
 | Tool | Status | Nächster Schritt | Wo |
 |---|---|---|---|
-| Skalen & Akkorde – Griffbrett | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz; Akkordname und Griffliste gemergt (PR #1), iPad getestet; Erklär-Knöpfe gemergt (PR #2, 07.12.2026); Positionen-Text und Funktionstexte gemergt (PR #3, 09.12.2026); Skala erklärt gemergt (PR #4, 09.12.2026), iPad getestet; Töne abspielen gemergt (PR #5, 09.12.2026), iPad getestet; Skala über Akkord nach Position gemergt (PR #6, 14.12.2026), iPad getestet; Doppel- und Zwischendominanten gemergt (PR #7, 14.12.2026), iPad getestet; Dur-Dominante in Moll und Moll-Skalennamen gemergt (PR #8, 14.12.2026), iPad getestet; Klavierklang und gemeinsames Tempo gemergt (PR #9, 14.12.2026), iPad getestet; Umbau Stufe 1 „Neuer Rahmen“ mit Akkordfolge, Tonart/Transponieren und Moll-Blues gemergt (PR #11, enthält PR #10, 15.12.2026), Laptop und iPad getestet; Nacharbeit Stufe 1 und Umbau Stufe 2 „Akkord Einfach“ (gängige Akkorde, senkrechtes Griffbild, Fingersatz, Ansichtsstufen) gemergt (PR #12, #13, 15.12.2026), Laptop und iPad getestet; Umbau Stufe 3 „Lied“ (Griffbilder, Kapo, Zieltöne, Tonart korrigieren) gemergt (PR #14, 17.12.2026), Laptop und iPad getestet; Umbau Stufe 4 „Metronom und Taktarten“ gemergt (PR #15, 17.12.2026), Laptop und iPad getestet; Eingabe der Folge (Vereinheitlichen, Kleinbuchstaben, Hilfe „?“) in PR #16 | Andreas: Test PR #16 „Eingabe der Folge“ (siehe Block); dann Stufe 5 | `pentatonik/` |
+| Skalen & Akkorde – Griffbrett | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz; Akkordname und Griffliste gemergt (PR #1), iPad getestet; Erklär-Knöpfe gemergt (PR #2, 07.12.2026); Positionen-Text und Funktionstexte gemergt (PR #3, 09.12.2026); Skala erklärt gemergt (PR #4, 09.12.2026), iPad getestet; Töne abspielen gemergt (PR #5, 09.12.2026), iPad getestet; Skala über Akkord nach Position gemergt (PR #6, 14.12.2026), iPad getestet; Doppel- und Zwischendominanten gemergt (PR #7, 14.12.2026), iPad getestet; Dur-Dominante in Moll und Moll-Skalennamen gemergt (PR #8, 14.12.2026), iPad getestet; Klavierklang und gemeinsames Tempo gemergt (PR #9, 14.12.2026), iPad getestet; Umbau Stufe 1 „Neuer Rahmen“ mit Akkordfolge, Tonart/Transponieren und Moll-Blues gemergt (PR #11, enthält PR #10, 15.12.2026), Laptop und iPad getestet; Nacharbeit Stufe 1 und Umbau Stufe 2 „Akkord Einfach“ (gängige Akkorde, senkrechtes Griffbild, Fingersatz, Ansichtsstufen) gemergt (PR #12, #13, 15.12.2026), Laptop und iPad getestet; Umbau Stufe 3 „Lied“ (Griffbilder, Kapo, Zieltöne, Tonart korrigieren) gemergt (PR #14, 17.12.2026), Laptop und iPad getestet; Umbau Stufe 4 „Metronom und Taktarten“ gemergt (PR #15, 17.12.2026), Laptop und iPad getestet; Eingabe der Folge (Vereinheitlichen, Kleinbuchstaben, Hilfe „?“, Rücksprung aus Artikeln) gemergt (PR #16, 17.12.2026), Laptop getestet | Andreas: iPad-Test PR #16 „Eingabe der Folge“ (siehe Block); dann Stufe 5a | `pentatonik/` |
 
 ## Geplant
 
@@ -209,10 +209,13 @@ erledigte Aufgaben in `ARCHIV.md`.
           beiden Feldern gleich; alle Tests grün; README ergänzt. Übrige Funde unten als Fragen
   - [x] Nachtest Schritt 5 (Rückweg aus dem Artikel, Commit `770c486`) durch Andreas am Laptop
         (17.12.2026): in Ordnung; einziger neuer Befund ist Befund 2
-  - [ ] Nach Befund 2: Nachtest Schritt 8 „Akkordname“ am Laptop, mergen, dann Test auf dem iPad
-- **Nächster Handgriff:** Andreas: Nachtest Schritt 8 „Akkordname“ (PR #16, „Nachtrag 2“); dann mergen und iPad (Schritte 1, 3, 5, 8)
-- **Wartet auf Andreas:** Nachtest Schritt 8 PR #16
-- **Wo:** Branch `eingabe-hilfe` (ausgecheckt), PR #16; `pentatonik/index.html`, `README.md`
+  - [x] Nachtest Schritt 8 „Akkordname“ durch Andreas am Laptop (17.12.2026): passt
+  - [x] PR #16 gemergt (17.12.2026, auf Wunsch von Andreas, Merge-Commit `3039f7b`); GitHub Pages neu
+        gebaut, veröffentlichte `pentatonik/index.html` gleich `main`
+  - [ ] Test auf dem iPad (Andreas; Schritte 1, 3, 5 und 8 der Testanleitung PR #16)
+- **Nächster Handgriff:** Andreas: iPad-Test (PR #16, Schritte 1, 3, 5, 8); danach Block archivieren und Teilstufe 5a
+- **Wartet auf Andreas:** iPad-Test PR #16
+- **Wo:** `main` (PR #16 gemergt; Branch `eingabe-hilfe` besteht noch); `pentatonik/index.html`, `README.md`
 - **Nicht gesichert:** –
 - **Auftrag:**
 - **Fragen an den Chat:**
