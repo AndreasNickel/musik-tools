@@ -17,7 +17,7 @@ stolperfallen:
   - Texte der Bedienung stehen in TEXTE im Skript, im HTML nur Schlüssel (data-t …)
   - Klang nur über INSTRUMENTE (spiele, anschlag) und ton(); kein AudioContext außerhalb davon (Weiche für Samples); Zeitpunkte im Takt nur über den Taktgeber Uhr und taktart() (Metronom, Vorzähler, Abspielen)
   - Hilfe „?“ an einem Bedienelement nur über hilfeBaustein() mit Text in TEXTE.hilfe (Muster für die ganze App)
-  - Eine Stelle je Regel: Akkordnamen zerlegen nur zerlegeAkkord(), Tonnamen lesen nur parseNoteSpelled(), Regeln der Akkord-Eingabe nur einheitlicherName() / vereinheitlicheEingabe() mit korrekturBaustein(); neue Eingabefelder für Akkordnamen nutzen sie
+  - Eine Stelle je Regel – Akkordnamen zerlegen nur zerlegeAkkord(), Tonnamen lesen nur parseNoteSpelled(), Regeln der Akkord-Eingabe nur einheitlicherName() / vereinheitlicheEingabe() mit korrekturBaustein(); neue Eingabefelder für Akkordnamen nutzen sie
   - Links aus der App in einen Artikel nur über zuArtikel(datei) (Rücksprung „← zurück zu …“ und Browser-Zurück)
   - Elemente, die nur ab einer Ansichtsstufe erscheinen, über data-ab bzw. data-ab-akkord / data-ab-lied kennzeichnen, nicht im Skript aus- und einblenden
 ---
