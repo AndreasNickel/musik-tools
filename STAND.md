@@ -11,7 +11,7 @@ erledigte Aufgaben in `ARCHIV.md`.
 
 | Tool | Status | Nächster Schritt | Wo |
 |---|---|---|---|
-| Skalen & Akkorde – Griffbrett | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz; Akkordname und Griffliste gemergt (PR #1), iPad getestet; Erklär-Knöpfe gemergt (PR #2, 07.12.2026); Positionen-Text und Funktionstexte gemergt (PR #3, 09.12.2026); Skala erklärt gemergt (PR #4, 09.12.2026), iPad getestet; Töne abspielen gemergt (PR #5, 09.12.2026), iPad getestet; Skala über Akkord nach Position gemergt (PR #6, 14.12.2026), iPad getestet; Doppel- und Zwischendominanten gemergt (PR #7, 14.12.2026), iPad getestet; Dur-Dominante in Moll und Moll-Skalennamen gemergt (PR #8, 14.12.2026), iPad getestet; Klavierklang und gemeinsames Tempo gemergt (PR #9, 14.12.2026), iPad getestet; Umbau Stufe 1 „Neuer Rahmen“ mit Akkordfolge, Tonart/Transponieren und Moll-Blues gemergt (PR #11, enthält PR #10, 15.12.2026), Laptop und iPad getestet; Nacharbeit Stufe 1 und Umbau Stufe 2 „Akkord Einfach“ (gängige Akkorde, senkrechtes Griffbild, Fingersatz, Ansichtsstufen) gemergt (PR #12, #13, 15.12.2026), Laptop und iPad getestet; Umbau Stufe 3 „Lied“ (Griffbilder, Kapo, Zieltöne, Tonart korrigieren) gemergt (PR #14, 17.12.2026), Laptop und iPad getestet; Umbau Stufe 4 „Metronom und Taktarten“ gemergt (PR #15, 17.12.2026), Laptop und iPad getestet; Eingabe der Folge (Vereinheitlichen, Kleinbuchstaben, Hilfe „?“, Rücksprung aus Artikeln) gemergt (PR #16, 17.12.2026), Laptop getestet | Andreas: iPad-Test PR #16 „Eingabe der Folge“ (siehe Block); dann Stufe 5a | `pentatonik/` |
+| Skalen & Akkorde – Griffbrett | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz; Akkordname und Griffliste gemergt (PR #1), iPad getestet; Erklär-Knöpfe gemergt (PR #2, 07.12.2026); Positionen-Text und Funktionstexte gemergt (PR #3, 09.12.2026); Skala erklärt gemergt (PR #4, 09.12.2026), iPad getestet; Töne abspielen gemergt (PR #5, 09.12.2026), iPad getestet; Skala über Akkord nach Position gemergt (PR #6, 14.12.2026), iPad getestet; Doppel- und Zwischendominanten gemergt (PR #7, 14.12.2026), iPad getestet; Dur-Dominante in Moll und Moll-Skalennamen gemergt (PR #8, 14.12.2026), iPad getestet; Klavierklang und gemeinsames Tempo gemergt (PR #9, 14.12.2026), iPad getestet; Umbau Stufe 1 „Neuer Rahmen“ mit Akkordfolge, Tonart/Transponieren und Moll-Blues gemergt (PR #11, enthält PR #10, 15.12.2026), Laptop und iPad getestet; Nacharbeit Stufe 1 und Umbau Stufe 2 „Akkord Einfach“ (gängige Akkorde, senkrechtes Griffbild, Fingersatz, Ansichtsstufen) gemergt (PR #12, #13, 15.12.2026), Laptop und iPad getestet; Umbau Stufe 3 „Lied“ (Griffbilder, Kapo, Zieltöne, Tonart korrigieren) gemergt (PR #14, 17.12.2026), Laptop und iPad getestet; Umbau Stufe 4 „Metronom und Taktarten“ gemergt (PR #15, 17.12.2026), Laptop und iPad getestet; Eingabe der Folge (Vereinheitlichen, Kleinbuchstaben, Hilfe „?“, Rücksprung aus Artikeln) gemergt (PR #16, 17.12.2026), Laptop und iPad getestet (21.12.2026) | Claude Code: Antworten 1, 3–6 aus der Durchsicht (siehe Block „Eingabe der Folge“); dann Stufe 5a | `pentatonik/` |
 
 ## Geplant
 
@@ -212,12 +212,38 @@ erledigte Aufgaben in `ARCHIV.md`.
   - [x] Nachtest Schritt 8 „Akkordname“ durch Andreas am Laptop (17.12.2026): passt
   - [x] PR #16 gemergt (17.12.2026, auf Wunsch von Andreas, Merge-Commit `3039f7b`); GitHub Pages neu
         gebaut, veröffentlichte `pentatonik/index.html` gleich `main`
-  - [ ] Test auf dem iPad (Andreas; Schritte 1, 3, 5 und 8 der Testanleitung PR #16)
-- **Nächster Handgriff:** Andreas: iPad-Test (PR #16, Schritte 1, 3, 5, 8); danach Block archivieren und Teilstufe 5a
-- **Wartet auf Andreas:** iPad-Test PR #16
+  - [x] Test auf dem iPad (Andreas, 21.12.2026; Schritte 1, 3, 5 und 8): alles in Ordnung
+  - [x] Fragen 1–6 von Claude Code (unten) entschieden (Andreas, 21.12.2026: „1–6 passt so“, wie
+        vom Chat empfohlen): 1 eine Stelle, deutsche Regel „A-Dur, a-Moll“ (Dur groß, Moll
+        klein) unabhängig vom Schalter „Deutsch“; 2 ja, aber als eigener Block mit eigenen Tests
+        (berührt die Akkorderkennung), vor der Idee „Lernhinweise“; 3 so lassen (der Baustein
+        bleibt unabhängig); 4 ja, Konstante; 5 ja, überall auf die Grenze setzen; 6 automatischer
+        Test: jedes Beispiel der Hilfe „?“ muss sich lesen lassen
+  - **Pause (Andreas, 17.12.2026, 23:47):** Andreas ist ein paar Tage unterwegs. Beim nächsten
+    „weiter“ bringt ihn der Chat **sehr ausführlich** auf Stand: was seit dem 15.12. gebaut und
+    entschieden wurde (Stufen 1–4, PR #16 mit Befunden 1 und 2), was offen ist (iPad-Test PR #16,
+    Fragen 1–6), was als Nächstes kommt (Teilstufe 5a Klang, dann 5b, 5c; Probeaufnahme nach
+    `docs/eigene-samples.md`), neue Ideen (`IDEEN.md`: „Erklären statt still schlucken“, „Melodieton
+    → passende Akkorde“) und Chat-Aufgaben (Artikel „Wie ein Akkord gebaut ist“, „Melodie und
+    Akkord: harmonisieren“, später „Stimmung und Klang“; Block „Texte in akkordtypen.md
+    durchsehen“). Claude Code beginnt 5a erst nach dem iPad-Test und den Antworten auf 1–6
+  - [ ] Antworten 1, 3–6 umsetzen (Claude Code, eigener kleiner Branch und PR); für Antwort 2 einen
+        eigenen Block „Akkordtypen: eine Tabelle der Grundformen“ unter „Geplant“ anlegen
+- **Nächster Handgriff:** Claude Code: Antworten 1, 3–6 umsetzen (eigener PR), Block für 2 anlegen; PR #16 ist fertig getestet, dieser Block kann nach dem PR zu 1, 3–6 ins Archiv; danach Teilstufe 5a
+- **Wartet auf Andreas:** – (bis zum Test des PR zu den Antworten 1, 3–6)
 - **Wo:** `main` (PR #16 gemergt; Branch `eingabe-hilfe` besteht noch); `pentatonik/index.html`, `README.md`
 - **Nicht gesichert:** –
-- **Auftrag:**
+- **Auftrag:** (Chat, 21.12.2026) Antworten auf die Fragen 1–6:
+  1. Tonartnamen an einer Stelle, deutsche Regel: Dur groß, Moll klein (A-Dur, a-Moll, fis-Moll bzw.
+     f♯-Moll), unabhängig vom Schalter „Deutsch“ (der bestimmt nur H/B und is/es)
+  2. Ja, zusammenführen, aber als eigener Block mit eigenen Tests (Akkorderkennung); Block anlegen,
+     noch nicht umsetzen
+  3. So lassen: Der Baustein Akkordfolge bleibt unabhängig und behält seine eigene Funktion
+  4. Ja, eine Konstante für die Rückfall-Taktart
+  5. Ja, überall auf die Grenze setzen (auch `app.setzeTempo` und geladene Folgen)
+  6. Automatischer Test: Jedes Beispiel der Hilfe „?“ (`TEXTE.hilfe`) muss sich lesen lassen
+  Umsetzung 1, 3–6 in eigenem kleinem Branch und PR mit Testanleitung; erst danach Teilstufe 5a.
+  Die Fragen unten bleiben zum Nachlesen stehen
 - **Fragen an den Chat:**
   1. **Tonart-Namen an drei Stellen, uneinheitlich** (Durchsicht Befund 2): Das Feld „Tonart“ der
      Folge schreibt „A-Moll“ (`TEXTE.folge.tonartName`). „Skala erklärt“ schreibt bei „Deutsch“

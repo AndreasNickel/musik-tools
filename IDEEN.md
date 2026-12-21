@@ -85,6 +85,26 @@ Die beiden Ideen vom 06.12.2026 sind seit 07.12.2026 eine Aufgabe in `STAND.md`
   Anforderungen („Ich möchte typische Begleitfiguren eines Stils lernen, damit ich in einer Band
   mitspielen kann“).
 
+- **17.12.2026 – Erklären statt still schlucken („Lernhinweise“).** Anlass: Andreas gab
+  `Am7/b5#13`, `Am7/b5#11`, `Am7/b5#9` ein und bekam jedes Mal nur Am7♭5, ohne Hinweis, warum.
+  Grund: ♯9 (His = C), ♯11 (Dis = Es) und ♯13 (Fisis = G) sind dieselben Tasten wie kleine Terz,
+  ♭5 und kleine Septime, die schon im Akkord sind. Grundsatz (Andreas, 17.12.2026): **Die App soll
+  beim Lernen helfen; wo sie eine Eingabe anders deutet, verwirft oder vereinfacht, sagt sie kurz,
+  warum** (ein Satz mit den Tönen, ggf. Link in den passenden Artikel). Mögliche Stellen:
+  - Zusatz, der keinen neuen Ton bringt (enharmonisch schon enthalten, z. B. ♯9 über Moll, ♯11
+    neben ♭5, add2 neben 9), Hinweis: „♯9 ist hier dieselbe Taste wie die kleine Terz C“
+  - Schrägstrich, der kein Basston ist (`Am7/b5`): „/ steht sonst für den Basston; üblich ist
+    Am7♭5 oder Aø“
+  - Basston, der schon im Akkord ist (C/E): „Umkehrung: die Terz liegt unten“
+  - Mehrdeutige Namen und Griffe (F2, ein Griff mit mehreren Namen, D°7 = F°7 …): warum mehrere
+  - Ungewohnte Namen nach Transponieren oder Kapo (Ces, Fisis): „klingend H“ gibt es schon, dazu
+    ein Satz, warum die Tonart diesen Namen verlangt
+  - Unübliche Schreibweisen, die die App versteht (Amin, A-, j7), mit der üblichen daneben
+  Umsetzung später als eigener Block: ein Baustein „Hinweis“ (Text aus der Sammlung der
+  Oberflächentexte), die Regeln an der einen Stelle für die Akkord-Eingabe (Befund 2 im Block
+  „Eingabe der Folge“). Laut Andreas auch ein interessantes Merkmal für eine mögliche
+  kommerzielle Version.
+
 ## Nachschlagewerk Musiktheorie
 
 - **07.12.2026 – Offline-Nachschlagewerk.** *Begonnen 14.12.2026: erster Artikel
