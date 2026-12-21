@@ -249,10 +249,10 @@ aufklappbarer Bereich im Reiter „Akkorde“.
     einzelnen Kleinbuchstaben (`a`) dieselbe Rückfrage, die Wahl gilt nur für diesen Namen und wird
     nicht gespeichert (bis zur Antwort Dur). Ein anderer Name (z. B. ein gängiger Akkord angetippt)
     blendet Korrektur und Rückfrage aus.
-- **Tonart** (Auswahlfeld mit Tongeschlecht, „C-Dur“, „A-Moll“, Schreibweise nach „Deutsch“;
+- **Tonart** (Auswahlfeld mit Tongeschlecht, „C-Dur“, „a-Moll“, Schreibweise nach „Deutsch“;
   daneben „−“ / „+“ für einen Halbton tiefer/höher; Transponieren, aus Stufe 3 vorgezogen):
   - **Woher:** Beim Eintippen gilt die Tonart des **ersten Akkords**: Akkordtyp mit kleiner Terz
-    (m, m7, m7♭5, °) ergibt Moll auf seinem Grundton, sonst Dur (`Am | F | C G | E7` → A-Moll,
+    (m, m7, m7♭5, °) ergibt Moll auf seinem Grundton, sonst Dur (`Am | F | C G | E7` → a-Moll,
     `Fmaj7 | G` → F-Dur, `Csus4` → C-Dur). Ist der erste Akkord nicht lesbar, bleibt die bisherige.
     Vorlagen bringen ihre Tonart mit (Grundton der eingestellten Tonart; Moll-Kadenz bei „C-Dur“ →
     C-Moll). Gespeicherte Folgen von vorher bekommen sie beim Laden aus dem ersten Akkord.
@@ -467,9 +467,17 @@ Hinweis, z. B. „Position 4 reicht bis Bund 16 – für die ganze Position mehr
 Anzeigenamen „Dur“, „Natürliches Moll“, „Melodisch Moll“, „Phrygisch-Dominant“ (früher mit
 Zusatz in Klammern); die Skalen-Links in `docs/akkordtypen.md` dürfen noch die alten Namen nutzen.
 Grundton und Skalenname stehen überall mit Bindestrich: A-Dur, A-Moll-Pentatonik,
-Fis-Phrygisch-Dominant. Bei den drei Moll-Arten steht das Adjektiv vorne: natürliches A-Moll,
-harmonisches A-Moll, melodisches A-Moll (nach „von“ im Dativ: „5. Modus von harmonischem
-D-Moll“); in der Skalenauswahl ohne Grundton bleiben die Namen wie bisher.
+Fis-Phrygisch-Dominant. Bei den drei Moll-Arten steht das Adjektiv vorne: natürliches a-Moll,
+harmonisches a-Moll, melodisches a-Moll (nach „von“ im Dativ: „5. Modus von harmonischem
+d-Moll“); in der Skalenauswahl ohne Grundton bleiben die Namen wie bisher.
+
+**Tonartnamen** (Antwort 1 des Chats, 21.12.2026) nach der deutschen Regel: Dur groß, Moll klein
+(A-Dur, a-Moll, fis-Moll; ohne „Deutsch“ f♯-Moll). Das gilt unabhängig vom Schalter „Deutsch“, der
+nur H/B und is/es im Grundton bestimmt, und überall, wo eine Tonart genannt wird: Feld „Tonart“ der
+Folge, „Akkord erklärt“ (Tonarten, Doppel- und Zwischendominanten, Auflösung), „Skala erklärt“
+(„Akkorde von a-Moll“), Titel der Moll-Skalen (natürliches a-Moll) und Rückfrage zum
+Kleinbuchstaben. Skalennamen mit Grundton bleiben groß (A-Moll-Pentatonik, A-Moll-Blues): Sie
+nennen eine Skala, keine Tonart. Die Regel steht nur in `tonartName(ton, moll)`.
 
 ### Einstieg „Nachschlagen“
 
@@ -505,7 +513,8 @@ Die Tonhöhe ergibt sich aus Stimmung und Bund.
   zwischengespeichert.
 - **Ein Tempo:** Der Tempo-Regler in der Fußleiste (40–300, in Schritten von 1; bis Stufe 4 60–200
   in Fünfern) mit einem Zahlenfeld daneben (Befund C: Enter oder Verlassen übernimmt, Werte außerhalb
-  werden auf 40 bzw. 300 gesetzt; Regler und Feld zeigen immer denselben Wert) gilt für alles, was im Takt läuft: Metronom, „▶ Skala“ und „▶ Arpeggio“ (ein Ton je
+  werden auf 40 bzw. 300 gesetzt, ebenso beim Laden einer Folge und beim Start mit einem
+  gespeicherten Tempo außerhalb, Antwort 5 des Chats, 21.12.2026; Regler und Feld zeigen immer denselben Wert) gilt für alles, was im Takt läuft: Metronom, „▶ Skala“ und „▶ Arpeggio“ (ein Ton je
   Achtel) und „▶ Folge abspielen“. Er zählt die **gezählten Schläge** der Taktart, die Anzeige nennt
   den Notenwert: „100 ♩“ (x/4: Viertel), „60 ♩.“ (6/8, 9/8, 12/8: punktierte Viertel), „180 ♪“
   (übrige x/8: Achtel). Maßgeblich ist die Taktart des Metronoms (im Lied die des ersten Takts,
@@ -556,8 +565,14 @@ Im Umbau Stufe 1 angelegt, noch nicht genutzt (Rahmen in `docs/anforderungen.md`
   liest nur `parseNoteSpelled` (auch die Namen der Stimmungen, dort international), die Regeln der
   Akkord-Eingabe (einheitliche Schreibweise, einzelner Kleinbuchstabe) stehen nur in
   `einheitlicherName` / `vereinheitlicheEingabe`, Korrektur und Rückfrage zeigt nur
-  `korrekturBaustein`; Tempo-Grenzen nur `TEMPO_MIN` / `TEMPO_MAX` mit `tempoInGrenzen` (auch Regler
-  und Zahlenfeld). Jedes künftige Eingabefeld für Akkordnamen nutzt diese Stellen.
+  `korrekturBaustein`; Tempo-Grenzen nur `TEMPO_MIN` / `TEMPO_MAX` mit `tempoInGrenzen` (auch Regler,
+  Zahlenfeld, `app.setzeTempo` und das gespeicherte Tempo beim Start). Jedes künftige Eingabefeld für
+  Akkordnamen nutzt diese Stellen. Dazu (Antworten 1, 4 des Chats, 21.12.2026): Tonartnamen nur
+  `tonartName`; die Rückfall-Taktart (fehlt oder unlesbar) nur `TAKTART_RUECKFALL`, im Baustein
+  Akkordfolge `RUECKFALL` mit demselben Wert (der Baustein lädt seinen Zustand vor `einbauen` und
+  kennt die App nur über `app`; Antwort 3: er bleibt unabhängig, auch mit eigener Funktion `e` zum
+  Maskieren). Dass alte Folgen (Version 1, 2) und die Vorlagen im 4/4-Takt stehen, ist eine
+  Tatsache der Daten und bleibt dort als `'4/4'` stehen.
 - **Saiten und Stimmung als Daten:** Die Saitenzahl kommt aus der Stimmung (`saiten()`), keine
   feste 6 in Griffsuche, Positionen, Griffbrett und Abspielen.
 - **Texte an einer Stelle:** alle Texte der Bedienung in `TEXTE` im Skript; im HTML nur Schlüssel
@@ -611,6 +626,7 @@ Neue Versionen lädt die App bei Internetverbindung im Hintergrund und übernimm
 | `../docs/griffe-gaengig.md` | gängige Griffe mit Fingersatz, leichter Form und Liste ★ für den Einstieg „Akkord“ (im Chat gepflegt, von Andreas bestätigt) |
 | `../docs/anforderungen.md` | Personen, Anforderungen und Grundgerüst der Oberfläche (Umbau in Stufen) |
 | `../werkzeuge/akkordtypen_einbauen.py` | kopiert `docs/akkordtypen.md`, `docs/skalen.md`, `docs/griffe-gaengig.md` und `docs/wissen/*.md` unverändert in `index.html` (Blöcke `mdAkkordtypen`, `mdSkalen`, `mdGriffe`, `mdWissen`); `--pruefen` prüft nur |
+| `../werkzeuge/hilfe_pruefen.py` | prüft die Beispiele der Hilfe „?“ (`TEXTE.hilfe`) gegen die App selbst: öffnet `index.html` unsichtbar in Edge, gibt jedes Beispiel in das echte Feld ein (Folge: ganze Zeile; Akkordname: jedes Beispiel einzeln), bestätigt mit Enter und meldet, was die App nicht lesen kann (Exitcode 1); nach jeder Änderung an der Hilfe oder an der Akkorderkennung ausführen (Antwort 6 des Chats, 21.12.2026) |
 | `../werkzeuge/griffe_pruefen.py` | prüft `docs/griffe-gaengig.md` (jeder Griff ergibt die Töne seines Akkords, weggelassene reine Quinte erlaubt; Finger passen zu den Bünden, auch bei den anderen Fingersätzen im Hinweis; Barré ohne Leersaite darunter); läuft beim Einbauen mit, meldet statt still zu korrigieren (Exitcode 1) |
 
 Neue Dateien der App müssen in `sw.js` (Liste `DATEIEN`) eingetragen werden. Die App lädt nichts
@@ -670,4 +686,9 @@ oben und unten, zurück an dieselbe Scrollposition mit offener Hilfe, Browser-Zu
 17.12.2026); Befund 2 Akkordname (17.12.2026): Edge, automatisch (acht Eingaben in beiden
 Schreibweisen ergeben in Folge und Akkordname dasselbe; Korrektur, rückgängig, Rückfrage, Verlassen
 bestätigt; gemeinsame Zerlegung in 22 680 Fällen gleich wie vorher; Saitennamen aller Stimmungen
-unverändert; alle Einstiege ohne Skriptfehler); Nachtest „Akkordname“ und iPad-Safari offen.
+unverändert; alle Einstiege ohne Skriptfehler); Nachtest „Akkordname“ (Andreas, 17.12.2026);
+iPad-Safari (Andreas, 21.12.2026). Antworten 1, 3–6 des Chats (21.12.2026): Edge, automatisch
+(Tonartnamen Moll klein mit und ohne „Deutsch“ in Feld „Tonart“, „Akkord erklärt“, „Skala erklärt“,
+Skalentitel und Rückfrage; Folge mit Tempo 20 bzw. 999 geladen → 40 bzw. 300; gespeichertes Tempo 12
+und unlesbare Taktarten beim Start → 40 und 4/4; `werkzeuge/hilfe_pruefen.py`: 40 Beispiele lesbar,
+absichtlich falsche Beispiele erkannt; frühere Prüfungen ohne neue Fehler); Laptop und iPad offen.

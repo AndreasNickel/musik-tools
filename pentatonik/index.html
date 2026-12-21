@@ -3369,12 +3369,15 @@ const SCALES = [
     ints: [0, 1, 4, 5, 7, 8, 10], labels: ['1', '♭2', '3', '4', '5', '♭6', '♭7'], char: 4, rel: ['harm-minor', 5, '5. Modus von'] }
 ];
 const SCALE = Object.fromEntries(SCALES.map(s => [s.id, s]));
+// Name einer Tonart, die einzige Stelle dafür (Antwort 1 des Chats, 21.12.2026): deutsche Regel Dur groß, Moll klein
+// (A-Dur, a-Moll, fis-Moll bzw. f♯-Moll), unabhängig vom Schalter „Deutsch“ (der bestimmt nur H/B und is/es im Grundton)
+const tonartName = (ton, moll) => moll ? `${ton[0].toLowerCase()}${ton.slice(1)}-Moll` : `${ton}-Dur`;
 // Grundton und Skalenname mit Bindestrich (Entscheidung ad): A-Dur, A-Moll-Pentatonik, Fis-Phrygisch-Dominant;
-// bei den mehrteiligen Moll-Namen das Adjektiv vorne (Entscheidung ak): natürliches A-Moll, harmonisches A-Moll,
-// melodisches A-Moll; nach „von“ im Dativ (dativ = true): natürlichem A-Moll
+// bei den mehrteiligen Moll-Namen das Adjektiv vorne (Entscheidung ak): natürliches a-Moll, harmonisches a-Moll,
+// melodisches a-Moll (Tonartname über tonartName); nach „von“ im Dativ (dativ = true): natürlichem a-Moll
 const MOLL_ADJEKTIV = { minor: 'natürlich', 'harm-minor': 'harmonisch', 'mel-minor': 'melodisch' };
 const skalaName = (grundton, scale, dativ = false) => MOLL_ADJEKTIV[scale.id]
-  ? `${MOLL_ADJEKTIV[scale.id]}${dativ ? 'em' : 'es'} ${grundton}-Moll` : grundton + '-' + scale.name;
+  ? `${MOLL_ADJEKTIV[scale.id]}${dativ ? 'em' : 'es'} ${tonartName(grundton, true)}` : grundton + '-' + scale.name;
 // Skalennamen für Links in Texten: Anzeigename und frühere Namen (docs/akkordtypen.md nutzt z. B. noch
 // „Dur (Ionisch)“), längste zuerst, damit „Dur (Ionisch)“ vor „Dur“ greift
 const SKALEN_NAMEN = SCALES.flatMap(s => [s.name].concat(s.alt || []).map(n => [n, s.id])).sort((a, b) => b[0].length - a[0].length);
@@ -3512,11 +3515,11 @@ const TEXTE = {
   eingabe: { korrigiert: paare => 'korrigiert: ' + paare.slice(0, 8).map(([a, b]) => `${a} → ${b}`).join(', ') + (paare.length > 8 ? ', …' : ''),
              rueckgaengig: 'rückgängig', rueckgaengigTitel: { folge: 'Folge wieder so, wie sie eingetippt war', akkord: 'Name wieder so, wie er eingetippt war' },
              kleinFrage: w => `„${w}“ klein geschrieben:`,
-             kleinDur: n => `${n}-Dur`, kleinMoll: n => `${n}-Moll (alte Liederbuch-Schreibweise)`,
+             kleinDur: n => tonartName(n, false), kleinMoll: n => `${tonartName(n, true)} (alte Liederbuch-Schreibweise)`,
              kleinTitel: { folge: 'Gilt für alle einzelnen Kleinbuchstaben dieser Folge', akkord: 'Gilt nur für diesen Namen' } },
   folge: { akkorde: 'Akkorde', textPh: 'z. B. C | Am | F G', textAria: 'Akkordfolge',
            tonart: 'Tonart', grundtonAria: 'Tonart der Folge (ein Wechsel verschiebt die ganze Folge)',
-           tonartName: (ton, moll) => `${ton}-${moll ? 'Moll' : 'Dur'}`,
+           tonartName,
            tieferAria: 'ganze Folge einen Halbton tiefer', hoeherAria: 'ganze Folge einen Halbton höher',
            // Vorlagen: [Knopf, Kurzname für den Namen der Folge]
            vorlagen: { blues: ['12-Takt-Blues', '12-Takt-Blues'], mollblues: ['Moll-Blues', 'Moll-Blues'], pop: ['Pop I–V–VIm–IV', 'Pop'], jazz: ['Jazz IIm–V–I', 'Jazz'],
@@ -3582,6 +3585,8 @@ function texteEinsetzen(wurzel = document) {
 // dauer(tempo) (Sekunden je Klick) } oder null, wenn der Text keine Taktart ist.
 const TEMPO_MIN = 40, TEMPO_MAX = 300;
 const tempoInGrenzen = t => Math.max(TEMPO_MIN, Math.min(TEMPO_MAX, Math.round(t)));   // ganzzahlig, im erlaubten Bereich
+// Rückfall, wenn eine Taktart fehlt oder sich nicht lesen lässt (Antwort 4 des Chats, 21.12.2026)
+const TAKTART_RUECKFALL = '4/4';
 const TAKTARTEN = ['2/4', '3/4', '4/4', '5/4 (3+2)', '6/8', '7/4', '7/8 (2+2+3)', '9/8', '9/8 (2+2+2+3)', '12/8'];
 const taktartSpeicher = {};
 function taktart(text) {
@@ -3630,7 +3635,7 @@ const state = {
   cLage: [],                       // Lage-Filter: leer = alle; o = offen–4., m = 5.–8., h = 9.–11., x = ab 12.
   cAkk: '',                        // zuletzt angezeigter Akkord (Grundton|Töne|Bass); ein neuer setzt Lage und Griff zurück
   ton: true, tempo: 100,           // Töne abspielen an/aus; Tempo in gezählten Schlägen/min (Taktart: Notenwert), für alles
-  mTakt: '4/4',                    // Taktart des Metronoms außerhalb des Lieds (im Lied gilt die Taktart der Folge)
+  mTakt: TAKTART_RUECKFALL,        // Taktart des Metronoms außerhalb des Lieds (im Lied gilt die Taktart der Folge)
   vorzaehler: true,                // Lied: ein Takt Klick vor der Folge
   wdhSkala: false, wdhArp: false,  // Wiederholen in „Griffbrett lernen“ (Skala) bzw. im Einstieg „Akkord“ (Arpeggio)
   klang: 'gitarre',                // Klang beim Abspielen: gitarre | klavier
@@ -3669,9 +3674,9 @@ if (!state.cRate || typeof state.cRate !== 'object' || Array.isArray(state.cRate
 if (!Array.isArray(state.cBassWahl) || !state.cBassWahl.length) state.cBassWahl = ['g'];
 if (!Array.isArray(state.cLage)) state.cLage = [];
 if (!Array.isArray(state.offen)) state.offen = [];
-if (!(state.tempo >= TEMPO_MIN && state.tempo <= TEMPO_MAX)) state.tempo = 100;
-state.tempo = Math.round(state.tempo);
-if (!taktart(state.mTakt)) state.mTakt = '4/4';
+// Tempo außerhalb des Bereichs auf die Grenze (Antwort 5 des Chats, 21.12.2026), unlesbares auf 100
+state.tempo = Number.isFinite(+state.tempo) && state.tempo !== null && state.tempo !== '' ? tempoInGrenzen(+state.tempo) : 100;
+if (!taktart(state.mTakt)) state.mTakt = TAKTART_RUECKFALL;
 state.vorzaehler = state.vorzaehler !== false;
 state.wdhSkala = state.wdhSkala === true; state.wdhArp = state.wdhArp === true;
 if (!['gitarre', 'klavier'].includes(state.klang)) state.klang = 'gitarre';
@@ -5444,7 +5449,7 @@ function renderErklaert() {
   // Tonarten, in denen der Akkord leitereigen ist (Dur und natürliches Moll), mit Stufe
   // Tonartname passend zur Schreibweise des Grundtons (Fis ist IV in Cis-Dur, nicht in Des-Dur)
   const rS = parseNoteSpelled(rName.replace(/♯/g, '#').replace(/♭/g, 'b'));
-  const tonartName = (k, st, skala) => {
+  const tonartGrundton = (k, st, skala) => {
     if (rS) { const l = ((rS.letter - st) % 7 + 7) % 7, acc = normAcc(k - LETTER_PC[l]); if (Math.abs(acc) <= 1) return fmt(l, acc); }
     const r = spellRoot(k, skala); return fmt(r.letter, r.acc);
   };
@@ -5454,8 +5459,8 @@ function renderErklaert() {
       const leiter = SCALE[id].ints.map(i => mod12(k + i));
       if (!pcs.every(p => leiter.includes(p))) continue;
       const st = leiter.indexOf(pick.root);
-      const tn = tonartName(k, st, SCALE[id]), name = art === 'Moll' && state.german ? tn[0].toLowerCase() + tn.slice(1) : tn;
-      ton.push({ st, art, eintrag: FUNKTION_EINTRAG[art][st], html: `<b>${esc(name)}-${art}:</b> ${ROEM[st]}${FUNKTION[art][st] ? ' · ' + esc(FUNKTION[art][st]) : ''}` });
+      const name = tonartName(tonartGrundton(k, st, SCALE[id]), art === 'Moll');
+      ton.push({ st, art, eintrag: FUNKTION_EINTRAG[art][st], html: `<b>${esc(name)}:</b> ${ROEM[st]}${FUNKTION[art][st] ? ' · ' + esc(FUNKTION[art][st]) : ''}` });
     }
   }
   // Dur-Dominante in Moll (Entscheidung aj): Dur-Dreiklang bzw. Dominantseptakkord auf der 5. Stufe einer
@@ -5465,9 +5470,9 @@ function renderErklaert() {
   if (durDom && LD.has('3') && [...LD].every(l => ['1', '3', '5', '♭7'].includes(l))) {
     const k = mod12(pick.root - 7), harm = SCALE['harm-minor'].ints.map(i => mod12(k + i));
     if (pcs.every(p => harm.includes(p))) {
-      const tn = tonartName(k, 4, SCALE.minor), name = state.german ? tn[0].toLowerCase() + tn.slice(1) : tn, f = durDom.felder;
+      const name = tonartName(tonartGrundton(k, 4, SCALE.minor), true), f = durDom.felder;
       ton.push({ st: 4, art: 'Moll', eintrag: durDom,
-        html: `<b>${esc(name)}-Moll:</b> V · ${esc(f.Funktion + (f['Erklärung'] ? ` (${f['Erklärung']})` : ''))}` });
+        html: `<b>${esc(name)}:</b> V · ${esc(f.Funktion + (f['Erklärung'] ? ` (${f['Erklärung']})` : ''))}` });
     }
   }
   // Reihenfolge: Tonika zuerst, dann Dur vor Moll, innerhalb nach Gewicht der Funktion (I, V, IV, VI, II, III, VII)
@@ -5492,12 +5497,12 @@ function renderErklaert() {
         const k = mod12(ziel - SCALE[id].ints[d]);
         const leiter = SCALE[id].ints.map(i => mod12(k + i));
         if (pcs.every(p => leiter.includes(p))) continue;
-        const tn = tonartName(k, (d + 4) % 7, SCALE[id]), name = art === 'Moll' && state.german ? tn[0].toLowerCase() + tn.slice(1) : tn;
+        const name = tonartName(tonartGrundton(k, (d + 4) % 7, SCALE[id]), art === 'Moll');
         const doppel = d === 4;
         const zielMoll = !doppel && mod12(leiter[(d + 2) % 7] - leiter[d]) === 3;
         const text = doppel ? `Doppeldominante (führt zur Dominante ${zielName(ziel, false)})` : `Zwischendominante zu ${zielName(ziel, zielMoll)}`;
         fremd.push({ doppel, art, d, eintrag: FUNKTION_EXTRA[doppel ? 'Doppeldominante' : 'Zwischendominante'],
-          html: `<b>${esc(name)}-${art}:</b> ${esc(text)}` });
+          html: `<b>${esc(name)}:</b> ${esc(text)}` });
       }
     }
     // Reihenfolge: Doppeldominante zuerst (Dur vor Moll), dann Zwischendominanten zur II., IV., VI. Stufe
@@ -5525,7 +5530,7 @@ function renderErklaert() {
   const L = new Set(pick.tones.map(t => t.label));
   if (L.has('3') && L.has('♭7')) {
     const z = plainName(mod12(pick.root + 5));
-    html += zeile('Auflösung', `Dominante: löst sich nach ${esc(z)} auf (Quintfall, Ziel ${esc(z)}-Dur oder ${esc(z)}-Moll)`);
+    html += zeile('Auflösung', `Dominante: löst sich nach ${esc(z)} auf (Quintfall, Ziel ${esc(tonartName(z, false))} oder ${esc(tonartName(z, true))})`);
   }
   if (typ) {
     html += zeile('Klang', inline(mitR(f.Klang || '', rName)));
@@ -5673,7 +5678,7 @@ function renderSkalaErklaert() {
   if (f['Über ganze Stücke'] || e) {
     const { basis, akkorde } = tonartAkkorde(scale, rootPc, r);
     const moll = basis.id === 'minor', dur = basis.id === 'major';
-    const ton = dur || moll ? `${moll && state.german ? rName[0].toLowerCase() + rName.slice(1) : rName}-${dur ? 'Dur' : 'Moll'}` : skalaName(rName, basis, true);
+    const ton = dur || moll ? tonartName(rName, moll) : skalaName(rName, basis, true);
     const liste = akkorde.map(a => `${akkordLink(a.name)} <span class="muted">${a.stufe}</span>`).join(' · ');
     html += zeile('Über ganze Stücke', txt(f['Über ganze Stücke'])
       + `<p>Akkorde von ${esc(ton)}${basis !== scale ? ` (${esc(basis.name)} auf ${esc(rName)})` : ''}: ${liste}</p>`);
@@ -5984,7 +5989,7 @@ const Uhr = (() => {
       if (!metronomAn) { auslaufen(); return false; }
       t = lauf.quelle.takt(0);
     }
-    lauf.takt = taktart(t) || taktart('4/4');
+    lauf.takt = taktart(t) || taktart(TAKTART_RUECKFALL);
     return true;
   }
   // nichts mehr planen; was schon geplant ist (letzte Töne, Anzeige, ende), läuft noch ab
@@ -6057,7 +6062,7 @@ function setzeMetronom(an) {
 let schlagGezeigt = '';
 // zahl: große Zahl des Vorzählers (null: keine; false: die bisherige bleibt stehen)
 function zeigeSchlag(takt, u = -1, zahl = null) {
-  const t = takt || taktart(metronomTaktart()) || taktart('4/4'), box = $('mSchlag');
+  const t = takt || taktart(metronomTaktart()) || taktart(TAKTART_RUECKFALL), box = $('mSchlag');
   if (!box) return;
   if (u !== -2 && zahl !== false) { $('vorzahl').textContent = zahl === null ? '' : zahl; $('vorzahl').classList.toggle('hidden', zahl === null); }
   if (schlagGezeigt !== t.text) {
@@ -6139,7 +6144,7 @@ function korrekturBaustein(art, { rueckgaengig, waehleKlein }) {
       const n = einheitlicherName(kleinWort);
       frageText.textContent = t.kleinFrage(kleinWort);
       dur.textContent = t.kleinDur(n);
-      moll.textContent = t.kleinMoll(n[0].toLowerCase() + n.slice(1));
+      moll.textContent = t.kleinMoll(n);
     }
   }
   return { korrektur, frage, zeige };
@@ -6198,7 +6203,10 @@ window.addEventListener('popstate', () => { if (verlaufLeeren) { verlaufLeeren =
 // Umbau Stufe 1 steht der Baustein im eigenen Einstieg „Lied / Akkordfolge“. Texte: app.texte (TEXTE.folge).
 const Akkordfolge = (() => {
   const SPEICHER = 'akkordfolgen-v1';
-  const z = { text: '', grundton: 9, moll: false, name: '', wiederholen: true, index: -1, gespeichert: [], kapo: 0, erster: '', taktart: '4/4', klein: null };
+  // Rückfall-Taktart (Antwort 4): derselbe Wert wie TAKTART_RUECKFALL der App, hier eigen, weil der Baustein schon
+  // vor einbauen() seinen Zustand lädt und die App nur über „app“ kennt (Antwort 3)
+  const RUECKFALL = '4/4';
+  const z = { text: '', grundton: 9, moll: false, name: '', wiederholen: true, index: -1, gespeichert: [], kapo: 0, erster: '', taktart: RUECKFALL, klein: null };
   try { Object.assign(z, JSON.parse(localStorage.getItem(SPEICHER) || '{}')); } catch (e) {}
   delete z.offen;                  // früher: Bereich auf- bzw. zugeklappt (vor dem eigenen Einstieg)
   if (!Array.isArray(z.gespeichert)) z.gespeichert = [];
@@ -6210,11 +6218,11 @@ const Akkordfolge = (() => {
   const umrechnen = f => {
     if (f.version !== 3) { f.takte = mitDauer(f.takte).map(akkorde => ({ taktart: '4/4', akkorde })); f.taktart = '4/4'; f.version = 3; }
     f.takte = f.takte.filter(t => t && Array.isArray(t.akkorde) && t.akkorde.length)
-      .map(t => ({ taktart: String(t.taktart || f.taktart || '4/4'), akkorde: t.akkorde.map(x => ({ akkord: String(x && x.akkord || ''), schlaege: +(x && x.schlaege) || 1 })) }));
+      .map(t => ({ taktart: String(t.taktart || f.taktart || RUECKFALL), akkorde: t.akkorde.map(x => ({ akkord: String(x && x.akkord || ''), schlaege: +(x && x.schlaege) || 1 })) }));
     return f;
   };
   z.gespeichert = z.gespeichert.filter(f => f && f.format === 'akkordfolge' && Array.isArray(f.takte)).map(umrechnen);
-  if (typeof z.taktart !== 'string') z.taktart = '4/4';
+  if (typeof z.taktart !== 'string') z.taktart = RUECKFALL;
   if (!(z.grundton >= 0 && z.grundton <= 11)) z.grundton = 9;
   z.moll = z.moll === true;
   const kapoOk = k => Number.isInteger(k) && k >= 0 && k <= 9;
@@ -6271,7 +6279,7 @@ const Akkordfolge = (() => {
   // jedes Zeichen für einen Schlag und ihre Zahl muss zur Taktart passen, sonst eine Meldung am Takt (nicht still
   // korrigieren; gespielt wird der Takt dann gleichmäßig geteilt)
   function analyse(text = z.text, basis = z.taktart) {
-    let ta = app.taktart(basis) || app.taktart('4/4'), danach = null, zeichen = [], nr = 0, vorgabe = null;
+    let ta = app.taktart(basis) || app.taktart(RUECKFALL), danach = null, zeichen = [], nr = 0, vorgabe = null;
     const takte = [], fehler = [];
     const abschliessen = () => {
       if (zeichen.length) {
@@ -6305,9 +6313,9 @@ const Akkordfolge = (() => {
   }
   // Takte (Daten, Version 3) -> Text: Vermerk, wo die Taktart wechselt; Punkte, wo die Dauer ungleich verteilt ist
   function textAus(takte, basis = z.taktart) {
-    let vorher = (app.taktart(basis) || app.taktart('4/4')).text;
+    let vorher = (app.taktart(basis) || app.taktart(RUECKFALL)).text;
     return takte.map(t => {
-      const ta = app.taktart(t.taktart) || app.taktart('4/4'), n = t.akkorde.length;
+      const ta = app.taktart(t.taktart) || app.taktart(RUECKFALL), n = t.akkorde.length;
       let s = '';
       if (ta.text !== vorher) { s = `[${ta.text}] `; vorher = ta.text; }
       const gleich = t.akkorde.every(a => Math.abs(a.schlaege - ta.schlaege / n) < 1e-6);
@@ -6522,7 +6530,7 @@ const Akkordfolge = (() => {
     stopp();
     umrechnen(f);                                          // Folgen von vorher (Version 1, 2): Dauer, Taktart ergänzen
     z.name = f.name || '';
-    z.taktart = app.taktart(f.taktart) ? app.taktart(f.taktart).text : '4/4';
+    z.taktart = app.taktart(f.taktart) ? app.taktart(f.taktart).text : RUECKFALL;
     z.text = textAus(f.takte);
     if (f.grundton >= 0 && f.grundton <= 11) z.grundton = f.grundton;
     z.moll = f.moll === true;
@@ -6717,7 +6725,7 @@ const Akkordfolge = (() => {
     // Reihe nach Takten; der aktive Akkord ist hervorgehoben, solange er der gezeigte Akkord ist
     const aktiv = z.index >= 0 && z.index < l.length && app.aktuellerName() === l[z.index].griff ? z.index : -1;
     d.reihe.innerHTML = '';
-    // Taktart am Anfang, wenn sie nicht 4/4 ist oder später wechselt, und an jedem Wechsel; Punkte zeigen die Dauer
+    // Taktart am Anfang, wenn sie nicht die Rückfall-Taktart 4/4 ist oder später wechselt, und an jedem Wechsel; Punkte zeigen die Dauer
     let takt = null, gruppe = null, taktVorher = null;
     const wechselt = an.takte.some(t => t.taktart.text !== an.takte[0].taktart.text);
     l.forEach((a, i) => {
@@ -6725,7 +6733,7 @@ const Akkordfolge = (() => {
         takt = a.takt; const tk = an.takte[takt];
         gruppe = document.createElement('div'); gruppe.className = 'folge-takt' + (tk.fehler ? ' takt-fehler' : '');
         if (tk.fehler) gruppe.title = tk.fehler;
-        if (tk.taktart.text !== taktVorher && (taktVorher !== null || wechselt || tk.taktart.text !== '4/4')) {
+        if (tk.taktart.text !== taktVorher && (taktVorher !== null || wechselt || tk.taktart.text !== RUECKFALL)) {
           const m = document.createElement('span'); m.className = 'taktart-mark'; m.textContent = tk.taktart.text; gruppe.appendChild(m);
         }
         taktVorher = tk.taktart.text;
@@ -7288,7 +7296,8 @@ Akkordfolge.einbauen($('folge'), {
   anschlag: (wann = 0) => anschlag(wann),
   stoppeAndere: () => stoppe(),
   tempo: () => state.tempo,
-  setzeTempo: t => { if (t >= TEMPO_MIN && t <= TEMPO_MAX) { state.tempo = Math.round(t); render(); } },
+  // außerhalb des Bereichs auf die Grenze wie Tap, Zahlenfeld und Taktartwechsel (Antwort 5), z. B. geladene Folge mit Tempo 20
+  setzeTempo: t => { if (t !== null && t !== '' && Number.isFinite(+t)) { state.tempo = tempoInGrenzen(+t); render(); } },
   // Taktarten (Umbau Stufe 4): lesen (taktart), übliche zur Auswahl
   taktart: text => taktart(text),
   taktarten: TAKTARTEN,
