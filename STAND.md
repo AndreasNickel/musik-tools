@@ -134,18 +134,21 @@ erledigte Aufgaben in `ARCHIV.md`.
         Klang; „Klänge und Urheber“ in den Einstellungen; Service Worker speichert die Töne, Update-Prüfung
         lädt sie nicht neu; neuer Knopf „E-Gitarre“. Edge automatisch geprüft, auch offline. `ffmpeg` fehlt
         auf dem Laptop: Die MP3-Dateien sind unverändert übernommen, Kürzen und Lautstärke macht die App
-  - [ ] Test PR #19 am Laptop (Andreas, Schritte 0–6, mit Ton), Entscheidung E-Gitarre (Lizenz, siehe
-        Fragen), mergen, dann iPad (Schritte 1–5 und offline)
+  - [x] Artikel 9 „Rhythmus und Groove“ in PR #19 eingebettet (Claude Code, 22.12.2026, `0500672`; alle
+        Artikel neu, 9 Artikel, 0 interne Verweise; Edge automatisch; Testanleitung Schritt 6)
+  - [x] Entscheidung E-Gitarre (Andreas, 22.12.2026): bleibt drin (Herkunft Karoryfer, CC0 bzw. CC BY 3.0)
+  - [x] Lokaler Server auf Port 8080 (22.12.2026): 8000 belegt auf dem Laptop Autodesk Dynamo
+        („DynamoHelperService“), README und Testanleitung umgestellt
+  - [ ] Test PR #19 am Laptop (Andreas, Schritte 0–7, mit Ton), mergen, dann iPad (Schritte 1–6 und offline)
   - [ ] 5b umsetzen (Claude Code), Test, mergen
   - [ ] Probeaufnahme mit drei Tönen (Andreas, jederzeit)
   - [ ] 5c umsetzen (Claude Code), Test, mergen
-- **Nächster Handgriff:** Andreas: PR #19 am Laptop testen (mit Ton) und über die E-Gitarre entscheiden;
+- **Nächster Handgriff:** Andreas: PR #19 am Laptop testen (mit Ton, Server auf Port 8080);
   dann mergen, iPad; danach 5b. Jederzeit: Probeaufnahme nach `docs/eigene-samples.md` (drei Töne E2, E4, E5)
-- **Wartet auf Andreas:** Test PR #19 (Laptop, mit Ton); Entscheidung E-Gitarre (Lizenz Karoryfer)
+- **Wartet auf Andreas:** Test PR #19 (Laptop, mit Ton, Schritte 0–7)
 - **Wo:** Branch `klang-5a` (PR #19); `pentatonik/` (`klang/`, `sw.js`), `werkzeuge/klang_holen.py`, `README.md`; später `samples-roh/`
 - **Nicht gesichert:** –
-- **Auftrag:** (Chat, 22.12.2026) Artikel 9 noch in PR #19 einbetten (freigegeben; dabei alle Artikel aus
-  `docs/wissen/` neu einbetten, drei Kopfzeilen verlinken jetzt auf Artikel 9). 5b mit den Zusätzen unter
+- **Auftrag:** (Chat, 22.12.2026; Artikel 9 erledigt am 22.12.2026) 5b mit den Zusätzen unter
   „Schlagmuster“ (Raster in Sechzehnteln, `x`, `>`, tiefe/hohe Saiten).
   (Chat, 17.12.2026; Befund 1 PR #16 und Teilstufe 5a erledigt am 22.12.2026) 5b und 5c
   wie unter „Fertig, wenn“, jeweils erst nach Merge der vorigen Teilstufe, eigener Branch und PR mit
@@ -161,4 +164,5 @@ erledigte Aufgaben in `ARCHIV.md`.
   2. **E-Gitarre, Lizenz der Herkunft** (Lizenzprüfung 5a): tonejs-instruments nennt als Herkunft nur
      „Karoryfer“, nicht die Bibliothek; Karoryfers freie Bibliotheken stehen unter CC0 bzw. CC BY 3.0,
      die Samples von tonejs-instruments unter CC BY 3.0, Namensnennung steht in der App. Im PR #19 als
-     Entscheidung für Andreas: so lassen oder die E-Gitarre bis 5c herausnehmen
+     Entscheidung für Andreas: so lassen oder die E-Gitarre bis 5c herausnehmen. **Entschieden
+     (Andreas, 22.12.2026): bleibt drin**
