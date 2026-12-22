@@ -291,12 +291,33 @@ erledigte Aufgaben in `ARCHIV.md`.
   - [x] Test PR #17 durch Andreas am Laptop (22.12.2026): abgeschlossen; Befunde 1 und 2, sonst in
         Ordnung
   - [x] Testanleitung im PR #17 neu nach dem „Hinweis für Testanleitungen“ (22.12.2026): Schritte 6 und 7 neu, Schritt 1 klargestellt
-  - [ ] Nach Befund 1 und 2: kurzer Nachtest am Laptop (Schritte 6 und 7), mergen, dann iPad (Schritte 1–3, 6, 7)
-- **Nächster Handgriff:** Andreas: Nachtest PR #17 am Laptop (Schritte 6 und 7), mergen, iPad; dann Block ins Archiv und Teilstufe 5a
-- **Wartet auf Andreas:** Nachtest PR #17 (Schritte 6 und 7)
+  - [x] Befund 3 zu PR #17 (Andreas, 22.12.2026): „Nicht erkannt“ erscheint schon beim Tippen, bei
+        jeder unfertigen Eingabe (z. B. `fis-mo`). Prüfung im Chat am Code von Branch `tonartnamen`:
+        Beim Tippen prüft `app.gueltig` nur mit `parseChordName`, ohne die Regeln der Akkord-Eingabe
+        (`einheitlicherName`, `tonartAlsAkkord`); erst beim Bestätigen gelten sie. `fis-moll` fertig
+        getippt bleibt deshalb ohne Enter als „Nicht erkannt“ stehen, obwohl Enter es zu `Fism`
+        korrigiert. Die App wertet beim Tippen also anders aus als beim Bestätigen
+  - [ ] Befund 3 beheben, noch in PR #17 (Entscheidung Chat und Andreas, 22.12.2026, Auftrag
+        freigegeben):
+        - **Eine Auswertung:** Beim Tippen gelten dieselben Regeln wie beim Bestätigen (gültig ist,
+          was nach `einheitlicherName` lesbar ist), in beiden Feldern. `fis-moll` zeigt schon beim
+          Tippen den Akkord Fism; die sichtbare Korrektur „korrigiert … rückgängig“ bleibt beim
+          Bestätigen
+        - **Meldung verzögert:** Gültige Eingaben werden weiter sofort übernommen (Reihe, Griffbild).
+          Die Fehlermeldung („Nicht erkannt“, „Zusatz … verstehe ich nicht“, Hinweis Folge im Feld
+          „Akkordname“) erscheint erst nach Enter, beim Verlassen des Feldes oder nach etwa einer
+          Sekunde Tipppause; tippt man weiter, verschwindet sie wieder bis zur nächsten Pause
+        - Begründung: Die App geht auch an Einsteiger; die halten ein „verstehe ich nicht“ mitten
+          im Tippen für ihren eigenen Fehler
+        - Testanleitung: Schritt „fis-moll vollständig tippen und warten, ohne Enter“ (erwartet: Fism,
+          keine Meldung), dazu eine unfertige Eingabe (Meldung erst nach der Pause)
+  - [ ] Nach Befund 1–3: kurzer Nachtest am Laptop (Schritte 6, 7 und der neue), mergen, dann iPad
+- **Nächster Handgriff:** Claude Code: Befund 3 in PR #17; danach Andreas: Nachtest (Schritte 6, 7 und neu), mergen, iPad; dann Block ins Archiv und Teilstufe 5a
+- **Wartet auf Andreas:** –
 - **Wo:** Branch `tonartnamen` (PR #17); PR #16 gemergt, Branch `eingabe-hilfe` besteht noch; `pentatonik/index.html`, `README.md`, `werkzeuge/hilfe_pruefen.py`
 - **Nicht gesichert:** –
-- **Auftrag:**
+- **Auftrag:** (Chat, 22.12.2026) Befund 3 zu PR #17 beheben wie unter „Punkte“, im selben Branch
+  `tonartnamen` und PR #17; Testanleitung nach dem „Hinweis für Testanleitungen“ ergänzen
 - **Fragen an den Chat:**
   1. **Tonart-Namen an drei Stellen, uneinheitlich** (Durchsicht Befund 2): Das Feld „Tonart“ der
      Folge schreibt „A-Moll“ (`TEXTE.folge.tonartName`). „Skala erklärt“ schreibt bei „Deutsch“
