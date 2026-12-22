@@ -314,6 +314,10 @@
   .artikel th, .artikel td { border: 1px solid var(--line); padding: 4px 10px; text-align: left; vertical-align: top; }
   .artikel th { background: var(--bg); }
   .artikel code { font-family: ui-monospace, Menlo, Consolas, monospace; }
+  /* Codeblöcke zwischen ``` (Tabulaturen; Befund 1 zu PR #22): Zeilen und Leerzeichen bleiben, schmal waagerecht scrollbar */
+  .artikel pre { margin: 8px 0; padding: 8px 12px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px;
+                 overflow-x: auto; white-space: pre; font-size: 13px; line-height: 1.4; }
+  .artikel pre code { font-family: ui-monospace, Menlo, Consolas, monospace; }
   .artikel a { color: var(--blue); overflow-wrap: anywhere; }
   .zurueck { margin: 0 0 10px; min-height: 44px; touch-action: manipulation; }
   .artikel-knoepfe { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
@@ -8874,6 +8878,13 @@ function mdArtikel(text) {
   while (i < z.length) {
     const l = z[i];
     if (!l.trim()) { fertig(); i++; continue; }
+    // Codeblock zwischen ``` (z. B. Tabulatur): unverändert, Festbreitenschrift; ohne schließendes ``` bis zum Ende
+    if (/^```/.test(l.trim())) {
+      fertig(); i++; const code = [];
+      while (i < z.length && !/^```\s*$/.test(z[i].trim())) code.push(z[i++].replace(/\r$/, ''));
+      i++;
+      html += `<pre><code>${esc(code.join('\n'))}</code></pre>`; continue;
+    }
     if ((m = l.match(/^(#{1,4}) (.+)$/))) { fertig(); html += `<h${m[1].length}>${inlineArtikel(m[2])}</h${m[1].length}>`; i++; continue; }
     if (/^(-{3,}|\*{3,})\s*$/.test(l)) { fertig(); html += '<hr>'; i++; continue; }
     if (l.startsWith('>')) {

@@ -15,7 +15,9 @@ Die App bleibt eine einzelne Datei ohne Nachladen. Die Texte stehen deshalb als 
                            interne Verweise (Regel „Artikel sind für Leser der App geschrieben“ in
                            docs/wissen/README.md, Befund 4): „docs/“, „.py“, „STAND“, „Chat“ und Namen von
                            .md-Dateien, die keine eingebetteten Artikel sind. Treffer werden mit Datei und Zeile
-                           gemeldet, eingebettet wird trotzdem, der Exitcode ist dann 1
+                           gemeldet, eingebettet wird trotzdem, der Exitcode ist dann 1. Ebenso Codeblöcke
+                           (Befund 1 zu PR #22): ``` nur als eigene Zeile, jeder Block geschlossen – sonst bliebe
+                           ``` in der App stehen
 
 Nach jeder Änderung an einer dieser Dateien (Korrekturen und neue Artikel kommen über den Chat):
 
@@ -88,11 +90,26 @@ MD_DATEI = re.compile(r"[\w.-]+\.md\b")
 
 
 def artikel_pruefen() -> list:
-    """Meldungen „datei:zeile: Grund: Ausschnitt“ für interne Verweise in den Artikeln; leer, wenn alles passt."""
+    """Meldungen „datei:zeile: Grund: Ausschnitt“ für interne Verweise und Codeblöcke in den Artikeln; leer, wenn
+    alles passt. Codeblöcke: Die App zeigt nur Blöcke zwischen zwei Zeilen, die mit ``` beginnen; ``` mitten in
+    einer Zeile oder ein nicht geschlossener Block bliebe als ``` im Ergebnis stehen."""
     artikel = set(wissen_artikel())
     meldungen = []
     for d in wissen_artikel():
+        offen = None                                     # Zeile, in der ein Codeblock begonnen hat
         for nr, zeile in enumerate(lies(WISSEN / d).split("\n"), 1):
+            if zeile.strip().startswith("```"):
+                if offen is None:
+                    offen = nr
+                elif zeile.strip() == "```":
+                    offen = None
+                else:
+                    meldungen.append(f"wissen/{d}:{nr}: Codeblock: schließendes ``` mit Text dahinter: {zeile.strip()[:100]}")
+                continue
+            if offen is not None:
+                continue                                 # Inhalt eines Codeblocks (Tabulatur) nicht prüfen
+            if "```" in zeile:
+                meldungen.append(f"wissen/{d}:{nr}: Codeblock: ``` mitten in der Zeile (nur als eigene Zeile erlaubt): {zeile.strip()[:100]}")
             ohne = ADRESSE.sub("", zeile)
             gruende = [grund for muster, grund in INTERN if muster.search(ohne)]
             fremd = sorted({m.split("/")[-1] for m in MD_DATEI.findall(ohne)} - artikel)
@@ -100,6 +117,8 @@ def artikel_pruefen() -> list:
                 gruende.append("Datei, die kein Artikel der App ist (" + ", ".join(fremd) + ")")
             for grund in gruende:
                 meldungen.append(f"wissen/{d}:{nr}: {grund}: {zeile.strip()[:100]}")
+        if offen is not None:
+            meldungen.append(f"wissen/{d}:{offen}: Codeblock: ``` ohne schließendes ```")
     return meldungen
 
 
@@ -119,8 +138,8 @@ def main() -> int:
     # Artikel auf interne Verweise prüfen (Meldung statt stillem Übergehen; eingebettet wird trotzdem)
     intern = artikel_pruefen()
     for m in intern:
-        print("Interner Verweis:", m)
-    print(f"docs/wissen: {len(wissen_artikel())} Artikel geprüft, {len(intern)} interne Verweise")
+        print("Meldung:", m)
+    print(f"docs/wissen: {len(wissen_artikel())} Artikel geprüft, {len(intern)} interne Verweise bzw. offene Codeblöcke")
     roh = APP.read_bytes().decode("utf-8")
     crlf = "\r\n" in roh
     html = roh.replace("\r\n", "\n")
