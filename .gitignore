@@ -1,6 +1,8 @@
 # Private Daten gehören nicht ins öffentliche Repository
 daten/
 private/
+# eigene Rohaufnahmen (Umbau Stufe 5c): nur die umgewandelten Töne in pentatonik/klang/ werden veröffentlicht
+samples-roh/
 
 # Betriebssystem
 .DS_Store

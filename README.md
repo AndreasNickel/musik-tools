@@ -533,7 +533,10 @@ nennen eine Skala, keine Tonart. Die Regel steht nur in `tonartName(ton, moll)`.
 Das Nachschlagewerk Musiktheorie aus `docs/wissen/` in der App, offline: Übersicht mit Titel und
 Stand jedes Artikels, ein Tipp öffnet den Artikel, „← Übersicht“ führt zurück. Links auf andere
 Artikel öffnen diese in der App, Quellen-Links öffnen ein neues Fenster. Angezeigt werden
-Überschriften, Absätze, Listen, Tabellen, Kästen (Zitatblöcke), fett, kursiv und Code. Der
+Überschriften, Absätze, Listen, Tabellen, Kästen (Zitatblöcke), fett, kursiv und Code. **Codeblöcke**
+zwischen zwei Zeilen mit ``` (Tabulaturen; Befund 1 zu PR #22) erscheinen als Block in
+Festbreitenschrift, etwas kleiner, mit Zeilen und Leerzeichen wie in der Datei; auf schmalem
+Bildschirm waagerecht scrollbar statt umgebrochen. Der
 geöffnete Artikel wird gespeichert. **Rücksprung** (Befund 1, Block „Eingabe der Folge“, Muster für
 jeden Link aus der App in einen Artikel): Wer über einen Link der App (z. B. aus der Hilfe „?“) in
 einen Artikel springt, sieht oben und am Ende „← zurück zu Lied / Akkordfolge“ (bzw. dem Einstieg,
@@ -557,6 +560,9 @@ läuft über die Instrumente (siehe „Weichen“). Die Tonhöhe ergibt sich aus
 - **Klang „Gitarre | E-Gitarre | Klavier“:** Umschalter in der Fußleiste (gespeichert); gilt für
   alles, was klingt (Antippen, Skala, Anschlag, Arpeggio, Folge). Ein Wechsel hält eine laufende
   Wiedergabe an. „E-Gitarre“ ist mit Stufe 5a dazugekommen (clean, wie die Gitarre angeschlagen).
+  Eigene Aufnahmen (Stufe 5c) erscheinen als weitere Knöpfe dahinter, mit ihrem Namen (z. B.
+  „Strat clean“); auf schmalen Bildschirmen bricht die Reihe um. Ist ein gespeicherter eigener Klang
+  nicht mehr in der Liste, nimmt die App wieder „Gitarre“.
 - **Samples (Stufe 5a, „sparsam“):** ein Ton je kleiner Terz, eine Lautstärkestufe, MP3 (spielen
   iPad-Safari und Edge); andere Töne spielt die App vom nächstgelegenen Sample höher bzw. tiefer ab
   (höchstens 1,5 Halbtöne im Bereich, darüber und darunter vom äußersten Ton). Die Klangsätze
@@ -596,6 +602,19 @@ läuft über die Instrumente (siehe „Weichen“). Die Tonhöhe ergibt sich aus
   - Nicht genutzt: Salamander Grand Piano. Anders als im Block „Umbau Stufe 5“ notiert ist es
     nicht gemeinfrei, sondern steht unter CC BY 3.0 (https://sfzinstruments.github.io/pianos/salamander);
     die Klavier-Samples aus tonejs-instruments genügen für „sparsam“.
+- **Eigene Aufnahmen (Stufe 5c):** Ablauf in `docs/eigene-samples.md`. Andreas legt die Aufnahme
+  eines Klangs (alle Töne am Stück in einer WAV-Datei) in `samples-roh/`; der Ordner steht in
+  `.gitignore` und wird nicht veröffentlicht. `python werkzeuge/eigene_klaenge.py samples-roh/<klang>.wav`
+  (für den Probeeinbau mit `--toene E2,E4,E5`) findet die Töne an der Stille dazwischen, prüft
+  Anzahl und Tonhöhe (falsche Reihenfolge bricht ab, Verstimmung ab 30 Cent wird gemeldet), schneidet
+  jeden Ton ab dem Anschlag auf höchstens 4,5 s mit Ausblenden, normalisiert auf −3 dBFS und wandelt
+  ihn mit **ffmpeg** in MP3 um (mono, 44,1 kHz, 96 kbit/s, etwa 50 kB je Ton). Ergebnis wie bei den
+  mitgelieferten: `pentatonik/klang/eigen-<name>/<Ton>-<Prüfsumme>.mp3` und ein Satz in
+  `klangsaetze.json` mit `eigen: true`, `name` (Knopf), `art` (gespielt wie `gitarre`, `egitarre` –
+  Standard – oder `klavier`: Anschlag, Versatz, Rückfall-Klang) und `quelle` (Notiz aus `--notiz`).
+  Ein zweiter Lauf ersetzt den Satz; `klang_holen.py` lässt eigene Sätze stehen. Offline wie die
+  übrigen (Stufe „sparsam“). In „Klänge und Urheber“ steht „Eigene Aufnahme“ mit der Notiz.
+  Voraussetzungen: ffmpeg (`winget install Gyan.FFmpeg`, auf dem Laptop seit 22.12.2026) und numpy.
 - **Klavier (Rückfall):** selbst erzeugt (additive Synthese): je Ton zwei leicht
   verstimmte Saiten, Teiltöne mit Inharmonizität wie bei Klaviersaiten, Stärke nach dem
   Anschlagpunkt des Hammers, zweistufiges Abklingen (hohe Teiltöne und hohe Töne schneller),
@@ -721,7 +740,7 @@ Neue Versionen lädt die App bei Internetverbindung im Hintergrund und übernimm
 | Datei | Zweck |
 |---|---|
 | `index.html` | die App (Code und Texte in einer Datei) |
-| `klang/klangsaetze.json` | Klangsätze als Daten (Instrument, Stufe, Töne → Datei, Größe, Quelle, Lizenz); erzeugt von `werkzeuge/klang_holen.py` |
+| `klang/klangsaetze.json` | Klangsätze als Daten (Instrument, Stufe, Töne → Datei, Größe, Quelle, Lizenz); erzeugt von `werkzeuge/klang_holen.py`, eigene Aufnahmen von `werkzeuge/eigene_klaenge.py` |
 | `klang/<Satz>/*.mp3` | die Samples (Umbau Stufe 5a), Dateiname mit Prüfsumme des Inhalts |
 | `manifest.webmanifest` | Name, Icon, Vollbild-Start für den Home-Bildschirm |
 | `sw.js` | Service Worker: Offline-Betrieb, Updates beim nächsten Start (Aufbau wie Setlist-Tool); speichert die Töne aller Sätze der Stufe „sparsam“ aus `klangsaetze.json` mit und übernimmt bei der Update-Prüfung gleichnamige Töne aus dem Speicher statt sie neu zu laden |
@@ -731,10 +750,11 @@ Neue Versionen lädt die App bei Internetverbindung im Hintergrund und übernimm
 | `../docs/wissen/*.md` | Artikel des Nachschlagewerks für den Einstieg „Nachschlagen“ (im Chat gepflegt) |
 | `../docs/griffe-gaengig.md` | gängige Griffe mit Fingersatz, leichter Form und Liste ★ für den Einstieg „Akkord“ (im Chat gepflegt, von Andreas bestätigt) |
 | `../docs/anforderungen.md` | Personen, Anforderungen und Grundgerüst der Oberfläche (Umbau in Stufen) |
-| `../werkzeuge/akkordtypen_einbauen.py` | kopiert `docs/akkordtypen.md`, `docs/skalen.md`, `docs/griffe-gaengig.md` und `docs/wissen/*.md` unverändert in `index.html` (Blöcke `mdAkkordtypen`, `mdSkalen`, `mdGriffe`, `mdWissen`); prüft vorher die Artikel auf interne Verweise (`docs/`, `.py`, `STAND`, „Chat“, `.md`-Dateien, die kein Artikel sind; Adressen ausgenommen) und meldet sie mit Datei und Zeile (Exitcode 1, eingebettet wird trotzdem; Befund 4); `--pruefen` prüft nur |
-| `../werkzeuge/hilfe_pruefen.py` | prüft die Beispiele der Hilfe „?“ (`TEXTE.hilfe`) gegen die App selbst: öffnet `index.html` unsichtbar in Edge, gibt jedes Beispiel in das echte Feld ein (Folge: ganze Zeile; Akkordname: jedes Beispiel einzeln; Schlagmuster: jedes Beispiel ganz, gelesen mit `musterLesen`), bestätigt mit Enter und meldet, was die App nicht lesen kann (Exitcode 1); nach jeder Änderung an der Hilfe oder an der Akkorderkennung ausführen (Antwort 6 des Chats, 21.12.2026) |
-| `../werkzeuge/abspielen_pruefen.py` | prüft die Abspielknöpfe mit echten Mausklicks: öffnet `index.html` unsichtbar in Edge und klickt je Klang (Gitarre, E-Gitarre, Klavier) „▶ Anschlag“, „▶ Ton für Ton“, „▶ Skala“, einen Punkt auf dem Griffbrett und „▶ Folge abspielen“ (Vorlage „12-Takt-Blues“, einmal mit „Ein Anschlag“, einmal mit dem Schlagmuster „Pop“: Ab- und Aufschläge) an; geprüft wird, dass Töne mit dem gewählten Klang im Protokoll der App landen und kein Skriptfehler auftritt (wie es klingt, prüft es nicht); Exitcode 1, wenn ein Knopf nicht spielt |
-| `../werkzeuge/klang_holen.py` | holt die Samples von tonejs-instruments (fester Commit), ein Ton je kleiner Terz je Instrument, prüft MP3 und legt sie mit Prüfsumme im Namen in `pentatonik/klang/<Satz>/` ab; schreibt `klangsaetze.json`; holt nur Fehlendes, löscht nichts (meldet überzählige Dateien); `--pruefen` prüft JSON und Dateien (Exitcode 1) |
+| `../werkzeuge/akkordtypen_einbauen.py` | kopiert `docs/akkordtypen.md`, `docs/skalen.md`, `docs/griffe-gaengig.md` und `docs/wissen/*.md` unverändert in `index.html` (Blöcke `mdAkkordtypen`, `mdSkalen`, `mdGriffe`, `mdWissen`); prüft vorher die Artikel auf interne Verweise (`docs/`, `.py`, `STAND`, „Chat“, `.md`-Dateien, die kein Artikel sind; Adressen ausgenommen) und meldet sie mit Datei und Zeile (Exitcode 1, eingebettet wird trotzdem; Befund 4); ebenso ``` mitten in einer Zeile und Codeblöcke ohne schließendes ``` (Befund 1 zu PR #22); `--pruefen` prüft nur |
+| `../werkzeuge/hilfe_pruefen.py` | prüft die Beispiele der Hilfe „?“ (`TEXTE.hilfe`) gegen die App selbst: öffnet `index.html` unsichtbar in Edge, gibt jedes Beispiel in das echte Feld ein (Folge: ganze Zeile; Akkordname: jedes Beispiel einzeln; Schlagmuster: jedes Beispiel ganz, gelesen mit `musterLesen`), bestätigt mit Enter und meldet, was die App nicht lesen kann (Exitcode 1); stellt außerdem jeden Artikel dar wie die App und meldet ``` im Ergebnis bzw. Codeblöcke, die nicht als Block erscheinen (Befund 1 zu PR #22); nach jeder Änderung an der Hilfe oder an der Akkorderkennung ausführen (Antwort 6 des Chats, 21.12.2026) |
+| `../werkzeuge/abspielen_pruefen.py` | prüft die Abspielknöpfe mit echten Mausklicks: öffnet `index.html` unsichtbar in Edge und klickt je Klang (Gitarre, E-Gitarre, Klavier) „▶ Anschlag“, „▶ Ton für Ton“, „▶ Skala“, einen Punkt auf dem Griffbrett und „▶ Folge abspielen“ (Vorlage „12-Takt-Blues“, einmal mit „Ein Anschlag“, einmal mit dem Schlagmuster „Pop“: Ab- und Aufschläge) an; geprüft wird, dass Töne mit dem gewählten Klang im Protokoll der App landen und kein Skriptfehler auftritt (wie es klingt, prüft es nicht); Exitcode 1, wenn ein Knopf nicht spielt. Statt des Pfads geht eine Adresse (`http://localhost:8080/pentatonik/`): dann prüft es auch die eigenen Klänge der Fußleiste |
+| `../werkzeuge/eigene_klaenge.py` | baut eigene Aufnahmen aus `samples-roh/` als Klangsatz ein (Töne finden, Anzahl und Tonhöhe prüfen, schneiden, normalisieren, mit ffmpeg in MP3; Satz in `klangsaetze.json`); `--toene E2,E4,E5` für den Probeeinbau, `--name`, `--art`, `--notiz`, `--nur-pruefen` (nichts schreiben); löscht nichts; `--selbsttest` prüft das Werkzeug mit erzeugten Test-Aufnahmen (Tonnamen, drei und 16 Töne, falsche Anzahl, falsche Reihenfolge, Verstimmung, Tonhöhe nach MP3) |
+| `../werkzeuge/klang_holen.py` | holt die Samples von tonejs-instruments (fester Commit), ein Ton je kleiner Terz je Instrument, prüft MP3 und legt sie mit Prüfsumme im Namen in `pentatonik/klang/<Satz>/` ab; schreibt `klangsaetze.json` (eigene Sätze bleiben stehen); holt nur Fehlendes, löscht nichts (meldet überzählige Dateien); `--pruefen` prüft JSON und Dateien (Exitcode 1) |
 | `../werkzeuge/griffe_pruefen.py` | prüft `docs/griffe-gaengig.md` (jeder Griff ergibt die Töne seines Akkords, weggelassene reine Quinte erlaubt; Finger passen zu den Bünden, auch bei den anderen Fingersätzen im Hinweis; Barré ohne Leersaite darunter); läuft beim Einbauen mit, meldet statt still zu korrigieren (Exitcode 1) |
 
 Neue Dateien der App müssen in `sw.js` (Liste `DATEIEN`) eingetragen werden; Töne nicht, die
@@ -846,4 +866,15 @@ tief/hoch mit weiterklingendem Bass, Pop im 3/4-Takt mit Hinweis; Speichern, Lad
 mit Muster und Shuffle; Vorlage „Shuffle“ schaltet Shuffle ein; Klavier und E-Gitarre; „Ein
 Anschlag“ wie bisher; nichts ragt bei 390, 820 und 1280 px heraus); `abspielen_pruefen.py` 18 von 18,
 `hilfe_pruefen.py` 50 Beispiele lesbar (dazu die sieben der Muster-Hilfe); frühere Prüfungen ohne
-neue Fehler; Laptop und iPad offen.
+neue Fehler. Laptop (mit Ton) und iPad am 22.12.2026 in Ordnung.
+
+Eigene Aufnahmen, Stufe 5c (22.12.2026, Edge automatisch): `eigene_klaenge.py --selbsttest` in
+Ordnung (Tonnamen; erzeugte Aufnahme 24 Bit/48 kHz mit drei und mit 16 Tönen gefunden, Tonhöhe auf
+wenige Cent, auch nach MP3; falsche Anzahl und vertauschte Reihenfolge brechen ab, 40 Cent Verstimmung
+wird gemeldet; zweiter Lauf ersetzt). In einer Kopie der App mit erzeugtem Probeklang „Strat clean“
+(E2, E4, E5): Knopf hinter „Klavier“, Klick wählt ihn, Töne laden und spielen als Sample (dazwischen
+höher bzw. tiefer), „▶ Anschlag“ und Folge mit „Pop“ im eigenen Klang, „Klänge und Urheber“ mit
+Notiz und „Gespielt wie: E-Gitarre“, Service Worker speichert die Töne, Klang bleibt nach Neuladen,
+unbekannter eigener Klang wird zu „Gitarre“; drei eigene Knöpfe brechen bei 390 px um, bei 820 und
+1280 px eine Reihe; `abspielen_pruefen.py` über die Adresse 24 von 24, über die Datei 18 von 18;
+`klang_holen.py` behält den eigenen Satz; frühere Prüfungen ohne neue Fehler. Echte Aufnahme offen.

@@ -160,6 +160,9 @@
       border-color: transparent; -webkit-appearance: none; appearance: none; opacity: 1; cursor: default; }
   .tempo { flex-wrap: wrap; }
   .seg.klang button { min-height: 36px; }
+  /* Klangauswahl mit eigenen Aufnahmen (Teilstufe 5c): bricht auf schmalen Bildschirmen um statt abzuschneiden */
+  #klang { flex-wrap: wrap; max-width: 100%; }
+  #klang button { white-space: nowrap; flex: 1 0 auto; box-shadow: 0 1px 0 var(--line); }
   svg circle.punkt.spielbar { cursor: pointer; }
   svg circle.klingt { stroke: var(--klingt); stroke-width: 5px; }   /* Mitleuchten beim Abspielen */
   /* Einstieg „Akkord“: gängige Akkorde und senkrechtes Griffbild (Umbau Stufe 2) */
@@ -311,6 +314,10 @@
   .artikel th, .artikel td { border: 1px solid var(--line); padding: 4px 10px; text-align: left; vertical-align: top; }
   .artikel th { background: var(--bg); }
   .artikel code { font-family: ui-monospace, Menlo, Consolas, monospace; }
+  /* Codeblöcke zwischen ``` (Tabulaturen; Befund 1 zu PR #22): Zeilen und Leerzeichen bleiben, schmal waagerecht scrollbar */
+  .artikel pre { margin: 8px 0; padding: 8px 12px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px;
+                 overflow-x: auto; white-space: pre; font-size: 13px; line-height: 1.4; }
+  .artikel pre code { font-family: ui-monospace, Menlo, Consolas, monospace; }
   .artikel a { color: var(--blue); overflow-wrap: anywhere; }
   .zurueck { margin: 0 0 10px; min-height: 44px; touch-action: manipulation; }
   .artikel-knoepfe { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
@@ -1693,6 +1700,7 @@ sie zeigt, was in dieser Datei steht.
 
 *Nachschlagewerk Musiktheorie · Artikel 1 · Stand: 14.12.2026 · mit Quellen*
 
+**Fachwörter** erklärt das [Kleine Wörterbuch](kleines-woerterbuch.md).
 **Vorher hilfreich:** Was Dur und Moll, Ganz- und Halbton und Stufen sind: [Intervalle](intervalle.md),
 [Tonleitern und Tonarten](tonleitern-und-tonarten.md), in der App „Skala erklärt“.
 **Danach passt:** [Typische Akkordfolgen](typische-akkordfolgen.md),
@@ -1744,7 +1752,7 @@ geschlossene Harmonielehre gestützt (siehe Abschnitt 6).
 Nimmt man den Grundton einer Tonart und seine beiden Quint-Nachbarn, hat man die drei wichtigsten
 Akkorde. In C-Dur:
 
-| Akkord | Lage zum Grundton | Rolle | Name |
+| Akkord | Abstand zum Grundton | Rolle | Name |
 |---|---|---|---|
 | **C** | Grundton | Zuhause, Ruhe | **Tonika** (T) |
 | **G** | eine Quinte darüber | Spannung, will zurück | **Dominante** (D) |
@@ -1978,6 +1986,7 @@ Lehrbuchwissen der Harmonielehre.
 
 *Nachschlagewerk Musiktheorie · Artikel 2 · Stand: 14.12.2026 · mit Quellen*
 
+**Fachwörter** erklärt das [Kleine Wörterbuch](kleines-woerterbuch.md).
 **Vorher hilfreich:** [Wie Akkorde zusammenspielen](wie-akkorde-zusammenspielen.md) – dort stehen
 Tonika, Subdominante, Dominante, Parallelen und die Stufenzahlen I bis VII.
 **Danach passt:** [Der Blues](der-blues.md), [Taktarten](taktarten.md), [Rhythmus und Groove](rhythmus-und-groove.md).
@@ -2239,6 +2248,7 @@ belegt.
 
 *Nachschlagewerk Musiktheorie · Artikel 3 · Stand: 17.12.2026 · mit Quellen*
 
+**Fachwörter** erklärt das [Kleine Wörterbuch](kleines-woerterbuch.md).
 **Vorher hilfreich:** nichts – der Artikel fängt bei null an.
 **Danach passt:** [Der Blues](der-blues.md), [Rhythmus und Groove](rhythmus-und-groove.md).
 
@@ -2285,7 +2295,7 @@ Zeichen `|`). Der erste Schlag im Takt, die **Eins**, ist der schwerste.
 | **3/4** | **1** 2 3 | wiegend, „Walzer“ | Walzer, viele Volkslieder, Balladen |
 | **2/4** | **1** 2 | marschierend | Märsche, Polka |
 | **6/8** | **1** 2 3 *4* 5 6 | wiegend in zwei großen Schlägen | Balladen, Folk, Rock-Balladen |
-| **12/8** | **1** 2 3 *4* 5 6 *7* 8 9 *10* 11 12 | wie 4/4, aber jeder Schlag in drei geteilt | langsamer Blues, Soul, Shuffle-Gefühl |
+| **12/8** | **1** 2 3 *4* 5 6 *7* 8 9 *10* 11 12 | wie 4/4, aber jeder Schlag in drei geteilt | langsamer Blues, Soul, Shuffle-Gefühl (lang – kurz, siehe [Rhythmus und Groove](rhythmus-und-groove.md)) |
 
 Fett = stärkste Betonung, kursiv = zweitstärkste.
 
@@ -2307,7 +2317,7 @@ Beide Taktarten haben sechs Achtel pro Takt. Der Unterschied liegt nur in der **
 | **6/8** | ♪♪♪ ♪♪♪ | zwei Gruppen à drei | **eins**-und-a **zwei**-und-a |
 
 **Hör-Tipp:** Wippe mit dem Fuß. Wippt er im Takt **dreimal**, ist es 3/4; wippt er **zweimal**
-und dazwischen laufen jeweils drei Töne, ist es 6/8. Bei einem langsamen Arpeggio wie am Anfang von
+und dazwischen laufen jeweils drei Töne, ist es 6/8. Bei einem langsamen Arpeggio (Akkord, dessen Töne einzeln nacheinander gezupft werden) wie am Anfang von
 „Nothing Else Matters“ hört man die Dreiergruppen gut.
 
 ---
@@ -2343,7 +2353,7 @@ kurze Schläge. So bekommt der Takt sein typisches Wiegen.
 ### „Money“ – 7/4
 
 Pink Floyds „Money“ (1973, *The Dark Side of the Moon*) gilt als das bekannteste Rock-Beispiel für
-7/4. Der Bass-Riff stammt von **Roger Waters**, der die Taktart nach eigenem Bekunden wählte, weil
+7/4. Der Bass-Riff (eine kurze, immer wiederkehrende Tonfolge) stammt von **Roger Waters**, der die Taktart nach eigenem Bekunden wählte, weil
 sie zum bluesigen Gefühl des Riffs passte. Für das lange Gitarrensolo wechselt das Stück in einen
 4/4-Takt; David Gilmour hat erzählt, dass die Band das Solo bewusst gerade angelegt hat, während
 das Saxofon vorher im 7/4 spielen musste.
@@ -2492,6 +2502,7 @@ Die Abschnitte 1, 2 (ohne Liedbeispiele) und 6 sind allgemeines Lehrbuchwissen. 
 
 *Nachschlagewerk Musiktheorie · Artikel 4 · Stand: 17.12.2026 · mit Quellen*
 
+**Fachwörter** erklärt das [Kleine Wörterbuch](kleines-woerterbuch.md).
 **Vorher hilfreich:** [Wie Akkorde zusammenspielen](wie-akkorde-zusammenspielen.md) (Stufen,
 Funktionen, Zwischendominanten) und [Typische Akkordfolgen](typische-akkordfolgen.md).
 **Danach passt:** [Tonleitern und Tonarten](tonleitern-und-tonarten.md), Kirchentonarten in der Praxis (geplant).
@@ -2544,7 +2555,7 @@ Alle Beispiele in **C-Dur**; der geänderte Ton steht dabei.
 
 | Akkord | in C | geänderter Ton | Wirkung | typisch |
 |---|---|---|---|---|
-| **IVm** (Moll-Subdominante) | Fm | A → As | wehmütig, „bittersüß“ | vor der I, oft direkt nach IV |
+| **IVm** (Moll-Subdominante, also die IV. Stufe als Moll-Akkord) | Fm | A → As | wehmütig, „bittersüß“ | vor der I, oft direkt nach IV |
 | **♭VII** | B (B♭) | H → B | offen, rockig, „weit“ | Rock, Pop, Filmmusik |
 | **♭VI** | As | A → As | dramatisch, feierlich | vor ♭VII oder V |
 | **♭III** | Es | E → Es | kräftig, rockig | Rock, Blues-Rock |
@@ -2563,7 +2574,8 @@ kleine Schritt nach unten, der danach auf der Quinte der Tonika landet, macht de
 ### ♭VII – der Rock-Akkord
 
 Der Akkord einen Ganzton unter der Tonika klingt nach Weite und Freiheit, weil ihm der Leitton zur
-Tonika fehlt. Er ersetzt oft die Dominante.
+Tonika fehlt (der Leitton ist der Ton einen Halbton unter dem Grundton, in C-Dur das H; er „zieht“
+hörbar nach oben zum C). Er ersetzt oft die Dominante (den Akkord auf der V. Stufe, in C-Dur G).
 
 - **„Hey Jude“** (Beatles, F-Dur): Die lange Schlusspassage kreist um **F – Es – B – F**, also
   I – ♭VII – IV – I.
@@ -2599,7 +2611,8 @@ Auch Moll leiht sich etwas – aus Dur.
 
 ## 4. Auf der Gitarre: geliehene Akkorde mit Lagerfeuergriffen
 
-Viele geliehene Akkorde liegen bequem, wenn die Tonart gitarrenfreundlich ist.
+Viele geliehene Akkorde liegen bequem, wenn die Tonart gitarrenfreundlich ist. „Barré“ in der Tabelle
+heißt: Der Zeigefinger drückt quer über mehrere Saiten, wie ein beweglicher Sattel.
 
 | Tonart | IV → IVm | ♭VII | ♭VI – ♭VII – I |
 |---|---|---|---|
@@ -2679,7 +2692,8 @@ geliehener Akkord. Fühlt sich ein anderer Akkord wie „angekommen“ an, hat d
 3. **Rock mit ♭VII:** `A | G | D | A`; im Einstieg „Akkord“ unter „Akkord erklärt“ nachsehen, in
    welchen Tonarten G leitereigen ist – A-Dur ist nicht dabei.
 4. **Zieltöne über einem geliehenen Akkord** (Ansicht „Mehr“): Bei `E | A | Am | E` zeigt die App
-   über Am die Akkordtöne A, C, E. A und C liegen außerhalb der E-Dur-Pentatonik; das C ist der
+   über Am die Akkordtöne A, C, E. A und C liegen außerhalb der E-Dur-Pentatonik (der Fünftonleiter von E-Dur, siehe
+   [Tonleitern und Tonarten](tonleitern-und-tonarten.md)); das C ist der
    eigentlich neue Ton. Genau ihn sollte man im Solo über Am treffen.
 5. **Rückung:** Eine Folge einmal in G und einmal einen Halbton höher (Tonart +) abspielen. Eine
    Rückung mitten in einer Folge kann die App noch nicht; dafür braucht es die Teile, die mit den
@@ -2727,6 +2741,7 @@ Abschnitte 1 (Tabelle), 4, 5 b/c und 6 sind allgemeines Lehrbuchwissen. Der deut
 
 *Nachschlagewerk Musiktheorie · Artikel 5 · Stand: 17.12.2026 · mit Quellen*
 
+**Fachwörter** erklärt das [Kleine Wörterbuch](kleines-woerterbuch.md).
 **Vorher hilfreich:** [Typische Akkordfolgen](typische-akkordfolgen.md) (Abschnitt 2: das
 12-Takt-Schema mit Quick Change und Turnaround) und [Taktarten](taktarten.md).
 **Danach passt:** [Rhythmus und Groove](rhythmus-und-groove.md), Stile (geplant).
@@ -2804,8 +2819,9 @@ hineinspielen, sondern in die Lücken.**
 
 ## 3. Lauter Septakkorde – und warum das „falsch“ ist
 
-In A-Dur wären die leitereigenen Akkorde A, D und E (dazu höchstens E7). Im Blues spielt man aber
-**A7, D7 und E7** – auf allen drei Stufen einen Dominantseptakkord. A7 enthält das G, D7 das C:
+In A-Dur wären die leitereigenen Akkorde – die, die nur Töne der A-Dur-Tonleiter enthalten – A, D und
+E (dazu höchstens E7). Im Blues spielt man aber **A7, D7 und E7** – auf allen drei Stufen einen
+Dominantseptakkord (Dur-Akkord mit kleiner Septime, siehe [Wie ein Akkord gebaut ist](wie-ein-akkord-gebaut-ist.md)). A7 enthält das G, D7 das C:
 Beides sind Töne, die in A-Dur gar nicht vorkommen.
 
 Nach den Regeln der Harmonielehre ist das ungewöhnlich, im Blues ist es der Normalfall. Die kleine
@@ -2898,6 +2914,45 @@ A|-0-0-0-0-0-0-0-0-|     D|-0-0-0-0-0-0-0-0-|     E|-0-0-0-0-0-0-0-0-|
 Jedes Zahlenpaar im Shuffle spielen (lang – kurz). Finger: 1 auf dem 2. Bund, 3 auf dem 4. Bund.
 Mit Dämpfen der rechten Hand (Handballen leicht auf den Saiten) klingt es kompakter.
 
+### Mit Septime: Quinte – Sexte – Septime – Sexte
+
+Rollender und „bluesiger“ wird die Figur, wenn man nach der Sexte noch die **kleine Septime**
+dazunimmt und wieder zurückgeht. Der kleine Finger greift dafür einen Bund weiter:
+
+```
+A7 (A-Saite leer)
+D|-2-2-4-4-5-5-4-4-|
+A|-0-0-0-0-0-0-0-0-|
+   5   6   ♭7  6
+```
+
+Quinte, Sexte und kleine Septime lassen sich auch in anderer Reihenfolge und in anderen Rhythmen
+kombinieren; die Grundform oben ist der Ausgangspunkt.
+
+### Verschiebbar für jede Tonart
+
+Wo keine leere Bass-Saite passt, greift man den Grundton mit dem Zeigefinger. Mit dem Grundton auf
+der tiefen E-Saite im Bund *n* liegen die Töne auf der A-Saite:
+
+| Ton | Bund auf der A-Saite | Finger |
+|---|---|---|
+| Quinte | *n* + 2 | 3 |
+| Sexte | *n* + 4 | 4 (kleiner Finger) |
+| kleine Septime | *n* + 5 | 4, gestreckt |
+
+Beispiel G (Grundton E-Saite, 3. Bund): A-Saite 5 – 7 – 8 – 7. Mit dem Grundton auf der A-Saite gilt
+dasselbe eine Saite höher. Die Septime ist ein weiter Griff; anfangs reicht die Form mit Quinte und
+Sexte.
+
+### Woher die Figur kommt
+
+Die Figur ahmt die linke Hand des Boogie-Woogie-Klaviers nach. **Chuck Berry** übertrug die
+Begleitlinien seines Pianisten Johnnie Johnson auf die Gitarre; von ihm stammt der Klang, den man
+aus „Johnny B. Goode“ oder „Roll Over Beethoven“ kennt, und später unter anderem Status Quo zum
+Markenzeichen machte. Eine Besonderheit bei Berry: Oft spielte er die Figur in **geraden Achteln**,
+während Schlagzeug und Klavier im Shuffle blieben – genau diese Reibung treibt den frühen
+Rock'n'Roll an. Es lohnt sich, beide Spielweisen auszuprobieren.
+
 ---
 
 ## 7. Zum Ausprobieren in der App
@@ -2909,9 +2964,8 @@ Mit Dämpfen der rechten Hand (Handballen leicht auf den Saiten) klingt es kompa
    Akkordtöne von A7, D7 und E7 wandern, während die Tonleiter bleibt – genau die Tabelle aus
    Abschnitt 5.
 3. **Vorlage „Moll-Blues“** in A-Moll zum Vergleich.
-4. Den **Shuffle** kann die App noch nicht abspielen; er kommt mit Schlagmustern und Backing Tracks.
-   Bis dahin: das Metronom auf ein ruhiges Tempo stellen und das Muster aus Abschnitt 6
-   selbst dazu spielen.
+4. **Shuffle hören:** In der Fußleiste „Shuffle“ statt „gerade“ wählen und die Folge mit dem
+   Schlagmuster „Shuffle“ abspielen; dazu die Figur aus Abschnitt 6 selbst mitspielen.
 
 ---
 
@@ -2947,15 +3001,27 @@ Mit Dämpfen der rechten Hand (Handballen leicht auf den Saiten) klingt es kompa
 - Guitar Player: How to Play the Blues – Shuffle als lang-kurz mit Triolengefühl; Muster aus Quinte
   und Sexte vom Boogie-Woogie-Klavier; Moll-Blues „The Thrill Is Gone“.
   https://www.guitarplayer.com/technique/how-to-play-the-blues-chords-patterns-and-fills-for-major-and-minor-blues
+- Guitar Instructor: Chuck Berry – übertrug die Boogie-Woogie-Linien seines Pianisten Johnnie
+  Johnson auf die Gitarre, Rhythmen aus Quinte und Sexte. https://www.guitarinstructor.com/chuckberry
+- Guitar Techniques (Pressreader): Rock'n'Roll Rhythm – Wechsel A5/A6 ahmt die linke Hand des
+  Boogie-Woogie-Pianisten nach (Chuck Berry, Status Quo); bei „Johnny B. Goode“ Gitarre in geraden
+  Achteln, Rhythmusgruppe im Swing. https://www.pressreader.com/australia/guitar-techniques/20150320/282007555869194
+- Guitar Pro Blog: Chuck Berry Boogie Rhythm – Quinte, Sexte und kleine Septime in beliebiger
+  Reihenfolge und verschiedenen Rhythmen.
+  https://www.guitar-pro.com/blog/p/44414-chuck-berry-boogie-rhythm-pickup-music-playthrough
+- Yamaha Hub: Five tips for playing rock and roll piano – Wechsel Quinte–Sexte bei Gitarre und
+  Klavier, linke Hand aus dem Boogie-Woogie. https://hub.yamaha.com/keyboards/k-how-to/five-tips-for-playing-rock-and-roll-piano/
 
-Abschnitte 3, 5 (Tabelle) und 6 (Tabulatur) sind allgemeines Lehrbuchwissen bzw. eigens für diesen
-Artikel ausgearbeitet und nicht eigens belegt.
+Abschnitte 3, 5 (Tabelle) und 6 (Tabulaturen, verschiebbare Form mit Fingersatz) sind allgemeines
+Lehrbuchwissen bzw. eigens für diesen Artikel ausgearbeitet und nicht eigens belegt; ebenso die
+Nennung von „Roll Over Beethoven“ als Beispiel.
 </script>
 <script type="text/markdown" class="mdWissen" data-datei="intervalle.md">
 # Intervalle
 
 *Nachschlagewerk Musiktheorie · Artikel 6 · Stand: 17.12.2026 · mit Quellen*
 
+**Fachwörter** erklärt das [Kleine Wörterbuch](kleines-woerterbuch.md).
 **Vorher hilfreich:** nichts – der Artikel fängt bei null an.
 **Danach passt:** [Tonleitern und Tonarten](tonleitern-und-tonarten.md), [Wie ein Akkord gebaut ist](wie-ein-akkord-gebaut-ist.md).
 
@@ -3064,7 +3130,8 @@ nichts anderes als Grundton + Quinte (+ Oktave): auf der A-Saite im 5. Bund das 
 D-Saite im 7. Bund das A.
 
 **Die Regel mit der H-Saite** erklärt auch, warum sich Griffformen „verbiegen“, sobald sie über
-die G- und H-Saite reichen – und warum die Positionen der Pentatonik dort einen Bund versetzt sind.
+die G- und H-Saite reichen – und warum die Positionen der Pentatonik (der Fünftonleiter, siehe
+[Tonleitern und Tonarten](tonleitern-und-tonarten.md)) dort einen Bund versetzt sind.
 
 ---
 
@@ -3142,6 +3209,7 @@ Griffbrett und die Merkregel „zusammen 9“ sind nicht eigens belegt bzw. dara
 
 *Nachschlagewerk Musiktheorie · Artikel 7 · Stand: 17.12.2026 · mit Quellen*
 
+**Fachwörter** erklärt das [Kleine Wörterbuch](kleines-woerterbuch.md).
 **Vorher hilfreich:** [Intervalle](intervalle.md) (Halbtöne, Ganztöne, Terzen).
 **Danach passt:** [Wie Akkorde zusammenspielen](wie-akkorde-zusammenspielen.md), Kirchentonarten in
 der Praxis (geplant).
@@ -3215,7 +3283,8 @@ Septime einen Halbton tiefer (♭3, ♭6, ♭7). Die kleine Terz macht den Moll-
 ### Harmonisches Moll
 
 Wie natürliches Moll, aber mit **großer Septime** (in a-Moll Gis statt G). Dadurch gibt es einen
-Leitton, der stark zum Grundton zieht, und die Dominante wird ein Dur-Akkord (E bzw. E7 statt Em).
+**Leitton** – einen Ton einen Halbton unter dem Grundton, der hörbar zu ihm hinzieht –, und die
+**Dominante** (der Akkord auf der 5. Stufe, hier E) wird ein Dur-Akkord (E bzw. E7 statt Em).
 Darum spielt man in a-Moll fast immer **E7 vor Am** – siehe „Moll, Dur-Dominante“ in der App.
 
 ### Melodisches Moll
@@ -3300,7 +3369,7 @@ er ihn 1728 in seinem Buch über den Generalbass.
 
 ## 7. Die Tonart eines Liedes erkennen – ohne Noten
 
-1. **Der Schlussakkord** ist meist die Tonika. Endet das Lied auf G, steht es sehr wahrscheinlich in
+1. **Der Schlussakkord** ist meist die Tonika (der Akkord auf dem Grundton der Tonart). Endet das Lied auf G, steht es sehr wahrscheinlich in
    G-Dur.
 2. **Der häufigste Akkord**, vor allem am Anfang von Strophe und Refrain, ist oft die Tonika.
 3. **Akkordvorrat prüfen:** Passen alle Akkorde (fast) in eine Zeile der Tabelle unten? Dann ist das
@@ -3360,10 +3429,11 @@ Erkennen der Tonart sind allgemeines Lehrbuchwissen.
 
 *Nachschlagewerk Musiktheorie · Artikel 8 · Stand: 22.12.2026 · mit Quellen*
 
+**Fachwörter** erklärt das [Kleine Wörterbuch](kleines-woerterbuch.md).
 **Vorher hilfreich:** [Intervalle](intervalle.md) (Terzen, Quinte, Septime, die Zahlen 9, 11, 13),
 [Tonleitern und Tonarten](tonleitern-und-tonarten.md).
-**Danach passt:** [Wie Akkorde zusammenspielen](wie-akkorde-zusammenspielen.md), Melodie und Akkord:
-harmonisieren (geplant). In der App: Einstieg „Akkord“, Knopf „Akkordlehre“.
+**Danach passt:** [Wie Akkorde zusammenspielen](wie-akkorde-zusammenspielen.md), [Melodie und Akkord:
+harmonisieren](melodie-und-akkord.md). In der App: Einstieg „Akkord“, Knopf „Akkordlehre“.
 
 ---
 
@@ -3399,8 +3469,8 @@ Verhältnis **4 : 5 : 6**. Genau diese Verhältnisse haben auch der 4., 5. und 6
 jedem einzelnen Ton mitklingen. Der Dur-Dreiklang steckt also schon im Klang eines einzigen Tons,
 und deshalb verschmelzen seine Töne so gut. Stapelt man stattdessen Quarten (C – F – B), entsteht
 ein offener, schwebender Klang, den man vor allem aus dem modernen Jazz kennt. Mehr zu Terz und
-Quinte steht im Artikel [Intervalle](intervalle.md), mehr zu Obertönen im geplanten Artikel
-„Stimmung und Klang“.
+Quinte steht im Artikel [Intervalle](intervalle.md), mehr zu Obertönen im Artikel
+[Stimmung und Klang](stimmung-und-klang.md).
 
 **Ein Stück Geschichte:** Dass ein Akkord derselbe bleibt, egal welcher seiner Töne unten liegt,
 und dass man ihn auf seinen Grundton zurückführen kann, hat der französische Komponist
@@ -3442,13 +3512,16 @@ der blaue Punkt (die Terz).
 Setzt man auf einen Dreiklang noch eine Terz, kommt die **Septime** dazu. Für Gitarristen und im
 Jazz sind fünf Septakkorde die wichtigsten:
 
+Die Spalte rechts nennt die **Stufe**: die wievielte Note der Tonleiter der Grundton des Akkords ist
+(I = 1. Ton, in C-Dur C; V = 5. Ton, G). Mehr dazu in [Wie Akkorde zusammenspielen](wie-akkorde-zusammenspielen.md).
+
 | Akkord | Symbol | in C | Bauplan | Wo er typisch vorkommt |
 |---|---|---|---|---|
 | großer Septakkord | `Cmaj7` (`CΔ`, `Cj7`) | C – E – G – H | Dur + große Septime | Stufe I und IV in Dur, weich, „jazzig“ |
 | Dominantseptakkord | `C7` | C – E – G – B | Dur + kleine Septime | Stufe V, drängt zur Auflösung; Blues |
 | Moll-Septakkord | `Cm7` | C – Es – G – B | Moll + kleine Septime | Stufe II, III, VI in Dur |
 | halbvermindert | `Cm7♭5` (`Cø`) | C – Es – Ges – B | vermindert + kleine Septime | Stufe VII in Dur, Stufe II in Moll |
-| vermindert | `C°7` (`Cdim7`) | C – Es – Ges – Heses (klingt A) | vermindert + verminderte Septime | Durchgang, Ersatz für die Dominante |
+| vermindert | `C°7` (`Cdim7`) | C – Es – Ges – Heses (klingt A) | vermindert + verminderte Septime | Durchgang, Ersatz für die Dominante (den Akkord auf der V. Stufe) |
 
 **Die wichtigste Leseregel:** Eine **7 allein bedeutet immer die kleine Septime**. Die große
 Septime muss eigens gekennzeichnet werden – mit `maj7`, `Δ` oder in deutscher Jazz-Schreibweise
@@ -3693,6 +3766,7 @@ Abschnitt 4 „Wenn ein Zusatz gar nichts ändert“ (nachgerechnet) und die Hin
 
 *Nachschlagewerk Musiktheorie · Artikel 9 · Stand: 22.12.2026 · mit Quellen*
 
+**Fachwörter** erklärt das [Kleine Wörterbuch](kleines-woerterbuch.md).
 **Vorher hilfreich:** [Taktarten](taktarten.md) (Schlag, Takt, Betonung).
 **Danach passt:** [Der Blues](der-blues.md) (Shuffle-Begleitung), Stile, Teil 1: Funk-Gitarre
 (geplant).
@@ -3938,13 +4012,16 @@ den Unterschied macht:
 
 ## 8. Zum Ausprobieren in der App
 
-1. **Metronom** im Einstieg „Lied / Akkordfolge“: Taktart wählen und auf die Betonungen achten.
-   Die Klicks lassen sich als Backbeat denken (Tempo halbieren, Klicks = 2 und 4).
-2. **Mit dem Vorzähler** eine Folge abspielen und das Muster `D DU UDU` dazu spielen.
-3. **Punkt-Schreibweise für vorgezogene Wechsel:** In der Folge steht jedes Zeichen für einen
+1. **Schlagmuster** im Einstieg „Lied / Akkordfolge“: Die Vorlagen Viertel, Pop, Rock, Reggae, Funk,
+   Walzer und Shuffle entsprechen den Tabellen in Abschnitt 5. Die Folge spielt mit dem gewählten
+   Muster; das Raster zeigt, welcher Anschlag gerade klingt.
+2. **Eigenes Muster:** als Text eingeben, z. B. `D DU UDU`, mit den Zeichen aus Abschnitt 4 (`x`
+   gedämpft, `>` betont, `t`/`h` nur tiefe bzw. hohe Saiten). Erst nachspielen, dann mitspielen.
+3. **Gerade oder Shuffle:** In der Fußleiste umschalten und dasselbe Muster in beiden Spielweisen
+   hören. Der Schalter gilt auch für Metronom, Skala und Arpeggio.
+4. **Metronom als Backbeat:** Tempo halbieren und die Klicks als 2 und 4 denken.
+5. **Punkt-Schreibweise für vorgezogene Wechsel:** In der Folge steht jedes Zeichen für einen
    Schlag; `C . . G` lässt den Akkord auf der 4 wechseln.
-4. Schlagmuster und Shuffle kann die App noch nicht abspielen; bis dahin dienen die Tabellen in
-   Abschnitt 5 als Vorlage zum Mitspielen zum Metronom.
 
 ---
 
@@ -3992,6 +4069,856 @@ Nicht eigens belegt bzw. daraus abgeleitet: die Zählsilben für Triolen, das Sh
 etwa 2 : 1 und der schwächere Swing bei schnellen Tempi, die Muster-Tabellen in Abschnitt 5 (Pop,
 Rock, Reggae, Funk, Walzer, Shuffle) als typische Beispiele, der Skank als Abschlag, die Übetipps
 in Abschnitt 7 und die Hinweise zur App.
+</script>
+<script type="text/markdown" class="mdWissen" data-datei="melodie-und-akkord.md">
+# Melodie und Akkord: harmonisieren
+
+*Nachschlagewerk Musiktheorie · Artikel 10 · Stand: 22.12.2026 · mit Quellen*
+
+**Fachwörter** erklärt das [Kleine Wörterbuch](kleines-woerterbuch.md).
+**Vorher hilfreich:** [Wie Akkorde zusammenspielen](wie-akkorde-zusammenspielen.md) (Hauptakkorde,
+Parallelen, Doppeldominante), [Wie ein Akkord gebaut ist](wie-ein-akkord-gebaut-ist.md),
+[Rhythmus und Groove](rhythmus-und-groove.md) (betonte Zählzeiten).
+**Danach passt:** [Typische Akkordfolgen](typische-akkordfolgen.md),
+[Geliehene Akkorde und Modulation](geliehene-akkorde-und-modulation.md).
+
+---
+
+## Worum es geht
+
+Ein Lied begleiten heißt: Zu einer Melodie die passenden Akkorde finden. Das nennt man
+**harmonisieren**. Die gute Nachricht: Dafür gibt es klare Regeln, und mit drei Akkorden kommt man
+schon sehr weit. Die ehrliche Nachricht: Es gibt **nicht die eine richtige Lösung**. Ein
+Melodieton passt fast immer in mehrere Akkorde, und zwischen den passenden entscheiden Geschmack,
+Stil und das, was der Bass macht.
+
+Dieser Artikel zeigt, welche Töne zu einem Akkord passen müssen und welche nicht, wie oft man den
+Akkord wechselt, wie man eine Melodie Schritt für Schritt harmonisiert, wie man zwischen zwei
+passenden Akkorden wählt und wie man das alles nach Gehör anwendet.
+
+---
+
+## 1. Der Grundsatz: Der Melodieton gehört zum Akkord – vor allem auf den betonten Zeiten
+
+Ein Akkord „passt“ zu einer Stelle, wenn die wichtigen Melodietöne **Akkordtöne** sind, also
+Grundton, Terz oder Quinte (bei Septakkorden auch die Septime). Wichtig sind vor allem die Töne auf
+den **betonten Zählzeiten** (im 4/4-Takt die 1 und die 3) und die **langen** Töne.
+
+Jeder Ton steckt in mehreren Akkorden. In C-Dur ist jeder Ton der Tonleiter in genau drei der
+leitereigenen Dreiklänge enthalten (leitereigen heißt: Der Akkord besteht nur aus Tönen der
+Tonleiter, hier C-Dur):
+
+| Melodieton | steckt in | dazu als Septime in |
+|---|---|---|
+| C | **C**, Am, **F** | Dm7 |
+| D | Dm, **G**, H° | Em7 |
+| E | **C**, Em, Am | Fmaj7 |
+| F | **F**, Dm, H° | **G7** |
+| G | **C**, Em, **G** | Am7 |
+| A | **F**, Am, Dm | Hm7♭5 |
+| H | **G**, Em, H° | Cmaj7 |
+
+Fett sind die drei **Hauptakkorde** C, F und G: die **Tonika** (C, das „Zuhause“), die
+**Subdominante** (F, Bewegung weg vom Zuhause) und die **Dominante** (G, Spannung, will zurück). Zwei
+Beobachtungen, die beim Begleiten helfen:
+
+- **Jeder Ton der Tonleiter steckt in mindestens einem der drei Hauptakkorde.** Deshalb lassen sich
+  so viele Lieder mit nur drei Akkorden begleiten.
+- **Ein Ton lässt immer eine Wahl.** Ein C in der Melodie verträgt C, Am und F; erst die Töne davor
+  und danach, der Bass und der Stil entscheiden.
+
+---
+
+## 2. Töne, die nicht passen müssen
+
+Nicht jeder Melodieton muss im Akkord stecken. Die Harmonielehre unterscheidet:
+
+| Art | wo | was passiert | Beispiel über C-Dur |
+|---|---|---|---|
+| **Durchgang** | leichte Zeit | verbindet zwei Akkordtöne schrittweise | C – **D** – E |
+| **Wechselnote** | leichte Zeit | geht einen Schritt weg und kehrt zurück | E – **F** – E |
+| **Vorhalt** | **schwere** Zeit | „falscher“ Ton auf der Betonung, der sich schrittweise in einen Akkordton auflöst | **F** – E über C (wie bei Csus4 → C) |
+| **Spannungston** | beliebig | bleibt stehen, färbt den Akkord (Sexte, None …) | **A** über C (klingt wie C6) |
+
+Die Faustregel daraus: **Auf leichten Zeiten darf die Melodie fast alles**, solange sie in kleinen
+Schritten läuft. **Auf schweren Zeiten** ist ein akkordfremder Ton ein Vorhalt oder ein
+Spannungston – das kann sehr schön klingen, wirkt aber bewusst. Klingt es nur schief, passt der
+Akkord dort nicht.
+
+Ob ein Ton als Durchgang oder als Vorhalt gehört wird, hängt auch vom Zusammenhang ab: Bleibt der
+Akkord gleich, hört man einen fremden Ton eher als Durchgang; wechselt der Akkord genau dort, eher
+als Vorhalt.
+
+---
+
+## 3. Wie oft wechselt der Akkord?
+
+Wie schnell die Akkorde aufeinander folgen, heißt **harmonischer Rhythmus**. Er ist unabhängig vom
+Rhythmus der Melodie: Eine Melodie in schnellen Sechzehnteln kann über einem einzigen Akkord pro
+Takt laufen, eine langsame Melodie über zwei Akkorden pro Takt.
+
+Für das Begleiten von Liedern gilt meist:
+
+- **Ein Akkord pro Takt** ist der Normalfall, bei langsamen Liedern auch einer für zwei Takte.
+- **Wechsel auf der 1** (oder der 3), selten auf leichten Zeiten – außer beim vorgezogenen
+  Wechsel auf die 4+ (siehe [Rhythmus und Groove](rhythmus-und-groove.md)).
+- **Vor dem Schluss wird es oft schneller:** zwei Akkorde in einem Takt, z. B. F – G, und dann die
+  Tonika.
+
+Wer zu oft wechselt, macht ein Lied unruhig; wer zu selten wechselt, überhört Melodietöne, die
+nicht mehr passen. Ein guter Anfang: pro Takt nur fragen, ob der bisherige Akkord noch passt.
+
+---
+
+## 4. Schritt für Schritt: ein Lied harmonisieren
+
+1. **Tonart bestimmen.** Lieder beginnen und enden meist auf der Tonika; der letzte Melodieton ist
+   sehr oft der Grundton. Vorzeichen (die ♯ oder ♭ am Zeilenanfang der Noten) und häufige Töne helfen weiter (siehe
+   [Tonleitern und Tonarten](tonleitern-und-tonarten.md)).
+2. **Mit den Hauptakkorden beginnen.** Für jeden Takt prüfen: Stecken die betonten und langen Töne
+   in I, IV oder V? Meist passt einer davon.
+3. **Schlüsse setzen.** Am Ende steht fast immer **V → I** (Ganzschluss). In der Mitte eines Lieds,
+   nach der ersten Hälfte, endet eine Zeile oft offen auf der **V** (Halbschluss) – sie „fragt“, die
+   zweite Hälfte „antwortet“.
+4. **Färben.** Wo mehrere Akkorde passen, einen Hauptakkord durch seinen Verwandten ersetzen: Am
+   statt C, Dm statt F, Em statt C oder G. Das macht die Begleitung weicher und abwechslungsreicher.
+5. **Spannung einbauen** (wenn der Stil es will): vor einem Akkord dessen eigene Dominante setzen,
+   z. B. D7 vor G oder E7 vor Am. Das sind **Zwischendominanten** (siehe
+   [Wie Akkorde zusammenspielen](wie-akkorde-zusammenspielen.md), Abschnitt 4). Dabei immer prüfen,
+   ob die Melodie dort keinen Ton singt, der sich mit dem neuen, fremden Ton reibt.
+6. **Anhören und korrigieren.** Klingt ein Takt schief, zuerst den Melodieton auf der 1 prüfen.
+
+### Beispiel: „Hänschen klein“ in C-Dur
+
+Die Melodie im 4/4-Takt, darunter eine mögliche Begleitung:
+
+| Takt | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|
+| Melodie | G E E– | F D D– | C D E F | G G G– | G E E– | F D D– | C E G G | C––– |
+| betont (1 und 3) | G, E | F, D | C, E | G, G | G, E | F, D | C, G | C |
+| Akkord | C | G7 | C | C oder G | C | G7 | C | C |
+
+- **Takt 2 und 6:** F und D stecken in G7 (G – H – D – F). Dm passt ebenfalls (D – F – A); G7 führt
+  aber stärker zurück zum C.
+- **Takt 3:** D und F auf den leichten Zeiten sind Durchgänge zwischen C und E – der C-Akkord bleibt.
+- **Takt 4:** Das G passt in C und in G. Mit **C** schließt die erste Hälfte ruhig ab, mit **G**
+  endet sie offen (Halbschluss) und „wartet“ auf die zweite Hälfte. Beides ist richtig; es ist eine
+  Frage des Ausdrucks.
+- **Takt 6 → 7 → 8:** G7 – C ist der Ganzschluss am Ende.
+
+---
+
+## 5. Zwei passende Akkorde – welcher?
+
+Häufig passen an einer Stelle zwei Akkorde, die verschieden klingen. Ein typischer Fall in C-Dur
+ist die Stelle vor dem G:
+
+| | Dm (leitereigen, IIm) | D bzw. D7 (Doppeldominante) |
+|---|---|---|
+| Töne | D – F – A | D – **Fis** – A (– C) |
+| Wirkung | weich, „bleibt zu Hause“ | heller, drängend; das Fis zieht als Leitton (einen Halbton darunter) zum G |
+| passt nicht, wenn die Melodie dort … | … ein Fis singt | … ein **F** auf einer betonten Zeit singt (F gegen Fis reibt sich) |
+
+So entscheidet man:
+
+1. **Melodie prüfen:** Singt sie an dieser Stelle F oder Fis? Damit ist die Frage oft schon
+   beantwortet.
+2. **Wenn beides geht, entscheidet der Ausdruck:** weich und schlicht (Dm) oder hell und
+   zielstrebig (D). Viele Begleitungen in Liederbüchern weichen genau an solchen Stellen vom
+   Original ab – keine ist „falsch“, solange die Melodie nicht dagegen spricht.
+3. **Der Bass hilft:** Spielt die Aufnahme dort einen D-Bass, sind beide möglich; man muss auf die
+   Terz (F oder Fis) in der Begleitung hören.
+
+Dieselbe Abwägung gibt es an vielen Stellen: Am oder A7 vor Dm, Em oder E7 vor Am, F oder Fm vor C
+(geliehener Akkord, siehe [Geliehene Akkorde und Modulation](geliehene-akkorde-und-modulation.md)).
+
+---
+
+## 6. Nach Gehör begleiten
+
+Beim Begleiten nach Gehör geht man denselben Weg, nur mit den Ohren:
+
+1. **Grundton suchen:** Den Ton finden, auf dem das Lied „zur Ruhe kommt“ – meist der letzte Ton.
+   Das ist in der Regel der Grundton der Tonart.
+2. **Mit zwei Akkorden anfangen:** Tonika und Dominante (in A-Dur: A und E). Viele Kinder- und
+   Volkslieder kommen damit allein aus.
+3. **Auf den Bass hören:** Der Bassist spielt meist die Grundtöne der Akkorde. Wer den Basston
+   findet, hat den Akkord fast schon.
+4. **Die wahrscheinlichen Akkorde zuerst probieren:** In einer Dur-Tonart sind das I, IV, V und
+   ihre Parallelen VIm, IIm, IIIm – also in C-Dur C, F, G, Am, Dm, Em. Erst wenn keiner passt, an
+   Zwischendominanten oder geliehene Akkorde denken.
+5. **Den Melodieton als Prüfstein nehmen:** Wo ein Akkord nicht passt, den Melodieton auf der 1
+   singen und suchen, welcher der wahrscheinlichen Akkorde ihn enthält (Tabelle in Abschnitt 1).
+6. **Die Tonart anpassen:** Liegt das Lied zu hoch oder zu tief zum Singen, transponieren oder mit
+   Kapo spielen – die Akkordfolge bleibt dieselbe, nur auf anderen Tönen.
+
+---
+
+## 7. Zum Ausprobieren in der App
+
+1. **Einstieg „Akkord“, Griffbild auf „Ton“:** Einen Akkord eingeben und ablesen, welche Töne er
+   enthält (Grundton, Terz, Quinte und Septime farbig). So lässt sich prüfen, ob ein Melodieton passt: Ist er dabei, ist er Akkordton.
+2. **Einstieg „Lied / Akkordfolge“:** Das Beispiel eingeben, `| C | G7 | C | C | C | G7 | C | C |`,
+   und Takt 4 einmal mit `G` ausprobieren. Dazu die Melodie singen oder auf dem Griffbrett spielen.
+3. **Dm oder D:** `| C | Am | Dm | G7 | C |` und `| C | Am | D7 | G7 | C |` nacheinander anhören.
+4. **Zieltöne einschalten** (Ansicht „Mehr“): Die App zeigt die Tonleiter der Tonart und hebt die
+   Töne des gerade klingenden Akkords hervor – die sicheren Töne für betonte Zeiten.
+5. **Transponieren und Kapo:** Eine Folge in eine angenehme Singlage verschieben.
+
+---
+
+## Quellen
+
+- Wolfgang Andreas Schultz: Melodielehre (Skript) – Melodieton als konsonanter oder dissonanter
+  Harmonieton, als harmoniefremder Ton auf leichter Zeit (Durchgang, Wechselnote) oder auf schwerer
+  Zeit (Vorhalt). https://www.wolfgangandreasschultz.de/pdf/Melodielehre.pdf
+- Zürcher Hochschule der Künste: Komposition – Grundlagen (Skript) – Vorhalt auf betonter Zeit,
+  Auflösung auf unbetonter. https://paul.zhdk.ch
+- Gitarrenlehrbuch (Leseprobe, lehmanns.ch): akkordfremde Töne auf der schweren Zeit; ein fremder
+  Ton über gleichbleibendem Akkord wird als Durchgang, nicht als Vorhalt gehört; Grundakkord um
+  Sexte oder None erweitern. https://www.lehmanns.ch/media/87304961
+- Klangraum Kirche: Skript C-Kurs 1 – Hauptdreiklänge I, IV, V, leitereigene Dreiklänge,
+  Harmonisieren einer Melodie.
+  https://klangraum-kirche.de/wp-content/uploads/sites/31/2025/09/Skript-C-Kurs-1.pdf
+- Wikipedia (englisch): Harmonic rhythm – Geschwindigkeit der Akkordwechsel im Verhältnis zum
+  Rhythmus der Melodie. https://en.wikipedia.org/wiki/Harmonic_rhythm
+- Fiveable, AP Music Theory: Harmonic rhythm – Wechsel meist auf betonten Zeiten, Beschleunigung
+  vor der Kadenz. https://fiveable.me/ap-music-theory/key-terms/harmonic-rhythm
+- Wikibooks: Gitarre – Tonleiter-fremde Akkorde (Zwischendominante D7 vor G in C-Dur).
+  https://de.wikibooks.org/wiki/Gitarre:_Tonleiter-fremde_Akkorde
+- Martin Schlu: Crashkurs Musiktheorie 15 – aus Dm wird D-Dur, Doppeldominante, kurz G-Dur.
+  https://www.martinschlu.de/klassen/musik/crashkursmusiktheorie/15.pdf
+- Musical U: Hearing secondary dominants – D7 als Dominante von G, Spannung und Auflösung.
+  https://www.musical-u.com/learn/hearing-secondary-dominants/
+- bonedo.de: Das musst du machen, wenn du die Gitarren-Akkorde nicht kennst – auf die Basstöne
+  hören, Grundtöne meist im Bass.
+  https://www.bonedo.de/artikel/einzelansicht/das-musst-du-machen-wenn-du-die-gitarren-akkorde-nicht-kennst.html
+- Gitarre Hamburg: Wie kann ich Akkorde selbst herausfinden – mit Tonika und Dominante beginnen;
+  Lieder beginnen und enden meist mit der Tonika.
+  https://gitarrehamburg.de/wie-kann-ich-akkorde-selbst-herausfinden
+- Wikibooks: Gitarre – Akkorde heraushören (wahrscheinliche Akkorde einer Tonart über den
+  Quintenzirkel). https://de.wikibooks.org/wiki/Gitarre:_Akkorde_heraush%C3%B6ren
+
+Nicht eigens belegt bzw. daraus abgeleitet: die Tabelle in Abschnitt 1 (nachgerechnet), die
+Beispiele in Abschnitt 2, das Beispiel „Hänschen klein“ (traditionelle Melodie; die Begleitung ist
+eine von mehreren üblichen), die Faustregeln zum harmonischen Rhythmus in Liedern, die Tabelle
+„Dm oder D“ in Abschnitt 5 und die Hinweise zur App.
+</script>
+<script type="text/markdown" class="mdWissen" data-datei="stimmung-und-klang.md">
+# Stimmung und Klang
+
+*Nachschlagewerk Musiktheorie · Artikel 11 · Stand: 23.12.2026 · mit Quellen*
+
+**Fachwörter** erklärt das [Kleine Wörterbuch](kleines-woerterbuch.md).
+**Vorher hilfreich:** [Intervalle](intervalle.md), [Wie ein Akkord gebaut ist](wie-ein-akkord-gebaut-ist.md).
+**Danach passt:** [Tonleitern und Tonarten](tonleitern-und-tonarten.md).
+
+---
+
+## Worum es geht
+
+Warum klingen manche Töne zusammen schön und andere rau? Warum hat die Oktave zwölf Halbtöne und
+nicht zehn oder zwanzig? Warum ist eine Gitarre nie ganz „rein“ gestimmt? Und warum klingt eine
+Gitarre auch dann nach Gitarre, wenn sie denselben Ton spielt wie ein Klavier?
+
+Die Antworten führen alle auf dasselbe zurück: **Obertöne**. Der Artikel erklärt zuerst ein paar
+Begriffe, dann die Obertöne und was daraus folgt.
+
+---
+
+## 0. Vier Begriffe vorab
+
+**Frequenz und Hertz.** Ein Ton ist eine Schwingung. Die **Frequenz** sagt, wie oft die Saite in
+einer Sekunde hin und her schwingt; gemessen wird sie in **Hertz** (Hz). Das A, nach dem man
+stimmt, hat 440 Hz: Die Saite schwingt 440-mal pro Sekunde. Je schneller sie schwingt, desto höher
+klingt der Ton. Eine **Oktave** höher heißt: doppelt so schnell (880 Hz).
+
+**Verhältnis.** Musiker beschreiben den Abstand zweier Töne gern als Verhältnis ihrer Frequenzen:
+„2 : 1“ heißt „der obere Ton schwingt doppelt so schnell“ – das ist die Oktave. „3 : 2“ heißt:
+Während der untere Ton zweimal schwingt, schwingt der obere dreimal.
+
+**Schwebung.** Spielt man zwei Töne, die *fast*, aber nicht ganz gleich hoch sind, hört man ein
+regelmäßiges An- und Abschwellen, ein „Wah-wah-wah“. Das ist die **Schwebung**. Jeder Gitarrist kennt
+sie vom Stimmen: Zwei Saiten, die fast gleich klingen, „wabern“; je näher man sie zusammenbringt,
+desto langsamer wird das Wabern, bis es verschwindet. Dann stimmen sie.
+
+**Cent.** Für sehr kleine Tonabstände braucht man eine feinere Einheit als den Halbton. Man teilt
+deshalb jeden Halbton in **100 Cent**. Auf der Gitarre heißt das:
+
+| Abstand | in Cent | auf der Gitarre |
+|---|---|---|
+| ein Halbton | 100 Cent | ein Bund |
+| ein Ganzton | 200 Cent | zwei Bünde |
+| eine Oktave | 1200 Cent | zwölf Bünde |
+| ein Cent | 1 Cent | ein Hundertstel eines Bunds |
+
+Ein Cent ist also winzig. Die meisten Menschen hören Unterschiede erst ab einigen Cent; das
+Stimmgerät zeigt sie trotzdem an. Wenn der Zeiger beim Stimmen „+10“ anzeigt, ist die Saite ein
+Zehntel Bund zu hoch. Cent ist kein Maß für Hertz, sondern für **Abstände**: 100 Cent sind immer ein
+Halbton, ob ganz tief oder ganz hoch.
+
+---
+
+## 1. Obertöne: Jeder Ton ist ein Akkord
+
+Eine Saite schwingt nicht nur als Ganzes, sondern gleichzeitig auch in zwei Hälften, in drei
+Dritteln, in vier Vierteln und so weiter. Jede dieser Teilschwingungen erzeugt einen eigenen,
+leiseren Ton über dem Grundton: die **Obertöne** (auch **Teiltöne** genannt). Man hört sie nicht
+einzeln; sie verschmelzen mit dem Grundton zu *einem* Ton – aber sie bestimmen, wie er klingt.
+
+Für die tiefe E-Saite:
+
+| Teilton | schwingt … | Abstand zum Grundton | Ton |
+|---|---|---|---|
+| 1 (Grundton) | einfach | – | E |
+| 2 | doppelt so schnell | eine Oktave | e |
+| 3 | dreimal so schnell | Oktave + Quinte | h |
+| 4 | viermal so schnell | zwei Oktaven | e' |
+| 5 | fünfmal so schnell | zwei Oktaven + große Terz | gis' |
+| 6 | sechsmal so schnell | zwei Oktaven + Quinte | h' |
+
+**Selbst hören (Flageolett):** Den Finger nur leicht auf die Saite legen, genau über dem
+Bundstäbchen, nicht drücken – und anschlagen. Über dem 12. Bund erklingt der 2. Teilton, über dem
+7. Bund der 3., über dem 5. Bund der 4. Knapp vor dem 4. Bund kommt der 5. Teilton, die große Terz.
+Man hört dabei genau die Töne aus der Tabelle.
+
+---
+
+## 2. Warum manche Töne zusammenpassen
+
+Die Teiltöne 4, 5 und 6 ergeben zusammen **Grundton, große Terz und Quinte** – einen Dur-Dreiklang.
+Er steckt also schon in jedem einzelnen Ton. Daraus kommen die einfachen Verhältnisse der wichtigsten
+Intervalle:
+
+| Intervall | Verhältnis | bedeutet |
+|---|---|---|
+| Oktave | 2 : 1 | oben doppelt so schnell |
+| Quinte | 3 : 2 | oben 3 Schwingungen, unten 2 |
+| Quarte | 4 : 3 | oben 4, unten 3 |
+| große Terz | 5 : 4 | oben 5, unten 4 |
+| kleine Terz | 6 : 5 | oben 6, unten 5 |
+
+Je einfacher das Verhältnis, desto mehr Obertöne haben zwei Töne **gemeinsam**. Die Töne verschmelzen
+dann ruhig; das nennt man **Konsonanz** („Zusammenklang“). Liegen die Obertöne zweier Töne dagegen
+knapp nebeneinander, entstehen Schwebungen – man hört das als Rauheit, als **Dissonanz**. Diese
+Erklärung geht auf den Physiker Hermann von Helmholtz zurück; heute weiß man, dass auch Klangfarbe und
+Hörgewohnheit mitspielen.
+
+---
+
+## 3. Warum zwölf Töne
+
+Man kann eine Tonleiter bauen, indem man reine Quinten aneinanderreiht: C – G – D – A – E – H – Fis …
+Das Problem: Man kommt dabei **nie genau** wieder beim C an. Nach zwölf Quinten landet man auf einem
+Ton, der fast ein C ist (eigentlich ein His), aber ein kleines Stück zu hoch. Dieses Stück heißt
+**pythagoreisches Komma**: etwa 23,5 Cent, also knapp ein Viertel Bund.
+
+Warum gerade zwölf? Weil der Kreis sich dort **fast** schließt – nirgends bei weniger Tönen geht er so
+gut auf:
+
+| Töne aus der Quintenreihe | ergibt | wie gut es aufgeht |
+|---|---|---|
+| 5 | die Pentatonik | noch grob |
+| 7 | die sieben Stammtöne F – C – G – D – A – E – H | noch grob |
+| **12** | **zwölf Töne pro Oktave** | fast: Rest nur ein Viertel Bund |
+| 53 | 53 Töne pro Oktave | sehr genau, aber unspielbar viele |
+
+**Zwölf ist der beste Kompromiss** aus „Quinten fast rein“ und „noch spielbar“. Eine Tonleiter nimmt
+davon sieben, mit ungleichen Schritten (Ganz- und Halbtöne). Daher kommt auch, dass zwischen E und F
+und zwischen H und C kein Ton liegt (siehe [Tonleitern und Tonarten](tonleitern-und-tonarten.md)).
+
+**Warum nicht sechs Töne?** Das hat man tatsächlich versucht. Im Mittelalter lernte man Musik mit
+sechs Tönen, C D E F G A, gesungen als „ut re mi fa sol la“ (daher unser „do re mi“). Diese Reihe
+nannte man **Hexachord**; beschrieben hat sie Guido von Arezzo um das Jahr 1030. Ihr fehlt aber das
+H – und damit zweierlei: der **Leitton**, der einen Halbton unter dem C liegt und hörbar zu ihm
+hinzieht, und der **G-Dur-Akkord** (G – H – D), der nach Hause zum C drängt. Außerdem klafft zwischen
+A und C eine Lücke von drei Halbtönen. Erst mit dem siebten Ton ist die Leiter lückenlos. Die Silbe
+für den siebten Ton (si, heute ti oder einfach H) kam erst viel später dazu.
+
+Die andere Möglichkeit, sechs gleich große Ganztonschritte (C – D – E – Fis – Gis – Ais), heißt
+**Ganztonleiter**. Weil alle Schritte gleich sind, gibt es darin keine Quinte, keinen Dur- oder
+Moll-Akkord und keinen Ton, der nach Zuhause klingt. Sie wirkt schwebend und traumartig; Komponisten
+wie Claude Debussy setzen sie genau dafür ein.
+
+Zwölf ist allerdings keine Naturkonstante: Andere Musikkulturen teilen die Oktave anders, etwa mit
+Tonstufen zwischen den Halbtönen.
+
+---
+
+## 4. Die Stimmung: ein Kompromiss, den man hört
+
+Weil die zwölf Quinten nicht genau aufgehen, muss man den kleinen Rest irgendwo verteilen. Im Lauf
+der Geschichte gab es viele Lösungen. Heute ist fast überall die **gleichstufige Stimmung** üblich:
+Alle zwölf Halbtöne sind **genau gleich groß** – genau 100 Cent. Darauf sind auch die Bünde der
+Gitarre gesetzt.
+
+Der Vorteil: **Alle Tonarten klingen gleich gut**, man kann jedes Lied in jede Tonart verschieben.
+Der Preis: **Außer der Oktave ist kein Intervall ganz rein**, also nicht ganz so, wie es die
+Obertöne vorgeben:
+
+| Intervall | rein (nach den Obertönen) | auf der Gitarre | Unterschied |
+|---|---|---|---|
+| Quinte | 702 Cent | 700 Cent (7 Bünde) | 2 Cent – kaum hörbar |
+| große Terz | 386 Cent | 400 Cent (4 Bünde) | **14 Cent zu groß** – hörbar |
+| kleine Terz | 316 Cent | 300 Cent (3 Bünde) | 16 Cent zu klein |
+
+Die Quinte ist also fast perfekt, die **große Terz** ist etwa ein Siebtel Bund zu groß. Deshalb
+„schwebt“ ein Dur-Akkord auf Gitarre und Klavier immer ein wenig, während ein Chor die Terz oft ganz
+von selbst etwas tiefer singt und dadurch ruhiger klingt.
+
+### Was das beim Stimmen der Gitarre heißt
+
+- **Stimmen mit Flageoletts im 5. und 7. Bund** führt zu *reinen* Quarten und Quinten zwischen den
+  Saiten – aber die Bünde sind gleichstufig gesetzt. Die kleinen Fehler addieren sich von Saite zu
+  Saite. Viele merken danach, dass G-Dur oder E-Moll schief klingt.
+- **Besser:** mit Stimmgerät stimmen, oder die Saiten gegriffen im 5. Bund bzw. mit Flageolett im
+  12. Bund vergleichen. Die Oktave ist auch in der gleichstufigen Stimmung rein.
+- **Zum Hören:** Der 5. Teilton (Flageolett knapp vor dem 4. Bund) klingt etwas tiefer als die
+  gegriffene Terz im 4. Bund – genau die 14 Cent aus der Tabelle.
+
+### Was „gestreckt stimmen“ beim Klavier bedeutet
+
+Rein rechnerisch ist eine Oktave genau „doppelt so schnell“. Beim Klavier stimmt man die Oktaven
+aber absichtlich **ein klein wenig größer** – man „streckt“ sie. Warum?
+
+Die Saiten eines Klaviers sind dick und steif, fast wie dünne Stäbe. Eine steife Saite biegt sich
+bei den kurzen Teilschwingungen schwerer; deshalb liegen ihre Obertöne **etwas zu hoch** – je höher
+der Oberton, desto mehr. Der 2. Teilton eines Klaviertons ist also nicht genau die Oktave, sondern
+ein Hauch darüber.
+
+Stimmt der Klavierstimmer nun ein hohes C, hört er es zusammen mit dem C eine Oktave tiefer. Damit
+beide ohne Schwebung zusammenklingen, muss das hohe C zum etwas zu hohen Oberton des tiefen C passen –
+also ein bisschen höher sein als „genau doppelt“. So geht es Oktave für Oktave weiter. Am Ende sind
+die höchsten Töne etwas höher und die tiefsten etwas tiefer, als es die reine Rechnung ergäbe. Über
+die ganze Tastatur kommen so je nach Instrument etwa **35 bis 60 Cent** zusammen – gut ein halber
+Bund. Würde man ein Klavier „genau nach Rechnung“ stimmen, klänge es in den Oktaven schief.
+
+Die Gitarre hat dünnere, biegsamere Saiten; bei ihr ist der Effekt viel kleiner und spielt beim
+Stimmen keine Rolle.
+
+---
+
+## 5. Klangfarbe: warum eine Gitarre nach Gitarre klingt
+
+Ein A auf der Flöte und ein A auf der Oboe haben dieselbe Frequenz und klingen trotzdem völlig
+verschieden. Den Unterschied nennt man **Klangfarbe**. Sie entsteht aus vier Dingen:
+
+1. **Welche Obertöne wie laut sind.** Das hängt von der Bauform ab: Flöte (offenes Rohr) und Oboe
+   (kegelförmiges Rohr) haben alle Obertöne, die Klarinette (Rohr am Mundstück geschlossen) in der
+   Tiefe fast nur jeden zweiten – daher ihr hohler Klang. Und es hängt davon ab, wie der Ton erzeugt
+   wird: Der Luftstrahl der Flöte erzeugt kaum laute hohe Obertöne (weicher Klang), das
+   Doppelrohrblatt der Oboe viele (heller, näselnder Klang).
+2. **Der Klangkörper.** Gitarrenkorpus, Resonanzboden des Klaviers oder das Rohr eines
+   Blasinstruments verstärken bestimmte Tonbereiche – bei **jedem** Ton dieselben. Deshalb klingt
+   jeder Ton einer Gitarre nach Gitarre, egal wie hoch.
+3. **Der Verlauf in der Zeit.** Beim Anschlag bauen sich die Obertöne auf und klingen danach wieder
+   ab, jeder auf seine Weise. Klangfarbe ist also kein Standbild, sondern ein Klang in Bewegung.
+   Versuche zeigen: Um ein Instrument zu erkennen, ist vor allem wichtig, wie sich die Obertöne in
+   den ersten Augenblicken aufbauen.
+4. **Dazu:** Nebengeräusche (Atem, Bogen, Hammer), Vibrato und der Raum.
+
+### Warum aus der Gitarre kein Klavier wird
+
+Egal wie man anschlägt: **Zupfen** ist kein **Hammerschlag**, und ein Gitarrenkorpus ist kein
+Resonanzboden. Die Art der Anregung und der Klangkörper legen fest, welche Obertöne entstehen und wie
+sie verlaufen; der Anschlag ändert das nur innerhalb dieses Rahmens. Das Klavier hat zudem
+Eigenheiten, die keine Gitarre hat: Dämpfer, mitschwingende Saiten und die etwas zu hohen Obertöne
+der steifen Saiten.
+
+Umgekehrt gilt: Wer Obertöne samt Verlauf und Nebengeräuschen genau nachbildet, kann jedes
+Instrument nachahmen. Genau das tun Synthesizer und erst recht **Samples** – Aufnahmen echter Töne.
+
+### Selbst ausprobieren: dieselbe Saite, andere Farbe
+
+- **Nahe am Steg** anschlagen: viele hohe Obertöne, hell und drahtig.
+- **Über dem Schallloch oder am Hals:** wärmer, runder.
+- **Genau über dem 12. Bund** (Saitenmitte): Dort fehlt fast jeder zweite Oberton, der Ton klingt
+  hohl, ein wenig wie eine Klarinette.
+
+Die Tonhöhe bleibt jedes Mal gleich – nur die Mischung der Obertöne ändert sich.
+
+---
+
+## 6. Zum Ausprobieren in der App
+
+1. **Klang wechseln** (Gitarre, E-Gitarre, Klavier) und denselben Akkord mit „Anschlag“ spielen:
+   gleiche Töne, andere Klangfarbe. Die Klänge sind Samples, also Aufnahmen echter Instrumente.
+2. **Dur-Akkord „Ton für Ton“** auf dem Klavier anhören und auf die Terz achten: Mit etwas Übung
+   hört man ihr leichtes Schweben.
+3. **Flageoletts auf der eigenen Gitarre** im 12., 7., 5. und knapp vor dem 4. Bund spielen und mit
+   den gegriffenen Tönen auf dem Griffbrett der App vergleichen.
+
+---
+
+## Quellen
+
+- Wikipedia (englisch): Pythagorean comma – zwölf reine Quinten gegen sieben Oktaven, etwa 23,46
+  Cent, rund ein Viertel Halbton. https://en.wikipedia.org/wiki/Pythagorean_comma
+- Universität Oldenburg, Blatt „Temperierungen“: pythagoreisches Komma (23,46 Cent), syntonisches
+  Komma (21,51 Cent), Kompromiss zwischen reinen Terzen und Quinten.
+  https://musik-for.uol.de/weltstimmung/03Abendland/Blatt03b-Temperierung.pdf
+- Joachim Mohr: Intervalle durch Hören messen – gleichstufige große Terz 400 Cent gegenüber rein
+  386 Cent, 14 Cent zu groß; 53-stufige Teilung (Mercator). https://kilchb.de/hoeroktave.php
+- Musik und Kirche (Glossar Keller 2022): Cent als Teilung der Oktave in 1200 Teile; große Terz
+  gleichstufig 400, rein 386,3 Cent.
+- KIT, Mathematik und Musik (Schnupperkurs): Cent-Rechnung, Halbton ¹²√2, gleichstufige Quinte 700
+  gegen reine 701,96 Cent; alle Tonarten klingen gleich.
+- Clara Löh (Universität Regensburg): Die Quinte und der Wolf – Konsonanz bei einfachen
+  Verhältnissen, Tabelle der reinen Intervalle, gleichstufiger Halbton.
+  https://loeh.app.uni-regensburg.de/seminars/quinteundderwolf.pdf
+- Wikibooks: Gitarre – Stimmen mit Flageolett (Saite halbiert, gedrittelt, geviertelt) und
+  Diskussion zu „Gitarre: Stimmen“ (nach Flageoletts 5./7. Bund klingen G-Dur und E-Moll schief).
+  https://de.wikibooks.org/wiki/Gitarre:_Stimmen_mit_Flageolett
+- bonedo.de: Gitarre stimmen nach Gehör und mit Stimmgerät – Flageoletts am 12. Bund klarer.
+  https://www.bonedo.de/artikel/gitarre-stimmen-video-workshop
+- Wikipedia (englisch): Inharmonicity / Piano acoustics – steife Saiten, Teiltöne zunehmend zu hoch
+  (Schuck und Young 1943), gestreckte Stimmung. https://en.wikipedia.org/wiki/Inharmonicity
+- Julius O. Smith (CCRMA, Stanford): Stiff Piano Strings – gestreckte Stimmung, gemessen etwa 35 bis
+  60 Cent über den ganzen Tonumfang. https://ccrma.stanford.edu/~jos/waveguide/Stiff_Piano_Strings.html
+- Joe Wolfe (UNSW): How do woodwind instruments work? / Pipes and harmonics – offenes Rohr (Flöte),
+  Kegel (Oboe), geschlossenes Rohr (Klarinette, ungerade Teiltöne). https://newt.phys.unsw.edu.au/jw/pipes.html
+- Wikipedia (englisch): Hexachord / Ut queant laxis – Guido von Arezzo, um 1030, ut re mi fa sol la mit
+  dem Halbton zwischen mi und fa; Silbe für den siebten Ton erst im 18. Jahrhundert.
+  https://en.wikipedia.org/wiki/Hexachord
+- Wikipedia (englisch): Whole tone scale – Debussy, „Voiles“ fast ganz in einer Ganztonleiter.
+  https://en.wikipedia.org/wiki/Whole_tone_scale
+- Kai Siedenburg (2019): Specifying the perceptual relevance of onset transients for musical
+  instrument identification, JASA 145(2), 1078–1087 – Weglassen schneller Einschwinganteile nur 6 %
+  schlechter; langsamer Aufbau der Teiltöne wichtiger. https://oops.uni-oldenburg.de/id/eprint/3951
+
+Nicht eigens belegt bzw. daraus abgeleitet: die Folgerungen zum Hexachord (Leitton, G-Dur, Lücke) und
+zur Ganztonleiter, die Begriffserklärungen in Abschnitt 0 (Stimmton 440 Hz,
+Schwebung beim Stimmen, Hörbarkeit von Unterschieden ab einigen Cent), die Teilton-Tabelle der
+E-Saite, Helmholtz als Urheber der Schwebungs-Erklärung und der Hinweis auf neuere Forschung, die
+kleine Terz mit 316 Cent, das Verhalten von Chören, die vereinfachte Erklärung des Stimmvorgangs beim
+gestreckten Stimmen und dass der Effekt bei der Gitarre gering ist, die Anregung von Flöte und Oboe,
+Dämpfer und mitschwingende Saiten beim Klavier, der Anschlagort auf der Gitarre und die Hinweise zur
+App.
+</script>
+<script type="text/markdown" class="mdWissen" data-datei="kapo-und-transponieren.md">
+# Kapo und Transponieren
+
+*Nachschlagewerk Musiktheorie · Artikel 12 · Stand: 22.12.2026 · mit Quellen*
+
+**Fachwörter** erklärt das [Kleine Wörterbuch](kleines-woerterbuch.md).
+**Vorher hilfreich:** [Tonleitern und Tonarten](tonleitern-und-tonarten.md), [Intervalle](intervalle.md).
+**Danach passt:** [Melodie und Akkord: harmonisieren](melodie-und-akkord.md).
+
+---
+
+## Worum es geht
+
+Ein Lied steht im Liederbuch in Es-Dur, aber Es-Dur ist auf der Gitarre unbequem. Oder es liegt zu
+tief zum Singen. Für beides gibt es zwei Werkzeuge: **Transponieren** (die ganze Akkordfolge auf
+andere Töne verschieben) und den **Kapodaster** (die Gitarre selbst höher machen). Dieser Artikel
+erklärt beide, wie man sie verbindet und wie man dabei nicht durcheinanderkommt.
+
+---
+
+## 1. Transponieren: alles um denselben Abstand verschieben
+
+Transponieren heißt: **jeden Akkord um gleich viele Halbtöne** nach oben oder unten verschieben. Die
+Folge klingt danach genauso, nur höher oder tiefer – wie dasselbe Lied in einer anderen Tonart.
+
+So geht man vor:
+
+1. **Abstand festlegen**, z. B. „zwei Halbtöne höher“ (von C nach D).
+2. **Jeden Grundton** um diesen Abstand verschieben, auch einen Basston nach dem Schrägstrich.
+3. **Den Rest des Namens unverändert lassen**: Aus Am wird Hm, aus G7 wird A7, aus C/E wird D/Fis.
+
+Die zwölf Töne im Kreis helfen beim Abzählen:
+
+```
+C – C♯/D♭ – D – D♯/E♭ – E – F – F♯/G♭ – G – G♯/A♭ – A – B/A♯ – H – (C)
+```
+
+**Beispiel**, zwei Halbtöne höher:
+
+| vorher (C-Dur) | C | Am | F | G7 |
+|---|---|---|---|---|
+| nachher (D-Dur) | D | Hm | G | A7 |
+
+**Kreuz oder B?** Ob ein Ton Fis oder Ges heißt, richtet sich nach der neuen Tonart: In D-Dur
+schreibt man Fis, in Des-Dur Ges. Klingen tun beide gleich.
+
+**Beim Singen gilt:** Ein Lied, das an der höchsten Stelle zu hoch ist, um ein oder zwei Halbtöne
+nach unten transponieren; ist es durchweg zu tief, nach oben.
+
+---
+
+## 2. Der Kapodaster: die Gitarre höher machen
+
+Ein **Kapodaster** (kurz Kapo oder Capo, vom italienischen *capotasto*, „Kopf des Griffbretts“, also
+der Sattel) ist eine Klemme, die alle Saiten in einem Bund herunterdrückt. Er wirkt wie ein
+verschobener Sattel: **Jeder Bund macht alles einen Halbton höher.**
+
+Man greift dieselben Griffe wie ohne Kapo, aber sie **klingen** höher:
+
+| Kapo im Bund | Griff C klingt als | Griff G klingt als | Griff Am klingt als |
+|---|---|---|---|
+| 1 | C♯/D♭ | G♯/A♭ | B♭m |
+| 2 | D | A | Hm |
+| 3 | E♭ | B♭ | Cm |
+| 4 | E | H | C♯m |
+| 5 | F | C | Dm |
+| 7 | G | D | Em |
+
+**Merke:** Mit Kapo gibt es zwei Namen für denselben Akkord: den **Griff** (was die Finger tun) und
+den **Klang** (was man hört). Im Kapo-Bund 3 ist der Griff C ein klingendes Es.
+
+### Wozu man den Kapo nimmt
+
+- **Schwierige Tonart, leichte Griffe:** Ein Lied in Es-Dur (Es – As – B – Cm) spielt man mit Kapo im
+  3. Bund mit den Griffen von C-Dur (C – F – G – Am). Es klingt im Original, aber ohne Barrés (Griffe, bei denen der Zeigefinger
+  quer über alle Saiten drückt).
+- **Singlage anpassen:** Ist ein Lied zu tief, den Kapo in den 2. oder 3. Bund setzen und dieselben
+  Griffe spielen.
+- **Klangfarbe:** Offene Griffe klingen voller als Barrégriffe. Mit Kapo bleiben die leeren Saiten
+  erhalten. Weit oben (z. B. ab dem 7. Bund) klingt die Gitarre hell, fast wie eine Mandoline.
+- **Zwei Gitarren:** Spielt eine ohne Kapo (z. B. Griffe in G) und die andere mit Kapo im 7. Bund
+  (Griffe in C), klingen beide in G – aber in verschiedenen Lagen (Bereichen des Griffbretts), und das klingt
+  breiter.
+
+Ein Kapo ist also kein Anfänger-Hilfsmittel, sondern ein Werkzeug, das auch Profis ständig nutzen.
+
+---
+
+## 3. Den passenden Kapo-Bund finden
+
+**Aufgabe:** Die Akkorde im Liederbuch sind die klingenden (z. B. Es, As, B, Cm). Gesucht ist ein
+Kapo-Bund, mit dem man leichte Griffe spielen kann.
+
+1. **Leichte Tonarten** auf der Gitarre sind C, G, D, A und E (in Moll: Am, Em, Dm) – dort gibt es
+   offene Griffe.
+2. **Abstand ausrechnen:** Von der leichten Griff-Tonart **nach oben** zur klingenden Tonart zählen.
+   Von C nach Es sind es 3 Halbtöne → **Kapo im 3. Bund, Griffe in C**.
+3. **Gegenprobe:** Ein Griff aus der Folge plus Kapo-Abstand muss den klingenden Akkord ergeben
+   (Griff F + 3 Halbtöne = As ✓).
+
+Oft gibt es mehrere Lösungen. Für Es-Dur zum Beispiel:
+
+| Kapo | Griffe in | Griffe für Es – As – B – Cm |
+|---|---|---|
+| 1 | D | D – G – A – Hm |
+| 3 | C | C – F – G – Am |
+| 6 | A | A – D – E – F♯m |
+
+Welche man nimmt, hängt davon ab, welche Griffe einem leicht fallen und welcher Klang gefällt (je
+höher der Kapo, desto heller).
+
+---
+
+## 4. Typische Stolpersteine
+
+- **Griff oder Klang?** Wer mit anderen spielt, sagt die **klingenden** Akkorde an („wir spielen in
+  Es“) und nennt den Kapo dazu („ich spiele mit Kapo 3 in C-Griffen“). Sonst spielt der Bassist C,
+  während die Gitarre Es klingt.
+- **Liederbücher schreiben es verschieden:** Manche notieren die Griffe mit dem Hinweis „Kapo 3“,
+  andere die klingenden Akkorde. Im Zweifel: Klingt es falsch, ist der Kapo zu viel oder zu wenig
+  berücksichtigt.
+- **Stimmung prüfen:** Ein Kapo zieht die Saiten etwas zur Seite und kann sie leicht verstimmen.
+  Ihn dicht hinter dem Bundstäbchen ansetzen, nicht zu fest anziehen und nach dem Aufsetzen kurz
+  nachstimmen.
+- **Nicht zu hoch:** Ab etwa dem 7. Bund wird es auf dem Griffbrett eng, und die tiefen Griffe
+  klingen dünn.
+
+---
+
+## 5. Transponieren ohne Kapo
+
+Wer ohne Kapo in eine andere Tonart will, transponiert die Folge (Abschnitt 1) und spielt die neuen
+Griffe, notfalls als Barré. Mit zwei Barréformen (Grundton auf der E- oder auf der A-Saite) lässt
+sich jeder Dur- und Moll-Akkord greifen; der Bund ergibt sich aus dem Grundton.
+
+Faustregel für die Wahl:
+- **Kapo**, wenn die Griffe offen bleiben sollen und das Lied höher klingen darf.
+- **Transponieren**, wenn das Lied tiefer klingen soll (ein Kapo kann nur höher machen) oder wenn
+  man ohnehin Barrégriffe spielt.
+
+---
+
+## 6. Zum Ausprobieren in der App
+
+1. **Transponieren** im Einstieg „Lied / Akkordfolge“: Mit „–“ und „+“ neben der Tonart verschiebt
+   die App die ganze Folge um einen Halbton. Die Tonart passt sich mit an.
+2. **Kapo:** Die Folge mit `Kapo 3:` beginnen, z. B. `Kapo 3: | Es | As | B | Cm |`. Die App zeigt
+   die Griffe hinter dem Kapo (C, F, G, Am) und spielt den klingenden Akkord.
+3. **Kapo-Vorschlag:** Die App schlägt einen Kapo-Bund vor, bei dem die Folge mit möglichst
+   gängigen Griffen auskommt. Den Vorschlag übernehmen und mit der Fassung ohne Kapo vergleichen.
+
+---
+
+## Quellen
+
+- Wikibooks: Gitarre – Kapodaster (ital. *capotasto* „Hauptbund“; zur Gesangsstimme passend oder
+  für günstigere Griffe; kein reines Anfänger-Hilfsmittel; Beispiel F – C – G7 – Dm – Am – Em mit
+  Kapo im 3. Bund in C-Griffen). https://de.wikibooks.org/wiki/Gitarre:_Kapodaster
+- Wikipedia (englisch): Capo – von italienisch *capotasto*, „Kopf des Griffbretts“; erstes
+  Patent 1850 (James Ashborn). https://en.wikipedia.org/wiki/Capo
+- Musikwissenschaften.de, Lexikon (1882): Capotasto – oberes Ende des Griffbretts, auch die
+  Vorrichtung, die einen Bund zum Sattel macht.
+  https://musikwissenschaften.de/lexikon/c/capotasto/capotasto-1882
+- Wikibooks: Gitarre – Lagerfeueranhang 6 (Lied zu tief: Kapo im 2. oder 3. Bund, dann höher).
+  https://de.wikibooks.org/wiki/Gitarre:_Lagerfeueranhang_6
+- ukutabs: Kapodaster – jeder Bund ein Halbton höher; Kapo 2 macht aus C ein D; Es-Dur mit Kapo 3
+  in C-Griffen. https://ukutabs.com/de/ukulele-guides/ukulele-capo/
+- bonedo.de: 6 Tipps für den kreativen Einsatz des Kapodasters (Mandolinenklang ab dem 10. Bund).
+- bonedo.de: Mit diesen 4 Gitarrenakkorden spielst du viele bekannte Songs (Kapo-Angaben zu
+  Originaltonarten). https://www.bonedo.de/artikel/gitarrenakkorde-mit-nur-4-akkorden-songs-spielen
+- Wikibooks: Gitarre – Grifftabelle einfach (Barréformen des E- und A-Typs, Bund je Akkord).
+  https://de.wikibooks.org/wiki/Gitarre:_Grifftabelle_einfach
+
+Nicht eigens belegt bzw. daraus abgeleitet: die Tabellen in Abschnitt 2 und 3 (nachgerechnet), die
+Regel zur Schreibweise mit Kreuz oder B, das Zusammenspiel zweier Gitarren mit und ohne Kapo, die
+Stolpersteine in Abschnitt 4 und die Hinweise zur App.
+</script>
+<script type="text/markdown" class="mdWissen" data-datei="kleines-woerterbuch.md">
+# Kleines Wörterbuch
+
+*Nachschlagewerk Musiktheorie · Artikel 13 · Stand: 23.12.2026 · mit Quellen*
+
+Die wichtigsten Fachwörter aus dem Nachschlagewerk, kurz und in Alltagssprache erklärt – wo es
+geht, mit Bezug zur Gitarre. Der Pfeil → nennt den Artikel, in dem das Wort ausführlich vorkommt.
+
+---
+
+**Akkord** – Drei oder mehr verschiedene Töne gleichzeitig. Auf der Gitarre: ein Griff, bei dem
+mehrere Saiten zusammen klingen. → [Wie ein Akkord gebaut ist](wie-ein-akkord-gebaut-ist.md)
+
+**Akkordsymbol** – Die Kurzschrift für einen Akkord, z. B. `Am7` oder `C/E`. Sie sagt, welche Töne
+dazugehören, aber nicht, wie man greift.
+
+**Arpeggio** – Ein Akkord, dessen Töne einzeln nacheinander gespielt werden statt gleichzeitig.
+In der App: „Ton für Ton“.
+
+**Backbeat** – Die Betonung auf den Schlägen 2 und 4 im 4/4-Takt, typisch für Rock und Pop (meist die
+Snare-Trommel). → [Rhythmus und Groove](rhythmus-und-groove.md)
+
+**Barré** – Ein Griff, bei dem der Zeigefinger quer über mehrere oder alle Saiten drückt, wie ein
+beweglicher Sattel. Beispiel: F-Dur im 1. Bund.
+
+**Basston** – Der tiefste Ton eines Akkords. In `C/E` steht er nach dem Schrägstrich.
+
+**Bund** – Ein Feld auf dem Gitarrenhals zwischen zwei Metallstäbchen. Ein Bund höher = ein Halbton
+höher.
+
+**Cent** – Maß für sehr kleine Tonabstände: ein Halbton (ein Bund) hat 100 Cent. Das Stimmgerät zeigt
+Abweichungen in Cent. → [Stimmung und Klang](stimmung-und-klang.md)
+
+**Dominante** – Der Akkord auf der 5. Stufe der Tonleiter (in C-Dur G bzw. G7). Er klingt nach
+Spannung und will zurück zur Tonika. → [Wie Akkorde zusammenspielen](wie-akkorde-zusammenspielen.md)
+
+**Dur und Moll** – Die zwei Tongeschlechter. Dur klingt meist hell, Moll weicher und dunkler. Der
+Unterschied liegt in der Terz: groß bei Dur, klein bei Moll.
+
+**Flageolett** – Ein Oberton, den man auf der Gitarre hört, wenn man die Saite nur leicht berührt
+(z. B. über dem 12. Bund) statt sie zu drücken. → [Stimmung und Klang](stimmung-und-klang.md)
+
+**Frequenz** – Wie oft eine Saite pro Sekunde schwingt, gemessen in Hertz (Hz). Höhere Frequenz =
+höherer Ton.
+
+**Ganzton / Halbton** – Ein Halbton ist der kleinste Schritt (auf der Gitarre ein Bund), ein Ganzton
+zwei Halbtöne (zwei Bünde). → [Intervalle](intervalle.md)
+
+**Groove** – Das Gefühl, bei einer Musik mitwippen zu wollen; entsteht, wenn Rhythmus und Betonung gut
+zusammenpassen. → [Rhythmus und Groove](rhythmus-und-groove.md)
+
+**Grundton** – Der Ton, nach dem ein Akkord oder eine Tonleiter benannt ist (bei Am das A). Bei einer
+Tonart: der Ton, auf dem die Musik zur Ruhe kommt.
+
+**Intervall** – Der Abstand zwischen zwei Tönen, z. B. Terz oder Quinte. → [Intervalle](intervalle.md)
+
+**Kadenz** – Eine kurze Akkordfolge, die eine Tonart deutlich macht und abschließt, z. B. C – F – G – C.
+→ [Wie Akkorde zusammenspielen](wie-akkorde-zusammenspielen.md)
+
+**Kapodaster (Kapo)** – Eine Klemme, die alle Saiten in einem Bund herunterdrückt; die Gitarre klingt
+dann höher, die Griffe bleiben gleich. → [Kapo und Transponieren](kapo-und-transponieren.md)
+
+**Konsonanz / Dissonanz** – Töne, die ruhig miteinander verschmelzen (Konsonanz), oder die sich
+reiben und nach Auflösung verlangen (Dissonanz). → [Stimmung und Klang](stimmung-und-klang.md)
+
+**Lage** – Ein Bereich des Griffbretts, z. B. „offene Lage“ (die ersten Bünde mit leeren Saiten) oder
+„5. Lage“ (die Hand liegt um den 5. Bund).
+
+**Leitereigen** – Ein Akkord ist leitereigen, wenn er nur Töne der Tonleiter enthält. In C-Dur sind
+das C, Dm, Em, F, G, Am und H°.
+
+**Leitton** – Der Ton einen Halbton unter dem Grundton (in C-Dur das H). Er „zieht“ hörbar nach oben
+zum Grundton.
+
+**Modulation** – Ein Lied wechselt dauerhaft in eine andere Tonart.
+→ [Geliehene Akkorde und Modulation](geliehene-akkorde-und-modulation.md)
+
+**Oberton (Teilton)** – Leise Töne, die über jedem gespielten Ton mitklingen und seine Klangfarbe
+bestimmen. → [Stimmung und Klang](stimmung-und-klang.md)
+
+**Oktave** – Der Abstand zu einem Ton mit gleichem Namen, aber höher oder tiefer (zwölf Bünde). Der
+obere Ton schwingt doppelt so schnell.
+
+**Parallele** – Die Moll-Tonart mit denselben Tönen wie eine Dur-Tonart (zu C-Dur: a-Moll) und
+umgekehrt. → [Tonleitern und Tonarten](tonleitern-und-tonarten.md)
+
+**Pentatonik** – Eine Tonleiter aus fünf Tönen; mit ihr klingt fast nichts falsch. Grundlage vieler
+Gitarrensoli. → [Tonleitern und Tonarten](tonleitern-und-tonarten.md)
+
+**Quinte** – Das Intervall von sieben Halbtönen (sieben Bünde), z. B. C – G. Nach der Oktave der am
+besten verschmelzende Zusammenklang. → [Intervalle](intervalle.md)
+
+**Quintenzirkel** – Die zwölf Tonarten im Kreis angeordnet, jeweils eine Quinte auseinander. Nachbarn
+im Kreis haben fast dieselben Töne. → [Tonleitern und Tonarten](tonleitern-und-tonarten.md)
+
+**Riff** – Eine kurze, einprägsame Tonfolge, die immer wieder gespielt wird.
+
+**Schlagmuster** – Die Folge von Ab- und Aufschlägen, mit der man einen Akkord rhythmisch anschlägt,
+z. B. `D DU UDU`. → [Rhythmus und Groove](rhythmus-und-groove.md)
+
+**Septime** – Das Intervall von zehn (kleine Septime) oder elf (große Septime) Halbtönen. Macht aus
+einem Dreiklang einen Septakkord, z. B. G7. → [Wie ein Akkord gebaut ist](wie-ein-akkord-gebaut-ist.md)
+
+**Shuffle** – Eine Spielweise, bei der von zwei Achteln das erste lang und das zweite kurz ist
+(„da—da, da—da“). Typisch für Blues. → [Der Blues](der-blues.md)
+
+**Stufe** – Die wievielte Note der Tonleiter ein Ton ist, als römische Zahl geschrieben (I, II, III …).
+In C-Dur: I = C, IV = F, V = G. Großer Vorteil: Akkordfolgen gelten so in jeder Tonart.
+→ [Typische Akkordfolgen](typische-akkordfolgen.md)
+
+**Subdominante** – Der Akkord auf der 4. Stufe (in C-Dur F). Klingt nach Bewegung weg vom Zuhause.
+
+**Synkope** – Eine Betonung an einer Stelle, an der man keine erwartet, meist auf einem „und“.
+→ [Rhythmus und Groove](rhythmus-und-groove.md)
+
+**Takt** – Eine Gruppe von Schlägen, die sich wiederholt, z. B. vier Schläge im 4/4-Takt.
+→ [Taktarten](taktarten.md)
+
+**Terz** – Das Intervall von drei (kleine Terz) oder vier (große Terz) Halbtönen. Entscheidet, ob
+ein Akkord Dur oder Moll ist. → [Intervalle](intervalle.md)
+
+**Tonart** – Eine Tonleiter mit festem Zuhause, z. B. G-Dur oder e-Moll. Sagt, welche Töne und
+Akkorde ein Lied vor allem benutzt. → [Tonleitern und Tonarten](tonleitern-und-tonarten.md)
+
+**Tonika** – Der Akkord auf dem Grundton der Tonart (in C-Dur C). Klingt nach Zuhause und Ruhe.
+
+**Transponieren** – Ein Lied in eine andere Tonart verschieben, indem man alle Akkorde um gleich viele
+Halbtöne höher oder tiefer setzt. → [Kapo und Transponieren](kapo-und-transponieren.md)
+
+**Triole** – Drei gleich lange Töne in der Zeit, in der sonst zwei stehen.
+→ [Rhythmus und Groove](rhythmus-und-groove.md)
+
+**Tritonus** – Das Intervall von sechs Halbtönen (drei Ganztöne), z. B. H – F. Klingt besonders
+unruhig und steckt in jedem Dominantseptakkord. → [Intervalle](intervalle.md)
+
+**Umkehrung** – Ein Akkord, bei dem nicht der Grundton, sondern ein anderer Akkordton unten liegt,
+z. B. C/E. → [Wie ein Akkord gebaut ist](wie-ein-akkord-gebaut-ist.md)
+
+**Vorzeichen** – Die ♯ oder ♭ am Anfang jeder Notenzeile. Sie sagen, welche Töne in der Tonart erhöht
+oder erniedrigt sind. → [Tonleitern und Tonarten](tonleitern-und-tonarten.md)
+
+---
+
+## Quellen
+
+Die Erklärungen fassen zusammen, was in den verlinkten Artikeln ausführlich und mit Quellen steht.
+Nicht eigens belegt: die Kurzfassungen selbst.
 </script>
 <!-- mdWissen-Ende -->
 
@@ -4091,7 +5018,11 @@ const TEXTE = {
            klangStand: { geladen: 'geladen', laedt: 'wird geladen …', geholt: 'heruntergeladen, bereit ab der ersten Berührung', aus: 'noch nicht geladen (selbst erzeugter Klang)', fehlt: 'nicht verfügbar (selbst erzeugter Klang)' },
            klangZeile: (toene, mb) => `${toene} Töne, ${mb} MB`,
            klangQuelle: 'Samples', klangHerkunft: 'Aufnahmen', klangLizenz: 'Lizenz',
-           klangOhne: 'Die Liste der Klänge ließ sich nicht laden; es spielt der selbst erzeugte Klang.' },
+           klangOhne: 'Die Liste der Klänge ließ sich nicht laden; es spielt der selbst erzeugte Klang.',
+           // eigene Aufnahmen (Teilstufe 5c)
+           klaengeEigen: 'Eigene Aufnahmen erscheinen als weitere Knöpfe neben Gitarre, E-Gitarre und Klavier.',
+           klangEigen: 'Eigene Aufnahme', klangGespielt: 'Gespielt wie',
+           klangArt: { gitarre: 'Gitarre', egitarre: 'E-Gitarre', klavier: 'Klavier' } },
   skala: { grundton: 'Grundton', skala: 'Skala', optionen: 'Optionen', blue: 'Blue Note ergänzen', char: 'Charakterton hervorheben',
            box: 'Box', position: 'Position', boxTitel: 'Box (2 Töne/Saite)', posTitel: 'Position (3 Töne/Saite)', ganz: 'ganze Skala',
            teil: (art, nr, bis) => `${art} ${nr} reicht bis Bund ${bis} – für die ganze ${art} mehr Bünde einstellen`,
@@ -4154,7 +5085,7 @@ const TEXTE = {
             taktartAria: 'Taktart des Metronoms', taktartPh: 'z. B. 7/8 (2+2+3)', andere: 'andere …',
             taktartSo: 'Taktart bitte so: „7/8“ oder „7/8 (2+2+3)“ (Zähler 2–15, Notenwert 4 oder 8)',
             liedTakt: t => `Taktart ${t} (Lied)`, tempoZahlAria: 'Tempo als Zahl (40–300), Enter übernimmt', schlagAria: 'Schlaganzeige: ein Kreis je Klick, große Kreise beginnen eine Gruppe',
-            klang: 'Klang', gitarre: 'Gitarre', egitarre: 'E-Gitarre', klavier: 'Klavier', ton: 'Ton an',
+            klang: 'Klang', gitarre: 'Gitarre', egitarre: 'E-Gitarre', klavier: 'Klavier', eigenTitel: name => `Eigene Aufnahme „${name}“`, ton: 'Ton an',
             gerade: 'gerade', shuffle: 'Shuffle', swingAria: 'Achtel gerade oder Shuffle',
             swingTitel: 'Shuffle: Achtel lang – kurz wie in einer Triole (das „und“ kommt erst auf dem letzten Drittel des Schlags); gilt für Schlagmuster, Skala, Arpeggio und Metronom (bei x/4)',
             tonTitel: 'Töne abspielen: Punkte antippen, Abspielen' },
@@ -4390,7 +5321,8 @@ state.tempo = Number.isFinite(+state.tempo) && state.tempo !== null && state.tem
 if (!taktart(state.mTakt)) state.mTakt = TAKTART_RUECKFALL;
 state.vorzaehler = state.vorzaehler !== false;
 state.wdhSkala = state.wdhSkala === true; state.wdhArp = state.wdhArp === true;
-if (!['gitarre', 'egitarre', 'klavier'].includes(state.klang)) state.klang = 'gitarre';
+// eigene Klänge (Teilstufe 5c) heißen eigen-…; ob es den Satz gibt, prüft ladeKlangsaetze(), sonst wieder Gitarre
+if (!['gitarre', 'egitarre', 'klavier'].includes(state.klang) && !/^eigen-[a-z0-9-]+$/.test(String(state.klang))) state.klang = 'gitarre';
 state.shuffle = state.shuffle === true;
 if (!['lagerfeuer', 'standard'].includes(state.cStil)) state.cStil = 'lagerfeuer';
 if (!['finger', 'ton'].includes(state.cZeige)) state.cZeige = 'finger';
@@ -6567,6 +7499,9 @@ function pufferTon(ctx, { buf, rate, ab = 0 }, wann, laut, quelle = 'synth') {
 // Klang (Rückfall). Die Stufe „hoch“ ist vorgesehen (KLANG_STUFE, Satz mit stufe: 'hoch'), aber nicht geliefert.
 // Speicher: Jeder Ton wird beim Laden auf KLANG_DAUER Sekunden mono gekürzt (mit Ausklingen), auf Spitze
 // 0,9 gebracht und die Stille am Anfang übersprungen.
+// Eigene Aufnahmen (Teilstufe 5c, Werkzeug werkzeuge/eigene_klaenge.py): Sätze mit eigen: true, name (Knopf) und art
+// (gitarre | egitarre | klavier: Anschlag, Versatz, Rückfall-Klang). Ihr instrument heißt eigen-…; beim Laden der
+// Liste bekommen sie einen Eintrag in INSTRUMENTE und einen Knopf in der Fußleiste hinter den mitgelieferten.
 const KLANG_DATEN = 'klang/klangsaetze.json';
 const KLANG_STUFE = 'sparsam';                    // später Einstellung „Klangqualität: sparsam | hoch“
 const KLANG_DAUER = { gitarre: 3.2, egitarre: 3.2, klavier: 4 };
@@ -6578,9 +7513,32 @@ async function ladeKlangsaetze() {
     const d = await r.json();
     samples.saetze = Array.isArray(d.saetze) ? d.saetze : [];
   } catch (e) { samples.fehler = true; samples.saetze = []; }
+  eigeneKlaenge();
   zeigeKlaenge();
   ladeSatz(state.klang);
 }
+// eigene Klangsätze: Instrument anlegen, Knopf in die Fußleiste; gespeicherter Klang ohne Satz -> Gitarre
+const KLAENGE_FEST = ['gitarre', 'egitarre', 'klavier'];
+const eigeneSaetze = () => (samples.saetze || []).filter(x => x.eigen === true && /^eigen-[a-z0-9-]+$/.test(x.instrument)
+  && KLAENGE_FEST.includes(x.art) && x.toene && Object.keys(x.toene).length);
+function eigeneKlaenge() {
+  const leiste = $('klang');
+  eigeneSaetze().forEach(satz => {
+    const id = satz.instrument;
+    if (!INSTRUMENTE[id]) INSTRUMENTE[id] = eigenesInstrument(id, satz.art);
+    if (!leiste.querySelector(`button[data-v="${id}"]`)) {
+      const b = document.createElement('button');
+      b.dataset.v = id; b.className = 'eigen';
+      b.textContent = satz.name || id.slice(6);
+      b.title = T('leiste.eigenTitel')(b.textContent);
+      leiste.appendChild(b);
+    }
+  });
+  if (!INSTRUMENTE[state.klang]) state.klang = 'gitarre';
+  syncSeg('klang', state.klang);
+}
+// wie ein mitgeliefertes Instrument gespielt wird (Versatz, Ausklingen): bei eigenen dessen art
+const artVon = klang => (INSTRUMENTE[klang] && INSTRUMENTE[klang].art) || klang;
 // Satz eines Instruments in der gewünschten Stufe, sonst „sparsam“
 const satzFuer = instr => samples.saetze && (samples.saetze.find(x => x.instrument === instr && x.stufe === KLANG_STUFE)
   || samples.saetze.find(x => x.instrument === instr && x.stufe === 'sparsam')) || null;
@@ -6604,7 +7562,7 @@ function entpacke() {
   Object.entries(rohDaten).forEach(([id, roh]) => Object.keys(roh).forEach(midi => {
     const b = roh[midi]; delete roh[midi];
     const satz = samples.saetze.find(x => x.id === id), fertig = buf => {
-      samples.toene[id][midi] = buf ? kuerzeSample(audioCtx, buf, KLANG_DAUER[satz.instrument] || 3) : 'fehlt';
+      samples.toene[id][midi] = buf ? kuerzeSample(audioCtx, buf, KLANG_DAUER[satz.art || satz.instrument] || 3) : 'fehlt';
       zeigeKlaenge();
     };
     // Safari kennt nur die Form mit Rückruf
@@ -6646,7 +7604,9 @@ function zeigeKlaenge() {
   const E = TEXTE.einst, link = (text, url) => url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(text)}</a>` : esc(text);
   if (!samples.saetze) { box.innerHTML = `<p>${esc(E.klaengeEinleitung)}</p>`; return; }
   if (samples.fehler) { box.innerHTML = `<p>${esc(E.klaengeEinleitung)}</p><p class="muted">${esc(E.klangOhne)}</p>`; return; }
-  box.innerHTML = `<p>${esc(E.klaengeEinleitung)}</p>` + ['gitarre', 'egitarre', 'klavier'].map(instr => {
+  const eigene = eigeneSaetze();
+  box.innerHTML = `<p>${esc(E.klaengeEinleitung)}${eigene.length ? ' ' + esc(E.klaengeEigen) : ''}</p>`
+    + [...KLAENGE_FEST, ...eigene.map(x => x.instrument)].map(instr => {
     const satz = satzFuer(instr);
     if (!satz) return '';
     const t = Object.values(samples.toene[satz.id] || {});
@@ -6654,8 +7614,11 @@ function zeigeKlaenge() {
     const stand = !t.length ? 'aus' : t.includes('laedt') ? 'laedt' : t.includes('geholt') ? 'geholt'
       : t.some(x => typeof x === 'object') ? 'geladen' : 'fehlt';
     const q = satz.quelle || {};
-    return `<p><b>${esc(E.instrument[instr])}</b> – ${esc(E.klangZeile(Object.keys(satz.toene).length, (satz.bytes / 1e6).toFixed(1).replace('.', ',')))}`
-      + ` · <span class="klang-stand" data-instr="${instr}" data-stand="${stand}">${esc(E.klangStand[stand])}</span></p><ul>`
+    const kopf = `<p><b>${esc(E.instrument[instr] || satz.name || instr)}</b> – ${esc(E.klangZeile(Object.keys(satz.toene).length, (satz.bytes / 1e6).toFixed(1).replace('.', ',')))}`
+      + ` · <span class="klang-stand" data-instr="${instr}" data-stand="${stand}">${esc(E.klangStand[stand])}</span></p><ul>`;
+    if (satz.eigen) return kopf + `<li>${esc(E.klangEigen)}${q.herkunft ? ': ' + esc(q.herkunft) : ''}</li>`
+      + `<li>${esc(E.klangGespielt)}: ${esc(E.klangArt[satz.art])}</li></ul>`;
+    return kopf
       + `<li>${esc(E.klangQuelle)}: ${link(q.name, q.adresse)}</li>`
       + `<li>${esc(E.klangHerkunft)}: ${link(q.herkunft, q.herkunftAdresse)}</li>`
       + `<li>${esc(E.klangLizenz)}: ${link(q.lizenz, q.lizenzAdresse)}</li></ul>`;
@@ -6689,6 +7652,12 @@ const INSTRUMENTE = {
     anschlag: n => Array.from({ length: n }, () => ({ wann: 0, laut: Math.min(0.26, 0.7 / n) }))
   }
 };
+// eigener Klang (Teilstufe 5c): Samples des eigenen Satzes, sonst wie das Instrument, nach dem er gespielt wird
+const LAUT_SAMPLE = { gitarre: [0.8, 1], egitarre: [0.85, 1], klavier: [0.8, 0.85] };
+function eigenesInstrument(id, art) {
+  return { art, spiele: mitSamples(id, art === 'klavier' ? klavierPufferFuer : saitenPuffer, ...LAUT_SAMPLE[art]),
+           anschlag: INSTRUMENTE[art].anschlag };
+}
 const instrument = () => INSTRUMENTE[state.klang] || INSTRUMENTE.gitarre;
 
 // Einen Ton zum Zeitpunkt „wann“ (Sekunden ab jetzt) auf dem gewählten Instrument spielen; leuchtet auf dem
@@ -6892,7 +7861,7 @@ function schlage(zelle, wann = 0, zd = 0.25) {
   if (zelle.art === 'U' || zelle.richtung === 'U') t = t.slice().reverse();
   const basis = instrument().anschlag(t.length);
   const faktor = (zelle.art === 'U' ? 0.7 : zelle.art === 'x' ? 0.55 : 0.9) * (zelle.betont ? 1.5 : 1);
-  const versatz = Math.min(SCHLAG_VERSATZ[state.klang] ?? 0.012, zd * 0.4 / Math.max(1, t.length));
+  const versatz = Math.min(SCHLAG_VERSATZ[artVon(state.klang)] ?? 0.012, zd * 0.4 / Math.max(1, t.length));
   const ctx = audio();
   if (zelle.art === 'x') { klingend.forEach(q => q.stopp(wann, 0.006)); klingend.clear(); if (ctx) daempfGeraeusch(ctx, wann, zelle.betont); }
   schlagProtokoll.push({ art: zelle.art, betont: !!zelle.betont, saiten: zelle.saiten || '', richtung: zelle.art === 'U' || zelle.richtung === 'U' ? 'U' : 'D',
@@ -7909,6 +8878,13 @@ function mdArtikel(text) {
   while (i < z.length) {
     const l = z[i];
     if (!l.trim()) { fertig(); i++; continue; }
+    // Codeblock zwischen ``` (z. B. Tabulatur): unverändert, Festbreitenschrift; ohne schließendes ``` bis zum Ende
+    if (/^```/.test(l.trim())) {
+      fertig(); i++; const code = [];
+      while (i < z.length && !/^```\s*$/.test(z[i].trim())) code.push(z[i++].replace(/\r$/, ''));
+      i++;
+      html += `<pre><code>${esc(code.join('\n'))}</code></pre>`; continue;
+    }
     if ((m = l.match(/^(#{1,4}) (.+)$/))) { fertig(); html += `<h${m[1].length}>${inlineArtikel(m[2])}</h${m[1].length}>`; i++; continue; }
     if (/^(-{3,}|\*{3,})\s*$/.test(l)) { fertig(); html += '<hr>'; i++; continue; }
     if (l.startsWith('>')) {
@@ -8193,10 +9169,12 @@ $('mTaktFrei').addEventListener('change', () => {
 $('mTaktFrei').addEventListener('input', () => $('mTaktFrei').setCustomValidity(''));
 $('mTaktFrei').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); $('mTaktFrei').dispatchEvent(new Event('change')); } });
 document.querySelectorAll('#swing button').forEach(b => b.addEventListener('click', () => { state.shuffle = b.dataset.v === 'shuffle'; render(); }));
-document.querySelectorAll('#klang button').forEach(b => b.addEventListener('click', () => {
+$('klang').addEventListener('click', e => {        // ein Handler für alle Knöpfe, auch die eigenen (später angelegt)
+  const b = e.target.closest('button');
+  if (!b || !INSTRUMENTE[b.dataset.v]) return;
   if (state.klang !== b.dataset.v) { stoppe(); state.klang = b.dataset.v; ladeSatz(state.klang); }
   render();
-}));
+});
 $('sPlay').addEventListener('click', () => spieleFolge('skala', skalenFolge()));
 $('cStrum').addEventListener('click', () => anschlag());   // nicht direkt: der Klick käme sonst als Zeit „wann“ an
 $('cArp').addEventListener('click', arpeggio);

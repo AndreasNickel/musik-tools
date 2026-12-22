@@ -10,6 +10,8 @@ Beispiel in das echte Eingabefeld, bestätigt es wie mit Enter und prüft das Er
   danach lesbar (parseChordName ohne Fehler)
 - Hilfe „muster“ (Schlagmuster im Lied, Umbau Stufe 5b): jedes Beispiel ganz, gelesen mit musterLesen im 4/4-Takt
   (Leerzeichen sind Luftschläge); keine Meldung
+- Artikel im Einstieg „Nachschlagen“ (Befund 1 zu PR #22): jeder Artikel so dargestellt, wie die App ihn zeigt;
+  kein ``` im Ergebnis, je Codeblock (Paar von ```-Zeilen) ein <pre>
 
 Die Beispiele sind deutsch geschrieben (H, B, Fis, Es), geprüft wird mit Schalter „Deutsch“ an.
 Ohne Bibliotheken (Edge über das DevTools-Protokoll). Aufruf: python werkzeuge/hilfe_pruefen.py [Pfad zu index.html]
@@ -102,6 +104,15 @@ PRUEFUNG = r"""(() => {
       const p = parseChordName(state.cName);
       ergebnis.push({ hilfe: 'akkordname', beispiel, fehler: p.error === undefined ? [] : [p.error || 'leer'], ergebnis: state.cName });
     }
+  // Artikel: kein ``` im dargestellten Ergebnis, je Codeblock ein <pre> (Befund 1 zu PR #22)
+  for (const a of WISSEN) {
+    const html = mdArtikel(a.text), fehler = [];
+    const bloecke = Math.floor(a.text.split('\n').filter(l => /^```/.test(l.trim())).length / 2);
+    const pre = (html.match(/<pre>/g) || []).length;
+    if (html.includes('```')) fehler.push('``` im Ergebnis');
+    if (pre !== bloecke) fehler.push(`${pre} Codeblöcke dargestellt statt ${bloecke}`);
+    ergebnis.push({ hilfe: 'artikel', beispiel: a.datei.replace(/\.md$/, '').slice(0, 16), fehler, ergebnis: bloecke ? bloecke + (bloecke === 1 ? ' Codeblock' : ' Codeblöcke') : 'ohne Codeblock' });
+  }
   return ergebnis;
 })()"""
 
