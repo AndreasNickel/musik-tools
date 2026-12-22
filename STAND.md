@@ -335,10 +335,12 @@ erledigte Aufgaben in `ARCHIV.md`.
         Prüfung im Werkzeug `akkordtypen_einbauen.py`: `docs/`, `.py`, `STAND`, „Chat“, `.md`-Dateien,
         die kein Artikel sind (Adressen ausgenommen) → Meldung mit Datei und Zeile, Exitcode 1; Gegenprobe
         mit falscher Kopie, echte Artikel 0 Treffer; Edge automatisch geprüft
-  - [ ] PR #18 testen (Andreas, Laptop Schritte 0–5), mergen, dann iPad (Schritte 1–3)
-- **Nächster Handgriff:** Andreas: PR #18 am Laptop testen (Schritte 0–5); dann mergen, iPad (Schritte 1–3); dann Block ins Archiv und Teilstufe 5a
-- **Wartet auf Andreas:** Test PR #18 (Laptop, Schritte 0–5)
-- **Wo:** Branch `artikel-befund4` (PR #18); `main` (PR #17 gemergt am 22.12.2026, Branch `tonartnamen` besteht noch); PR #16 gemergt, Branch `eingabe-hilfe` besteht noch; `pentatonik/index.html`, `README.md`, `werkzeuge/hilfe_pruefen.py`
+  - [x] Test PR #18 am Laptop durch Andreas (22.12.2026): in Ordnung; gemergt (22.12.2026, `c6ddb95`;
+        Pages-Stand gleich `main`)
+  - [ ] iPad-Test PR #18 (Schritte 1–3)
+- **Nächster Handgriff:** Andreas: iPad-Test PR #18 (Schritte 1–3); dann Claude Code: Block ins Archiv, dann Teilstufe 5a
+- **Wartet auf Andreas:** iPad-Test PR #18 (Schritte 1–3)
+- **Wo:** `main` (PR #18 gemergt am 22.12.2026, Branch `artikel-befund4` besteht noch; PR #17 gemergt am 22.12.2026, Branch `tonartnamen` besteht noch); PR #16 gemergt, Branch `eingabe-hilfe` besteht noch; `pentatonik/index.html`, `README.md`, `werkzeuge/hilfe_pruefen.py`
 - **Nicht gesichert:** –
 - **Auftrag:**
 - **Fragen an den Chat:**
