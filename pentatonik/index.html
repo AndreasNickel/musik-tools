@@ -3432,6 +3432,9 @@ const TEXTE = {
             nameTitel: 'Akkordname', namePh: 'z. B. F2  D°7  C/E  Am7  Cmaj7',
             fehlerGrundton: s => `„${s}“: Ein Akkordname beginnt mit einem Tonnamen (C, D, E, F, G, A, H bzw. B).`,
             fehlerZusatz: s => `„${s}“: Den Zusatz nach dem Grundton verstehe ich nicht. Beispiele: m7, maj7, sus4, add9, °7, 7♭9.`,
+            // Befund 1 PR #17: eine Folge im Feld „Akkordname“
+            folgeImNamen: 'Hier steht ein einzelner Akkord. Eine Folge mit „|“ gehört in den Einstieg „Lied / Akkordfolge“.',
+            zuLied: 'In „Lied“ übernehmen', zuLiedTitel: 'Den Text als Akkordfolge in den Einstieg „Lied / Akkordfolge“ übernehmen',
             grundton: 'Grundton', dreiklang: 'Dreiklang', dur: 'Dur', moll: 'Moll', verm: 'vermindert', uebm: 'übermäßig',
             pow: 'Powerchord (1–5)', quinte: 'Quinte', quinteStd: 'Standard', quinteOmit: 'weglassen',
             sexteSeptime: 'Sexte / Septime', keine: 'keine', s7: '7 (kleine Septime)', smaj7: 'maj7 (große Septime)',
@@ -3496,7 +3499,8 @@ const TEXTE = {
                ['C/E', 'Basston nach dem Schrägstrich.'],
                ['Am7  Cmaj7  D°', 'Akkordtypen wie im Feld „Akkordname“ (Einstieg „Akkord“, dort mit Beispielen).'],
                ['am  fis7', 'Kleinschreibung geht: Bei Enter oder beim Verlassen des Felds schreibt die App alle Namen einheitlich (Am, Fis7) und zeigt, was sie geändert hat.'],
-               ['a  fis', 'Ein einzelner Kleinbuchstabe ist mehrdeutig: In alten Liederbüchern heißt er Moll. Die App fragt einmal je Folge; bis dahin gilt Dur.']],
+               ['a  fis', 'Ein einzelner Kleinbuchstabe ist mehrdeutig: In alten Liederbüchern heißt er Moll. Die App fragt einmal je Folge; bis dahin gilt Dur.'],
+               ['fis-moll  C-Dur', 'Tonartnamen versteht die App auch: Sie schreibt sie als Akkord (Fism, C) und zeigt, was sie geändert hat.']],
       artikel: ['Mehr zu Taktarten: Artikel „Taktarten“', 'taktarten.md'] },
     akkordname: { knopf: 'Hilfe zur Eingabe des Akkordnamens', titel: 'So schreibt man einen Akkordnamen',
       zeilen: [['C  Am', 'Dur ohne Zusatz, Moll mit m (auch min oder -).'],
@@ -3509,10 +3513,13 @@ const TEXTE = {
                ['C/E', 'Basston nach dem Schrägstrich.'],
                ['H7  B  Fis  Es', 'Schalter „Deutsch“ an: H = h, B = b (B♭), Fis, Es. Ohne „Deutsch“: B7, B♭ bzw. Bb, F♯ bzw. F#, E♭ bzw. Eb.'],
                ['am  fis7', 'Kleinschreibung geht: Bei Enter oder beim Verlassen des Felds schreibt die App den Namen einheitlich (Am, Fis7) und zeigt, was sie geändert hat.'],
-               ['a  fis', 'Ein einzelner Kleinbuchstabe ist mehrdeutig: In alten Liederbüchern heißt er Moll. Die App fragt; bis dahin gilt Dur.']] }
+               ['a  fis', 'Ein einzelner Kleinbuchstabe ist mehrdeutig: In alten Liederbüchern heißt er Moll. Die App fragt; bis dahin gilt Dur.'],
+               ['fis-moll  C-Dur', 'Tonartnamen versteht die App auch: Sie schreibt sie als Akkord (Fism, C) und zeigt, was sie geändert hat.']] }
   },
   // Eingabe von Akkordnamen (Folge und Akkordname): Korrektur beim Bestätigen, Rückfrage beim einzelnen Kleinbuchstaben
-  eingabe: { korrigiert: paare => 'korrigiert: ' + paare.slice(0, 8).map(([a, b]) => `${a} → ${b}`).join(', ') + (paare.length > 8 ? ', …' : ''),
+  // paare: [[alt, neu, warum]]; warum (Befund 2 PR #17): 'moll' | 'dur' bei einem Tonartnamen (f#-moll → F♯m)
+  eingabe: { korrigiert: paare => 'korrigiert: ' + paare.slice(0, 8).map(([a, b, w]) => `${a} → ${b}${w ? ` (${TEXTE.eingabe.tonartStattAkkord[w]})` : ''}`).join(', ') + (paare.length > 8 ? ', …' : ''),
+             tonartStattAkkord: { moll: 'Tonartname; als Akkord schreibt man m', dur: 'Tonartname; als Akkord schreibt man nur den Grundton' },
              rueckgaengig: 'rückgängig', rueckgaengigTitel: { folge: 'Folge wieder so, wie sie eingetippt war', akkord: 'Name wieder so, wie er eingetippt war' },
              kleinFrage: w => `„${w}“ klein geschrieben:`,
              kleinDur: n => tonartName(n, false), kleinMoll: n => `${tonartName(n, true)} (alte Liederbuch-Schreibweise)`,
@@ -3910,7 +3917,17 @@ function akkordTeile(text) {
 // Ein einzelner Kleinbuchstabe ohne Zusatz (a, fis) ist mehrdeutig (alte Liederbücher schreiben Moll klein): Er gilt als
 // Dur, bis eine Wahl da ist (klein: 'dur' | 'moll' | null)
 const istKleinerTon = w => /^[a-h]/.test(w) && !w.includes('/') && parseNoteSpelled(w) !== null;
+// Tonartname statt Akkord (Befund 2 PR #17): „f#-moll“, „a-Moll“, „C-Dur“, „cdur“ (jede Groß- und Kleinschreibung,
+// mit oder ohne Bindestrich) → { name: 'F♯m' bzw. 'C', art: 'moll' | 'dur' }; sonst null
+function tonartAlsAkkord(w) {
+  const m = /^(.+?)-?(moll|dur)$/i.exec(w), t = m && parseNoteSpelled(m[1]);
+  if (!t) return null;
+  const art = m[2].toLowerCase();
+  return { name: fmt(t.letter, t.acc) + (art === 'moll' ? 'm' : ''), art };
+}
 function einheitlicherName(w, klein = null) {
+  const ta = tonartAlsAkkord(w);
+  if (ta) return ta.name;
   const t = akkordTeile(istKleinerTon(w) && klein === 'moll' ? w + 'm' : w);
   return t ? fmt(t.root.letter, t.root.acc) + t.rest + (t.bass ? '/' + fmt(t.bass.letter, t.bass.acc) : '') : w;
 }
@@ -3921,11 +3938,19 @@ function vereinheitlicheEingabe(text, ersetze, klein = null) {
   const paare = [], kleine = [];
   const neu = ersetze(text, w => {
     if (istKleinerTon(w) && !klein) { kleine.push(w); return w; }
-    const n = einheitlicherName(w, klein);
-    if (n !== w && !paare.some(p => p[0] === w)) paare.push([w, n]);
+    const n = einheitlicherName(w, klein), ta = tonartAlsAkkord(w);
+    if (n !== w && !paare.some(p => p[0] === w)) paare.push(ta ? [w, n, ta.art] : [w, n]);
     return n;
   });
   return { text: neu, paare, kleine };
+}
+// Steht im Feld für einen Akkord eine Folge (Befund 1 PR #17)? Ja bei „|“ oder bei mehreren durch Leerzeichen
+// getrennten Namen, die alle lesbar sind (nach denselben Regeln wie beim Bestätigen)
+function istFolgeText(text) {
+  const t = text.trim();
+  if (t.includes('|')) return true;
+  const w = t.split(/\s+/);
+  return w.length > 1 && w.every(x => parseChordName(einheitlicherName(x)).error === undefined);
 }
 
 // Deutung aus recognize() in der Schreibweise des eingegebenen Grundtons (Gb statt F♯)
@@ -4776,7 +4801,10 @@ function renderChords() {
   const klingend = pick && lied && !klingt ? klingendAkkord(pick.name) : null;
   if (klingt) $('cName').insertAdjacentHTML('beforeend', ` <span class="muted klingend">${esc(T('akkord.klingt')(klingt))}</span>`);
   else if (klingend) $('cName').insertAdjacentHTML('beforeend', ` <span class="muted klingend">${esc(T('akkord.klingend')(klingend))}</span>`);
-  $('cNotes').innerHTML = (error ? `<span class="err">${error}</span> &nbsp; ` : '') + (pick ? pick.tones.map(t =>
+  // Folge im Feld „Akkordname“ (Befund 1 PR #17): Hinweis mit Knopf statt der Meldung zum Zusatz
+  const folgeImNamen = error && !lied && modus() === 'name' && istFolgeText(K.cName);
+  $('cNotes').innerHTML = (folgeImNamen ? `<span class="err">${esc(T('akkord.folgeImNamen'))}</span> <button class="btn" id="cNameZuLied" title="${esc(T('akkord.zuLiedTitel'))}">${esc(T('akkord.zuLied'))}</button>`
+    : error ? `<span class="err">${esc(error)}</span> &nbsp; ` : '') + (pick ? pick.tones.map(t =>
     `<span class="${t.iv === 0 ? 'r' : chordMarkKind(t) === 'char' ? 'c' : ''}">${mitKlingend(t)}</span><small>${t.label}</small>`).join(' &nbsp; ') : '');
   const cc = $('cCands'); cc.innerHTML = '';
   if (cands.length > 1) {
@@ -6273,6 +6301,13 @@ const Akkordfolge = (() => {
   }
   // Rückfrage und Korrektur vergessen (neue Folge: Vorlage, Laden, Feld geleert)
   const neueFolge = () => { korrektur = null; frageOffen = false; };
+  // Text von außen als neue Folge übernehmen (Befund 1 PR #17: aus dem Feld „Akkordname“), dann bestätigen wie mit Enter
+  function uebernimmText(text) {
+    stopp(); z.text = text; z.klein = null; neueFolge();
+    if (d) { d.text.value = z.text; d.meldung.textContent = ''; }
+    tonartBestimmen(); sichern();
+    vereinheitlichen();
+  }
   // Die einzige Stelle, die Dauer und Taktart der Akkorde festlegt; Abspielen und Hervorhebung lesen nur ihr Ergebnis.
   // Ergebnis: { takte: [{ taktart (Objekt aus app.taktart), akkorde: [{ akkord, schlaege, start }], fehler }], fehler: [] }
   // (schlaege, start in gezählten Schlägen). Ohne Punkte teilen die Akkorde den Takt gleichmäßig; mit Punkten steht
@@ -6782,7 +6817,7 @@ const Akkordfolge = (() => {
     d.speichern.disabled = !l.length;
     ['folge-laden', 'folge-umbenennen', 'folge-loeschen'].forEach(c => d.inhalt.querySelector('.' + c).disabled = !z.gespeichert.length);
   }
-  return { einbauen, zeige, stopp, spiele, setze, abgleichen, verschiebe, laeuft: () => !!lauf, folge, akkorde, klingt, zustand: z, VORLAGEN,
+  return { einbauen, zeige, stopp, spiele, setze, uebernimmText, abgleichen, verschiebe, laeuft: () => !!lauf, folge, akkorde, klingt, zustand: z, VORLAGEN,
            analyse, setzeTaktart, startTaktart, wiederholen: () => z.wiederholen, setzeWiederholen: an => { z.wiederholen = !!an; sichern(); } };
 })();
 
@@ -7137,6 +7172,15 @@ function zeigeAkkordEingabe() {
   akkKm.zeige(a && a.paare, a && !a.klein ? a.frage : null);
 }
 $('cNameIn').addEventListener('change', () => bestaetigeAkkordname());
+// „In „Lied“ übernehmen“ (Befund 1 PR #17): Text als Folge in den Einstieg „Lied / Akkordfolge“; der Baustein
+// vereinheitlicht ihn nach den Regeln der Akkord-Eingabe wie beim Bestätigen
+$('cNotes').addEventListener('click', e => {
+  if (e.target.id !== 'cNameZuLied') return;
+  const text = state.cName;
+  state.tab = 'lied'; render();
+  Akkordfolge.uebernimmText(text);
+  window.scrollTo(0, 0);
+});
 $('cNameIn').addEventListener('keydown', ev => { if (ev.key === 'Enter' && !ev.isComposing) { ev.preventDefault(); bestaetigeAkkordname(); } });
 on('gripClear', 'click', () => { state.grip = leererGriff(); state.cPick = 0; });
 

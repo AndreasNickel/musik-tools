@@ -232,6 +232,11 @@ aufklappbarer Bereich im Reiter „Akkorde“.
     Tippen). Akkordreihe und Griffbilder zeigen schon vor dem Bestätigen die einheitlichen Namen,
     `c` und `C` sind also ein Akkord. Ändert sich dabei die Bedeutung des ersten Akkords nicht, bleibt
     eine von Hand korrigierte Tonart.
+  - **Tonartname statt Akkord** (Befund 2 PR #17, 22.12.2026): `f#-moll`, `a-Moll`, `C-Dur`, `cmoll`
+    (jede Groß- und Kleinschreibung, mit oder ohne Bindestrich) werden beim Bestätigen zum Akkord
+    (`F♯m` bzw. `Fism`, `Am`, `C`, `Cm`), mit Erklärung in der Korrektur: „korrigiert: f#-moll → F♯m
+    (Tonartname; als Akkord schreibt man m)“, bei Dur „… schreibt man nur den Grundton“. Gilt in
+    beiden Feldern („Akkorde“ und „Akkordname“), Regel in `tonartAlsAkkord`.
   - **Einzelner Kleinbuchstabe** ohne Zusatz (`c`, `a`, `fis`, auch `es`, `b`): mehrdeutig, weil alte
     Liederbücher Moll klein schreiben. Beim Bestätigen fragt die App einmal je Folge: „„a“ klein
     geschrieben: [A-Dur] [a-Moll (alte Liederbuch-Schreibweise)]“. Die Wahl gilt für alle einzelnen
@@ -248,7 +253,12 @@ aufklappbarer Bereich im Reiter „Akkorde“.
     im Code. Bei Enter bzw. Verlassen `am` → `Am` mit „korrigiert: am → Am“ und „rückgängig“; bei einem
     einzelnen Kleinbuchstaben (`a`) dieselbe Rückfrage, die Wahl gilt nur für diesen Namen und wird
     nicht gespeichert (bis zur Antwort Dur). Ein anderer Name (z. B. ein gängiger Akkord angetippt)
-    blendet Korrektur und Rückfrage aus.
+    blendet Korrektur und Rückfrage aus. **Folge im Feld** (Befund 1 PR #17, 22.12.2026): Steht dort
+    ein `|` oder stehen mehrere lesbare Namen mit Leerzeichen (`Am | Dm`, `Am Dm`), meldet die App statt
+    des Fehlers zum Zusatz „Hier steht ein einzelner Akkord. Eine Folge mit „|“ gehört in den Einstieg
+    „Lied / Akkordfolge“.“ mit Knopf **„In „Lied“ übernehmen“**: Er setzt den Text als Folge in den
+    Einstieg „Lied / Akkordfolge“ (ersetzt die Folge im Feld; gespeicherte bleiben) und bestätigt ihn
+    wie mit Enter (vereinheitlicht, Tonart aus dem ersten Akkord). Erkennung in `istFolgeText`.
 - **Tonart** (Auswahlfeld mit Tongeschlecht, „C-Dur“, „a-Moll“, Schreibweise nach „Deutsch“;
   daneben „−“ / „+“ für einen Halbton tiefer/höher; Transponieren, aus Stufe 3 vorgezogen):
   - **Woher:** Beim Eintippen gilt die Tonart des **ersten Akkords**: Akkordtyp mit kleiner Terz
@@ -691,4 +701,9 @@ iPad-Safari (Andreas, 21.12.2026). Antworten 1, 3–6 des Chats (21.12.2026): Ed
 (Tonartnamen Moll klein mit und ohne „Deutsch“ in Feld „Tonart“, „Akkord erklärt“, „Skala erklärt“,
 Skalentitel und Rückfrage; Folge mit Tempo 20 bzw. 999 geladen → 40 bzw. 300; gespeichertes Tempo 12
 und unlesbare Taktarten beim Start → 40 und 4/4; `werkzeuge/hilfe_pruefen.py`: 40 Beispiele lesbar,
-absichtlich falsche Beispiele erkannt; frühere Prüfungen ohne neue Fehler); Laptop und iPad offen.
+absichtlich falsche Beispiele erkannt; frühere Prüfungen ohne neue Fehler); Laptop (Andreas,
+22.12.2026) mit Befunden 1 und 2. Befunde 1 und 2 zu PR #17 (22.12.2026): Edge, automatisch mit
+echten Tastendrücken (Hinweis und Knopf bei `|` und mehreren Namen, nicht bei einem Namen oder
+Unlesbarem; Übernahme in „Lied“ vereinheitlicht, Tonart a-Moll; Tonartnamen in Folge und Akkordname
+deutsch und international mit Erklärung und „rückgängig“, `A-`, `Cdim`, `a` unverändert;
+`hilfe_pruefen.py` 43 Beispiele lesbar; frühere Prüfungen ohne neue Fehler); Nachtest und iPad offen.
