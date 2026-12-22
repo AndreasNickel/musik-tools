@@ -247,13 +247,16 @@ den Unterschied macht:
 
 ## 8. Zum Ausprobieren in der App
 
-1. **Metronom** im Einstieg „Lied / Akkordfolge“: Taktart wählen und auf die Betonungen achten.
-   Die Klicks lassen sich als Backbeat denken (Tempo halbieren, Klicks = 2 und 4).
-2. **Mit dem Vorzähler** eine Folge abspielen und das Muster `D DU UDU` dazu spielen.
-3. **Punkt-Schreibweise für vorgezogene Wechsel:** In der Folge steht jedes Zeichen für einen
+1. **Schlagmuster** im Einstieg „Lied / Akkordfolge“: Die Vorlagen Viertel, Pop, Rock, Reggae, Funk,
+   Walzer und Shuffle entsprechen den Tabellen in Abschnitt 5. Die Folge spielt mit dem gewählten
+   Muster; das Raster zeigt, welcher Anschlag gerade klingt.
+2. **Eigenes Muster:** als Text eingeben, z. B. `D DU UDU`, mit den Zeichen aus Abschnitt 4 (`x`
+   gedämpft, `>` betont, `t`/`h` nur tiefe bzw. hohe Saiten). Erst nachspielen, dann mitspielen.
+3. **Gerade oder Shuffle:** In der Fußleiste umschalten und dasselbe Muster in beiden Spielweisen
+   hören. Der Schalter gilt auch für Metronom, Skala und Arpeggio.
+4. **Metronom als Backbeat:** Tempo halbieren und die Klicks als 2 und 4 denken.
+5. **Punkt-Schreibweise für vorgezogene Wechsel:** In der Folge steht jedes Zeichen für einen
    Schlag; `C . . G` lässt den Akkord auf der 4 wechseln.
-4. Schlagmuster und Shuffle kann die App noch nicht abspielen; bis dahin dienen die Tabellen in
-   Abschnitt 5 als Vorlage zum Mitspielen zum Metronom.
 
 ---
 

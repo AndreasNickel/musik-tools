@@ -215,7 +215,8 @@ erledigte Aufgaben in `ARCHIV.md`.
   wie unter „Fertig, wenn“, jeweils erst nach Merge der vorigen Teilstufe, eigener Branch und PR mit
   Testanleitung. Bei Lizenzzweifeln oder wenn eine Quelle nicht passt: unten fragen statt selbst wählen
   Dazu (Chat, 22.12.2026, 22:50): Artikel 5 „Der Blues“ ergänzt (Abschnitt 6: Septime, verschiebbare
-  Form, Chuck Berry; Abschnitt 7: Shuffle in der App); im PR von 5c neu einbetten.
+  Form, Chuck Berry; Abschnitt 7: Shuffle in der App) und Artikel 9 Abschnitt 8 (Schlagmuster und
+  Shuffle in der App, 23:00); beide im PR von 5c neu einbetten.
   Dazu (Chat, 22.12.2026): Sobald 5b fertig ist, passt der Chat Abschnitt 8 des
   Artikels an (Schlagmuster und Shuffle in der App)
 - **Fragen an den Chat:**
