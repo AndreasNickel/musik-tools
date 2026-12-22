@@ -259,6 +259,16 @@ aufklappbarer Bereich im Reiter „Akkorde“.
     „Lied / Akkordfolge“.“ mit Knopf **„In „Lied“ übernehmen“**: Er setzt den Text als Folge in den
     Einstieg „Lied / Akkordfolge“ (ersetzt die Folge im Feld; gespeicherte bleiben) und bestätigt ihn
     wie mit Enter (vereinheitlicht, Tonart aus dem ersten Akkord). Erkennung in `istFolgeText`.
+  - **Beim Tippen** (Befund 3 PR #17, 22.12.2026), beide Felder: Die App wertet beim Tippen nach
+    denselben Regeln aus wie beim Bestätigen (`lesbarerAkkord`: lesbar nach `einheitlicherName`), auch
+    die Tonart aus dem ersten Akkord. `fis-moll` zeigt also schon vor Enter den Akkord Fism (Reihe,
+    Griffbild, Tonart fis-Moll); die sichtbare Korrektur „korrigiert … rückgängig“ kommt erst beim
+    Bestätigen. Gültiges übernimmt die App sofort; **Fehlermeldungen** („Nicht erkannt“, „Zusatz …
+    verstehe ich nicht“, Meldungen zu Takten, der Hinweis „Folge im Feld“, in der Reihe das
+    Durchstreichen) erscheinen erst nach Enter, beim Verlassen des Felds oder nach einer Tipppause
+    von einer Sekunde (`TIPPPAUSE_MS`, Baustein `tipppause`); tippt man weiter, verschwinden sie bis
+    zur nächsten Pause. Grund: Einsteiger halten ein „verstehe ich nicht“ mitten im Tippen für ihren
+    eigenen Fehler. Das Feld „Töne“ (Eingabeart „Text“) ist davon nicht betroffen.
 - **Tonart** (Auswahlfeld mit Tongeschlecht, „C-Dur“, „a-Moll“, Schreibweise nach „Deutsch“;
   daneben „−“ / „+“ für einen Halbton tiefer/höher; Transponieren, aus Stufe 3 vorgezogen):
   - **Woher:** Beim Eintippen gilt die Tonart des **ersten Akkords**: Akkordtyp mit kleiner Terz
@@ -574,8 +584,9 @@ Im Umbau Stufe 1 angelegt, noch nicht genutzt (Rahmen in `docs/anforderungen.md`
   (Grundton, Akkordtyp, Basston; `parseChordName` und `akkordTeile` lesen ihr Ergebnis), Tonnamen
   liest nur `parseNoteSpelled` (auch die Namen der Stimmungen, dort international), die Regeln der
   Akkord-Eingabe (einheitliche Schreibweise, einzelner Kleinbuchstabe) stehen nur in
-  `einheitlicherName` / `vereinheitlicheEingabe`, Korrektur und Rückfrage zeigt nur
-  `korrekturBaustein`; Tempo-Grenzen nur `TEMPO_MIN` / `TEMPO_MAX` mit `tempoInGrenzen` (auch Regler,
+  `einheitlicherName` / `vereinheitlicheEingabe` (beim Tippen über `lesbarerAkkord`, auch
+  `app.gueltig` und `app.tonartAus`; Befund 3 PR #17), Korrektur und Rückfrage zeigt nur
+  `korrekturBaustein`, die Tipppause für Fehlermeldungen nur `tipppause` mit `TIPPPAUSE_MS`; Tempo-Grenzen nur `TEMPO_MIN` / `TEMPO_MAX` mit `tempoInGrenzen` (auch Regler,
   Zahlenfeld, `app.setzeTempo` und das gespeicherte Tempo beim Start). Jedes künftige Eingabefeld für
   Akkordnamen nutzt diese Stellen. Dazu (Antworten 1, 4 des Chats, 21.12.2026): Tonartnamen nur
   `tonartName`; die Rückfall-Taktart (fehlt oder unlesbar) nur `TAKTART_RUECKFALL`, im Baustein
@@ -706,4 +717,9 @@ absichtlich falsche Beispiele erkannt; frühere Prüfungen ohne neue Fehler); La
 echten Tastendrücken (Hinweis und Knopf bei `|` und mehreren Namen, nicht bei einem Namen oder
 Unlesbarem; Übernahme in „Lied“ vereinheitlicht, Tonart a-Moll; Tonartnamen in Folge und Akkordname
 deutsch und international mit Erklärung und „rückgängig“, `A-`, `Cdim`, `a` unverändert;
-`hilfe_pruefen.py` 43 Beispiele lesbar; frühere Prüfungen ohne neue Fehler); Nachtest und iPad offen.
+`hilfe_pruefen.py` 43 Beispiele lesbar; frühere Prüfungen ohne neue Fehler). Befund 3 zu PR #17
+(22.12.2026): Edge, automatisch mit echten Tastendrücken und Wartezeiten (`fis-mo` ohne Meldung,
+nach 1 s Pause „verstehe ich nicht“ bzw. „Nicht erkannt“ und durchgestrichen; `fis-moll` ohne Enter
+als Fism in beiden Feldern, Tonart fis-Moll; Meldung sofort nach Enter und Verlassen, weg beim
+Weitertippen; Hinweis „Folge im Feld“ erst nach der Pause; frühere Prüfungen ohne neue Fehler, die
+Prüfung der Taktmeldung wartet jetzt die Pause ab); Nachtest und iPad offen.

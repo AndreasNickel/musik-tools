@@ -3952,6 +3952,22 @@ function istFolgeText(text) {
   const w = t.split(/\s+/);
   return w.length > 1 && w.every(x => parseChordName(einheitlicherName(x)).error === undefined);
 }
+// Lesbar nach den Regeln der Akkord-Eingabe (Befund 3 PR #17): beim Tippen gilt dieselbe Auswertung wie beim
+// Bestätigen, „fis-moll“ ist also schon vor Enter der Akkord Fism. Die sichtbare Korrektur kommt erst beim Bestätigen
+const lesbarerAkkord = name => parseChordName(einheitlicherName(name.trim()));
+// Fehlermeldung erst nach einer Tipppause (Befund 3 PR #17): Wer mitten im Wort ist, soll kein „verstehe ich nicht“
+// sehen. tippen() bei jeder Eingabe; fertig() beim Bestätigen (Enter, Verlassen des Felds). tippt: Meldung zurückhalten.
+// Gültige Eingaben übernimmt die App weiter sofort
+const TIPPPAUSE_MS = 1000;
+function tipppause(neuZeichnen) {
+  let wartet = false, uhr = null;
+  return {
+    get tippt() { return wartet; },
+    tippen() { wartet = true; clearTimeout(uhr); uhr = setTimeout(() => { wartet = false; neuZeichnen(); }, TIPPPAUSE_MS); },
+    fertig() { clearTimeout(uhr); wartet = false; }
+  };
+}
+const akkPause = tipppause(() => render());     // Feld „Akkordname“
 
 // Deutung aus recognize() in der Schreibweise des eingegebenen Grundtons (Gb statt F♯)
 function respell(c, root, bass) {
@@ -4559,7 +4575,7 @@ function renderChords() {
     if (pcsList.length) cands = recognize(new Set(pcsList), pcsList[0]);
     if (pcsList.length) bassPc = pcsList[0];
   } else if (modus() === 'name') {
-    const p = parseChordName(K.cName);
+    const p = lesbarerAkkord(K.cName);
     if (p.error !== undefined) error = p.error;
     else {
       const root = p.root.pc;
@@ -4802,9 +4818,11 @@ function renderChords() {
   if (klingt) $('cName').insertAdjacentHTML('beforeend', ` <span class="muted klingend">${esc(T('akkord.klingt')(klingt))}</span>`);
   else if (klingend) $('cName').insertAdjacentHTML('beforeend', ` <span class="muted klingend">${esc(T('akkord.klingend')(klingend))}</span>`);
   // Folge im Feld „Akkordname“ (Befund 1 PR #17): Hinweis mit Knopf statt der Meldung zum Zusatz
-  const folgeImNamen = error && !lied && modus() === 'name' && istFolgeText(K.cName);
+  // Meldung erst nach der Tipppause (Befund 3 PR #17)
+  const meldung = error && !(!lied && modus() === 'name' && akkPause.tippt) ? error : null;
+  const folgeImNamen = meldung && !lied && modus() === 'name' && istFolgeText(K.cName);
   $('cNotes').innerHTML = (folgeImNamen ? `<span class="err">${esc(T('akkord.folgeImNamen'))}</span> <button class="btn" id="cNameZuLied" title="${esc(T('akkord.zuLiedTitel'))}">${esc(T('akkord.zuLied'))}</button>`
-    : error ? `<span class="err">${esc(error)}</span> &nbsp; ` : '') + (pick ? pick.tones.map(t =>
+    : meldung ? `<span class="err">${esc(meldung)}</span> &nbsp; ` : '') + (pick ? pick.tones.map(t =>
     `<span class="${t.iv === 0 ? 'r' : chordMarkKind(t) === 'char' ? 'c' : ''}">${mitKlingend(t)}</span><small>${t.label}</small>`).join(' &nbsp; ') : '');
   const cc = $('cCands'); cc.innerHTML = '';
   if (cands.length > 1) {
@@ -6260,6 +6278,7 @@ const Akkordfolge = (() => {
   z.klein = kleinOk(z.klein);
   const sichern = () => { try { localStorage.setItem(SPEICHER, JSON.stringify(z)); } catch (e) {} };
   let app = null, d = null, lauf = null, T = null;   // d: Bedienelemente; lauf: { soll, timer } während des Abspielens; T: Texte
+  let pause = null;                                  // Tipppause im Feld „Akkorde“ (Befund 3 PR #17), von der App
   let tonartOffen = false;                           // Auswahl „Tonart stimmt nicht?“ aufgeklappt
   let frageOffen = false;                            // Rückfrage zum einzelnen Kleinbuchstaben steht (nach Bestätigen)
   let korrektur = null;                              // letzte Vereinheitlichung: { vorher (Text), klein (Wahl vorher), paare: [[alt, neu]] }
@@ -6607,6 +6626,7 @@ const Akkordfolge = (() => {
   // sonst legt der Baustein einen eigenen an
   function einbauen(behaelter, a) {
     app = a; T = a.texte;
+    pause = a.tipppause(() => zeige());
     abgleichen();
     tonartBestimmen();
     const e = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
@@ -6690,11 +6710,13 @@ const Akkordfolge = (() => {
         if (ev.inputType === 'insertFromPaste' && kapoEingabe()) return;
         d.meldung.textContent = T.kapoWartet; return;
       }
-      stopp(); z.text = d.text.value; tonartBestimmen(); sichern(); zeige();
+      stopp(); z.text = d.text.value; tonartBestimmen(); sichern(); pause.tippen(); zeige();
     });
     // Bestätigen (Enter, Verlassen des Felds): „Kapo 2: …“ umrechnen, sonst die Schreibweise vereinheitlichen
-    const bestaetigen = enter => { if (KAPO_ANFANG.test(d.text.value)) kapoEingabe(enter); else vereinheitlichen(); };
+    const bestaetigen = enter => { pause.fertig(); if (KAPO_ANFANG.test(d.text.value)) kapoEingabe(enter); else vereinheitlichen(); };
     d.text.addEventListener('change', () => bestaetigen(false));
+    // Verlassen ohne Änderung (kein „change“): zurückgehaltene Meldungen jetzt zeigen
+    d.text.addEventListener('blur', () => { if (pause.tippt) { pause.fertig(); zeige(); } });
     d.text.addEventListener('keydown', ev => { if (ev.key === 'Enter' && !ev.isComposing) { ev.preventDefault(); bestaetigen(true); } });
     d.name.addEventListener('input', () => { z.name = d.name.value; sichern(); });
     // Wert „Grundton:m“ bzw. „Grundton:d“; ohne Akkorde setzt eine Wahl nur die Tonart, sonst wird verschoben
@@ -6752,9 +6774,10 @@ const Akkordfolge = (() => {
     d.vorschlag.textContent = v ? v.text : '';
     // unbekannte Namen gekennzeichnet (in der Reihe durchgestrichen und hier aufgezählt); dazu Meldungen zu Takten
     // (Zahl der Zeichen passt nicht zur Taktart) und Vermerken (keine Taktart)
-    const an = analyse();
+    // Während getippt wird, bleiben Meldungen und Kennzeichnung aus, bis zur Tipppause (Befund 3 PR #17)
+    const an = analyse(), tippt = !!pause && pause.tippt;
     const falsch = [...new Set(l.filter(a => !a.ok).map(a => a.name))];
-    const meldungen = (falsch.length ? [T.nichtErkannt + falsch.join(', ')] : []).concat(an.fehler);
+    const meldungen = tippt ? [] : (falsch.length ? [T.nichtErkannt + falsch.join(', ')] : []).concat(an.fehler);
     d.fehler.textContent = meldungen.join(' · ');
     d.fehler.classList.toggle('hidden', !meldungen.length);
     // Reihe nach Takten; der aktive Akkord ist hervorgehoben, solange er der gezeigte Akkord ist
@@ -6766,8 +6789,8 @@ const Akkordfolge = (() => {
     l.forEach((a, i) => {
       if (a.takt !== takt) {
         takt = a.takt; const tk = an.takte[takt];
-        gruppe = document.createElement('div'); gruppe.className = 'folge-takt' + (tk.fehler ? ' takt-fehler' : '');
-        if (tk.fehler) gruppe.title = tk.fehler;
+        gruppe = document.createElement('div'); gruppe.className = 'folge-takt' + (tk.fehler && !tippt ? ' takt-fehler' : '');
+        if (tk.fehler && !tippt) gruppe.title = tk.fehler;
         if (tk.taktart.text !== taktVorher && (taktVorher !== null || wechselt || tk.taktart.text !== RUECKFALL)) {
           const m = document.createElement('span'); m.className = 'taktart-mark'; m.textContent = tk.taktart.text; gruppe.appendChild(m);
         }
@@ -6776,8 +6799,8 @@ const Akkordfolge = (() => {
       }
       const b = document.createElement('button'); b.textContent = a.name;
       if (an.takte[takt].punkte && a.dauer > 1) { const p = document.createElement('span'); p.className = 'dauer'; p.textContent = '·'.repeat(a.dauer - 1); b.appendChild(p); }
-      b.className = (i === aktiv ? 'on' : '') + (a.ok ? '' : ' fehler');
-      if (!a.ok) b.title = T.unerkannt;
+      b.className = (i === aktiv ? 'on' : '') + (a.ok || tippt ? '' : ' fehler');
+      if (!a.ok && !tippt) b.title = T.unerkannt;
       b.onclick = () => manuell(i);
       gruppe.appendChild(b);
     });
@@ -7153,12 +7176,13 @@ on('cSeventh', 'change', e => { state.cSeventh = e.target.value; state.cPick = 0
 on('cBass', 'change', e => { state.cBass = +e.target.value; state.cPick = 0; });
 on('cOverlay', 'change', e => state.cOverlay = e.target.checked);
 on('cTextIn', 'input', e => { state.cText = e.target.value; state.cPick = 0; });
-on('cNameIn', 'input', e => { state.cName = e.target.value; state.cPick = 0; akkEingabe = null; });
+on('cNameIn', 'input', e => { state.cName = e.target.value; state.cPick = 0; akkEingabe = null; akkPause.tippen(); });
 // Feld „Akkordname“ beim Bestätigen (Enter, Verlassen) vereinheitlichen, nach denselben Regeln wie die Folge
 // (Befund 2): Korrektur mit „rückgängig“, Rückfrage zum einzelnen Kleinbuchstaben; die Wahl gilt nur für diesen
 // Namen und wird nicht gespeichert. akkEingabe: { vorher, klein, kleinVorher, paare, name (Ergebnis), frage }
 let akkEingabe = null, akkKm = null;
 function bestaetigeAkkordname(klein = akkEingabe && akkEingabe.name === state.cName ? akkEingabe.klein : null, weiter = false) {
+  akkPause.fertig();
   const e = vereinheitlicheEingabe(state.cName, (t, f) => t.trim() ? f(t.trim()) : t, klein);
   const alt = weiter && akkEingabe ? akkEingabe : { vorher: state.cName, kleinVorher: null, paare: [] };
   akkEingabe = { ...alt, klein, paare: alt.paare.concat(e.paare.filter(p => !alt.paare.some(q => q[0] === p[0]))), name: e.text, frage: e.kleine[0] || null };
@@ -7172,6 +7196,8 @@ function zeigeAkkordEingabe() {
   akkKm.zeige(a && a.paare, a && !a.klein ? a.frage : null);
 }
 $('cNameIn').addEventListener('change', () => bestaetigeAkkordname());
+// Verlassen ohne Änderung (kein „change“): zurückgehaltene Meldung jetzt zeigen
+$('cNameIn').addEventListener('blur', () => { if (akkPause.tippt) { akkPause.fertig(); render(); } });
 // „In „Lied“ übernehmen“ (Befund 1 PR #17): Text als Folge in den Einstieg „Lied / Akkordfolge“; der Baustein
 // vereinheitlicht ihn nach den Regeln der Akkord-Eingabe wie beim Bestätigen
 $('cNotes').addEventListener('click', e => {
@@ -7323,7 +7349,9 @@ Akkordfolge.einbauen($('folge'), {
   zeichneBilder: (liste, aktiv, waehle) => zeichneLiedBilder(liste, aktiv, waehle),
   istGaengig: name => istGaengig(name),
   kapoPruefbar: () => state.tuning === 'std',
-  gueltig: name => parseChordName(name).error === undefined,
+  // lesbar nach den Regeln der Akkord-Eingabe, schon beim Tippen (Befund 3 PR #17)
+  gueltig: name => lesbarerAkkord(name).error === undefined,
+  tipppause: neuZeichnen => tipppause(neuZeichnen),
   // Block „Eingabe der Folge“: Tonname ohne Zusatz (für den einzelnen Kleinbuchstaben), einheitliche Schreibweise
   // eines Akkordnamens (Grund- und Basston wie in der App, Akkordtyp unverändert), Hilfe „?“
   // Regeln der Akkord-Eingabe (eine Stelle für alle Felder) und der Baustein für Korrektur und Rückfrage
@@ -7383,7 +7411,7 @@ Akkordfolge.einbauen($('folge'), {
   deutsch: () => state.german,
   // Tonart aus einem Akkordnamen: Grundton; Moll bei kleiner Terz ohne große (m, m7, m7♭5, °), sonst Dur
   tonartAus(name) {
-    const p = parseChordName(name);
+    const p = lesbarerAkkord(name);
     if (p.error !== undefined) return null;
     const I = p.sets[0];
     return { grundton: p.root.pc, moll: I.has(3) && !I.has(4) };
