@@ -331,18 +331,16 @@ erledigte Aufgaben in `ARCHIV.md`.
         Kopfzeile jetzt „Stand: TT.MM.JJJJ · mit Quellen“, Unbelegtes als „nicht eigens belegt“ (Chat,
         22.12.2026). Die Übersicht in „Nachschlagen“ liest den Stand weiter aus „Stand: …“ und zeigt
         damit Datum und Art
-  - [ ] Alle acht Artikel neu einbetten (`werkzeuge/akkordtypen_einbauen.py`), eigener
-        kleiner Branch und PR; dabei prüfen, ob irgendein Artikel noch `docs/`, `.py`, `STAND` oder
-        einen Link auf eine nicht eingebettete Datei enthält (am besten als Prüfung im Werkzeug)
-- **Nächster Handgriff:** Claude Code: alle acht Artikel neu einbetten (Befund 4, eigener PR); Andreas: PR kurz prüfen; dann Block ins Archiv und Teilstufe 5a
-- **Wartet auf Andreas:** –
-- **Wo:** `main` (PR #17 gemergt am 22.12.2026, Branch `tonartnamen` besteht noch); PR #16 gemergt, Branch `eingabe-hilfe` besteht noch; `pentatonik/index.html`, `README.md`, `werkzeuge/hilfe_pruefen.py`
+  - [x] Alle acht Artikel neu eingebettet (Claude Code, 22.12.2026, PR #18, Branch `artikel-befund4`);
+        Prüfung im Werkzeug `akkordtypen_einbauen.py`: `docs/`, `.py`, `STAND`, „Chat“, `.md`-Dateien,
+        die kein Artikel sind (Adressen ausgenommen) → Meldung mit Datei und Zeile, Exitcode 1; Gegenprobe
+        mit falscher Kopie, echte Artikel 0 Treffer; Edge automatisch geprüft
+  - [ ] PR #18 testen (Andreas, Laptop Schritte 0–5), mergen, dann iPad (Schritte 1–3)
+- **Nächster Handgriff:** Andreas: PR #18 am Laptop testen (Schritte 0–5); dann mergen, iPad (Schritte 1–3); dann Block ins Archiv und Teilstufe 5a
+- **Wartet auf Andreas:** Test PR #18 (Laptop, Schritte 0–5)
+- **Wo:** Branch `artikel-befund4` (PR #18); `main` (PR #17 gemergt am 22.12.2026, Branch `tonartnamen` besteht noch); PR #16 gemergt, Branch `eingabe-hilfe` besteht noch; `pentatonik/index.html`, `README.md`, `werkzeuge/hilfe_pruefen.py`
 - **Nicht gesichert:** –
-- **Auftrag:** (Chat, 22.12.2026) Befund 4: alle acht Artikel neu einbetten, mit Prüfung auf
-  interne Verweise im Einbau-Werkzeug (Treffer = Fehlermeldung), eigener kleiner Branch und PR mit
-  Testanleitung (Artikel 8, Abschnitt 1: kein `docs/theorie.md`, Link „Intervalle“ öffnet den Artikel;
-  Kopfzeilen der Artikel 1–4, 6 zeigen Links statt „(geplant)“; kein Artikel enthält „Chat“; die
-  Übersicht zeigt „Stand: Datum · mit Quellen“)
+- **Auftrag:**
 - **Fragen an den Chat:**
   1. **Tonart-Namen an drei Stellen, uneinheitlich** (Durchsicht Befund 2): Das Feld „Tonart“ der
      Folge schreibt „A-Moll“ (`TEXTE.folge.tonartName`). „Skala erklärt“ schreibt bei „Deutsch“
