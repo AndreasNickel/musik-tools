@@ -297,8 +297,10 @@ erledigte Aufgaben in `ARCHIV.md`.
         (`einheitlicherName`, `tonartAlsAkkord`); erst beim Bestätigen gelten sie. `fis-moll` fertig
         getippt bleibt deshalb ohne Enter als „Nicht erkannt“ stehen, obwohl Enter es zu `Fism`
         korrigiert. Die App wertet beim Tippen also anders aus als beim Bestätigen
-  - [ ] Befund 3 beheben, noch in PR #17 (Entscheidung Chat und Andreas, 22.12.2026, Auftrag
-        freigegeben):
+  - [x] Befund 3 behoben (Claude Code, 22.12.2026, `lesbarerAkkord` für Tippen, `app.gueltig` und
+        `app.tonartAus`; Meldungen über `tipppause`, `TIPPPAUSE_MS` = 1 s; Edge automatisch mit
+        Wartezeiten, 28 Prüfungen; Testanleitung Schritt 8), noch in PR #17 (Entscheidung Chat und
+        Andreas, 22.12.2026, Auftrag freigegeben):
         - **Eine Auswertung:** Beim Tippen gelten dieselben Regeln wie beim Bestätigen (gültig ist,
           was nach `einheitlicherName` lesbar ist), in beiden Feldern. `fis-moll` zeigt schon beim
           Tippen den Akkord Fism; die sichtbare Korrektur „korrigiert … rückgängig“ bleibt beim
@@ -311,14 +313,13 @@ erledigte Aufgaben in `ARCHIV.md`.
           im Tippen für ihren eigenen Fehler
         - Testanleitung: Schritt „fis-moll vollständig tippen und warten, ohne Enter“ (erwartet: Fism,
           keine Meldung), dazu eine unfertige Eingabe (Meldung erst nach der Pause)
-  - [ ] Nach Befund 1–3: kurzer Nachtest am Laptop (Schritte 6, 7 und der neue), mergen, dann iPad
-- **Nächster Handgriff:** Claude Code: Befund 3 in PR #17; danach Andreas: Nachtest (Schritte 6, 7 und neu), mergen, iPad; dann Block ins Archiv und Teilstufe 5a
-- **Wartet auf Andreas:** –
+  - [ ] Nach Befund 1–3: kurzer Nachtest am Laptop (Schritte 6–8), mergen, dann iPad (Schritte 1–3, 6–8)
+- **Nächster Handgriff:** Andreas: Freigabe für den Zusatz im Auftrag (Artikel 8 einbetten); dann Nachtest PR #17 (Schritte 6–8), mergen, iPad; dann Block ins Archiv und Teilstufe 5a
+- **Wartet auf Andreas:** Freigabe Zusatz im Auftrag (Artikel 8 einbetten, noch in PR #17?); Nachtest PR #17 (Schritte 6–8)
 - **Wo:** Branch `tonartnamen` (PR #17); PR #16 gemergt, Branch `eingabe-hilfe` besteht noch; `pentatonik/index.html`, `README.md`, `werkzeuge/hilfe_pruefen.py`
 - **Nicht gesichert:** –
-- **Auftrag:** (Chat, 22.12.2026) Befund 3 zu PR #17 beheben wie unter „Punkte“, im selben Branch
-  `tonartnamen` und PR #17; Testanleitung nach dem „Hinweis für Testanleitungen“ ergänzen.
-  Dazu (Chat, 22.12.2026): neuen Artikel `docs/wissen/wie-ein-akkord-gebaut-ist.md` (Nr. 8) mit
+- **Auftrag:** (Chat, 22.12.2026; Befund 3 erledigt am 22.12.2026, Rest kam nach der Freigabe dazu
+  und wartet auf Bestätigung) Neuen Artikel `docs/wissen/wie-ein-akkord-gebaut-ist.md` (Nr. 8) mit
   `werkzeuge/akkordtypen_einbauen.py` einbetten (Reihenfolge nach `docs/wissen/README.md`)
 - **Fragen an den Chat:**
   1. **Tonart-Namen an drei Stellen, uneinheitlich** (Durchsicht Befund 2): Das Feld „Tonart“ der
