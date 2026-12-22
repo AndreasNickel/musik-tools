@@ -158,16 +158,23 @@ erledigte Aufgaben in `ARCHIV.md`.
   - [x] Nachtest PR #20 am Laptop (Andreas, 22.12.2026) in Ordnung; gemergt (`5122bb7`), Pages
         veröffentlicht und gleich mit `main`
   - [x] iPad (Andreas, 22.12.2026) in Ordnung: Schritte 1–6 aus PR #19, offline, „▶ Anschlag“ bei allen drei Klängen
-  - [ ] 5b umsetzen (Claude Code), Test, mergen
+  - [x] 5b umgesetzt (Claude Code, 22.12.2026, PR #21, Branch `klang-5b`, `b868a66`): im Lied Schlagmuster
+        mit Vorlagen nach Artikel 9 (Ein Anschlag, Viertel, Pop, Rock, Reggae, Funk, Walzer, Shuffle), Raster
+        mit ↓ ↑ x –, Betonung, tief/hoch und Zählzeiten (Achtel und Sechzehntel), eigene Eingabe ab „Mehr“
+        (D U x -, dahinter > t h; Hilfe „?“), Muster mit der Folge gespeichert; Abschlag tief → hoch,
+        Aufschlag hoch → tief (obere vier Saiten), gedämpft kurz mit „tschk“, Dämpfen je Saite; Fußleiste
+        „gerade | Shuffle“ für Muster, Skala, Arpeggio und Metronom (x/4). Edge automatisch geprüft (Zeitpunkte,
+        Richtung, Shuffle 2 : 1, Speichern, 390/820/1280 px); `abspielen_pruefen.py` 18/18, `hilfe_pruefen.py`
+        50/50. Offen für den Chat: B-10 in `docs/anforderungen.md`, Abschnitt 8 von Artikel 9
+  - [ ] Test PR #21 am Laptop (Andreas, Schritte 0–10, mit Ton), mergen, dann iPad (Schritte 1–5, 7, offline)
   - [ ] Probeaufnahme mit drei Tönen (Andreas, jederzeit)
   - [ ] 5c umsetzen (Claude Code), Test, mergen
-- **Nächster Handgriff:** Claude Code: 5b (begonnen 22.12.2026, Freigabe Andreas). Jederzeit: Probeaufnahme nach `docs/eigene-samples.md` (drei Töne E2, E4, E5)
-- **Wartet auf Andreas:** –
-- **Wo:** `main` (PR #19 und PR #20 gemergt); `werkzeuge/abspielen_pruefen.py`; `pentatonik/` (`klang/`, `sw.js`), `werkzeuge/klang_holen.py`, `README.md`; später `samples-roh/`
+- **Nächster Handgriff:** Andreas: PR #21 am Laptop testen (mit Ton, Server auf Port 8080); dann mergen,
+  iPad; danach Chat: Abschnitt 8 von Artikel 9 und B-10; dann 5c. Jederzeit: Probeaufnahme nach `docs/eigene-samples.md` (drei Töne E2, E4, E5)
+- **Wartet auf Andreas:** Test PR #21 (Laptop, mit Ton, Schritte 0–10)
+- **Wo:** Branch `klang-5b` (PR #21); `werkzeuge/abspielen_pruefen.py`; `pentatonik/` (`klang/`, `sw.js`), `werkzeuge/klang_holen.py`, `README.md`; später `samples-roh/`
 - **Nicht gesichert:** –
-- **Auftrag:** (Chat, 22.12.2026; Artikel 9 und Befund 1 zu PR #19 erledigt am 22.12.2026) 5b mit den Zusätzen unter
-  „Schlagmuster“ (Raster in Sechzehnteln, `x`, `>`, tiefe/hohe Saiten).
-  (Chat, 17.12.2026; Befund 1 PR #16 und Teilstufe 5a erledigt am 22.12.2026) 5b und 5c
+- **Auftrag:** (Chat, 17.12.2026; Befund 1 PR #16, Teilstufen 5a und 5b erledigt am 22.12.2026) 5c
   wie unter „Fertig, wenn“, jeweils erst nach Merge der vorigen Teilstufe, eigener Branch und PR mit
   Testanleitung. Bei Lizenzzweifeln oder wenn eine Quelle nicht passt: unten fragen statt selbst wählen
   Dazu (Chat, 22.12.2026): Sobald 5b fertig ist, passt der Chat Abschnitt 8 des
