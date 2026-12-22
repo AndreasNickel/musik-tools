@@ -413,8 +413,31 @@ aufklappbarer Bereich im Reiter „Akkorde“.
   Änderung der Folge oder der Taktart, ein Wechsel des Einstiegs, „Ton an“ aus, „▶ Arpeggio“. Das
   Tempo kann während des Abspielens geändert werden. Ist das Metronom an, klickt es im Takt der
   Folge mit und läuft nach dem Ende weiter. Unter der Folge steht nur noch die Zahl der Takte.
+- **Schlagmuster** (Umbau Stufe 5b, Anforderung B-10, in jeder Ansichtsstufe): unter der Folge die
+  Vorlagen „Ein Anschlag“ (ohne Muster: ein Anschlag je Akkord auf seinem Schlag, wie bisher;
+  Standard), „Viertel“, „Pop“ (`D DU UDU`), „Rock“ (Achtel, Backbeat auf 2 und 4), „Reggae“ (Skank:
+  gedämpft auf jedem „und“), „Funk“ (Sechzehntel mit gedämpften Anschlägen), „Walzer“ (3/4: auf 1 die
+  tiefen, auf 2 und 3 die hohen Saiten) und „Shuffle“ (Achtel, schaltet „Shuffle“ ein); die Muster
+  folgen den Tabellen in Artikel 9 „Rhythmus und Groove“, Abschnitt 5. Darunter das **Raster** wie im
+  Artikel: je Feld ↓, ↑, x oder – (Luftschlag), darüber `>` (betont) bzw. „tief“/„hoch“, darunter die
+  Zählzeit (1 + 2 + …, bei Sechzehnteln 1 e + a); je Klick eine Gruppe, beim Abspielen leuchtet das
+  klingende Feld. Mit Legende. Ab „Mehr“ **eigene Eingabe** als Text (Enter, Verlassen des Felds oder
+  „Übernehmen“; Hilfe „?“ mit Beispielen und Link auf Artikel 9): je Zeichen ein Feld – `D` bzw. `↓`
+  Abschlag, `U` bzw. `↑` Aufschlag, `x` gedämpft, Leerzeichen bzw. `-` Luftschlag, dahinter `>`
+  (betont), `t` bzw. `h` (nur tiefe bzw. hohe Saiten); `|` gliedert nur. So wenige Felder je Klick wie
+  möglich (Viertel, Achtel, Sechzehntel; bei x/8 Achtel oder Sechzehntel), fehlende Felder am Ende
+  sind Luftschläge; zu viele Felder oder unbekannte Zeichen melden sich, das bisherige Muster bleibt.
+  Ein Muster gilt für die Taktart, für die es geschrieben ist (Vorlagen 4/4, Walzer 3/4); in einem
+  Takt anderer Länge beginnt es in jedem Takt von vorn (mit Hinweis). **Klang:** Abschlag von den
+  tiefen zu den hohen Saiten, Aufschlag umgekehrt und nur die oberen vier, leicht versetzt (Gitarre
+  14 ms, E-Gitarre 12 ms, höchstens so viel, dass der Anschlag ins Feld passt; Klavier zugleich);
+  betont lauter, Aufschlag leiser; `x` kurz (50 ms) und leise mit einem kurzen Geräusch („tschk“),
+  dazu verstummt alles Klingende (die Greifhand dämpft); ein neuer Anschlag dämpft den alten nur auf
+  denselben Saiten (Walzer: der Bass klingt über 2 und 3 weiter). Pendelregel: `x` auf einem „und“
+  ist ein Aufschlag. Der Akkord wechselt auf seinem Schlag; liegt dort ein Luftschlag, klingt der
+  alte weiter. Eine Änderung des Musters wirkt beim Abspielen ab dem nächsten Takt.
 - **Speichern:** Name eingeben, „Speichern“ (gleicher Name: Rückfrage vor dem Überschreiben); mit
-  Tonart, Schreibweise, Kapo, Taktart und Tempo. „Gespeichert“ wählt eine Folge: „Laden“ (setzt auch das Tempo),
+  Tonart, Schreibweise, Kapo, Taktart, Tempo und Schlagmuster. „Gespeichert“ wählt eine Folge: „Laden“ (setzt auch das Tempo),
   „Umbenennen“ (neuer Name ins Feld „Name“), „Löschen“ (mit Rückfrage).
 - **Datenformat** (für Backing Tracks, Export oder Teilen), getrennt vom übrigen Zustand im
   Speicher des Browsers unter `akkordfolgen-v1`:
@@ -425,7 +448,8 @@ aufklappbarer Bereich im Reiter „Akkorde“.
     "takte": [{ "taktart": "3/4", "akkorde": [{ "akkord": "Am", "schlaege": 3 }] },
               { "taktart": "3/4", "akkorde": [{ "akkord": "Am", "schlaege": 2 }, { "akkord": "G", "schlaege": 1 }] },
               { "taktart": "4/4", "akkorde": [{ "akkord": "C", "schlaege": 4 }] }],
-    "moll": true, "deutsch": true, "kapo": 0, "klein": "moll" }
+    "moll": true, "deutsch": true, "kapo": 0, "klein": "moll",
+    "muster": { "id": "walzer", "text": "DtDhDh", "taktart": "3/4" } }
   ```
 
   `grundton` 0–11 (C = 0, Tonart der Folge), `taktart` die Taktart des Felds „Taktart“ (gilt bis zum
@@ -440,10 +464,13 @@ aufklappbarer Bereich im Reiter „Akkorde“.
   Schreibweise der Namen (`true`: H, B = B♭, Fis; `false`: B, B♭, F♯), `kapo` Bund des
   Kapodasters (0 = ohne, 1–9; die Akkorde stehen immer klingend; Folgen ohne `kapo`, von vor
   Stufe 3, laden ohne Kapo), `klein` (wahlweise, `"dur"` oder `"moll"`): Antwort auf die Rückfrage,
-  was ein einzelner Kleinbuchstabe heißt; fehlt = noch nicht gefragt (Dur). Folgen ohne `deutsch` (von
+  was ein einzelner Kleinbuchstabe heißt; fehlt = noch nicht gefragt (Dur), `muster` (wahlweise, seit
+  Stufe 5b): Schlagmuster der Folge mit Vorlage (`id`: `viertel`, `pop`, `rock`, `reggae`, `funk`,
+  `walzer`, `shuffle` oder `eigen`), `text` in der Schreibweise der Eingabe und `taktart`, für die es
+  geschrieben ist; fehlt = „Ein Anschlag“ (auch bei Folgen von vorher). Folgen ohne `deutsch` (von
   vor dieser Version) gelten als in der Schreibweise der App und werden beim Laden einmal sauber
   geschrieben. Der Eintrag `akkordfolgen-v1` enthält dazu den Arbeitsstand (`text`, `grundton`,
-  `moll`, `deutsch`, `kapo`, `taktart`, `klein`, `erster` (erster Akkord, aus dem die Tonart zuletzt bestimmt wurde), `name`,
+  `moll`, `deutsch`, `kapo`, `taktart`, `klein`, `muster`, `erster` (erster Akkord, aus dem die Tonart zuletzt bestimmt wurde), `name`,
   `wiederholen`, `index`) und `gespeichert` (Liste solcher Folgen); das frühere Feld `offen`
   (Bereich aufgeklappt) entfällt.
 - **Code:** eigener Baustein `Akkordfolge` im Skript (Eingabe, Vorlagen, Abspielen, Speichern,
@@ -452,7 +479,9 @@ aufklappbarer Bereich im Reiter „Akkorde“.
   „Deutsch“, Akkordnamen umschreiben bzw. verschieben, Texte, wahlweise der Abspielknopf der
   Fußleiste; seit Stufe 3 `istGaengig`, `kapoPruefbar`, der Block der Griffbilder `bilder` und
   `zeichneBilder`; seit Stufe 4 `taktart` (Taktart lesen), `taktarten` (Auswahl), `spieleTakte` und
-  `stoppeTakte` (Abspielen über den Taktgeber der App)). Vor jedem Zeichnen ruft die App `Akkordfolge.abgleichen()` auf (Schreibweise). Der Akkord der Folge steht in `state.lied`.
+  `stoppeTakte` (Abspielen über den Taktgeber der App); seit Stufe 5b `schlagmuster` (Vorlagen),
+  `musterLesen`, `jeKlickIn`, `zaehlNamen`, `schlage` (ein Feld mit dem aktuellen Griff anschlagen)
+  und `setzeShuffle`; `spieleTakte` nimmt dazu `muster`, `schlag` und `feld`). Vor jedem Zeichnen ruft die App `Akkordfolge.abgleichen()` auf (Schreibweise). Der Akkord der Folge steht in `state.lied`.
 
 ### Einstieg „Griffbrett lernen“ (früher Reiter „Skalen“)
 
@@ -594,6 +623,12 @@ läuft über die Instrumente (siehe „Weichen“). Die Tonhöhe ergibt sich aus
   frei; „▶ Skala“, „▶ Arpeggio“ und „▶ Folge abspielen“ beginnen mit einem neuen Takt, das
   Metronom klickt im selben Takt mit und läuft danach weiter. „▶ Anschlag“ (ein einzelner Akkord)
   ändert am Metronom nichts.
+- **„gerade | Shuffle“** (Umbau Stufe 5b, auf jedem Bildschirm, gespeichert, Standard „gerade“):
+  Shuffle spielt Achtel lang – kurz im Verhältnis einer Triole (das „und“ auf dem letzten Drittel des
+  Schlags; bei Sechzehnteln je Achtel ebenso). Gilt bei x/4 für Schlagmuster, „▶ Skala“, „▶ Arpeggio“
+  und das Metronom (dazu ein leiser Klick auf dem „a“ der Triole, damit man den Shuffle hört); bei
+  6/8, 9/8, 12/8 steckt der Dreier schon im Takt, dort ändert der Schalter nichts. Der Vorzähler
+  bleibt gerade. Die Vorlage „Shuffle“ schaltet ihn ein.
 - **„Wiederholen“** neben dem Abspielknopf: im Lied für die Folge (wie bisher, gespeichert mit dem
   Arbeitsstand), in „Griffbrett lernen“ für die Skala, im Einstieg „Akkord“ für das Arpeggio (beide
   gespeichert, Standard aus); in „Nachschlagen“ nicht. Skala und Arpeggio beginnen jeden Durchgang
@@ -654,6 +689,12 @@ Im Umbau Stufe 1 angelegt, noch nicht genutzt (Rahmen in `docs/anforderungen.md`
   Töne kurz voraus auf der Uhr der Audio-Schnittstelle (genauer als Zeitgeber, das Tempo wird je
   Klick gelesen); eine Quelle (Akkordfolge, Skala, Arpeggio) sagt Takt für Takt, welche Taktart gilt
   und was erklingt. Spätere Schlagmuster und Backing Tracks hängen sich als Quelle an.
+- **Schlagmuster an einer Stelle** (Umbau Stufe 5b): Muster liest nur `musterLesen` (Vorlagen
+  `SCHLAGMUSTER`, auch die Hilfe und gespeicherte Folgen), Felder je Klick in einer anderen Taktart
+  nur `jeKlickIn`, Zählzeiten nur `zaehlNamen`, Zeitpunkte im Shuffle nur `zellAnteil` mit
+  `swingAn` (auch Skala, Arpeggio, Metronom); ein Feld schlägt nur `schlage` an (über `ton()` und das
+  Instrument; `klingend` merkt je Saite den letzten Ton zum Dämpfen, `schlagProtokoll` für Tests).
+  `ton()` liefert den Ton mit `stopp(wann, weich)`, der jetzt auch später ausblenden kann.
 - **Klang über eine Stelle** (für Samples in der Umbau-Stufe „Klang“, Anforderung A-04): Nur die
   Instrumente in `INSTRUMENTE` (`gitarre`, `egitarre`, `klavier` mit Samples und Rückfall über
   `mitSamples`, dazu `klick` für das Metronom, synthetisch) erzeugen Klang. Der Ton, den `spiele`
@@ -691,8 +732,8 @@ Neue Versionen lädt die App bei Internetverbindung im Hintergrund und übernimm
 | `../docs/griffe-gaengig.md` | gängige Griffe mit Fingersatz, leichter Form und Liste ★ für den Einstieg „Akkord“ (im Chat gepflegt, von Andreas bestätigt) |
 | `../docs/anforderungen.md` | Personen, Anforderungen und Grundgerüst der Oberfläche (Umbau in Stufen) |
 | `../werkzeuge/akkordtypen_einbauen.py` | kopiert `docs/akkordtypen.md`, `docs/skalen.md`, `docs/griffe-gaengig.md` und `docs/wissen/*.md` unverändert in `index.html` (Blöcke `mdAkkordtypen`, `mdSkalen`, `mdGriffe`, `mdWissen`); prüft vorher die Artikel auf interne Verweise (`docs/`, `.py`, `STAND`, „Chat“, `.md`-Dateien, die kein Artikel sind; Adressen ausgenommen) und meldet sie mit Datei und Zeile (Exitcode 1, eingebettet wird trotzdem; Befund 4); `--pruefen` prüft nur |
-| `../werkzeuge/hilfe_pruefen.py` | prüft die Beispiele der Hilfe „?“ (`TEXTE.hilfe`) gegen die App selbst: öffnet `index.html` unsichtbar in Edge, gibt jedes Beispiel in das echte Feld ein (Folge: ganze Zeile; Akkordname: jedes Beispiel einzeln), bestätigt mit Enter und meldet, was die App nicht lesen kann (Exitcode 1); nach jeder Änderung an der Hilfe oder an der Akkorderkennung ausführen (Antwort 6 des Chats, 21.12.2026) |
-| `../werkzeuge/abspielen_pruefen.py` | prüft die Abspielknöpfe mit echten Mausklicks: öffnet `index.html` unsichtbar in Edge und klickt je Klang (Gitarre, E-Gitarre, Klavier) „▶ Anschlag“, „▶ Ton für Ton“, „▶ Skala“, einen Punkt auf dem Griffbrett und „▶ Folge abspielen“ (Vorlage „12-Takt-Blues“) an; geprüft wird, dass Töne mit dem gewählten Klang im Protokoll der App landen und kein Skriptfehler auftritt (wie es klingt, prüft es nicht); Exitcode 1, wenn ein Knopf nicht spielt |
+| `../werkzeuge/hilfe_pruefen.py` | prüft die Beispiele der Hilfe „?“ (`TEXTE.hilfe`) gegen die App selbst: öffnet `index.html` unsichtbar in Edge, gibt jedes Beispiel in das echte Feld ein (Folge: ganze Zeile; Akkordname: jedes Beispiel einzeln; Schlagmuster: jedes Beispiel ganz, gelesen mit `musterLesen`), bestätigt mit Enter und meldet, was die App nicht lesen kann (Exitcode 1); nach jeder Änderung an der Hilfe oder an der Akkorderkennung ausführen (Antwort 6 des Chats, 21.12.2026) |
+| `../werkzeuge/abspielen_pruefen.py` | prüft die Abspielknöpfe mit echten Mausklicks: öffnet `index.html` unsichtbar in Edge und klickt je Klang (Gitarre, E-Gitarre, Klavier) „▶ Anschlag“, „▶ Ton für Ton“, „▶ Skala“, einen Punkt auf dem Griffbrett und „▶ Folge abspielen“ (Vorlage „12-Takt-Blues“, einmal mit „Ein Anschlag“, einmal mit dem Schlagmuster „Pop“: Ab- und Aufschläge) an; geprüft wird, dass Töne mit dem gewählten Klang im Protokoll der App landen und kein Skriptfehler auftritt (wie es klingt, prüft es nicht); Exitcode 1, wenn ein Knopf nicht spielt |
 | `../werkzeuge/klang_holen.py` | holt die Samples von tonejs-instruments (fester Commit), ein Ton je kleiner Terz je Instrument, prüft MP3 und legt sie mit Prüfsumme im Namen in `pentatonik/klang/<Satz>/` ab; schreibt `klangsaetze.json`; holt nur Fehlendes, löscht nichts (meldet überzählige Dateien); `--pruefen` prüft JSON und Dateien (Exitcode 1) |
 | `../werkzeuge/griffe_pruefen.py` | prüft `docs/griffe-gaengig.md` (jeder Griff ergibt die Töne seines Akkords, weggelassene reine Quinte erlaubt; Finger passen zu den Bünden, auch bei den anderen Fingersätzen im Hinweis; Barré ohne Leersaite darunter); läuft beim Einbauen mit, meldet statt still zu korrigieren (Exitcode 1) |
 
@@ -791,4 +832,18 @@ gemessen; Knopf „E-Gitarre“ passt bei 390, 820 und 1280 px; frühere Prüfun
 Laptop (Andreas, 22.12.2026) mit Befund 1. Befund 1 zu PR #19, Knopf „▶ Anschlag“ spielt nichts
 (22.12.2026; der Fehler war schon vor PR #19 da, die Prüfungen hatten `anschlag()` direkt aufgerufen):
 `werkzeuge/abspielen_pruefen.py` mit echten Mausklicks, vor dem Fix 3 von 15 Knöpfen ohne Ton
-(„▶ Anschlag“ bei allen drei Klängen), danach 15 von 15; frühere Prüfungen ohne neue Fehler.
+(„▶ Anschlag“ bei allen drei Klängen), danach 15 von 15; frühere Prüfungen ohne neue Fehler;
+Laptop (Andreas, 22.12.2026), iPad (Andreas, 22.12.2026). Umbau Stufe 5b „Schlagmuster und Shuffle“
+(22.12.2026): Edge, automatisch über einen lokalen Server (Lesen: Kurzform `D DU UDU`, Pfeile,
+Walzer mit t/h, Funk in Sechzehnteln, Auffüllen, Meldungen bei unbekanntem Zeichen, `>` vorn, zu
+vielen Feldern, nur Luftschlägen, 6/8; Beispiele der Hilfe und Vorlagen lesbar; Zählzeiten;
+Oberfläche: acht Vorlagen, Raster, Legende, eigene Eingabe erst ab „Mehr“ mit Fehlermeldung und
+Hilfe; Abspielen bei Tempo 120: Pop D D U U D U auf 0 / 0,5 / 0,75 / 1,25 / 1,5 / 1,75 s,
+Abschlag tief → hoch, Aufschlag hoch → tief mit höchstens vier Saiten, das klingende Feld leuchtet;
+Shuffle: „und“ auf 2/3 des Schlags, Metronom mit leisem Klick auf dem „a“, Skala lang – kurz 2 : 1;
+Rock betont 2 und 4, Reggae nur gedämpft auf den „und“ als Aufschlag, Funk in Sechzehnteln, Walzer
+tief/hoch mit weiterklingendem Bass, Pop im 3/4-Takt mit Hinweis; Speichern, Laden und Neuladen
+mit Muster und Shuffle; Vorlage „Shuffle“ schaltet Shuffle ein; Klavier und E-Gitarre; „Ein
+Anschlag“ wie bisher; nichts ragt bei 390, 820 und 1280 px heraus); `abspielen_pruefen.py` 18 von 18,
+`hilfe_pruefen.py` 50 Beispiele lesbar (dazu die sieben der Muster-Hilfe); frühere Prüfungen ohne
+neue Fehler; Laptop und iPad offen.

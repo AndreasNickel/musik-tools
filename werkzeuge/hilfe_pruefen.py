@@ -8,6 +8,8 @@ Beispiel in das echte Eingabefeld, bestätigt es wie mit Enter und prüft das Er
   mindestens ein Akkord, jeder Akkord lesbar
 - Hilfe „akkordname“ (Einstieg „Akkord“): jedes Beispiel der Zeile einzeln in das Feld „Akkordname“; der Name ist
   danach lesbar (parseChordName ohne Fehler)
+- Hilfe „muster“ (Schlagmuster im Lied, Umbau Stufe 5b): jedes Beispiel ganz, gelesen mit musterLesen im 4/4-Takt
+  (Leerzeichen sind Luftschläge); keine Meldung
 
 Die Beispiele sind deutsch geschrieben (H, B, Fis, Es), geprüft wird mit Schalter „Deutsch“ an.
 Ohne Bibliotheken (Edge über das DevTools-Protokoll). Aufruf: python werkzeuge/hilfe_pruefen.py [Pfad zu index.html]
@@ -88,6 +90,11 @@ PRUEFUNG = r"""(() => {
     ergebnis.push({ hilfe: 'folge', beispiel, fehler, ergebnis: feld.value });
   }
   tippe(feld, ''); feld.dispatchEvent(new Event('change'));
+  // Schlagmuster (Umbau Stufe 5b): jedes Beispiel ganz (Leerzeichen sind Luftschläge), gelesen wie im Feld
+  for (const [beispiel] of TEXTE.hilfe.muster.zeilen) {
+    const m = musterLesen(beispiel, '4/4');
+    ergebnis.push({ hilfe: 'muster', beispiel, fehler: m.fehler ? [m.fehler] : [], ergebnis: m.fehler ? '' : m.zellen.length + ' Felder' });
+  }
   const name = $('cNameIn');
   for (const [zeile] of TEXTE.hilfe.akkordname.zeilen)
     for (const beispiel of zeile.trim().split(/\s+/)) {

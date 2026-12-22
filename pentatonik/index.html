@@ -269,6 +269,25 @@
   .folge-takt .taktart-mark { align-self: center; font-size: 12px; font-weight: 650; color: var(--muted); padding-right: 2px; }
   .folge-takt button .dauer { color: var(--muted); font-weight: 400; letter-spacing: .1em; margin-left: 3px; }
   .folge-steuer { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
+  /* Schlagmuster (Umbau Stufe 5b): Raster wie in Artikel 9, je Klick eine Gruppe (bricht nur zwischen Gruppen um) */
+  .folge-muster { display: flex; flex-direction: column; gap: 8px; }
+  .muster-kopf { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
+  .muster-kopf .titel { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  .muster-vorlagen { display: flex; flex-wrap: wrap; gap: 6px; }
+  .muster-vorlagen button.on { border-color: var(--root); box-shadow: inset 0 0 0 1px var(--root); font-weight: 650; }
+  .muster-raster { display: flex; flex-wrap: wrap; gap: 6px 10px; }
+  .muster-raster:empty { display: none; }
+  .muster-gruppe { display: flex; gap: 2px; padding-left: 6px; border-left: 2px solid var(--line); }
+  .muster-zelle { display: flex; flex-direction: column; align-items: center; width: 30px; border-radius: 6px; }
+  .muster-zelle i { font-style: normal; font-size: 11px; line-height: 14px; height: 14px; color: var(--muted); }
+  .muster-zelle b { font-size: 22px; line-height: 26px; }
+  .muster-zelle small { font-size: 12px; color: var(--muted); }
+  .muster-zelle.luft b { color: var(--muted); font-weight: 400; }
+  .muster-zelle.betont b { color: var(--root); }
+  .muster-zelle.betont i { color: var(--root); font-weight: 650; }
+  .muster-zelle.jetzt { background: var(--hover); }
+  .muster-eingabe { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
+  .muster-eingabe input { font: inherit; width: 260px; max-width: 100%; }
   /* Nachschlagen: Übersicht und Artikel aus docs/wissen/ */
   .wissen-liste { display: flex; flex-direction: column; gap: 8px; max-width: 860px; }
   .wissen-liste button { font: inherit; text-align: left; min-height: 52px; padding: 10px 16px; border-radius: 12px;
@@ -545,6 +564,7 @@
       <span class="muted" id="mTaktLied"></span>
       <span class="schlag" id="mSchlag" role="img" data-t-aria="leiste.schlagAria"></span>
     </div>
+    <div class="seg klang" id="swing" role="group" data-t-aria="leiste.swingAria" data-t-title="leiste.swingTitel"><button data-v="gerade" data-t="leiste.gerade"></button><button data-v="shuffle" data-t="leiste.shuffle"></button></div>
     <div class="seg klang" id="klang" role="group" data-t-aria="leiste.klang"><button data-v="gitarre" data-t="leiste.gitarre"></button><button data-v="egitarre" data-t="leiste.egitarre"></button><button data-v="klavier" data-t="leiste.klavier"></button></div>
     <label class="chk" data-t-title="leiste.tonTitel"><input type="checkbox" id="ton"> <span data-t="leiste.ton"></span></label>
   </div>
@@ -4125,7 +4145,7 @@ const TEXTE = {
   leiste: { skala: '▶ Skala', skalaTitel: 'Skala auf- und abwärts spielen (gewählte Position bzw. eine Oktave); nochmal tippen hält an',
             anschlag: '▶ Anschlag', anschlagTitel: 'Griff anschlagen (Gitarre: Abschlag, Klavier: alle Töne zugleich); bei „alle Akkordtöne“ eng in Grundstellung',
             arpeggio: '▶ Arpeggio', tonFuerTon: '▶ Ton für Ton', arpTitel: 'Saiten einzeln nacheinander; nochmal tippen hält an',
-            folgeTitel: 'Folge im Tempo abspielen, ein Anschlag je Akkord; nochmal tippen hält an', stopp: '■ Stopp',
+            folgeTitel: 'Folge im Tempo abspielen, mit dem gewählten Schlagmuster (sonst ein Anschlag je Akkord); nochmal tippen hält an', stopp: '■ Stopp',
             tempo: 'Tempo', tempoAria: 'Tempo in gezählten Schlägen pro Minute (♩ Viertel; bei 6/8, 9/8, 12/8 ♩. punktierte Viertel; bei 5/8, 7/8 … ♪ Achtel); gilt für alles, was abgespielt wird',
             tap: 'Tap', tapTitel: 'Im Takt mindestens dreimal antippen: übernimmt das Tempo',
             wiederholen: 'Wiederholen', wiederholenTitel: 'Am Ende wieder von vorn (Skala, Arpeggio bzw. Folge)',
@@ -4135,6 +4155,8 @@ const TEXTE = {
             taktartSo: 'Taktart bitte so: „7/8“ oder „7/8 (2+2+3)“ (Zähler 2–15, Notenwert 4 oder 8)',
             liedTakt: t => `Taktart ${t} (Lied)`, tempoZahlAria: 'Tempo als Zahl (40–300), Enter übernimmt', schlagAria: 'Schlaganzeige: ein Kreis je Klick, große Kreise beginnen eine Gruppe',
             klang: 'Klang', gitarre: 'Gitarre', egitarre: 'E-Gitarre', klavier: 'Klavier', ton: 'Ton an',
+            gerade: 'gerade', shuffle: 'Shuffle', swingAria: 'Achtel gerade oder Shuffle',
+            swingTitel: 'Shuffle: Achtel lang – kurz wie in einer Triole (das „und“ kommt erst auf dem letzten Drittel des Schlags); gilt für Schlagmuster, Skala, Arpeggio und Metronom (bei x/4)',
             tonTitel: 'Töne abspielen: Punkte antippen, Abspielen' },
   wissen: { uebersicht: '← Übersicht', stand: 'Stand: ', leer: 'Noch keine Artikel eingebaut.',
             zurueckZu: einstieg => `← zurück zu ${einstieg}` },
@@ -4153,6 +4175,15 @@ const TEXTE = {
                ['a  fis', 'Ein einzelner Kleinbuchstabe ist mehrdeutig: In alten Liederbüchern heißt er Moll. Die App fragt einmal je Folge; bis dahin gilt Dur.'],
                ['fis-moll  C-Dur', 'Tonartnamen versteht die App auch: Sie schreibt sie als Akkord (Fism, C) und zeigt, was sie geändert hat.']],
       artikel: ['Mehr zu Taktarten: Artikel „Taktarten“', 'taktarten.md'] },
+    muster: { knopf: 'Hilfe zum Schlagmuster', titel: 'So schreibt man ein Schlagmuster',
+      zeilen: [['D DU UDU', 'Je Zeichen ein Feld im Raster: D Abschlag, U Aufschlag, Leerzeichen Luftschlag. Hier Pop: 1 + 2 + 3 + 4 +.'],
+               ['↓ ↓↑ ↑↓↑', 'Dasselbe mit Pfeilen.'],
+               ['D-DU-UDU', 'Luftschlag auch als „-“ (gut sichtbar).'],
+               ['DUD>UDUD>U', '„>“ hinter einem Anschlag betont ihn (lauter), hier der Backbeat auf 2 und 4.'],
+               ['-x-x-x-x', '„x“ ist ein gedämpfter Anschlag: kurz, nur „tschk“. Hier der Reggae-Skank auf jedem „und“.'],
+               ['DtDhDh', '„t“ bzw. „h“ hinter einem Anschlag: nur die tiefen bzw. hohen Saiten. Hier Walzer im 3/4-Takt.'],
+               ['D>xxU|xxD>x|xUxx|D>xxx', 'Mehr Felder ergeben Sechzehntel (1 e + a). „|“ gliedert nur und zählt nicht.']],
+      artikel: ['Mehr dazu: Artikel „Rhythmus und Groove“', 'rhythmus-und-groove.md'] },
     akkordname: { knopf: 'Hilfe zur Eingabe des Akkordnamens', titel: 'So schreibt man einen Akkordnamen',
       zeilen: [['C  Am', 'Dur ohne Zusatz, Moll mit m (auch min oder -).'],
                ['G7  Cmaj7  CΔ', '7 = kleine Septime, maj7 bzw. Δ = große Septime.'],
@@ -4193,6 +4224,27 @@ const TEXTE = {
            taktZeichen: (nr, n, ta, s, punktiert) => `Takt ${nr}: ${n} Zeichen, ${ta} hat ${s} ${s === 1 ? 'Schlag' : 'Schläge'}${punktiert ? ' (punktierte Viertel)' : ''} – je Schlag ein Akkord oder „.“`,
            taktPunktVorn: nr => `Takt ${nr}: beginnt mit „.“ – zuerst ein Akkord, dann ein Punkt je weiterer Schlag`,
            vermerkFalsch: v => `„${v}“ ist keine Taktart (so: [3/4], [6/8], [7/8 (2+2+3)])`,
+           // Schlagmuster (Umbau Stufe 5b): Vorlagen [Knopf, Titel]
+           muster: 'Schlagmuster',
+           musterVorlagen: { einzeln: ['Ein Anschlag', 'Ohne Muster: ein Anschlag je Akkord, auf seinem Schlag'],
+                             viertel: ['Viertel', 'Abschlag auf jedem Schlag – ruhig, gut zum Üben der Wechsel'],
+                             pop: ['Pop', 'Lagerfeuerschlag D DU UDU'],
+                             rock: ['Rock', 'Durchgehende Achtel, 2 und 4 betont (Backbeat)'],
+                             reggae: ['Reggae', 'Skank: kurzer, gedämpfter Anschlag auf jedem „und“'],
+                             funk: ['Funk', 'Sechzehntel, dazwischen gedämpfte Anschläge („tschk“)'],
+                             walzer: ['Walzer', '3/4: auf 1 die tiefen Saiten, auf 2 und 3 die hohen'],
+                             shuffle: ['Shuffle', 'Achtel lang – kurz; schaltet in der Fußleiste „Shuffle“ ein'] },
+           musterEigen: 'eigenes', musterTextAria: 'Schlagmuster als Text, z. B. D DU UDU',
+           musterPh: 'z. B. D DU UDU', musterUebernehmen: 'Übernehmen',
+           musterEinzeln: 'Ohne Muster: ein Anschlag je Akkord, auf seinem Schlag.',
+           musterLegende: '↓ Abschlag · ↑ Aufschlag · – Luftschlag (die Hand bewegt sich, trifft aber nicht) · x gedämpft („tschk“) · > betont · tief / hoch: nur die tiefen bzw. hohen Saiten',
+           musterFremd: (ta, hier) => `Muster für ${ta}, die Folge steht im ${hier}-Takt: In jedem Takt beginnt das Muster von vorn.`,
+           musterRasterAria: text => `Schlagmuster: ${text}`,
+           musterLang: (n, max, ta) => `Zu viele Felder: ${n}; im ${ta}-Takt höchstens ${max}.`,
+           musterZeichen: z => `„${z}“ gibt es im Schlagmuster nicht (Anschläge: D U x -, dahinter > t h).`,
+           musterVorn: z => `„${z}“ steht hinter einem Anschlag, z. B. D${z}.`,
+           musterLeer: 'Bitte mindestens einen Anschlag eingeben (z. B. D DU UDU).',
+           tief: 'tief', hoch: 'hoch',
            name: 'Name', namePh: 'z. B. Blues in A', nameAria: 'Name der Folge', speichern: 'Speichern',
            gespeichert: 'Gespeichert', listeAria: 'gespeicherte Folgen', keine: '(noch keine)', laden: 'Laden',
            umbenennen: 'Umbenennen', loeschen: 'Löschen', nichtErkannt: 'Nicht erkannt: ', unerkannt: 'Name nicht erkannt',
@@ -4297,6 +4349,7 @@ const state = {
   vorzaehler: true,                // Lied: ein Takt Klick vor der Folge
   wdhSkala: false, wdhArp: false,  // Wiederholen in „Griffbrett lernen“ (Skala) bzw. im Einstieg „Akkord“ (Arpeggio)
   klang: 'gitarre',                // Klang beim Abspielen: gitarre | egitarre | klavier
+  shuffle: false,                  // Achtel gerade (false) oder Shuffle (lang – kurz), Umbau Stufe 5b
   cRate: {},                       // eigene Bewertung: { Akkordschlüssel: { Griff: 1 (★) | -1 (✕) } }
   cStil: 'lagerfeuer',             // Griffstil im Einstieg „Akkord“: lagerfeuer (Tabelle der gängigen Griffe) | standard
   cZeige: 'finger',                // senkrechtes Griffbild: finger (Fingersatz) | ton (Rolle des Tons, farbig)
@@ -4338,6 +4391,7 @@ if (!taktart(state.mTakt)) state.mTakt = TAKTART_RUECKFALL;
 state.vorzaehler = state.vorzaehler !== false;
 state.wdhSkala = state.wdhSkala === true; state.wdhArp = state.wdhArp === true;
 if (!['gitarre', 'egitarre', 'klavier'].includes(state.klang)) state.klang = 'gitarre';
+state.shuffle = state.shuffle === true;
 if (!['lagerfeuer', 'standard'].includes(state.cStil)) state.cStil = 'lagerfeuer';
 if (!['finger', 'ton'].includes(state.cZeige)) state.cZeige = 'finger';
 state.lZiel = state.lZiel === true;
@@ -6490,15 +6544,18 @@ function klavierPufferFuer(ctx, midi) {
 //   anschlag(n) – wie ein Akkord aus n Tönen angeschlagen wird: je Ton { wann, laut }.
 // Ausgewählt nach „Gitarre | E-Gitarre | Klavier“ (state.klang).
 // Ein Ton aus einem Puffer; ab: Startpunkt im Puffer (Sekunden, Stille am Anfang übersprungen). stopp() blendet
-// in wenigen Millisekunden aus (kein Knacken). quelle: 'sample' oder 'synth' (für Tests und die Anzeige)
+// in wenigen Millisekunden aus (kein Knacken), stopp(wann) erst zu diesem Zeitpunkt (Sekunden ab jetzt wie beim
+// Start; Dämpfen beim Schlagmuster), weich: Zeitkonstante des Ausblendens. quelle: 'sample' oder 'synth' (für Tests)
 function pufferTon(ctx, { buf, rate, ab = 0 }, wann, laut, quelle = 'synth') {
   const q = ctx.createBufferSource(), g = ctx.createGain();
   q.buffer = buf; q.playbackRate.value = rate; g.gain.value = laut;
   q.connect(g); g.connect(ctx.destination);
-  q.start(ctx.currentTime + 0.02 + wann, ab);
-  return { quelle, stopp() {
-    try { const t = ctx.currentTime; g.gain.cancelScheduledValues(t); g.gain.setTargetAtTime(0, t, 0.012); q.stop(t + 0.08); }
-    catch (e) { try { q.stop(); } catch (e2) {} }
+  const start = ctx.currentTime + 0.02 + wann;
+  q.start(start, ab);
+  return { quelle, start, stopp(wann = null, weich = 0.012) {
+    const t = wann === null ? ctx.currentTime : Math.max(start, ctx.currentTime + 0.02 + wann);
+    try { g.gain.cancelScheduledValues(t); g.gain.setTargetAtTime(0, t, weich); } catch (e) {}
+    try { q.stop(t + weich * 8); } catch (e) {}   // ein zweites stop() (ältere Browser: Fehler) ändert nichts
   } };
 }
 
@@ -6644,9 +6701,11 @@ function ton(midi, wann = 0, s = null, f = null, laut = 0.32, dauer = null) {
   if (tonProtokoll.length > 300) tonProtokoll.shift();
   const klang = instrument().spiele(midi, wann, laut, dauer);
   eintrag.quelle = klang ? klang.quelle : null;
+  if (klang && dauer) klang.stopp(wann + dauer, 0.01);   // kurz (gedämpfter Anschlag)
   const timer = setTimeout(() => leuchte(midi, s, f), Math.max(0, wann * 1000));
   if (wiedergabe) wiedergabe.timer.push(timer);
   if (klang && wiedergabe) wiedergabe.quellen.push(klang);
+  return klang;
 }
 function leuchte(midi, s, f) {
   const open = TUNING[state.tuning].open;
@@ -6684,7 +6743,7 @@ function spieleFolge(art, toene) {
       const pos = ((n % takteJe) * tk.einheiten + u) * proKlick;
       for (let a = 0; a < proKlick; a++) {
         const x = toene[pos + a];
-        if (x) ton(x.midi, bis(wann + a * dauer / proKlick), x.s, x.f);
+        if (x) ton(x.midi, bis(wann + zellAnteil(a, proKlick, swingAn(tk)) * dauer), x.s, x.f);
       }
     },
     ende: () => { if (wiedergabe && wiedergabe.quelle === quelle) { wiedergabe = null; zeigeWiedergabe(); } }
@@ -6757,6 +6816,113 @@ function arpeggio() {
   spieleFolge('arpeggio', akkordToene());
 }
 
+// ================= Schlagmuster und Shuffle (Umbau Stufe 5, Teilstufe 5b) =================
+// Schreibweise wie Artikel 9 „Rhythmus und Groove“ (Abschnitte 4 und 5): je Zeichen ein Feld im Raster –
+// D bzw. ↓ Abschlag, U bzw. ↑ Aufschlag, x gedämpfter Anschlag, Leerzeichen, - bzw. – Luftschlag; dahinter wahlweise
+// > (betont), t (nur die tiefen Saiten), h (nur die hohen). „|“ gliedert nur. Das Raster folgt aus der Zahl der Felder:
+// so wenige Felder je Klick wie möglich (x/4: 1 Viertel, 2 Achtel, 4 Sechzehntel; x/8: 1 oder 2), fehlende Felder
+// am Ende sind Luftschläge. Ein Muster gilt für eine Taktart (seine eigene); in einem Takt anderer Länge beginnt es
+// in jedem Takt von vorn und wird abgeschnitten.
+const SCHLAGMUSTER = [
+  { id: 'einzeln', text: '' },                              // ohne Muster: ein Anschlag je Akkord (wie bisher)
+  { id: 'viertel', text: 'D-D-D-D-' },
+  { id: 'pop', text: 'D-DU-UDU' },
+  { id: 'rock', text: 'DUD>UDUD>U' },
+  { id: 'reggae', text: '-x-x-x-x' },
+  { id: 'funk', text: 'D>xxU|xxD>x|xUxx|D>xxx' },
+  { id: 'walzer', text: 'DtDhDh', taktart: '3/4' },
+  { id: 'shuffle', text: 'DUDUDUDU', shuffle: true }
+];
+const MUSTER_ART = { D: 'D', d: 'D', '↓': 'D', U: 'U', u: 'U', '↑': 'U', x: 'x', X: 'x', ' ': '-', '-': '-', '–': '-', '·': '-' };
+const jeKlickMoeglich = ta => ta.nenner === 4 ? [1, 2, 4] : [1, 2];
+// Text → { zellen: [{ art 'D'|'U'|'x'|'-', betont, saiten ''|'t'|'h' }], jeKlick, felder } oder { fehler }
+function musterLesen(text, taktText) {
+  const F = TEXTE.folge, ta = taktart(taktText) || taktart(TAKTART_RUECKFALL), zellen = [];
+  for (const z of String(text)) {
+    if (z === '|') continue;
+    if (MUSTER_ART[z]) { zellen.push({ art: MUSTER_ART[z], betont: false, saiten: '' }); continue; }
+    if (z === '>' || z === 't' || z === 'h') {
+      const v = zellen[zellen.length - 1];
+      if (!v || v.art === '-') return { fehler: F.musterVorn(z) };
+      if (z === '>') v.betont = true; else v.saiten = z;
+      continue;
+    }
+    return { fehler: F.musterZeichen(z) };
+  }
+  if (!zellen.some(z => z.art !== '-')) return { fehler: F.musterLeer };
+  const k = jeKlickMoeglich(ta).find(k => ta.einheiten * k >= zellen.length);
+  if (!k) return { fehler: F.musterLang(zellen.length, ta.einheiten * Math.max(...jeKlickMoeglich(ta)), ta.text) };
+  const felder = zellen.length;
+  while (zellen.length < ta.einheiten * k) zellen.push({ art: '-', betont: false, saiten: '' });
+  return { zellen, jeKlick: k, felder, taktart: ta.text };
+}
+// Felder je Klick in einem Takt der Taktart ta (ein Muster aus x/4 in einem x/8-Takt: halb so viele, mindestens 1)
+function jeKlickIn(m, ta) {
+  const heim = taktart(m.taktart) || taktart(TAKTART_RUECKFALL);
+  const k = heim.nenner === ta.nenner ? m.jeKlick : ta.nenner === 8 ? Math.max(1, m.jeKlick / 2) : m.jeKlick * 2;
+  return Math.min(k, Math.max(...jeKlickMoeglich(ta)));
+}
+// Zählzeiten unter dem Raster: x/4 „1 2 3 4“, „1 + 2 +“, „1 e + a“; x/8 „1 2 3 …“ bzw. „1 + 2 + …“
+function zaehlNamen(ta, k) {
+  const namen = [];
+  for (let u = 0; u < ta.einheiten; u++) for (let j = 0; j < k; j++)
+    namen.push(j === 0 ? String(u + 1) : k === 2 ? '+' : ['', 'e', '+', 'a'][j]);
+  return namen;
+}
+// Shuffle: nur bei x/4 (bei 6/8, 12/8 ist der Dreier schon im Takt); Zeitpunkt von Feld j (0 … k-1) im Klick als Anteil:
+// gerade gleichmäßig; Shuffle je Paar lang – kurz im Verhältnis 2 : 1 (das „und“ auf dem letzten Drittel)
+const swingAn = ta => state.shuffle && !!ta && ta.nenner === 4;
+const zellAnteil = (j, k, swing) => !swing || k < 2 ? j / k : Math.floor(j / 2) * 2 / k + (j % 2 ? 2 / k * 2 / 3 : 0);
+
+// Anschlag eines Felds mit dem aktuellen Griff (akkordToene). Abschlag von tief nach hoch, Aufschlag von hoch nach tief
+// (nur die oberen vier Saiten), leicht versetzt (Gitarre), betont lauter, x kurz und leise mit einem Geräusch.
+// Ein neuer Anschlag dämpft auf derselben Saite den alten (klingend: je Saite bzw. Tonhöhe die letzte Quelle);
+// x dämpft alles (die Greifhand liegt auf den Saiten). zd: Dauer eines Felds in Sekunden (begrenzt den Versatz)
+const klingend = new Map();
+const schlagProtokoll = [];                       // die letzten Anschläge { art, betont, saiten, t (Audiozeit), midi } (für Tests)
+const SCHLAG_VERSATZ = { gitarre: 0.014, egitarre: 0.012, klavier: 0 };
+function schlage(zelle, wann = 0, zd = 0.25) {
+  if (!state.ton || !zelle || zelle.art === '-') return;
+  const alle = akkordToene();
+  if (!alle.length) return;
+  const n = alle.length;
+  let t = zelle.saiten === 't' ? alle.slice(0, Math.min(3, Math.max(1, n - 3)))
+    : zelle.saiten === 'h' ? alle.slice(n - Math.min(3, Math.max(1, n - 1)))
+    : zelle.art === 'U' ? alle.slice(Math.max(0, n - 4)) : alle;
+  if (zelle.art === 'U' || zelle.richtung === 'U') t = t.slice().reverse();
+  const basis = instrument().anschlag(t.length);
+  const faktor = (zelle.art === 'U' ? 0.7 : zelle.art === 'x' ? 0.55 : 0.9) * (zelle.betont ? 1.5 : 1);
+  const versatz = Math.min(SCHLAG_VERSATZ[state.klang] ?? 0.012, zd * 0.4 / Math.max(1, t.length));
+  const ctx = audio();
+  if (zelle.art === 'x') { klingend.forEach(q => q.stopp(wann, 0.006)); klingend.clear(); if (ctx) daempfGeraeusch(ctx, wann, zelle.betont); }
+  schlagProtokoll.push({ art: zelle.art, betont: !!zelle.betont, saiten: zelle.saiten || '', richtung: zelle.art === 'U' || zelle.richtung === 'U' ? 'U' : 'D',
+                         t: ctx ? +(ctx.currentTime + 0.02 + wann).toFixed(4) : null, midi: t.map(x => x.midi) });
+  if (schlagProtokoll.length > 300) schlagProtokoll.shift();
+  t.forEach((x, i) => {
+    const w = wann + i * versatz, schluessel = x.s !== null && x.s !== undefined ? 's' + x.s : 'm' + x.midi;
+    const alt = klingend.get(schluessel);
+    if (alt) alt.stopp(w, 0.015);
+    const q = ton(x.midi, w, x.s, x.f, basis[i].laut * faktor, zelle.art === 'x' ? 0.05 : null);
+    if (q && zelle.art !== 'x') klingend.set(schluessel, q); else klingend.delete(schluessel);
+  });
+}
+// das „tschk“ des gedämpften Anschlags: kurzes, gefiltertes Rauschen
+let rauschPuffer = null;
+function daempfGeraeusch(ctx, wann, betont) {
+  if (!rauschPuffer) {
+    const len = Math.floor(ctx.sampleRate * 0.05), y = new Float32Array(len);
+    for (let i = 0; i < len; i++) y[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.012));
+    rauschPuffer = ctx.createBuffer(1, len, ctx.sampleRate);
+    rauschPuffer.copyToChannel ? rauschPuffer.copyToChannel(y, 0) : rauschPuffer.getChannelData(0).set(y);
+  }
+  const q = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+  q.buffer = rauschPuffer; f.type = 'bandpass'; f.frequency.value = 2500; f.Q.value = 0.8; g.gain.value = betont ? 0.22 : 0.14;
+  q.connect(f); f.connect(g); g.connect(ctx.destination);
+  q.start(ctx.currentTime + 0.02 + wann);
+}
+// alles Klingende eines Schlagmusters ausblenden (Ende der Folge)
+function daempfeAlle() { klingend.forEach(q => q.stopp(null, 0.05)); klingend.clear(); }
+
 // ================= Metronom und Taktgeber =================
 // Klick des Metronoms (Weiche „Instrument“, wie die Klänge oben selbst erzeugt): kurzer Ton mit schnellem Abklingen,
 // je Betonung höher und lauter (0 kräftig = die 1, 1 mittel = Gruppenanfang, 2 leise = übrige Klicks)
@@ -6764,7 +6930,7 @@ const klickPuffer = {};
 function klickPufferFuer(ctx, stufe) {
   if (klickPuffer[stufe]) return klickPuffer[stufe];
   const sr = ctx.sampleRate, len = Math.floor(sr * 0.07), y = new Float32Array(len);
-  const f = [1760, 1320, 1050][stufe], an = sr * 0.0015;
+  const f = [1760, 1320, 1050, 1050][stufe], an = sr * 0.0015;
   for (let i = 0; i < len; i++) { const t = i / sr; y[i] = Math.sin(2 * Math.PI * f * t) * Math.exp(-t * 60) * Math.min(1, i / an); }
   const aus = Math.floor(sr * 0.01);
   for (let i = 0; i < aus; i++) y[len - 1 - i] *= i / aus;
@@ -6773,7 +6939,8 @@ function klickPufferFuer(ctx, stufe) {
   return (klickPuffer[stufe] = { buf, rate: 1 });
 }
 INSTRUMENTE.klick = {
-  spiele(stufe, wann) { const ctx = audio(); return ctx && pufferTon(ctx, klickPufferFuer(ctx, stufe), wann, [0.55, 0.34, 0.18][stufe]); }
+  // Stufe 3: leiser Klick auf dem „a“ der Triole (Shuffle)
+  spiele(stufe, wann) { const ctx = audio(); return ctx && pufferTon(ctx, klickPufferFuer(ctx, stufe), wann, [0.55, 0.34, 0.18, 0.09][stufe]); }
 };
 let metronomAn = false;                     // Metronom läuft (wird nicht gespeichert: Ton erst nach einer Berührung)
 const klickProtokoll = [];                  // die letzten Klicks { stufe, t (Audiozeit) } (für Tests)
@@ -6833,6 +7000,7 @@ const Uhr = (() => {
       // quelle.klick: true/false legt fest (Vorzähler), null: wie das Metronom
       const k = quelle.klick(n, u, takt);
       if (k === true || (k == null && metronomAn)) klick(takt.betonung[u], wann);
+      if (k == null && metronomAn && swingAn(takt)) klick(3, wann + dauer * 2 / 3);   // Shuffle hörbar: lang – kurz
       const zahl = quelle.zahl ? quelle.zahl(n, u, takt) : null;
       zu(wann, () => zeigeSchlag(takt, u, zahl));
       quelle.einheit(n, u, wann, dauer);
@@ -7031,7 +7199,9 @@ const Akkordfolge = (() => {
   // Rückfall-Taktart (Antwort 4): derselbe Wert wie TAKTART_RUECKFALL der App, hier eigen, weil der Baustein schon
   // vor einbauen() seinen Zustand lädt und die App nur über „app“ kennt (Antwort 3)
   const RUECKFALL = '4/4';
-  const z = { text: '', grundton: 9, moll: false, name: '', wiederholen: true, index: -1, gespeichert: [], kapo: 0, erster: '', taktart: RUECKFALL, klein: null };
+  // muster: Schlagmuster der Folge (Umbau Stufe 5b): { id (Vorlage oder 'eigen'), text, taktart (für die es geschrieben ist) }
+  const OHNE_MUSTER = { id: 'einzeln', text: '', taktart: RUECKFALL };
+  const z = { text: '', grundton: 9, moll: false, name: '', wiederholen: true, index: -1, gespeichert: [], kapo: 0, erster: '', taktart: RUECKFALL, klein: null, muster: OHNE_MUSTER };
   try { Object.assign(z, JSON.parse(localStorage.getItem(SPEICHER) || '{}')); } catch (e) {}
   delete z.offen;                  // früher: Bereich auf- bzw. zugeklappt (vor dem eigenen Einstieg)
   if (!Array.isArray(z.gespeichert)) z.gespeichert = [];
@@ -7055,12 +7225,63 @@ const Akkordfolge = (() => {
   if (typeof z.erster !== 'string') z.erster = '';
   const kleinOk = k => k === 'dur' || k === 'moll' ? k : null;
   z.klein = kleinOk(z.klein);
+  // Schlagmuster aus dem Speicher bzw. einer geladenen Folge: Form prüfen (lesbar prüft musterJetzt mit der App)
+  const musterOk = m => m && typeof m === 'object' && typeof m.id === 'string' && typeof m.text === 'string' && typeof m.taktart === 'string'
+    ? { id: m.id, text: m.text, taktart: m.taktart } : OHNE_MUSTER;
+  z.muster = musterOk(z.muster);
   const sichern = () => { try { localStorage.setItem(SPEICHER, JSON.stringify(z)); } catch (e) {} };
   let app = null, d = null, lauf = null, T = null;   // d: Bedienelemente; lauf: { soll, timer } während des Abspielens; T: Texte
   let pause = null;                                  // Tipppause im Feld „Akkorde“ (Befund 3 PR #17), von der App
   let tonartOffen = false;                           // Auswahl „Tonart stimmt nicht?“ aufgeklappt
   let frageOffen = false;                            // Rückfrage zum einzelnen Kleinbuchstaben steht (nach Bestätigen)
   let korrektur = null;                              // letzte Vereinheitlichung: { vorher (Text), klein (Wahl vorher), paare: [[alt, neu]] }
+  let musterFehler = '';                             // Meldung zur Eingabe des Schlagmusters
+  let feldJetzt = -1;                                // beim Abspielen: Feld des Musters, das gerade klingt
+
+  // Schlagmuster (Umbau Stufe 5b): gelesen mit der App (eine Stelle für die Regeln), null = ohne Muster
+  const musterJetzt = () => z.muster.id === 'einzeln' ? null : (r => r.fehler ? null : r)(app.musterLesen(z.muster.text, z.muster.taktart));
+  function waehleMuster(v) {
+    z.muster = { id: v.id, text: v.text, taktart: v.taktart || RUECKFALL };   // Vorlagen stehen im 4/4-Takt, wenn nicht anders angegeben
+    musterFehler = ''; sichern();
+    if (v.shuffle) app.setzeShuffle(true); else zeige();
+  }
+  function musterEingabe() {
+    const text = d.musterText.value;
+    if (!text.trim() && !/ /.test(text)) { waehleMuster(app.schlagmuster[0]); return; }
+    const ta = startTaktart(), m = app.musterLesen(text, ta);
+    if (m.fehler) { musterFehler = m.fehler; zeige(); return; }
+    const v = app.schlagmuster.find(v => v.text === text && (v.taktart || RUECKFALL) === ta);
+    z.muster = v ? { id: v.id, text, taktart: ta } : { id: 'eigen', text, taktart: ta };
+    musterFehler = ''; sichern(); zeige();
+  }
+  // Raster wie in Artikel 9: über dem Zeichen Betonung bzw. tief/hoch, darunter die Zählzeit; je Klick eine Gruppe
+  function zeigeMuster() {
+    d.musterVorlagen.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.id === z.muster.id));
+    if (document.activeElement !== d.musterText) d.musterText.value = z.muster.text;
+    d.musterFehler.textContent = musterFehler;
+    d.musterFehler.classList.toggle('hidden', !musterFehler);
+    const m = musterJetzt(), ta = app.taktart(startTaktart()) || app.taktart(RUECKFALL);
+    d.musterRaster.innerHTML = '';
+    d.musterHinweis.textContent = !m ? T.musterEinzeln
+      : m.taktart !== ta.text && m.felder !== ta.einheiten * app.jeKlickIn(m, ta) ? T.musterFremd(m.taktart, ta.text) : '';
+    d.musterLegende.classList.toggle('hidden', !m);
+    if (!m) return;
+    const k = app.jeKlickIn(m, ta), namen = app.zaehlNamen(ta, k), zeichen = { D: '↓', U: '↑', x: 'x', '-': '–' };
+    d.musterRaster.setAttribute('aria-label', T.musterRasterAria(z.muster.text));
+    let gruppe = null;
+    namen.forEach((name, c) => {
+      if (c % k === 0) { gruppe = document.createElement('div'); gruppe.className = 'muster-gruppe'; d.musterRaster.appendChild(gruppe); }
+      const x = m.zellen[c % m.zellen.length], e = document.createElement('span');
+      e.className = 'muster-zelle' + (x.art === '-' ? ' luft' : '') + (x.betont ? ' betont' : '') + (c === feldJetzt ? ' jetzt' : '');
+      e.dataset.feld = c;
+      e.innerHTML = `<i>${x.betont ? '>' : x.saiten === 't' ? T.tief : x.saiten === 'h' ? T.hoch : ''}</i><b>${zeichen[x.art]}</b><small>${name}</small>`;
+      gruppe.appendChild(e);
+    });
+  }
+  function markiereFeld(c) {
+    feldJetzt = c;
+    if (d) d.musterRaster.querySelectorAll('.muster-zelle').forEach(e => e.classList.toggle('jetzt', +e.dataset.feld === c));
+  }
 
   // Text der Folge lesen (Umbau Stufe 4). Zeichen: „|“ trennt Takte; „[3/4]“ ist ein Vermerk und ändert die Taktart
   // ab dem Takt, vor dessen erstem Akkord er steht (steht er mitten im Takt: ab dem folgenden); „.“ verlängert den
@@ -7170,7 +7391,7 @@ const Akkordfolge = (() => {
       return { name, griff: ok ? griffName(name) : name, takt, dauer: schlaege, start, ok }; }));
   const folge = () => ({ format: 'akkordfolge', version: 3, name: z.name.trim(), grundton: z.grundton,
                          taktart: z.taktart, tempo: app.tempo(), takte: takteDaten(), moll: z.moll, deutsch: z.deutsch, kapo: z.kapo,
-                         ...(z.klein ? { klein: z.klein } : {}) });
+                         ...(z.klein ? { klein: z.klein } : {}), ...(z.muster.id !== 'einzeln' ? { muster: z.muster } : {}) });
   // klingender Akkord zu einem gegriffenen (für den großen Namen „C (klingt D)“)
   const klingt = griff => { const a = akkorde().find(a => a.griff === griff); return a ? a.name : null; };
 
@@ -7305,7 +7526,7 @@ const Akkordfolge = (() => {
   function stopp() {
     if (!lauf) return;
     app.stoppeTakte(lauf);
-    lauf = null;
+    lauf = null; feldJetzt = -1;
     if (d) zeige();
   }
   // Akkord i wählen; der erste Akkord der Folge nimmt die Lage nach w), die übrigen die Lage des vorigen Griffs
@@ -7328,8 +7549,12 @@ const Akkordfolge = (() => {
     const takte = a.takte.map(t => ({ taktart: t.taktart.text, akkorde: t.akkorde.map(x => ({ i: i++, start: x.start })) }));
     const ich = app.spieleTakte({
       takte, wiederholen: () => z.wiederholen,
-      akkord: (k, wann) => { if (lauf !== ich) return; waehle(k); app.anschlag(wann()); },
-      ende: () => { if (lauf === ich) { lauf = null; zeige(); } }
+      akkord: (k, wann, mitMuster) => { if (lauf !== ich) return; waehle(k); if (!mitMuster) app.anschlag(wann()); },
+      // Schlagmuster: wird bei jedem Takt neu gelesen (eine Änderung wirkt ab dem nächsten Takt)
+      muster: () => musterJetzt(),
+      schlag: (zelle, wann, zd) => { if (lauf === ich) app.schlage(zelle, wann(), zd); },
+      feld: c => { if (lauf === ich) markiereFeld(c); },
+      ende: () => { if (lauf === ich) { lauf = null; feldJetzt = -1; zeige(); } }
     });
     lauf = ich;
     zeige();
@@ -7371,6 +7596,8 @@ const Akkordfolge = (() => {
     z.kapo = kapoOk(f.kapo) ? f.kapo : 0;                // Folgen von vorher: ohne Kapo
     z.klein = kleinOk(f.klein); neueFolge();
     z.erster = akkordNamen(z.text)[0] || '';
+    z.muster = musterOk(f.muster);                       // Folgen von vorher: ohne Muster
+    musterFehler = '';
     sichern();
     if (d) { d.text.value = z.text; d.name.value = z.name; d.hinweis.textContent = ''; d.meldung.textContent = ''; }
     abgleichen();
@@ -7437,6 +7664,15 @@ const Akkordfolge = (() => {
           ${a.spielknopf ? '' : `<div class="nav play"><button class="folge-spielen"></button></div><label class="chk"><input type="checkbox" class="folge-wdh"> ${e(T.wiederholen)}</label>`}
           <span class="muted folge-tempo"></span>
         </div>
+        <div class="folge-muster">
+          <div class="muster-kopf"><span class="titel">${e(T.muster)}</span><div class="muster-vorlagen"></div></div>
+          <div class="muster-raster" role="img"></div>
+          <div class="muted muster-legende" style="font-size:13px;">${e(T.musterLegende)}</div>
+          <div class="muster-eingabe" data-ab="mehr"><input type="text" class="muster-text" placeholder="${e(T.musterPh)}" aria-label="${e(T.musterTextAria)}" autocomplete="off" spellcheck="false" autocapitalize="off">
+            <button class="btn muster-uebernehmen">${e(T.musterUebernehmen)}</button></div>
+          <div class="err muster-fehler hidden"></div>
+          <div class="muted muster-hinweis" style="font-size:13px;"></div>
+        </div>
         <div class="folge-zeile">
           <div class="ctl"><span>${e(T.name)}</span><input type="text" class="folge-name" placeholder="${e(T.namePh)}" autocomplete="off" aria-label="${e(T.nameAria)}"></div>
           <button class="btn folge-speichern">${e(T.speichern)}</button>
@@ -7452,10 +7688,23 @@ const Akkordfolge = (() => {
           name: q('folge-name'), liste: q('folge-liste'), hinweis: q('folge-hinweis'), meldung: q('folge-meldung'),
           kapo: q('folge-kapo'), vorschlag: q('kapo-vorschlag'), tonartKnopf: q('folge-tonart-knopf'), tonartFix: q('folge-tonart-fix'),
           taktart: q('folge-taktart'), taktartFrei: q('folge-taktart-frei'), taktartTitel: q('folge-taktart-titel'),
+          musterVorlagen: q('muster-vorlagen'), musterRaster: q('muster-raster'), musterText: q('muster-text'),
+          musterFehler: q('muster-fehler'), musterHinweis: q('muster-hinweis'), musterLegende: q('muster-legende'),
           km: a.eingabe.korrektur('folge', { rueckgaengig, waehleKlein }) };
     d.meldung.before(d.km.korrektur, d.km.frage);
     // Hilfe „?“ am Feld (Baustein der App), Bereich unter der Zeile
     if (a.hilfe) { const h = a.hilfe('folge'); d.text.after(h.knopf); q('folge-zeile').after(h.bereich); }
+    // Schlagmuster: Vorlagen, eigene Eingabe (Enter, Verlassen des Felds oder „Übernehmen“), Hilfe „?“
+    a.schlagmuster.forEach(v => {
+      const b = document.createElement('button'); b.className = 'btn'; b.dataset.id = v.id;
+      [b.textContent, b.title] = T.musterVorlagen[v.id];
+      b.onclick = () => waehleMuster(v);
+      d.musterVorlagen.appendChild(b);
+    });
+    d.musterText.addEventListener('change', musterEingabe);
+    d.musterText.addEventListener('keydown', ev => { if (ev.key === 'Enter' && !ev.isComposing) { ev.preventDefault(); musterEingabe(); } });
+    q('muster-uebernehmen').onclick = musterEingabe;
+    if (a.hilfe) { const h = a.hilfe('muster'); q('muster-uebernehmen').after(h.knopf); q('muster-eingabe').after(h.bereich); }
 
     // Taktart: die üblichen zur Auswahl, „andere …“ öffnet ein Feld für freie Eingabe (z. B. 11/8 (3+3+3+2))
     [...a.taktarten, ''].forEach(t => { const o = document.createElement('option'); o.value = t; o.textContent = t || T.andere; d.taktart.appendChild(o); });
@@ -7618,9 +7867,11 @@ const Akkordfolge = (() => {
     else if (z.gespeichert.some(f => f.name === z.name)) d.liste.value = z.name;
     d.speichern.disabled = !l.length;
     ['folge-laden', 'folge-umbenennen', 'folge-loeschen'].forEach(c => d.inhalt.querySelector('.' + c).disabled = !z.gespeichert.length);
+    zeigeMuster();
   }
   return { einbauen, zeige, stopp, spiele, setze, uebernimmText, abgleichen, verschiebe, laeuft: () => !!lauf, folge, akkorde, klingt, zustand: z, VORLAGEN,
-           analyse, setzeTaktart, startTaktart, wiederholen: () => z.wiederholen, setzeWiederholen: an => { z.wiederholen = !!an; sichern(); } };
+           analyse, setzeTaktart, startTaktart, wiederholen: () => z.wiederholen, setzeWiederholen: an => { z.wiederholen = !!an; sichern(); },
+           muster: () => musterJetzt(), waehleMuster: id => { const v = app.schlagmuster.find(v => v.id === id); if (v) waehleMuster(v); } };
 })();
 
 // ================= Nachschlagen =================
@@ -7707,7 +7958,7 @@ function renderWissen() {
 // Neuladen dort weiter. Bewertungen ★/✕ und gespeicherte Folgen gehören nicht dazu (eigene Daten des Geräts).
 const ANZEIGE_FELDER = ['tab', 'stufe', 'tuning', 'frets', 'label', 'german', 'root', 'scale', 'box', 'blue', 'char',
   'cmode', 'cRoot', 'cBase', 'cFifth', 'cSeventh', 'cExt', 'cBass', 'cOverlay', 'cText', 'grip', 'cName', 'cPick', 'cVoice',
-  'cLage', 'cAkk', 'cBassWahl', 'cMore', 'lied', 'wissen', 'tempo', 'klang', 'offen', 'cStil', 'cZeige', 'lZiel',
+  'cLage', 'cAkk', 'cBassWahl', 'cMore', 'lied', 'wissen', 'tempo', 'klang', 'shuffle', 'offen', 'cStil', 'cZeige', 'lZiel',
   'mTakt', 'vorzaehler', 'wdhSkala', 'wdhArp'];
 const kopie = x => JSON.parse(JSON.stringify(x));
 function anzeigeZustand() {
@@ -7802,7 +8053,7 @@ function render() {
   document.body.dataset.tab = state.tab;
   fillDynamic();
   syncSeg('tabs', state.tab); syncSeg('stufe', state.stufe); syncSeg('label', state.label); syncSeg('box', state.box);
-  syncSeg('cBox', state.box); syncSeg('cmode', state.cmode); syncSeg('klang', state.klang);
+  syncSeg('cBox', state.box); syncSeg('cmode', state.cmode); syncSeg('klang', state.klang); syncSeg('swing', state.shuffle ? 'shuffle' : 'gerade');
   $('einstellungen').classList.toggle('hidden', !einstellungenOffen);
   $('zahnrad').classList.toggle('on', einstellungenOffen);
   $('zahnrad').setAttribute('aria-expanded', einstellungenOffen);
@@ -7941,6 +8192,7 @@ $('mTaktFrei').addEventListener('change', () => {
 });
 $('mTaktFrei').addEventListener('input', () => $('mTaktFrei').setCustomValidity(''));
 $('mTaktFrei').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); $('mTaktFrei').dispatchEvent(new Event('change')); } });
+document.querySelectorAll('#swing button').forEach(b => b.addEventListener('click', () => { state.shuffle = b.dataset.v === 'shuffle'; render(); }));
 document.querySelectorAll('#klang button').forEach(b => b.addEventListener('click', () => {
   if (state.klang !== b.dataset.v) { stoppe(); state.klang = b.dataset.v; ladeSatz(state.klang); }
   render();
@@ -8154,8 +8406,10 @@ Akkordfolge.einbauen($('folge'), {
   taktarten: TAKTARTEN,
   tempoFuer: (alt, neu) => tempoFuer(alt, neu),
   // Folge im Takt abspielen (Taktgeber der App): p.takte = [{ taktart: Text, akkorde: [{ i, start (gezählte Schläge) }] }],
-  // p.akkord(i, wann) kurz vor dem Schlag (wann() = Sekunden bis zum Schlag), p.wiederholen(), p.ende(). Davor auf
-  // Wunsch (Schalter „Vorzähler“) ein Takt Klick in der Taktart des ersten Takts. Liefert die Kennung für stoppeTakte
+  // p.akkord(i, wann, mitMuster) kurz vor dem Schlag (wann() = Sekunden bis zum Schlag), p.wiederholen(), p.ende(). Davor auf
+  // Wunsch (Schalter „Vorzähler“) ein Takt Klick in der Taktart des ersten Takts. Liefert die Kennung für stoppeTakte.
+  // Schlagmuster (Umbau Stufe 5b): p.muster() liefert das gelesene Muster (musterLesen) oder null; dann wählt p.akkord nur
+  // den Griff, und je Feld kommt kurz vorher p.schlag(zelle, wann, felddauer), genau zur Zeit p.feld(c) (Anzeige)
   spieleTakte(p) {
     // Vorzähler (Befund D): zwei Takte wie beim Einzählen einer Band, erster Takt nur auf der 1 und den
     // Gruppenanfängen, zweiter auf jedem Klick; die Schlaganzeige zeigt dazu groß die Zahl des Klicks
@@ -8170,20 +8424,36 @@ Akkordfolge.einbauen($('folge'), {
         : u % ta.jeSchlag === 0 ? u / ta.jeSchlag + 1 : false,
       einheit(n, u, wann, dauer) {
         if (n < vz) return;
-        const tk = p.takte[(n - vz) % zahl], ta = taktart(tk.taktart);
+        const tk = p.takte[(n - vz) % zahl], ta = taktart(tk.taktart), m = p.muster ? p.muster() : null;
         tk.akkorde.forEach(a => {
           const pos = a.start * ta.jeSchlag;
           if (pos < u - 1e-9 || pos >= u + 1 - 1e-9) return;
           const w = wann + (pos - u) * dauer;
-          Uhr.zu(w - 0.1, () => p.akkord(a.i, () => bis(w)));    // Bild kurz vorher (Zeit zum Zeichnen), Anschlag genau auf dem Schlag
+          Uhr.zu(w - 0.1, () => p.akkord(a.i, () => bis(w), !!m));    // Bild kurz vorher (Zeit zum Zeichnen), Anschlag genau auf dem Schlag
         });
+        if (!m) return;
+        const k = jeKlickIn(m, ta), sw = swingAn(ta);
+        for (let j = 0; j < k; j++) {
+          const c = u * k + j, zelle = m.zellen[c % m.zellen.length], w = wann + zellAnteil(j, k, sw) * dauer;
+          // Pendelregel: x auf einem „und“ (ungerades Feld) ist ein Aufschlag
+          const z = zelle.art === 'x' && k > 1 && j % 2 ? { ...zelle, richtung: 'U' } : zelle;
+          if (zelle.art !== '-') Uhr.zu(w - 0.08, () => p.schlag(z, () => bis(w), dauer / k));
+          if (p.feld) Uhr.zu(w, () => p.feld(c));
+        }
       },
       ende: () => p.ende()
     };
     Uhr.starte(quelle);
     return quelle;
   },
-  stoppeTakte: quelle => Uhr.stoppeQuelle(quelle),
+  stoppeTakte: quelle => { Uhr.stoppeQuelle(quelle); daempfeAlle(); },
+  // Schlagmuster (Umbau Stufe 5b): Vorlagen, lesen, Zählzeiten, ein Feld anschlagen; Shuffle an/aus
+  schlagmuster: SCHLAGMUSTER,
+  musterLesen: (text, ta) => musterLesen(text, ta),
+  jeKlickIn: (m, ta) => jeKlickIn(m, ta),
+  zaehlNamen: (ta, k) => zaehlNamen(ta, k),
+  schlage: (zelle, wann, zd) => schlage(zelle, wann, zd),
+  setzeShuffle: an => { state.shuffle = !!an; render(); },
   tonAn: () => state.ton,
   aktuellerName: () => state.lied.cName,
   tonName: pc => plainName(pc),
