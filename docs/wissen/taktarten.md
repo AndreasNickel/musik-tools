@@ -3,7 +3,7 @@
 *Nachschlagewerk Musiktheorie · Artikel 3 · Stand: 17.12.2026 · mit Quellen*
 
 **Vorher hilfreich:** nichts – der Artikel fängt bei null an.
-**Danach passt:** [Der Blues](der-blues.md), Rhythmus und Groove (geplant).
+**Danach passt:** [Der Blues](der-blues.md), [Rhythmus und Groove](rhythmus-und-groove.md).
 
 ---
 

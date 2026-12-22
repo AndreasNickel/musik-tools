@@ -132,6 +132,9 @@ erledigte Aufgaben in `ARCHIV.md`.
   Merge Teilstufe 5a wie unter „Fertig, wenn“ (eigener Branch, z. B. `klang-5a`, PR mit Testanleitung
   inkl. Befehl für den lokalen Server); 5b und 5c erst nach Merge der vorigen Teilstufe.
   Bei Lizenzzweifeln oder wenn eine Quelle nicht passt: unten fragen statt selbst wählen
+  Dazu (Chat, 22.12.2026): neuen Artikel `docs/wissen/rhythmus-und-groove.md` (Nr. 9) im PR von 5a mit
+  `werkzeuge/akkordtypen_einbauen.py` einbetten. Sobald 5b fertig ist, passt der Chat Abschnitt 8 des
+  Artikels an (Schlagmuster und Shuffle in der App)
 - **Fragen an den Chat:**
 
 ## Unterbrochen
