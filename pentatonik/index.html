@@ -6638,6 +6638,7 @@ const instrument = () => INSTRUMENTE[state.klang] || INSTRUMENTE.gitarre;
 // Griffbrett zur selben Zeit mit. s/f: Saite und Bund des Punkts; fehlen sie, leuchten alle Punkte mit genau
 // dieser Tonhöhe. Während einer Folge merkt sich „wiedergabe“ Ton und Zeitgeber, damit stoppe() alles anhält
 function ton(midi, wann = 0, s = null, f = null, laut = 0.32, dauer = null) {
+  if (!Number.isFinite(wann)) wann = 0;   // Absicherung: etwas anderes als eine Zahl (z. B. ein Klick-Ereignis) heißt „sofort“
   const eintrag = { midi, t: +wann.toFixed(3), s, f, klang: state.klang, a: audioCtx ? +(audioCtx.currentTime + 0.02 + wann).toFixed(4) : null };
   tonProtokoll.push(eintrag);
   if (tonProtokoll.length > 300) tonProtokoll.shift();
@@ -7945,7 +7946,7 @@ document.querySelectorAll('#klang button').forEach(b => b.addEventListener('clic
   render();
 }));
 $('sPlay').addEventListener('click', () => spieleFolge('skala', skalenFolge()));
-$('cStrum').addEventListener('click', anschlag);
+$('cStrum').addEventListener('click', () => anschlag());   // nicht direkt: der Klick käme sonst als Zeit „wann“ an
 $('cArp').addEventListener('click', arpeggio);
 on('cRoot', 'change', e => { state.cRoot = +e.target.value; state.cPick = 0; });
 on('cBase', 'change', e => { state.cBase = e.target.value; state.cPick = 0; });
