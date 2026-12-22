@@ -7,7 +7,7 @@ status: fertig
 ausloeser: [von Hand]
 einsatz:
   - 'iPad: https://andreasnickel.github.io/musik-tools/pentatonik/ als App auf dem Home-Bildschirm'
-  - 'Laptop: python -m http.server 8000 im Repo, dann /pentatonik/ öffnen'
+  - 'Laptop: python -m http.server 8080 im Repo (8000 belegt Autodesk Dynamo), dann /pentatonik/ öffnen'
 getestet: ['Chromium (Windows)', iPad Safari]
 suchworte: [Pentatonik, Skalen, Akkorde, Griffbrett, Gitarre, Boxen, Akkorderkennung, Akkordname, Akkordsymbol,
             Griffe, Lagen, Voicings, Akkordlehre, Stufen, Tonarten, Kirchentonarten, Modi, Skala erklärt, Ton, Abspielen, Arpeggio, Klavier, E-Gitarre, Samples, Klänge und Urheber, Tempo, Akkordfolge, Backing Track, Progression, Transponieren, Überlagerung, CAGED, Solospiel, Nachschlagewerk, Musiktheorie, Einstiege, Ansichtsstufe, Kapo, Kapodaster, Zieltöne, Liederbuch, Fingersatz, Griffbild, Lagerfeuer, Anfänger, leichte Form, Metronom, Taktart, Taktwechsel, Vorzähler, Tap, Rhythmus, Eingabe vereinheitlichen, Kleinschreibung, Hilfe, Tonartname]

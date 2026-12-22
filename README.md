@@ -705,10 +705,11 @@ Cache-Namen in `sw.js` müssen je App eindeutig sein, weil sich alle Apps unter
 ## Lokal starten
 
 ```
-python -m http.server 8000
+python -m http.server 8080
 ```
 
-Dann `http://localhost:8000/pentatonik/` öffnen. Auf `localhost` gilt „Netz zuerst“,
+Dann `http://localhost:8080/pentatonik/` öffnen (Port 8000 belegt auf dem Laptop ein Dienst von
+Autodesk Dynamo, „DynamoHelperService“; dort antwortet Windows mit „Not Found“). Auf `localhost` gilt „Netz zuerst“,
 Änderungen sind also sofort sichtbar. Über `file://` (Datei doppelklicken) kann die App keine
 Samples laden und spielt den selbst erzeugten Klang.
 
