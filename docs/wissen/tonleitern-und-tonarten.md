@@ -2,6 +2,7 @@
 
 *Nachschlagewerk Musiktheorie · Artikel 7 · Stand: 17.12.2026 · mit Quellen*
 
+**Fachwörter** erklärt das [Kleine Wörterbuch](kleines-woerterbuch.md).
 **Vorher hilfreich:** [Intervalle](intervalle.md) (Halbtöne, Ganztöne, Terzen).
 **Danach passt:** [Wie Akkorde zusammenspielen](wie-akkorde-zusammenspielen.md), Kirchentonarten in
 der Praxis (geplant).
@@ -75,7 +76,8 @@ Septime einen Halbton tiefer (♭3, ♭6, ♭7). Die kleine Terz macht den Moll-
 ### Harmonisches Moll
 
 Wie natürliches Moll, aber mit **großer Septime** (in a-Moll Gis statt G). Dadurch gibt es einen
-Leitton, der stark zum Grundton zieht, und die Dominante wird ein Dur-Akkord (E bzw. E7 statt Em).
+**Leitton** – einen Ton einen Halbton unter dem Grundton, der hörbar zu ihm hinzieht –, und die
+**Dominante** (der Akkord auf der 5. Stufe, hier E) wird ein Dur-Akkord (E bzw. E7 statt Em).
 Darum spielt man in a-Moll fast immer **E7 vor Am** – siehe „Moll, Dur-Dominante“ in der App.
 
 ### Melodisches Moll
@@ -160,7 +162,7 @@ er ihn 1728 in seinem Buch über den Generalbass.
 
 ## 7. Die Tonart eines Liedes erkennen – ohne Noten
 
-1. **Der Schlussakkord** ist meist die Tonika. Endet das Lied auf G, steht es sehr wahrscheinlich in
+1. **Der Schlussakkord** ist meist die Tonika (der Akkord auf dem Grundton der Tonart). Endet das Lied auf G, steht es sehr wahrscheinlich in
    G-Dur.
 2. **Der häufigste Akkord**, vor allem am Anfang von Strophe und Refrain, ist oft die Tonika.
 3. **Akkordvorrat prüfen:** Passen alle Akkorde (fast) in eine Zeile der Tabelle unten? Dann ist das

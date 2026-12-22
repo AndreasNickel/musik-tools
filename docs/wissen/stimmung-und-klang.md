@@ -1,7 +1,8 @@
 # Stimmung und Klang
 
-*Nachschlagewerk Musiktheorie · Artikel 11 · Stand: 22.12.2026 · mit Quellen*
+*Nachschlagewerk Musiktheorie · Artikel 11 · Stand: 23.12.2026 · mit Quellen*
 
+**Fachwörter** erklärt das [Kleine Wörterbuch](kleines-woerterbuch.md).
 **Vorher hilfreich:** [Intervalle](intervalle.md), [Wie ein Akkord gebaut ist](wie-ein-akkord-gebaut-ist.md).
 **Danach passt:** [Tonleitern und Tonarten](tonleitern-und-tonarten.md).
 
@@ -10,167 +11,211 @@
 ## Worum es geht
 
 Warum klingen manche Töne zusammen schön und andere rau? Warum hat die Oktave zwölf Halbtöne und
-nicht zehn oder zwanzig? Warum ist eine Gitarre nie ganz „rein“ gestimmt, und warum klingt eine
+nicht zehn oder zwanzig? Warum ist eine Gitarre nie ganz „rein“ gestimmt? Und warum klingt eine
 Gitarre auch dann nach Gitarre, wenn sie denselben Ton spielt wie ein Klavier?
 
-Die Antworten führen alle auf dasselbe zurück: **Obertöne**. Dieser Artikel erklärt sie, leitet
-daraus Konsonanz, die zwölf Töne und die heutige Stimmung ab und endet bei der Klangfarbe.
+Die Antworten führen alle auf dasselbe zurück: **Obertöne**. Der Artikel erklärt zuerst ein paar
+Begriffe, dann die Obertöne und was daraus folgt.
+
+---
+
+## 0. Vier Begriffe vorab
+
+**Frequenz und Hertz.** Ein Ton ist eine Schwingung. Die **Frequenz** sagt, wie oft die Saite in
+einer Sekunde hin und her schwingt; gemessen wird sie in **Hertz** (Hz). Das A, nach dem man
+stimmt, hat 440 Hz: Die Saite schwingt 440-mal pro Sekunde. Je schneller sie schwingt, desto höher
+klingt der Ton. Eine **Oktave** höher heißt: doppelt so schnell (880 Hz).
+
+**Verhältnis.** Musiker beschreiben den Abstand zweier Töne gern als Verhältnis ihrer Frequenzen:
+„2 : 1“ heißt „der obere Ton schwingt doppelt so schnell“ – das ist die Oktave. „3 : 2“ heißt:
+Während der untere Ton zweimal schwingt, schwingt der obere dreimal.
+
+**Schwebung.** Spielt man zwei Töne, die *fast*, aber nicht ganz gleich hoch sind, hört man ein
+regelmäßiges An- und Abschwellen, ein „Wah-wah-wah“. Das ist die **Schwebung**. Jeder Gitarrist kennt
+sie vom Stimmen: Zwei Saiten, die fast gleich klingen, „wabern“; je näher man sie zusammenbringt,
+desto langsamer wird das Wabern, bis es verschwindet. Dann stimmen sie.
+
+**Cent.** Für sehr kleine Tonabstände braucht man eine feinere Einheit als den Halbton. Man teilt
+deshalb jeden Halbton in **100 Cent**. Auf der Gitarre heißt das:
+
+| Abstand | in Cent | auf der Gitarre |
+|---|---|---|
+| ein Halbton | 100 Cent | ein Bund |
+| ein Ganzton | 200 Cent | zwei Bünde |
+| eine Oktave | 1200 Cent | zwölf Bünde |
+| ein Cent | 1 Cent | ein Hundertstel eines Bunds |
+
+Ein Cent ist also winzig. Die meisten Menschen hören Unterschiede erst ab einigen Cent; das
+Stimmgerät zeigt sie trotzdem an. Wenn der Zeiger beim Stimmen „+10“ anzeigt, ist die Saite ein
+Zehntel Bund zu hoch. Cent ist kein Maß für Hertz, sondern für **Abstände**: 100 Cent sind immer ein
+Halbton, ob ganz tief oder ganz hoch.
 
 ---
 
 ## 1. Obertöne: Jeder Ton ist ein Akkord
 
-Eine schwingende Saite schwingt nicht nur als Ganzes, sondern zugleich in Hälften, Dritteln,
-Vierteln und so weiter. Klingt der Grundton mit der Frequenz *f*, klingen leise auch 2*f*, 3*f*,
-4*f*, 5*f* … mit. Diese **Obertöne** (genauer: Teiltöne) hört man nicht einzeln, sie verschmelzen
-zu einem Ton – aber sie bestimmen, wie er klingt.
+Eine Saite schwingt nicht nur als Ganzes, sondern gleichzeitig auch in zwei Hälften, in drei
+Dritteln, in vier Vierteln und so weiter. Jede dieser Teilschwingungen erzeugt einen eigenen,
+leiseren Ton über dem Grundton: die **Obertöne** (auch **Teiltöne** genannt). Man hört sie nicht
+einzeln; sie verschmelzen mit dem Grundton zu *einem* Ton – aber sie bestimmen, wie er klingt.
 
-Auf die tiefe E-Saite bezogen:
+Für die tiefe E-Saite:
 
-| Teilton | Frequenz | Abstand zum Grundton | Ton |
+| Teilton | schwingt … | Abstand zum Grundton | Ton |
 |---|---|---|---|
-| 1 | *f* | – | E |
-| 2 | 2*f* | Oktave | e |
-| 3 | 3*f* | Oktave + Quinte | h |
-| 4 | 4*f* | zwei Oktaven | e' |
-| 5 | 5*f* | zwei Oktaven + große Terz | gis' |
-| 6 | 6*f* | zwei Oktaven + Quinte | h' |
+| 1 (Grundton) | einfach | – | E |
+| 2 | doppelt so schnell | eine Oktave | e |
+| 3 | dreimal so schnell | Oktave + Quinte | h |
+| 4 | viermal so schnell | zwei Oktaven | e' |
+| 5 | fünfmal so schnell | zwei Oktaven + große Terz | gis' |
+| 6 | sechsmal so schnell | zwei Oktaven + Quinte | h' |
 
-**Selbst hören (Flageolett):** Den Finger nur leicht über das Bundstäbchen legen, nicht drücken,
-und anschlagen. Über dem 12. Bund teilt der Finger die Saite in zwei Hälften (2. Teilton), über dem
-7. Bund in drei Teile (3. Teilton), über dem 5. Bund in vier (4. Teilton). Knapp vor dem 4. Bund
-erklingt der 5. Teilton, die große Terz.
+**Selbst hören (Flageolett):** Den Finger nur leicht auf die Saite legen, genau über dem
+Bundstäbchen, nicht drücken – und anschlagen. Über dem 12. Bund erklingt der 2. Teilton, über dem
+7. Bund der 3., über dem 5. Bund der 4. Knapp vor dem 4. Bund kommt der 5. Teilton, die große Terz.
+Man hört dabei genau die Töne aus der Tabelle.
 
 ---
 
 ## 2. Warum manche Töne zusammenpassen
 
-Die Teiltöne 4, 5 und 6 bilden zusammen **Grundton, große Terz und Quinte** im Verhältnis
-4 : 5 : 6 – einen Dur-Dreiklang. Daraus ergeben sich die einfachen Frequenzverhältnisse der
-wichtigsten Intervalle:
+Die Teiltöne 4, 5 und 6 ergeben zusammen **Grundton, große Terz und Quinte** – einen Dur-Dreiklang.
+Er steckt also schon in jedem einzelnen Ton. Daraus kommen die einfachen Verhältnisse der wichtigsten
+Intervalle:
 
-| Intervall | Verhältnis |
-|---|---|
-| Oktave | 2 : 1 |
-| Quinte | 3 : 2 |
-| Quarte | 4 : 3 |
-| große Terz | 5 : 4 |
-| kleine Terz | 6 : 5 |
+| Intervall | Verhältnis | bedeutet |
+|---|---|---|
+| Oktave | 2 : 1 | oben doppelt so schnell |
+| Quinte | 3 : 2 | oben 3 Schwingungen, unten 2 |
+| Quarte | 4 : 3 | oben 4, unten 3 |
+| große Terz | 5 : 4 | oben 5, unten 4 |
+| kleine Terz | 6 : 5 | oben 6, unten 5 |
 
-Je einfacher das Verhältnis, desto mehr Obertöne haben zwei Töne gemeinsam und desto weniger
-reiben sich ihre Obertöne. Man hört das als **Konsonanz**: Die Töne verschmelzen ruhig. Liegen
-Obertöne dagegen dicht nebeneinander, entstehen **Schwebungen** – ein leichtes Flattern oder Rauen
-im Klang. Diese Erklärung geht auf Hermann von Helmholtz zurück; neuere Forschung zeigt, dass
-auch Klangfarbe und Hörgewohnheit mitspielen.
+Je einfacher das Verhältnis, desto mehr Obertöne haben zwei Töne **gemeinsam**. Die Töne verschmelzen
+dann ruhig; das nennt man **Konsonanz** („Zusammenklang“). Liegen die Obertöne zweier Töne dagegen
+knapp nebeneinander, entstehen Schwebungen – man hört das als Rauheit, als **Dissonanz**. Diese
+Erklärung geht auf den Physiker Hermann von Helmholtz zurück; heute weiß man, dass auch Klangfarbe und
+Hörgewohnheit mitspielen.
 
 ---
 
 ## 3. Warum zwölf Töne
 
-Stapelt man reine Quinten (3 : 2) übereinander, kommt man nie genau auf eine Oktave zurück – denn
-Potenzen von 3 sind nie Potenzen von 2. Der Kreis schließt sich aber **fast** an einigen Stellen:
+Man kann eine Tonleiter bauen, indem man reine Quinten aneinanderreiht: C – G – D – A – E – H – Fis …
+Das Problem: Man kommt dabei **nie genau** wieder beim C an. Nach zwölf Quinten landet man auf einem
+Ton, der fast ein C ist (eigentlich ein His), aber ein kleines Stück zu hoch. Dieses Stück heißt
+**pythagoreisches Komma**: etwa 23,5 Cent, also knapp ein Viertel Bund.
 
-| Töne aus dem Quintenstapel | ergibt sich | wie gut es aufgeht |
+Warum gerade zwölf? Weil der Kreis sich dort **fast** schließt – nirgends bei weniger Tönen geht er so
+gut auf:
+
+| Töne aus der Quintenreihe | ergibt | wie gut es aufgeht |
 |---|---|---|
 | 5 | die Pentatonik | noch grob |
 | 7 | die sieben Stammtöne F – C – G – D – A – E – H | noch grob |
-| **12** | **zwölf Töne pro Oktave** (12 Quinten ≈ 7 Oktaven) | Rest: das **pythagoreische Komma**, ca. 23,5 Cent, etwa ein Viertel Halbton |
-| 53 | 53 Töne pro Oktave (53 Quinten ≈ 31 Oktaven) | Rest sehr klein |
+| **12** | **zwölf Töne pro Oktave** | fast: Rest nur ein Viertel Bund |
+| 53 | 53 Töne pro Oktave | sehr genau, aber unspielbar viele |
 
-**Zwölf ist der beste Kompromiss** aus „Quinten fast rein“ und „Zahl der Töne noch spielbar“. Aus
-den zwölf Tönen wählt eine Tonleiter sieben aus, mit ungleichen Schritten (Ganz- und Halbtöne). Das
-ist auch der Grund, warum zwischen E und F und zwischen H und C kein Ton liegt: Die Tonbuchstaben
-wurden für die siebenstufige Leiter vergeben, die von Natur aus zwei Halbtonschritte hat (siehe
-[Tonleitern und Tonarten](tonleitern-und-tonarten.md)).
+**Zwölf ist der beste Kompromiss** aus „Quinten fast rein“ und „noch spielbar“. Eine Tonleiter nimmt
+davon sieben, mit ungleichen Schritten (Ganz- und Halbtöne). Daher kommt auch, dass zwischen E und F
+und zwischen H und C kein Ton liegt (siehe [Tonleitern und Tonarten](tonleitern-und-tonarten.md)).
 
 Zwölf ist allerdings keine Naturkonstante: Andere Musikkulturen teilen die Oktave anders, etwa mit
 Tonstufen zwischen den Halbtönen.
-
-**Cent** ist das Maß für kleine Tonabstände: Ein gleichstufiger Halbton hat 100 Cent, eine Oktave
-1200 Cent.
 
 ---
 
 ## 4. Die Stimmung: ein Kompromiss, den man hört
 
-Weil zwölf reine Quinten nicht genau aufgehen, muss man irgendwo ein wenig „verstimmen“. Im Lauf
-der Geschichte gab es dafür viele Lösungen (pythagoreische, mitteltönige, wohltemperierte Stimmung).
-Heute ist fast überall die **gleichstufige Stimmung** üblich: Die Oktave wird in zwölf genau gleich
-große Halbtöne geteilt; jeder Halbton hat das Verhältnis ¹²√2 ≈ 1,0595.
+Weil die zwölf Quinten nicht genau aufgehen, muss man den kleinen Rest irgendwo verteilen. Im Lauf
+der Geschichte gab es viele Lösungen. Heute ist fast überall die **gleichstufige Stimmung** üblich:
+Alle zwölf Halbtöne sind **genau gleich groß** – genau 100 Cent. Darauf sind auch die Bünde der
+Gitarre gesetzt.
 
-Der Vorteil: **Alle Tonarten klingen gleich**, man kann frei transponieren und modulieren. Der Preis:
-**Außer der Oktave ist kein Intervall ganz rein.**
+Der Vorteil: **Alle Tonarten klingen gleich gut**, man kann jedes Lied in jede Tonart verschieben.
+Der Preis: **Außer der Oktave ist kein Intervall ganz rein**, also nicht ganz so, wie es die
+Obertöne vorgeben:
 
-| Intervall | rein | gleichstufig | Unterschied |
+| Intervall | rein (nach den Obertönen) | auf der Gitarre | Unterschied |
 |---|---|---|---|
-| Quinte | 702 Cent | 700 Cent | 2 Cent zu klein – kaum hörbar |
-| große Terz | 386 Cent | 400 Cent | **14 Cent zu groß** – hörbar rauer |
-| kleine Terz | 316 Cent | 300 Cent | 16 Cent zu klein |
+| Quinte | 702 Cent | 700 Cent (7 Bünde) | 2 Cent – kaum hörbar |
+| große Terz | 386 Cent | 400 Cent (4 Bünde) | **14 Cent zu groß** – hörbar |
+| kleine Terz | 316 Cent | 300 Cent (3 Bünde) | 16 Cent zu klein |
 
-Die Quinte ist also fast perfekt, die **große Terz** deutlich zu groß. Das ist der Grund, warum ein
-Dur-Akkord auf Klavier oder Gitarre immer ein wenig „lebendig“ schwebt, während Chöre oder
-Streicher die Terz oft unbewusst etwas tiefer nehmen und dadurch ruhiger klingen.
+Die Quinte ist also fast perfekt, die **große Terz** ist etwa ein Siebtel Bund zu groß. Deshalb
+„schwebt“ ein Dur-Akkord auf Gitarre und Klavier immer ein wenig, während ein Chor die Terz oft ganz
+von selbst etwas tiefer singt und dadurch ruhiger klingt.
 
-### Was das für die Gitarre heißt
+### Was das beim Stimmen der Gitarre heißt
 
-- **Stimmen mit Flageoletts im 5. und 7. Bund** stimmt die Saiten in **reinen** Quarten und
-  Quinten. Weil die Bünde aber gleichstufig gesetzt sind, passen die Akkorde danach oft nicht ganz;
-  der Fehler wird von Saite zu Saite größer. Viele Gitarristen bemerken, dass G-Dur oder E-Moll nach
-  dieser Methode schief klingt.
-- **Besser:** mit Stimmgerät stimmen oder die Saiten über den 5. Bund (gegriffen) bzw. den 12. Bund
-  (Flageolett = Oktave) vergleichen. Die Oktave ist auch in der gleichstufigen Stimmung rein.
-- **Der 5. Teilton** (Flageolett knapp vor dem 4. Bund) klingt hörbar tiefer als die gegriffene
-  Terz im 4. Bund: genau die 14 Cent aus der Tabelle.
+- **Stimmen mit Flageoletts im 5. und 7. Bund** führt zu *reinen* Quarten und Quinten zwischen den
+  Saiten – aber die Bünde sind gleichstufig gesetzt. Die kleinen Fehler addieren sich von Saite zu
+  Saite. Viele merken danach, dass G-Dur oder E-Moll schief klingt.
+- **Besser:** mit Stimmgerät stimmen, oder die Saiten gegriffen im 5. Bund bzw. mit Flageolett im
+  12. Bund vergleichen. Die Oktave ist auch in der gleichstufigen Stimmung rein.
+- **Zum Hören:** Der 5. Teilton (Flageolett knapp vor dem 4. Bund) klingt etwas tiefer als die
+  gegriffene Terz im 4. Bund – genau die 14 Cent aus der Tabelle.
 
-### Warum das Klavier „gestreckt“ gestimmt wird
+### Was „gestreckt stimmen“ beim Klavier bedeutet
 
-Die dicken Saiten eines Klaviers sind steif. Dadurch liegen ihre Obertöne nicht genau bei 2*f*, 3*f*
-…, sondern etwas **zu hoch** – und je höher der Oberton, desto mehr. Klavierstimmer gleichen das
-aus, indem sie die Oktaven leicht „strecken“: die hohen Töne etwas höher, die tiefen etwas tiefer
-als rechnerisch. Über die ganze Tastatur kommen dabei je nach Instrument mehrere Dutzend Cent
-zusammen. Diese leichte Unreinheit gehört hörbar zum Klavierklang.
+Rein rechnerisch ist eine Oktave genau „doppelt so schnell“. Beim Klavier stimmt man die Oktaven
+aber absichtlich **ein klein wenig größer** – man „streckt“ sie. Warum?
+
+Die Saiten eines Klaviers sind dick und steif, fast wie dünne Stäbe. Eine steife Saite biegt sich
+bei den kurzen Teilschwingungen schwerer; deshalb liegen ihre Obertöne **etwas zu hoch** – je höher
+der Oberton, desto mehr. Der 2. Teilton eines Klaviertons ist also nicht genau die Oktave, sondern
+ein Hauch darüber.
+
+Stimmt der Klavierstimmer nun ein hohes C, hört er es zusammen mit dem C eine Oktave tiefer. Damit
+beide ohne Schwebung zusammenklingen, muss das hohe C zum etwas zu hohen Oberton des tiefen C passen –
+also ein bisschen höher sein als „genau doppelt“. So geht es Oktave für Oktave weiter. Am Ende sind
+die höchsten Töne etwas höher und die tiefsten etwas tiefer, als es die reine Rechnung ergäbe. Über
+die ganze Tastatur kommen so je nach Instrument etwa **35 bis 60 Cent** zusammen – gut ein halber
+Bund. Würde man ein Klavier „genau nach Rechnung“ stimmen, klänge es in den Oktaven schief.
+
+Die Gitarre hat dünnere, biegsamere Saiten; bei ihr ist der Effekt viel kleiner und spielt beim
+Stimmen keine Rolle.
 
 ---
 
 ## 5. Klangfarbe: warum eine Gitarre nach Gitarre klingt
 
-Ein A auf der Flöte und ein A auf der Oboe haben dieselbe Grundfrequenz und klingen trotzdem völlig
-verschieden. Der Unterschied heißt **Klangfarbe**. Sie setzt sich aus mehreren Dingen zusammen:
+Ein A auf der Flöte und ein A auf der Oboe haben dieselbe Frequenz und klingen trotzdem völlig
+verschieden. Den Unterschied nennt man **Klangfarbe**. Sie entsteht aus vier Dingen:
 
-1. **Welche Obertöne wie stark sind.** Das hängt von der Bauform ab: Eine Flöte (offenes Rohr) und
-   eine Oboe (kegelförmiges Rohr) haben alle Obertöne, eine Klarinette (Rohr am Mundstück
-   geschlossen) in der Tiefe fast nur die ungeraden – daher ihr hohler Klang. Und es hängt von der
-   Anregung ab: Der Luftstrahl der Flöte erzeugt wenige kräftige hohe Obertöne (weich), das
-   Doppelrohrblatt der Oboe viele (hell, näselnd).
-2. **Feste Resonanzen des Instruments.** Korpus, Resonanzboden oder Rohr verstärken bestimmte
-   Frequenzbereiche bei **jedem** Ton gleich. Deshalb klingt jeder Ton einer Gitarre nach Gitarre,
-   egal wie hoch.
-3. **Der Verlauf über die Zeit.** Wie sich die Obertöne beim Anschlag aufbauen und wieder abklingen,
-   jeder auf seine Weise. Klangfarbe ist ein **Spektrum in Bewegung**, kein Standbild. Versuche
-   zeigen: Für das Erkennen eines Instruments ist vor allem der langsamere Aufbau der Obertöne in
-   den ersten Momenten wichtig; die ganz schnellen Geräusche beim Anschlag tragen weniger bei als
-   lange angenommen.
-4. **Dazu:** Geräuschanteile (Atem, Bogen, Hammer), Vibrato und der Raum.
+1. **Welche Obertöne wie laut sind.** Das hängt von der Bauform ab: Flöte (offenes Rohr) und Oboe
+   (kegelförmiges Rohr) haben alle Obertöne, die Klarinette (Rohr am Mundstück geschlossen) in der
+   Tiefe fast nur jeden zweiten – daher ihr hohler Klang. Und es hängt davon ab, wie der Ton erzeugt
+   wird: Der Luftstrahl der Flöte erzeugt kaum laute hohe Obertöne (weicher Klang), das
+   Doppelrohrblatt der Oboe viele (heller, näselnder Klang).
+2. **Der Klangkörper.** Gitarrenkorpus, Resonanzboden des Klaviers oder das Rohr eines
+   Blasinstruments verstärken bestimmte Tonbereiche – bei **jedem** Ton dieselben. Deshalb klingt
+   jeder Ton einer Gitarre nach Gitarre, egal wie hoch.
+3. **Der Verlauf in der Zeit.** Beim Anschlag bauen sich die Obertöne auf und klingen danach wieder
+   ab, jeder auf seine Weise. Klangfarbe ist also kein Standbild, sondern ein Klang in Bewegung.
+   Versuche zeigen: Um ein Instrument zu erkennen, ist vor allem wichtig, wie sich die Obertöne in
+   den ersten Augenblicken aufbauen.
+4. **Dazu:** Nebengeräusche (Atem, Bogen, Hammer), Vibrato und der Raum.
 
 ### Warum aus der Gitarre kein Klavier wird
 
 Egal wie man anschlägt: **Zupfen** ist kein **Hammerschlag**, und ein Gitarrenkorpus ist kein
-Resonanzboden. Anregung und Korpus legen fest, welche Obertöne entstehen und wie sie verlaufen; der
-Anschlag verschiebt das nur innerhalb dieses Rahmens. Das Klavier hat außerdem Eigenheiten, die keine
-Gitarre hat: Dämpfer, mitschwingende Saiten und die leicht zu hohen Obertöne der steifen Saiten.
+Resonanzboden. Die Art der Anregung und der Klangkörper legen fest, welche Obertöne entstehen und wie
+sie verlaufen; der Anschlag ändert das nur innerhalb dieses Rahmens. Das Klavier hat zudem
+Eigenheiten, die keine Gitarre hat: Dämpfer, mitschwingende Saiten und die etwas zu hohen Obertöne
+der steifen Saiten.
 
-Umgekehrt gilt: Wer Obertöne samt Verlauf und Geräusch genau nachbildet, kann jedes Instrument
-nachahmen. Genau das tun Synthesizer und erst recht **Samples** – Aufnahmen echter Töne. Es steckt
-also tatsächlich alles im Spektrum und seinem Verlauf.
+Umgekehrt gilt: Wer Obertöne samt Verlauf und Nebengeräuschen genau nachbildet, kann jedes
+Instrument nachahmen. Genau das tun Synthesizer und erst recht **Samples** – Aufnahmen echter Töne.
 
 ### Selbst ausprobieren: dieselbe Saite, andere Farbe
 
 - **Nahe am Steg** anschlagen: viele hohe Obertöne, hell und drahtig.
-- **Über dem Schallloch bzw. am Hals:** wärmer, runder.
-- **Genau über dem 12. Bund** (Saitenmitte): Dort fehlen die geraden Obertöne fast, der Ton klingt
+- **Über dem Schallloch oder am Hals:** wärmer, runder.
+- **Genau über dem 12. Bund** (Saitenmitte): Dort fehlt fast jeder zweite Oberton, der Ton klingt
   hohl, ein wenig wie eine Klarinette.
 
-Die Tonhöhe bleibt jedes Mal gleich – nur das Spektrum ändert sich.
+Die Tonhöhe bleibt jedes Mal gleich – nur die Mischung der Obertöne ändert sich.
 
 ---
 
@@ -181,7 +226,7 @@ Die Tonhöhe bleibt jedes Mal gleich – nur das Spektrum ändert sich.
 2. **Dur-Akkord „Ton für Ton“** auf dem Klavier anhören und auf die Terz achten: Mit etwas Übung
    hört man ihr leichtes Schweben.
 3. **Flageoletts auf der eigenen Gitarre** im 12., 7., 5. und knapp vor dem 4. Bund spielen und mit
-   den gegriffenen Tönen im Griffbrett der App vergleichen.
+   den gegriffenen Tönen auf dem Griffbrett der App vergleichen.
 
 ---
 
@@ -216,8 +261,10 @@ Die Tonhöhe bleibt jedes Mal gleich – nur das Spektrum ändert sich.
   instrument identification, JASA 145(2), 1078–1087 – Weglassen schneller Einschwinganteile nur 6 %
   schlechter; langsamer Aufbau der Teiltöne wichtiger. https://oops.uni-oldenburg.de/id/eprint/3951
 
-Nicht eigens belegt bzw. daraus abgeleitet: die Teilton-Tabelle der E-Saite, Helmholtz als Urheber
-der Schwebungs-Erklärung und der Hinweis auf neuere Forschung, die kleine Terz mit 316 Cent, das
-Verhalten von Chören und Streichern, die Unterschiede in der Anregung von Flöte und Oboe, die
-Klavier-Eigenheiten Dämpfer und mitschwingende Saiten, der Anschlagort auf der Gitarre und die
-Hinweise zur App.
+Nicht eigens belegt bzw. daraus abgeleitet: die Begriffserklärungen in Abschnitt 0 (Stimmton 440 Hz,
+Schwebung beim Stimmen, Hörbarkeit von Unterschieden ab einigen Cent), die Teilton-Tabelle der
+E-Saite, Helmholtz als Urheber der Schwebungs-Erklärung und der Hinweis auf neuere Forschung, die
+kleine Terz mit 316 Cent, das Verhalten von Chören, die vereinfachte Erklärung des Stimmvorgangs beim
+gestreckten Stimmen und dass der Effekt bei der Gitarre gering ist, die Anregung von Flöte und Oboe,
+Dämpfer und mitschwingende Saiten beim Klavier, der Anschlagort auf der Gitarre und die Hinweise zur
+App.

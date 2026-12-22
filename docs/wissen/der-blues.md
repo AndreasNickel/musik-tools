@@ -2,6 +2,7 @@
 
 *Nachschlagewerk Musiktheorie · Artikel 5 · Stand: 17.12.2026 · mit Quellen*
 
+**Fachwörter** erklärt das [Kleine Wörterbuch](kleines-woerterbuch.md).
 **Vorher hilfreich:** [Typische Akkordfolgen](typische-akkordfolgen.md) (Abschnitt 2: das
 12-Takt-Schema mit Quick Change und Turnaround) und [Taktarten](taktarten.md).
 **Danach passt:** [Rhythmus und Groove](rhythmus-und-groove.md), Stile (geplant).
@@ -79,8 +80,9 @@ hineinspielen, sondern in die Lücken.**
 
 ## 3. Lauter Septakkorde – und warum das „falsch“ ist
 
-In A-Dur wären die leitereigenen Akkorde A, D und E (dazu höchstens E7). Im Blues spielt man aber
-**A7, D7 und E7** – auf allen drei Stufen einen Dominantseptakkord. A7 enthält das G, D7 das C:
+In A-Dur wären die leitereigenen Akkorde – die, die nur Töne der A-Dur-Tonleiter enthalten – A, D und
+E (dazu höchstens E7). Im Blues spielt man aber **A7, D7 und E7** – auf allen drei Stufen einen
+Dominantseptakkord (Dur-Akkord mit kleiner Septime, siehe [Wie ein Akkord gebaut ist](wie-ein-akkord-gebaut-ist.md)). A7 enthält das G, D7 das C:
 Beides sind Töne, die in A-Dur gar nicht vorkommen.
 
 Nach den Regeln der Harmonielehre ist das ungewöhnlich, im Blues ist es der Normalfall. Die kleine

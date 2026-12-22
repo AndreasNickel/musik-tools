@@ -2,6 +2,7 @@
 
 *Nachschlagewerk Musiktheorie · Artikel 9 · Stand: 22.12.2026 · mit Quellen*
 
+**Fachwörter** erklärt das [Kleine Wörterbuch](kleines-woerterbuch.md).
 **Vorher hilfreich:** [Taktarten](taktarten.md) (Schlag, Takt, Betonung).
 **Danach passt:** [Der Blues](der-blues.md) (Shuffle-Begleitung), Stile, Teil 1: Funk-Gitarre
 (geplant).

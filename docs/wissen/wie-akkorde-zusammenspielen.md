@@ -2,6 +2,7 @@
 
 *Nachschlagewerk Musiktheorie · Artikel 1 · Stand: 14.12.2026 · mit Quellen*
 
+**Fachwörter** erklärt das [Kleine Wörterbuch](kleines-woerterbuch.md).
 **Vorher hilfreich:** Was Dur und Moll, Ganz- und Halbton und Stufen sind: [Intervalle](intervalle.md),
 [Tonleitern und Tonarten](tonleitern-und-tonarten.md), in der App „Skala erklärt“.
 **Danach passt:** [Typische Akkordfolgen](typische-akkordfolgen.md),
@@ -53,7 +54,7 @@ geschlossene Harmonielehre gestützt (siehe Abschnitt 6).
 Nimmt man den Grundton einer Tonart und seine beiden Quint-Nachbarn, hat man die drei wichtigsten
 Akkorde. In C-Dur:
 
-| Akkord | Lage zum Grundton | Rolle | Name |
+| Akkord | Abstand zum Grundton | Rolle | Name |
 |---|---|---|---|
 | **C** | Grundton | Zuhause, Ruhe | **Tonika** (T) |
 | **G** | eine Quinte darüber | Spannung, will zurück | **Dominante** (D) |
