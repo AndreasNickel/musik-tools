@@ -4,7 +4,7 @@
 
 **Vorher hilfreich:** [Wie Akkorde zusammenspielen](wie-akkorde-zusammenspielen.md) – dort stehen
 Tonika, Subdominante, Dominante, Parallelen und die Stufenzahlen I bis VII.
-**Danach passt:** [Der Blues](der-blues.md), [Taktarten](taktarten.md), Rhythmus und Groove (geplant).
+**Danach passt:** [Der Blues](der-blues.md), [Taktarten](taktarten.md), [Rhythmus und Groove](rhythmus-und-groove.md).
 
 ---
 

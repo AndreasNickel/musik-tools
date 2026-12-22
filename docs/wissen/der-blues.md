@@ -4,7 +4,7 @@
 
 **Vorher hilfreich:** [Typische Akkordfolgen](typische-akkordfolgen.md) (Abschnitt 2: das
 12-Takt-Schema mit Quick Change und Turnaround) und [Taktarten](taktarten.md).
-**Danach passt:** Rhythmus und Groove (geplant), Stile (geplant).
+**Danach passt:** [Rhythmus und Groove](rhythmus-und-groove.md), Stile (geplant).
 
 ---
 
