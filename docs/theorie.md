@@ -169,6 +169,29 @@ Notizen, Jing Fang), Plomp/Levelt 1965 und SFU Handbook for Acoustic Ecology (Ko
 Helmholtz), Nature Communications 2024 (Klangfarbe und Konsonanz), Bayerische Akademie der
 Wissenschaften (Buchstabenreihe um 1000), Univ. of Connecticut (Terz 81:64 und 5:4).
 
+### Warum nimmt man nicht sechs Töne statt sieben? (22.12.2026)
+
+**Kurz:** Man hat es getan – rund 700 Jahre lang. Aber sechs Töne haben entweder eine Lücke und keinen
+Leitton (Hexachord) oder keine reine Quinte und kein Zuhause (Ganztonleiter).
+
+1. **Sechs Töne aus der Quintenreihe** (F – C – G – D – A – E = C D E F G A) sind der **Hexachord** des
+   Mittelalters: Guido von Arezzo beschrieb ihn um 1030 als Merkhilfe, Ganztöne bis auf den Halbton
+   mi – fa, Silben ut re mi fa sol la (daher „do re mi“); die Silbe si für den siebten Ton kam erst im
+   18. Jahrhundert. Dem Hexachord fehlt das H: kein Leitton zum C, kein G-Dur (G – H – D), also keine
+   Dominante; zwischen A und C bleibt eine Lücke von drei Halbtönen. Man behalf sich mit mehreren
+   verschobenen Hexachorden (auf G, C, F), bis ins 17. Jahrhundert. Erst mit dem siebten Ton ist die
+   Leiter lückenlos (nur Ganz- und Halbtöne), und fast jede Stufe trägt einen vollständigen Dreiklang.
+2. **Sechs gleich große Schritte** sind die **Ganztonleiter** (C – D – E – Fis – Gis – Ais): keine reine
+   Quinte, also weder Dur noch Moll, nur übermäßige Dreiklänge; kein Ton klingt nach Zuhause. Klingt
+   schwebend; Debussy nutzt sie bewusst („Voiles“, Préludes Band 1, fast ganz in einer Ganztonleiter).
+3. **Auf der Gitarre:** Die Blues-Tonleiter (Moll-Pentatonik + ♭5) hat sechs Töne; sie funktioniert über
+   Akkorden aus dem siebenstufigen System.
+
+Quellen: Wikipedia (Hexachord; Diatonic hexachord; Ut queant laxis – si im 18. Jh.), University of
+Notre Dame (The Gamut/Hexachords: drei Hexachorde auf G, C, F, Aufbau wie die unteren sechs Töne der
+Dur-Tonleiter), Encyclopedia.com (Hexachord bis ins 17. Jh. verbreitet), Wikipedia (Whole tone scale:
+Debussy, „Voiles“). Die Folgerungen zu Leitton, Dominante und Lücke: abgeleitet.
+
 ### Was unterscheidet das A einer Flöte vom A einer Oboe – was ist Klangfarbe? (17.12.2026)
 
 **Kurz:** Gleiche Grundfrequenz, aber andere Obertöne in anderer Stärke – und vor allem ein anderer
