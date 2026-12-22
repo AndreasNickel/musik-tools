@@ -37,6 +37,42 @@ erledigte Aufgaben in `ARCHIV.md`.
 - **Auftrag:**
 - **Fragen an den Chat:**
 
+### Skalen & Akkorde – Begleitfigur Boogie
+- **Zustand:** geplant
+- **Tool:** Skalen & Akkorde – Griffbrett
+- **Seit:** 22.12.2026 · **Zuletzt:** 22.12.2026
+- **Schlagworte:** Begleitfigur, Boogie, Rock'n'Roll, Blues, Shuffle, Quinte, Sexte, Septime, Chuck Berry
+- **Ziel:** Im Einstieg „Lied“ lässt sich die Folge mit der klassischen Blues- und Rock'n'Roll-Begleitung
+  spielen: Grundton liegt, darüber wechseln Quinte und Sexte (bzw. Quinte – Sexte – kleine Septime –
+  Sexte), und die Figur wandert bei jedem Akkordwechsel mit (Wunsch Andreas, 22.12.2026). Erste
+  Begleitfigur der App; weitere (z. B. Walking Bass) sollen sich später als Daten anhängen lassen
+- **Fertig, wenn:**
+  - **Reihenfolge:** nach 5c, **vor** dem Block „Akkordtypen: eine Tabelle der Grundformen“
+    (Andreas, 22.12.2026)
+  - **Figur als Daten:** je Achtel (bzw. Sechzehntel) eine Stufe über dem Grundton des Akkords, gespielt
+    als Zweiklang Grundton + Stufe auf den zwei tiefsten passenden Saiten; Raster und Zeichen wie bei
+    den Schlagmustern aus 5b (Luftschlag, `x`, `>` gelten auch hier)
+  - **Zwei Vorlagen:** „Boogie 5–6“ (`5 5 6 6 5 5 6 6`) und „Boogie 5–6–♭7–6“ (`5 5 6 6 ♭7 ♭7 6 6`);
+    als Auswahl neben den Schlagmustern; spielt im Takt der Folge, **gerade und Shuffle** (Schalter
+    aus 5b; Chuck Berry spielte oft gerade Achtel über einem Shuffle)
+  - **Lage:** Grundton als leere Saite, wo möglich (A, D, E in Standardstimmung), sonst verschiebbar mit
+    gegriffenem Grundton auf der E- bzw. A-Saite (Tabelle in Artikel 5, Abschnitt 6). Bei Moll-Akkorden
+    gleich (Quinte, Sexte, kleine Septime über dem Grundton); bei Kapo klingend wie die übrigen Töne
+  - **Anzeige:** die Töne der Figur leuchten im Griffbild/Griffbrett mit; im Einstieg „Lied“ ein kurzer
+    Hinweis mit Link auf Artikel 5, Abschnitt 6
+  - Funktioniert mit allen Instrumenten aus 5a (Klavier: Zweiklang in der linken Hand), offline; eigener
+    Branch und PR mit Testanleitung; README ergänzt
+- **Grenzen:** keine weiteren Figuren in diesem Block (nur vorsehen); kein Schlagzeug, kein Bass
+- **Punkte:**
+  - [ ] Umsetzen (Claude Code), nach 5c
+  - [ ] Test durch Andreas (Laptop mit Ton, iPad)
+- **Nächster Handgriff:** Claude Code: nach 5c; bis dahin nicht beginnen
+- **Wartet auf Andreas:** –
+- **Wo:** `pentatonik/`
+- **Nicht gesichert:** –
+- **Auftrag:**
+- **Fragen an den Chat:**
+
 ### Skalen & Akkorde – Akkordtypen: eine Tabelle der Grundformen
 - **Zustand:** geplant
 - **Tool:** Skalen & Akkorde – Griffbrett
@@ -55,12 +91,13 @@ erledigte Aufgaben in `ARCHIV.md`.
   - Eigener Branch und PR mit Testanleitung; README (Weichen, „Eine Stelle je Regel“)
   - **Vor** der Idee „Erklären statt still schlucken“ (`IDEEN.md`), die auf diese Stelle aufbaut
   - **Reihenfolge:** nach Teilstufe 5a (Andreas, 22.12.2026: reiner Umbau im Inneren, 5a bringt
-    zuerst den Klang; gebraucht erst für die Lernhinweise)
+    zuerst den Klang; gebraucht erst für die Lernhinweise); außerdem nach dem Block „Begleitfigur
+    Boogie“ (Andreas, 22.12.2026)
 - **Punkte:**
   - [ ] Tabelle anlegen, drei Stellen umstellen (Claude Code)
   - [ ] Vergleich vorher/nachher und Prüfwerkzeuge (Claude Code)
   - [ ] Test durch Andreas
-- **Nächster Handgriff:** Claude Code: nach Teilstufe 5a (Entscheidung Andreas, 22.12.2026); bis dahin nicht beginnen
+- **Nächster Handgriff:** Claude Code: nach den Blöcken Stufe 5 (5c) und „Begleitfigur Boogie“; bis dahin nicht beginnen
 - **Wartet auf Andreas:** –
 - **Wo:** `pentatonik/index.html`
 - **Nicht gesichert:** –
@@ -177,6 +214,8 @@ erledigte Aufgaben in `ARCHIV.md`.
 - **Auftrag:** (Chat, 17.12.2026; Befund 1 PR #16, Teilstufen 5a und 5b erledigt am 22.12.2026) 5c
   wie unter „Fertig, wenn“, jeweils erst nach Merge der vorigen Teilstufe, eigener Branch und PR mit
   Testanleitung. Bei Lizenzzweifeln oder wenn eine Quelle nicht passt: unten fragen statt selbst wählen
+  Dazu (Chat, 22.12.2026, 22:50): Artikel 5 „Der Blues“ ergänzt (Abschnitt 6: Septime, verschiebbare
+  Form, Chuck Berry; Abschnitt 7: Shuffle in der App); im PR von 5c neu einbetten.
   Dazu (Chat, 22.12.2026): Sobald 5b fertig ist, passt der Chat Abschnitt 8 des
   Artikels an (Schlagmuster und Shuffle in der App)
 - **Fragen an den Chat:**

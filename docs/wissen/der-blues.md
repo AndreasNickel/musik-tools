@@ -173,6 +173,45 @@ A|-0-0-0-0-0-0-0-0-|     D|-0-0-0-0-0-0-0-0-|     E|-0-0-0-0-0-0-0-0-|
 Jedes Zahlenpaar im Shuffle spielen (lang – kurz). Finger: 1 auf dem 2. Bund, 3 auf dem 4. Bund.
 Mit Dämpfen der rechten Hand (Handballen leicht auf den Saiten) klingt es kompakter.
 
+### Mit Septime: Quinte – Sexte – Septime – Sexte
+
+Rollender und „bluesiger“ wird die Figur, wenn man nach der Sexte noch die **kleine Septime**
+dazunimmt und wieder zurückgeht. Der kleine Finger greift dafür einen Bund weiter:
+
+```
+A7 (A-Saite leer)
+D|-2-2-4-4-5-5-4-4-|
+A|-0-0-0-0-0-0-0-0-|
+   5   6   ♭7  6
+```
+
+Quinte, Sexte und kleine Septime lassen sich auch in anderer Reihenfolge und in anderen Rhythmen
+kombinieren; die Grundform oben ist der Ausgangspunkt.
+
+### Verschiebbar für jede Tonart
+
+Wo keine leere Bass-Saite passt, greift man den Grundton mit dem Zeigefinger. Mit dem Grundton auf
+der tiefen E-Saite im Bund *n* liegen die Töne auf der A-Saite:
+
+| Ton | Bund auf der A-Saite | Finger |
+|---|---|---|
+| Quinte | *n* + 2 | 3 |
+| Sexte | *n* + 4 | 4 (kleiner Finger) |
+| kleine Septime | *n* + 5 | 4, gestreckt |
+
+Beispiel G (Grundton E-Saite, 3. Bund): A-Saite 5 – 7 – 8 – 7. Mit dem Grundton auf der A-Saite gilt
+dasselbe eine Saite höher. Die Septime ist ein weiter Griff; anfangs reicht die Form mit Quinte und
+Sexte.
+
+### Woher die Figur kommt
+
+Die Figur ahmt die linke Hand des Boogie-Woogie-Klaviers nach. **Chuck Berry** übertrug die
+Begleitlinien seines Pianisten Johnnie Johnson auf die Gitarre; von ihm stammt der Klang, den man
+aus „Johnny B. Goode“ oder „Roll Over Beethoven“ kennt, und später unter anderem Status Quo zum
+Markenzeichen machte. Eine Besonderheit bei Berry: Oft spielte er die Figur in **geraden Achteln**,
+während Schlagzeug und Klavier im Shuffle blieben – genau diese Reibung treibt den frühen
+Rock'n'Roll an. Es lohnt sich, beide Spielweisen auszuprobieren.
+
 ---
 
 ## 7. Zum Ausprobieren in der App
@@ -184,9 +223,8 @@ Mit Dämpfen der rechten Hand (Handballen leicht auf den Saiten) klingt es kompa
    Akkordtöne von A7, D7 und E7 wandern, während die Tonleiter bleibt – genau die Tabelle aus
    Abschnitt 5.
 3. **Vorlage „Moll-Blues“** in A-Moll zum Vergleich.
-4. Den **Shuffle** kann die App noch nicht abspielen; er kommt mit Schlagmustern und Backing Tracks.
-   Bis dahin: das Metronom auf ein ruhiges Tempo stellen und das Muster aus Abschnitt 6
-   selbst dazu spielen.
+4. **Shuffle hören:** In der Fußleiste „Shuffle“ statt „gerade“ wählen und die Folge mit dem
+   Schlagmuster „Shuffle“ abspielen; dazu die Figur aus Abschnitt 6 selbst mitspielen.
 
 ---
 
@@ -222,6 +260,17 @@ Mit Dämpfen der rechten Hand (Handballen leicht auf den Saiten) klingt es kompa
 - Guitar Player: How to Play the Blues – Shuffle als lang-kurz mit Triolengefühl; Muster aus Quinte
   und Sexte vom Boogie-Woogie-Klavier; Moll-Blues „The Thrill Is Gone“.
   https://www.guitarplayer.com/technique/how-to-play-the-blues-chords-patterns-and-fills-for-major-and-minor-blues
+- Guitar Instructor: Chuck Berry – übertrug die Boogie-Woogie-Linien seines Pianisten Johnnie
+  Johnson auf die Gitarre, Rhythmen aus Quinte und Sexte. https://www.guitarinstructor.com/chuckberry
+- Guitar Techniques (Pressreader): Rock'n'Roll Rhythm – Wechsel A5/A6 ahmt die linke Hand des
+  Boogie-Woogie-Pianisten nach (Chuck Berry, Status Quo); bei „Johnny B. Goode“ Gitarre in geraden
+  Achteln, Rhythmusgruppe im Swing. https://www.pressreader.com/australia/guitar-techniques/20150320/282007555869194
+- Guitar Pro Blog: Chuck Berry Boogie Rhythm – Quinte, Sexte und kleine Septime in beliebiger
+  Reihenfolge und verschiedenen Rhythmen.
+  https://www.guitar-pro.com/blog/p/44414-chuck-berry-boogie-rhythm-pickup-music-playthrough
+- Yamaha Hub: Five tips for playing rock and roll piano – Wechsel Quinte–Sexte bei Gitarre und
+  Klavier, linke Hand aus dem Boogie-Woogie. https://hub.yamaha.com/keyboards/k-how-to/five-tips-for-playing-rock-and-roll-piano/
 
-Abschnitte 3, 5 (Tabelle) und 6 (Tabulatur) sind allgemeines Lehrbuchwissen bzw. eigens für diesen
-Artikel ausgearbeitet und nicht eigens belegt.
+Abschnitte 3, 5 (Tabelle) und 6 (Tabulaturen, verschiebbare Form mit Fingersatz) sind allgemeines
+Lehrbuchwissen bzw. eigens für diesen Artikel ausgearbeitet und nicht eigens belegt; ebenso die
+Nennung von „Roll Over Beethoven“ als Beispiel.
