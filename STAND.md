@@ -92,7 +92,7 @@ erledigte Aufgaben in `ARCHIV.md`.
     nachladen); die Testanleitung nennt den Befehl und die Adresse
   - **Instrumente:** Akustikgitarre (Stahlsaiten), E-Gitarre, Klavier. Quellen: tonejs-instruments
     (Samples CC-BY 3.0; E-Gitarre ursprünglich Karoryfer, CC-BY 4.0), Klavier Salamander Grand Piano
-    (seit 2022 gemeinfrei) oder die Klavier-Samples aus tonejs-instruments. Lizenz jeder Quelle vor
+    (**CC BY 3.0**, nicht gemeinfrei – berichtigt vom Chat am 22.12.2026 nach Frage 1) oder die Klavier-Samples aus tonejs-instruments. Lizenz jeder Quelle vor
     dem Einbau prüfen und in `README.md` festhalten; in den Einstellungen „Klänge und Urheber“ mit
     Namensnennung
   - **Sparsam:** ein Ton je kleiner Terz, eine Lautstärkestufe, komprimiert (Format, das
@@ -108,9 +108,15 @@ erledigte Aufgaben in `ARCHIV.md`.
     Klänge erscheinen in der Klangauswahl neben den mitgelieferten. Zuerst ein Probeeinbau mit drei
     Tönen
   - **Schlagmuster (B-10):** ↓↑ im Takt-Raster (Schläge der Taktart aus Stufe 4, Unterteilung in
-    Achtel), Vorlagen Pop, Reggae, Funk, Walzer, Shuffle; eigene Eingabe als Text (z. B.
+    Achtel **oder Sechzehntel**), Vorlagen Pop, Reggae, Funk, Walzer, Shuffle; eigene Eingabe als Text (z. B.
     `↓ ↓↑ ↑↓↑` oder `D DU UDU`); Abschlag von tief nach hoch, Aufschlag umgekehrt, leicht versetzt;
-    Anzeige wie in der Skizze (Bildschirm 2). Im Einstieg „Lied“ spielt die Folge mit dem Muster
+    Anzeige wie in der Skizze (Bildschirm 2). Im Einstieg „Lied“ spielt die Folge mit dem Muster.
+    **Dazu (Andreas, 22.12.2026, nach Artikel 9 „Rhythmus und Groove“):** Zeichen im Raster wie im
+    Artikel, Abschnitt 4 und 5: `↓`/`D`, `↑`/`U`, `–` Luftschlag, **`x` gedämpfter Anschlag** (kurzes
+    „tschk“, für Funk und den kurzen Reggae-Skank), **`>` Betonung** (lauter, z. B. Backbeat);
+    **tiefe und hohe Saiten getrennt** anschlagbar (Walzer: auf 1 nur die tiefen Saiten, auf 2 und
+    3 die hohen). Die Vorlagen folgen den Tabellen in Abschnitt 5 des Artikels (Viertel, Pop
+    `D DU UDU`, Rock mit Backbeat, Reggae-Skank, Funk in Sechzehnteln, Walzer, Shuffle)
   - **Shuffle:** Schalter „gerade | Shuffle“ für Schlagmuster, Akkordfolge und Metronom (Achtel
     lang–kurz im Triolenverhältnis)
   - Funktioniert in Edge und iPad-Safari, offline; README ergänzt
@@ -135,10 +141,13 @@ erledigte Aufgaben in `ARCHIV.md`.
   - [ ] 5c umsetzen (Claude Code), Test, mergen
 - **Nächster Handgriff:** Andreas: PR #19 am Laptop testen (mit Ton) und über die E-Gitarre entscheiden;
   dann mergen, iPad; danach 5b. Jederzeit: Probeaufnahme nach `docs/eigene-samples.md` (drei Töne E2, E4, E5)
-- **Wartet auf Andreas:** Freigabe Zusatz im Auftrag (Artikel 9 in PR #19 einbetten); Test PR #19 (Laptop, mit Ton); Entscheidung E-Gitarre (Lizenz Karoryfer)
+- **Wartet auf Andreas:** Test PR #19 (Laptop, mit Ton); Entscheidung E-Gitarre (Lizenz Karoryfer)
 - **Wo:** Branch `klang-5a` (PR #19); `pentatonik/` (`klang/`, `sw.js`), `werkzeuge/klang_holen.py`, `README.md`; später `samples-roh/`
 - **Nicht gesichert:** –
-- **Auftrag:** (Chat, 17.12.2026; Befund 1 PR #16 und Teilstufe 5a erledigt am 22.12.2026) 5b und 5c
+- **Auftrag:** (Chat, 22.12.2026) Artikel 9 noch in PR #19 einbetten (freigegeben; dabei alle Artikel aus
+  `docs/wissen/` neu einbetten, drei Kopfzeilen verlinken jetzt auf Artikel 9). 5b mit den Zusätzen unter
+  „Schlagmuster“ (Raster in Sechzehnteln, `x`, `>`, tiefe/hohe Saiten).
+  (Chat, 17.12.2026; Befund 1 PR #16 und Teilstufe 5a erledigt am 22.12.2026) 5b und 5c
   wie unter „Fertig, wenn“, jeweils erst nach Merge der vorigen Teilstufe, eigener Branch und PR mit
   Testanleitung. Bei Lizenzzweifeln oder wenn eine Quelle nicht passt: unten fragen statt selbst wählen
   Dazu (Chat, 22.12.2026): neuen Artikel `docs/wissen/rhythmus-und-groove.md` (Nr. 9) im PR von 5a mit
