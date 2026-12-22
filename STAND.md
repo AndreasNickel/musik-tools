@@ -155,15 +155,16 @@ erledigte Aufgaben in `ARCHIV.md`.
         „▶ Anschlag“, „▶ Ton für Ton“, „▶ Skala“, Griffbrett-Punkt, „▶ Folge abspielen“ wirklich an (ohne
         Fix 3 von 15 ohne Ton, mit Fix 15 von 15); frühere Prüfungen ohne neue Fehler; Regel in
         `pentatonik/README.md`
-  - [ ] Nachtest PR #20 am Laptop (Andreas, Schritte 0–3), mergen, dann iPad (Schritte 1–6 aus PR #19
-        und offline, dazu „▶ Anschlag“ bei allen drei Klängen)
+  - [x] Nachtest PR #20 am Laptop (Andreas, 22.12.2026) in Ordnung; gemergt (`5122bb7`), Pages
+        veröffentlicht und gleich mit `main`
+  - [ ] iPad (Andreas): Schritte 1–6 aus PR #19 und offline, dazu „▶ Anschlag“ bei allen drei Klängen
   - [ ] 5b umsetzen (Claude Code), Test, mergen
   - [ ] Probeaufnahme mit drei Tönen (Andreas, jederzeit)
   - [ ] 5c umsetzen (Claude Code), Test, mergen
-- **Nächster Handgriff:** Andreas: PR #20 am Laptop nachtesten (Server auf Port 8080), dann mergen,
-  iPad; danach 5b. Jederzeit: Probeaufnahme nach `docs/eigene-samples.md` (drei Töne E2, E4, E5)
-- **Wartet auf Andreas:** Nachtest PR #20 (Laptop, Schritte 0–3)
-- **Wo:** Branch `anschlag-fix` (PR #20; PR #19 gemergt); `werkzeuge/abspielen_pruefen.py`; `pentatonik/` (`klang/`, `sw.js`), `werkzeuge/klang_holen.py`, `README.md`; später `samples-roh/`
+- **Nächster Handgriff:** Andreas: iPad-Test (Schritte 1–6 aus PR #19, offline, „▶ Anschlag“); danach
+  Claude Code: 5b. Jederzeit: Probeaufnahme nach `docs/eigene-samples.md` (drei Töne E2, E4, E5)
+- **Wartet auf Andreas:** iPad-Test nach PR #19 und PR #20
+- **Wo:** `main` (PR #19 und PR #20 gemergt); `werkzeuge/abspielen_pruefen.py`; `pentatonik/` (`klang/`, `sw.js`), `werkzeuge/klang_holen.py`, `README.md`; später `samples-roh/`
 - **Nicht gesichert:** –
 - **Auftrag:** (Chat, 22.12.2026; Artikel 9 und Befund 1 zu PR #19 erledigt am 22.12.2026) 5b mit den Zusätzen unter
   „Schlagmuster“ (Raster in Sechzehnteln, `x`, `>`, tiefe/hohe Saiten).
