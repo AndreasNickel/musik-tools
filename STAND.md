@@ -73,6 +73,45 @@ erledigte Aufgaben in `ARCHIV.md`.
 - **Auftrag:**
 - **Fragen an den Chat:**
 
+### Skalen & Akkorde – Backing Tracks: Bass, Schlagzeug, Stil
+- **Zustand:** geplant
+- **Tool:** Skalen & Akkorde – Griffbrett
+- **Seit:** 22.12.2026 · **Zuletzt:** 22.12.2026
+- **Schlagworte:** Backing Track, Bass, Schlagzeug, Stil, Mischpult, Üben, Teile, Wiederholung
+- **Ziel:** Zu einer Akkordfolge spielt die App eine einfache Band: Bass, Schlagzeug und Begleitung im
+  gewählten Stil, jede Spur einzeln laut, leise oder stumm, damit Andreas dazu spielen und solieren kann
+  (Anforderungen C-06, D-08, Rest von A-05; Idee „Backing Tracks“ vom 14.12.2026, dort Stufe 5
+  „Schlagzeug“; Wunsch Andreas, 22.12.2026: Bass und Schlagzeug)
+- **Fertig, wenn:**
+  - **Reihenfolge:** nach dem Block „Begleitfigur Boogie“, vor dem Block „Tabelle der Grundformen“ und vor
+    Stufe 6 „Griffbrett lernen“ (Andreas, 22.12.2026)
+  - **In drei Teilstufen**, jede mit eigenem Branch, PR, Testanleitung und Test durch Andreas:
+    - **BT-1 Bass:** Bassfiguren als Daten im Format der Begleitfigur Boogie (Stufen über dem Grundton je
+      Zählzeit): nur Grundton, Wechselbass (Grundton – Quinte), Boogie; Walking Bass vorsehen. Bass-Samples
+      aus freier Quelle, Lizenz vor dem Einbau prüfen und in „Klänge und Urheber“
+    - **BT-2 Schlagzeug:** ein Groove je Stil, passend zu den Schlagmuster-Vorlagen (Pop, Rock mit
+      Backbeat, Shuffle, Reggae One Drop, Funk, Walzer; siehe Artikel 9); Bassdrum, Snare, Hi-Hat;
+      Schlagzeug-Samples aus freier Quelle, Lizenz prüfen
+    - **BT-3 Stil und Mischpult:** Ein Stil wählt Schlagmuster, Begleitfigur, Bass und Schlagzeug zusammen;
+      Lautstärke und Stumm je Spur (Gitarre, Bass, Schlagzeug); Teile, Wiederholungen und Stopps in der
+      Folge (Rest von A-05)
+  - Läuft mit Metronom-Tempo, Taktart, Vorzähler, gerade/Shuffle, Kapo und Transponieren; Griffbild und
+    Zieltöne wechseln mit; offline; README ergänzt
+- **Grenzen:** klingt wie eine Begleitautomatik, nicht wie eine Band; keine Fills und Variationen außer
+  einem einfachen Übergang am Teilende (falls leicht); kein Export als Audiodatei
+- **Punkte:**
+  - [ ] Stile und Grooves im Chat festlegen (Tabelle wie in Artikel 9), mit Andreas nach Gehör nachbessern
+  - [ ] BT-1 umsetzen (Claude Code), Test, mergen
+  - [ ] BT-2 umsetzen (Claude Code), Test, mergen
+  - [ ] BT-3 umsetzen (Claude Code), Test, mergen
+- **Nächster Handgriff:** Chat: Stile und Grooves festlegen, sobald „Begleitfigur Boogie“ läuft; Claude Code:
+  nicht vorher beginnen
+- **Wartet auf Andreas:** –
+- **Wo:** `pentatonik/`, `werkzeuge/`
+- **Nicht gesichert:** –
+- **Auftrag:**
+- **Fragen an den Chat:**
+
 ### Skalen & Akkorde – Akkordtypen: eine Tabelle der Grundformen
 - **Zustand:** geplant
 - **Tool:** Skalen & Akkorde – Griffbrett
@@ -91,8 +130,8 @@ erledigte Aufgaben in `ARCHIV.md`.
   - Eigener Branch und PR mit Testanleitung; README (Weichen, „Eine Stelle je Regel“)
   - **Vor** der Idee „Erklären statt still schlucken“ (`IDEEN.md`), die auf diese Stelle aufbaut
   - **Reihenfolge:** nach Teilstufe 5a (Andreas, 22.12.2026: reiner Umbau im Inneren, 5a bringt
-    zuerst den Klang; gebraucht erst für die Lernhinweise); außerdem nach dem Block „Begleitfigur
-    Boogie“ (Andreas, 22.12.2026)
+    zuerst den Klang; gebraucht erst für die Lernhinweise); außerdem nach den Blöcken „Begleitfigur
+    Boogie“ und „Backing Tracks“ (Andreas, 22.12.2026)
 - **Punkte:**
   - [ ] Tabelle anlegen, drei Stellen umstellen (Claude Code)
   - [ ] Vergleich vorher/nachher und Prüfwerkzeuge (Claude Code)
@@ -218,6 +257,14 @@ erledigte Aufgaben in `ARCHIV.md`.
         `docs/wissen/README.md`, Artikel 11 mit „Warum nicht sechs Töne?“, Wörterbuch in jedem Kopf verlinkt,
         0 interne Verweise; in Edge alle 13 ohne rohes Markdown, alle Links auflösbar); Testanleitung um Schritt
         „Nachschlagen“ ergänzt, Teil 2 in den späteren PR verschoben
+  - [x] Befund 1 zu PR #22 (Andreas, 22.12.2026, Artikel 5 in der App): Tabulaturen erscheinen als
+        Fließtext mit ``` davor und dahinter („gruselig“). Prüfung im Chat: `mdArtikel` kennt keine
+        Codeblöcke (```…```); betroffen sind Artikel 5 (Tabulaturen), 7 und 12
+  - [ ] Befund 1 beheben, noch in PR #22 (Entscheidung Chat, 22.12.2026): Codeblöcke zwischen ``` werden
+        als Block in Festbreitenschrift gezeigt, Zeilen und Leerzeichen bleiben erhalten (`<pre>`), bei
+        schmalem Bildschirm waagerecht scrollbar statt umbrechen, Schrift etwas kleiner als der Fließtext;
+        heller Hintergrund wie bei den Tabellen. Prüfung im Einbau-Werkzeug: kein ``` mehr im Ergebnis.
+        Testschritt: Artikel 5, Abschnitt 6 – Tabulaturen sauber untereinander, Saiten bündig
   - [ ] Test PR #22 Teil 1 am Laptop (Andreas, Schritte 0–4, dazu „Nachschlagen“: 13 Artikel, Wörterbuch
         verlinkt), dann **mergen ohne Probeeinbau** und iPad (Entscheidung Chat, 22.12.2026, auf Wunsch von
         Andreas: Die Aufnahme dauert noch und soll nichts aufhalten)
@@ -226,10 +273,11 @@ erledigte Aufgaben in `ARCHIV.md`.
 - **Nächster Handgriff:** Andreas: PR #22 testen (Schritte 0–4 mit 1 und 1a „Nachschlagen“, Server Port 8080),
   dann mergen ohne Probeeinbau, iPad. Probeaufnahme später (eigener PR). Danach Chat: B-10 in `docs/anforderungen.md`;
   dann Block „Begleitfigur Boogie“
-- **Wartet auf Andreas:** Test PR #22 (Schritte 0–4); Probeaufnahme (ohne Eile)
+- **Wartet auf Andreas:** – (Test PR #22 nach Befund 1); Probeaufnahme (ohne Eile)
 - **Wo:** Branch `klang-5c` (PR #22); `werkzeuge/eigene_klaenge.py`; `werkzeuge/abspielen_pruefen.py`; `pentatonik/` (`klang/`, `sw.js`), `werkzeuge/klang_holen.py`, `README.md`; später `samples-roh/`
 - **Nicht gesichert:** –
-- **Auftrag:**
+- **Auftrag:** (Chat, 22.12.2026, 23:45) Befund 1 zu PR #22 (Codeblöcke) beheben wie unter „Punkte“, im
+  selben Branch; Andreas testet danach weiter. Nicht mergen, bevor er den Test abgeschlossen hat
 - **Fragen an den Chat:**
   1. **Salamander Grand Piano nicht gemeinfrei** (Lizenzprüfung 5a, 22.12.2026): Laut SFZ Instruments
      und dem Repo der Version 3 steht es unter CC BY 3.0, nicht „seit 2022 gemeinfrei“ wie unter
