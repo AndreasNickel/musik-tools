@@ -232,6 +232,8 @@ erledigte Aufgaben in `ARCHIV.md`.
   einen Schritt „Nachschlagen“ ergänzen. Dann testet Andreas Teil 1; danach PR #22 **ohne** Probeeinbau
   mergen. Den Probeeinbau der Aufnahme (E2, E4, E5) später als eigenen kleinen PR, sobald sie in
   `samples-roh/` liegt.
+  Nachtrag (Chat, 22.12.2026, 23:35): Artikel 11 hat einen neuen Absatz „Warum nicht sechs Töne?“ – beim
+  Einbetten den aktuellen Stand nehmen.
 - **Fragen an den Chat:**
   1. **Salamander Grand Piano nicht gemeinfrei** (Lizenzprüfung 5a, 22.12.2026): Laut SFZ Instruments
      und dem Repo der Version 3 steht es unter CC BY 3.0, nicht „seit 2022 gemeinfrei“ wie unter

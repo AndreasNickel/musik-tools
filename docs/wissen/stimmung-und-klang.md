@@ -120,6 +120,19 @@ gut auf:
 davon sieben, mit ungleichen Schritten (Ganz- und Halbtöne). Daher kommt auch, dass zwischen E und F
 und zwischen H und C kein Ton liegt (siehe [Tonleitern und Tonarten](tonleitern-und-tonarten.md)).
 
+**Warum nicht sechs Töne?** Das hat man tatsächlich versucht. Im Mittelalter lernte man Musik mit
+sechs Tönen, C D E F G A, gesungen als „ut re mi fa sol la“ (daher unser „do re mi“). Diese Reihe
+nannte man **Hexachord**; beschrieben hat sie Guido von Arezzo um das Jahr 1030. Ihr fehlt aber das
+H – und damit zweierlei: der **Leitton**, der einen Halbton unter dem C liegt und hörbar zu ihm
+hinzieht, und der **G-Dur-Akkord** (G – H – D), der nach Hause zum C drängt. Außerdem klafft zwischen
+A und C eine Lücke von drei Halbtönen. Erst mit dem siebten Ton ist die Leiter lückenlos. Die Silbe
+für den siebten Ton (si, heute ti oder einfach H) kam erst viel später dazu.
+
+Die andere Möglichkeit, sechs gleich große Ganztonschritte (C – D – E – Fis – Gis – Ais), heißt
+**Ganztonleiter**. Weil alle Schritte gleich sind, gibt es darin keine Quinte, keinen Dur- oder
+Moll-Akkord und keinen Ton, der nach Zuhause klingt. Sie wirkt schwebend und traumartig; Komponisten
+wie Claude Debussy setzen sie genau dafür ein.
+
 Zwölf ist allerdings keine Naturkonstante: Andere Musikkulturen teilen die Oktave anders, etwa mit
 Tonstufen zwischen den Halbtönen.
 
@@ -257,11 +270,17 @@ Die Tonhöhe bleibt jedes Mal gleich – nur die Mischung der Obertöne ändert 
   60 Cent über den ganzen Tonumfang. https://ccrma.stanford.edu/~jos/waveguide/Stiff_Piano_Strings.html
 - Joe Wolfe (UNSW): How do woodwind instruments work? / Pipes and harmonics – offenes Rohr (Flöte),
   Kegel (Oboe), geschlossenes Rohr (Klarinette, ungerade Teiltöne). https://newt.phys.unsw.edu.au/jw/pipes.html
+- Wikipedia (englisch): Hexachord / Ut queant laxis – Guido von Arezzo, um 1030, ut re mi fa sol la mit
+  dem Halbton zwischen mi und fa; Silbe für den siebten Ton erst im 18. Jahrhundert.
+  https://en.wikipedia.org/wiki/Hexachord
+- Wikipedia (englisch): Whole tone scale – Debussy, „Voiles“ fast ganz in einer Ganztonleiter.
+  https://en.wikipedia.org/wiki/Whole_tone_scale
 - Kai Siedenburg (2019): Specifying the perceptual relevance of onset transients for musical
   instrument identification, JASA 145(2), 1078–1087 – Weglassen schneller Einschwinganteile nur 6 %
   schlechter; langsamer Aufbau der Teiltöne wichtiger. https://oops.uni-oldenburg.de/id/eprint/3951
 
-Nicht eigens belegt bzw. daraus abgeleitet: die Begriffserklärungen in Abschnitt 0 (Stimmton 440 Hz,
+Nicht eigens belegt bzw. daraus abgeleitet: die Folgerungen zum Hexachord (Leitton, G-Dur, Lücke) und
+zur Ganztonleiter, die Begriffserklärungen in Abschnitt 0 (Stimmton 440 Hz,
 Schwebung beim Stimmen, Hörbarkeit von Unterschieden ab einigen Cent), die Teilton-Tabelle der
 E-Saite, Helmholtz als Urheber der Schwebungs-Erklärung und der Hinweis auf neuere Forschung, die
 kleine Terz mit 316 Cent, das Verhalten von Chören, die vereinfachte Erklärung des Stimmvorgangs beim
