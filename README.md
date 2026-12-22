@@ -692,6 +692,7 @@ Neue Versionen lädt die App bei Internetverbindung im Hintergrund und übernimm
 | `../docs/anforderungen.md` | Personen, Anforderungen und Grundgerüst der Oberfläche (Umbau in Stufen) |
 | `../werkzeuge/akkordtypen_einbauen.py` | kopiert `docs/akkordtypen.md`, `docs/skalen.md`, `docs/griffe-gaengig.md` und `docs/wissen/*.md` unverändert in `index.html` (Blöcke `mdAkkordtypen`, `mdSkalen`, `mdGriffe`, `mdWissen`); prüft vorher die Artikel auf interne Verweise (`docs/`, `.py`, `STAND`, „Chat“, `.md`-Dateien, die kein Artikel sind; Adressen ausgenommen) und meldet sie mit Datei und Zeile (Exitcode 1, eingebettet wird trotzdem; Befund 4); `--pruefen` prüft nur |
 | `../werkzeuge/hilfe_pruefen.py` | prüft die Beispiele der Hilfe „?“ (`TEXTE.hilfe`) gegen die App selbst: öffnet `index.html` unsichtbar in Edge, gibt jedes Beispiel in das echte Feld ein (Folge: ganze Zeile; Akkordname: jedes Beispiel einzeln), bestätigt mit Enter und meldet, was die App nicht lesen kann (Exitcode 1); nach jeder Änderung an der Hilfe oder an der Akkorderkennung ausführen (Antwort 6 des Chats, 21.12.2026) |
+| `../werkzeuge/abspielen_pruefen.py` | prüft die Abspielknöpfe mit echten Mausklicks: öffnet `index.html` unsichtbar in Edge und klickt je Klang (Gitarre, E-Gitarre, Klavier) „▶ Anschlag“, „▶ Ton für Ton“, „▶ Skala“, einen Punkt auf dem Griffbrett und „▶ Folge abspielen“ (Vorlage „12-Takt-Blues“) an; geprüft wird, dass Töne mit dem gewählten Klang im Protokoll der App landen und kein Skriptfehler auftritt (wie es klingt, prüft es nicht); Exitcode 1, wenn ein Knopf nicht spielt |
 | `../werkzeuge/klang_holen.py` | holt die Samples von tonejs-instruments (fester Commit), ein Ton je kleiner Terz je Instrument, prüft MP3 und legt sie mit Prüfsumme im Namen in `pentatonik/klang/<Satz>/` ab; schreibt `klangsaetze.json`; holt nur Fehlendes, löscht nichts (meldet überzählige Dateien); `--pruefen` prüft JSON und Dateien (Exitcode 1) |
 | `../werkzeuge/griffe_pruefen.py` | prüft `docs/griffe-gaengig.md` (jeder Griff ergibt die Töne seines Akkords, weggelassene reine Quinte erlaubt; Finger passen zu den Bünden, auch bei den anderen Fingersätzen im Hinweis; Barré ohne Leersaite darunter); läuft beim Einbauen mit, meldet statt still zu korrigieren (Exitcode 1) |
 
@@ -787,4 +788,7 @@ Urheber“ mit drei Instrumenten, Lizenz und neun Links; Service Worker speicher
 neu laden ohne Netz spielt Samples aus dem Speicher; Update-Prüfung lädt die App-Dateien, aber
 keinen Ton neu; `file://` spielt den Rückfall und meldet es; Lautstärke Sample gegen Rückfall
 gemessen; Knopf „E-Gitarre“ passt bei 390, 820 und 1280 px; frühere Prüfungen ohne neue Fehler);
-Laptop und iPad offen.
+Laptop (Andreas, 22.12.2026) mit Befund 1. Befund 1 zu PR #19, Knopf „▶ Anschlag“ spielt nichts
+(22.12.2026; der Fehler war schon vor PR #19 da, die Prüfungen hatten `anschlag()` direkt aufgerufen):
+`werkzeuge/abspielen_pruefen.py` mit echten Mausklicks, vor dem Fix 3 von 15 Knöpfen ohne Ton
+(„▶ Anschlag“ bei allen drei Klängen), danach 15 von 15; frühere Prüfungen ohne neue Fehler.
