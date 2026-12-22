@@ -2,6 +2,7 @@
 
 *Nachschlagewerk Musiktheorie · Artikel 8 · Stand: 22.12.2026 · mit Quellen*
 
+**Fachwörter** erklärt das [Kleine Wörterbuch](kleines-woerterbuch.md).
 **Vorher hilfreich:** [Intervalle](intervalle.md) (Terzen, Quinte, Septime, die Zahlen 9, 11, 13),
 [Tonleitern und Tonarten](tonleitern-und-tonarten.md).
 **Danach passt:** [Wie Akkorde zusammenspielen](wie-akkorde-zusammenspielen.md), [Melodie und Akkord:
@@ -84,13 +85,16 @@ der blaue Punkt (die Terz).
 Setzt man auf einen Dreiklang noch eine Terz, kommt die **Septime** dazu. Für Gitarristen und im
 Jazz sind fünf Septakkorde die wichtigsten:
 
+Die Spalte rechts nennt die **Stufe**: die wievielte Note der Tonleiter der Grundton des Akkords ist
+(I = 1. Ton, in C-Dur C; V = 5. Ton, G). Mehr dazu in [Wie Akkorde zusammenspielen](wie-akkorde-zusammenspielen.md).
+
 | Akkord | Symbol | in C | Bauplan | Wo er typisch vorkommt |
 |---|---|---|---|---|
 | großer Septakkord | `Cmaj7` (`CΔ`, `Cj7`) | C – E – G – H | Dur + große Septime | Stufe I und IV in Dur, weich, „jazzig“ |
 | Dominantseptakkord | `C7` | C – E – G – B | Dur + kleine Septime | Stufe V, drängt zur Auflösung; Blues |
 | Moll-Septakkord | `Cm7` | C – Es – G – B | Moll + kleine Septime | Stufe II, III, VI in Dur |
 | halbvermindert | `Cm7♭5` (`Cø`) | C – Es – Ges – B | vermindert + kleine Septime | Stufe VII in Dur, Stufe II in Moll |
-| vermindert | `C°7` (`Cdim7`) | C – Es – Ges – Heses (klingt A) | vermindert + verminderte Septime | Durchgang, Ersatz für die Dominante |
+| vermindert | `C°7` (`Cdim7`) | C – Es – Ges – Heses (klingt A) | vermindert + verminderte Septime | Durchgang, Ersatz für die Dominante (den Akkord auf der V. Stufe) |
 
 **Die wichtigste Leseregel:** Eine **7 allein bedeutet immer die kleine Septime**. Die große
 Septime muss eigens gekennzeichnet werden – mit `maj7`, `Δ` oder in deutscher Jazz-Schreibweise

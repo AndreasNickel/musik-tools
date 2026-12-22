@@ -2,6 +2,7 @@
 
 *Nachschlagewerk Musiktheorie · Artikel 4 · Stand: 17.12.2026 · mit Quellen*
 
+**Fachwörter** erklärt das [Kleine Wörterbuch](kleines-woerterbuch.md).
 **Vorher hilfreich:** [Wie Akkorde zusammenspielen](wie-akkorde-zusammenspielen.md) (Stufen,
 Funktionen, Zwischendominanten) und [Typische Akkordfolgen](typische-akkordfolgen.md).
 **Danach passt:** [Tonleitern und Tonarten](tonleitern-und-tonarten.md), Kirchentonarten in der Praxis (geplant).
@@ -54,7 +55,7 @@ Alle Beispiele in **C-Dur**; der geänderte Ton steht dabei.
 
 | Akkord | in C | geänderter Ton | Wirkung | typisch |
 |---|---|---|---|---|
-| **IVm** (Moll-Subdominante) | Fm | A → As | wehmütig, „bittersüß“ | vor der I, oft direkt nach IV |
+| **IVm** (Moll-Subdominante, also die IV. Stufe als Moll-Akkord) | Fm | A → As | wehmütig, „bittersüß“ | vor der I, oft direkt nach IV |
 | **♭VII** | B (B♭) | H → B | offen, rockig, „weit“ | Rock, Pop, Filmmusik |
 | **♭VI** | As | A → As | dramatisch, feierlich | vor ♭VII oder V |
 | **♭III** | Es | E → Es | kräftig, rockig | Rock, Blues-Rock |
@@ -73,7 +74,8 @@ kleine Schritt nach unten, der danach auf der Quinte der Tonika landet, macht de
 ### ♭VII – der Rock-Akkord
 
 Der Akkord einen Ganzton unter der Tonika klingt nach Weite und Freiheit, weil ihm der Leitton zur
-Tonika fehlt. Er ersetzt oft die Dominante.
+Tonika fehlt (der Leitton ist der Ton einen Halbton unter dem Grundton, in C-Dur das H; er „zieht“
+hörbar nach oben zum C). Er ersetzt oft die Dominante (den Akkord auf der V. Stufe, in C-Dur G).
 
 - **„Hey Jude“** (Beatles, F-Dur): Die lange Schlusspassage kreist um **F – Es – B – F**, also
   I – ♭VII – IV – I.
@@ -109,7 +111,8 @@ Auch Moll leiht sich etwas – aus Dur.
 
 ## 4. Auf der Gitarre: geliehene Akkorde mit Lagerfeuergriffen
 
-Viele geliehene Akkorde liegen bequem, wenn die Tonart gitarrenfreundlich ist.
+Viele geliehene Akkorde liegen bequem, wenn die Tonart gitarrenfreundlich ist. „Barré“ in der Tabelle
+heißt: Der Zeigefinger drückt quer über mehrere Saiten, wie ein beweglicher Sattel.
 
 | Tonart | IV → IVm | ♭VII | ♭VI – ♭VII – I |
 |---|---|---|---|
@@ -189,7 +192,8 @@ geliehener Akkord. Fühlt sich ein anderer Akkord wie „angekommen“ an, hat d
 3. **Rock mit ♭VII:** `A | G | D | A`; im Einstieg „Akkord“ unter „Akkord erklärt“ nachsehen, in
    welchen Tonarten G leitereigen ist – A-Dur ist nicht dabei.
 4. **Zieltöne über einem geliehenen Akkord** (Ansicht „Mehr“): Bei `E | A | Am | E` zeigt die App
-   über Am die Akkordtöne A, C, E. A und C liegen außerhalb der E-Dur-Pentatonik; das C ist der
+   über Am die Akkordtöne A, C, E. A und C liegen außerhalb der E-Dur-Pentatonik (der Fünftonleiter von E-Dur, siehe
+   [Tonleitern und Tonarten](tonleitern-und-tonarten.md)); das C ist der
    eigentlich neue Ton. Genau ihn sollte man im Solo über Am treffen.
 5. **Rückung:** Eine Folge einmal in G und einmal einen Halbton höher (Tonart +) abspielen. Eine
    Rückung mitten in einer Folge kann die App noch nicht; dafür braucht es die Teile, die mit den

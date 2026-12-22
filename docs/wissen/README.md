@@ -28,6 +28,11 @@ Strg+Umschalt+V).
 - **Kopfzeile und Belege ohne „Chat“** (festgelegt 22.12.2026): Kopfzeile
   `*Nachschlagewerk Musiktheorie · Artikel n · Stand: TT.MM.JJJJ · mit Quellen*`; was nicht belegt
   ist, steht am Ende als „nicht eigens belegt: …“. Wer einen Artikel geschrieben hat, steht nur hier
+- **Für Einsteiger lesbar** (festgelegt 23.12.2026, Anlass: „Stimmung und Klang“): Jeder Fachbegriff
+  und jede Einheit wird beim ersten Auftreten in Alltagssprache erklärt, möglichst mit einem Bezug zur
+  Gitarre (z. B. 100 Cent = ein Bund). Zahlen und Fachwörter nur, wenn sie danach verständlich sind;
+  physikalische Begründungen Schritt für Schritt statt in einem Satz; jeder Artikel verlinkt im Kopf auf das
+  Kleine Wörterbuch, neue Fachwörter kommen dort hinein
 
 ## Inhalt
 
@@ -45,6 +50,7 @@ Strg+Umschalt+V).
 | 10 | [Melodie und Akkord: harmonisieren](melodie-und-akkord.md) | mit Quellen |
 | 11 | [Stimmung und Klang](stimmung-und-klang.md) | mit Quellen |
 | 12 | [Kapo und Transponieren](kapo-und-transponieren.md) | mit Quellen |
+| 13 | [Kleines Wörterbuch](kleines-woerterbuch.md) | Kurzfassungen, verweist auf die Artikel |
 
 ## Geplante Themen (logische Reihenfolge)
 

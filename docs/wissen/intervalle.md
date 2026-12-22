@@ -2,6 +2,7 @@
 
 *Nachschlagewerk Musiktheorie · Artikel 6 · Stand: 17.12.2026 · mit Quellen*
 
+**Fachwörter** erklärt das [Kleine Wörterbuch](kleines-woerterbuch.md).
 **Vorher hilfreich:** nichts – der Artikel fängt bei null an.
 **Danach passt:** [Tonleitern und Tonarten](tonleitern-und-tonarten.md), [Wie ein Akkord gebaut ist](wie-ein-akkord-gebaut-ist.md).
 
@@ -110,7 +111,8 @@ nichts anderes als Grundton + Quinte (+ Oktave): auf der A-Saite im 5. Bund das 
 D-Saite im 7. Bund das A.
 
 **Die Regel mit der H-Saite** erklärt auch, warum sich Griffformen „verbiegen“, sobald sie über
-die G- und H-Saite reichen – und warum die Positionen der Pentatonik dort einen Bund versetzt sind.
+die G- und H-Saite reichen – und warum die Positionen der Pentatonik (der Fünftonleiter, siehe
+[Tonleitern und Tonarten](tonleitern-und-tonarten.md)) dort einen Bund versetzt sind.
 
 ---
 

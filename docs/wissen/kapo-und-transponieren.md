@@ -2,6 +2,7 @@
 
 *Nachschlagewerk Musiktheorie · Artikel 12 · Stand: 22.12.2026 · mit Quellen*
 
+**Fachwörter** erklärt das [Kleine Wörterbuch](kleines-woerterbuch.md).
 **Vorher hilfreich:** [Tonleitern und Tonarten](tonleitern-und-tonarten.md), [Intervalle](intervalle.md).
 **Danach passt:** [Melodie und Akkord: harmonisieren](melodie-und-akkord.md).
 
@@ -70,13 +71,15 @@ den **Klang** (was man hört). Im Kapo-Bund 3 ist der Griff C ein klingendes Es.
 ### Wozu man den Kapo nimmt
 
 - **Schwierige Tonart, leichte Griffe:** Ein Lied in Es-Dur (Es – As – B – Cm) spielt man mit Kapo im
-  3. Bund mit den Griffen von C-Dur (C – F – G – Am). Es klingt im Original, aber ohne Barrés.
+  3. Bund mit den Griffen von C-Dur (C – F – G – Am). Es klingt im Original, aber ohne Barrés (Griffe, bei denen der Zeigefinger
+  quer über alle Saiten drückt).
 - **Singlage anpassen:** Ist ein Lied zu tief, den Kapo in den 2. oder 3. Bund setzen und dieselben
   Griffe spielen.
 - **Klangfarbe:** Offene Griffe klingen voller als Barrégriffe. Mit Kapo bleiben die leeren Saiten
   erhalten. Weit oben (z. B. ab dem 7. Bund) klingt die Gitarre hell, fast wie eine Mandoline.
 - **Zwei Gitarren:** Spielt eine ohne Kapo (z. B. Griffe in G) und die andere mit Kapo im 7. Bund
-  (Griffe in C), klingen beide in G – aber in verschiedenen Lagen, und das klingt breiter.
+  (Griffe in C), klingen beide in G – aber in verschiedenen Lagen (Bereichen des Griffbretts), und das klingt
+  breiter.
 
 Ein Kapo ist also kein Anfänger-Hilfsmittel, sondern ein Werkzeug, das auch Profis ständig nutzen.
 

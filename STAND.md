@@ -214,17 +214,24 @@ erledigte Aufgaben in `ARCHIV.md`.
         mit erzeugtem Probeklang in einer Kopie der App; `abspielen_pruefen.py` 24/24 (mit eigenem Klang)
   - [x] Artikel 5, 8, 9 und neu 10–12 im PR #22 eingebettet (Claude Code, 22.12.2026; 12 Artikel, 0 interne Verweise)
   - [ ] Probeaufnahme mit drei Tönen (Andreas): `samples-roh/strat-clean.wav` mit E2, E4, E5 und `LIESMICH.txt`
-  - [ ] Probeeinbau in PR #22 (Claude Code, nach der Aufnahme)
-  - [ ] Test PR #22 am Laptop (Andreas; Teil 1 jetzt, Teil 2 nach dem Probeeinbau), mergen, iPad
-- **Nächster Handgriff:** Andreas: PR #22 Teil 1 testen (Schritte 0–4, Server Port 8080) und die Probeaufnahme machen
-  (`samples-roh/strat-clean.wav`, E2, E4, E5); dann Claude Code: Probeeinbau in PR #22; dann Teil 2 (Schritte 5–8),
-  mergen, iPad. Danach Chat: B-10 in `docs/anforderungen.md`; dann Block „Begleitfigur Boogie“
-- **Wartet auf Andreas:** Test PR #22 Teil 1 (Schritte 0–4); Probeaufnahme E2, E4, E5 in `samples-roh/`
+  - [ ] Artikel neu einbetten in PR #22 (Claude Code, **zuerst**, siehe Auftrag)
+  - [ ] Test PR #22 Teil 1 am Laptop (Andreas, Schritte 0–4, dazu „Nachschlagen“: 13 Artikel, Wörterbuch
+        verlinkt), dann **mergen ohne Probeeinbau** und iPad (Entscheidung Chat, 22.12.2026, auf Wunsch von
+        Andreas: Die Aufnahme dauert noch und soll nichts aufhalten)
+  - [ ] Probeeinbau später in einem eigenen kleinen PR (Claude Code, nach der Aufnahme), dann Teil 2 der
+        Testanleitung (Schritte 5–8)
+- **Nächster Handgriff:** Claude Code: Artikel in PR #22 neu einbetten; dann Andreas: Teil 1 testen (mit „Nachschlagen“),
+  mergen ohne Probeeinbau, iPad. Probeaufnahme später (eigener PR). Danach Chat: B-10 in `docs/anforderungen.md`;
+  dann Block „Begleitfigur Boogie“
+- **Wartet auf Andreas:** Test PR #22 Teil 1 (nach dem Einbetten); Probeaufnahme (ohne Eile)
 - **Wo:** Branch `klang-5c` (PR #22); `werkzeuge/eigene_klaenge.py`; `werkzeuge/abspielen_pruefen.py`; `pentatonik/` (`klang/`, `sw.js`), `werkzeuge/klang_holen.py`, `README.md`; später `samples-roh/`
 - **Nicht gesichert:** –
-- **Auftrag:** (Chat, 17.12.2026; 5a–5c und das Einbetten der Artikel erledigt am 22.12.2026) Rest:
-  Probeeinbau der Aufnahme von Andreas (E2, E4, E5) mit `werkzeuge/eigene_klaenge.py` in PR #22, sobald sie in
-  `samples-roh/` liegt
+- **Auftrag:** (Chat, 22.12.2026, 23:30) Reihenfolge geändert: **zuerst** alle 13 Artikel aus `docs/wissen/` im
+  PR #22 neu einbetten (Artikel 11 neu gefasst, Fachwörter erklärt, neuer Artikel 13 `kleines-woerterbuch.md`,
+  jeder Artikel verlinkt im Kopf darauf; Reihenfolge nach `docs/wissen/README.md`) und die Testanleitung um
+  einen Schritt „Nachschlagen“ ergänzen. Dann testet Andreas Teil 1; danach PR #22 **ohne** Probeeinbau
+  mergen. Den Probeeinbau der Aufnahme (E2, E4, E5) später als eigenen kleinen PR, sobald sie in
+  `samples-roh/` liegt.
 - **Fragen an den Chat:**
   1. **Salamander Grand Piano nicht gemeinfrei** (Lizenzprüfung 5a, 22.12.2026): Laut SFZ Instruments
      und dem Repo der Version 3 steht es unter CC BY 3.0, nicht „seit 2022 gemeinfrei“ wie unter

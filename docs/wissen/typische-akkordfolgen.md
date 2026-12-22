@@ -2,6 +2,7 @@
 
 *Nachschlagewerk Musiktheorie · Artikel 2 · Stand: 14.12.2026 · mit Quellen*
 
+**Fachwörter** erklärt das [Kleine Wörterbuch](kleines-woerterbuch.md).
 **Vorher hilfreich:** [Wie Akkorde zusammenspielen](wie-akkorde-zusammenspielen.md) – dort stehen
 Tonika, Subdominante, Dominante, Parallelen und die Stufenzahlen I bis VII.
 **Danach passt:** [Der Blues](der-blues.md), [Taktarten](taktarten.md), [Rhythmus und Groove](rhythmus-und-groove.md).

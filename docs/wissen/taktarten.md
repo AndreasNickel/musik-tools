@@ -2,6 +2,7 @@
 
 *Nachschlagewerk Musiktheorie · Artikel 3 · Stand: 17.12.2026 · mit Quellen*
 
+**Fachwörter** erklärt das [Kleine Wörterbuch](kleines-woerterbuch.md).
 **Vorher hilfreich:** nichts – der Artikel fängt bei null an.
 **Danach passt:** [Der Blues](der-blues.md), [Rhythmus und Groove](rhythmus-und-groove.md).
 
@@ -48,7 +49,7 @@ Zeichen `|`). Der erste Schlag im Takt, die **Eins**, ist der schwerste.
 | **3/4** | **1** 2 3 | wiegend, „Walzer“ | Walzer, viele Volkslieder, Balladen |
 | **2/4** | **1** 2 | marschierend | Märsche, Polka |
 | **6/8** | **1** 2 3 *4* 5 6 | wiegend in zwei großen Schlägen | Balladen, Folk, Rock-Balladen |
-| **12/8** | **1** 2 3 *4* 5 6 *7* 8 9 *10* 11 12 | wie 4/4, aber jeder Schlag in drei geteilt | langsamer Blues, Soul, Shuffle-Gefühl |
+| **12/8** | **1** 2 3 *4* 5 6 *7* 8 9 *10* 11 12 | wie 4/4, aber jeder Schlag in drei geteilt | langsamer Blues, Soul, Shuffle-Gefühl (lang – kurz, siehe [Rhythmus und Groove](rhythmus-und-groove.md)) |
 
 Fett = stärkste Betonung, kursiv = zweitstärkste.
 
@@ -70,7 +71,7 @@ Beide Taktarten haben sechs Achtel pro Takt. Der Unterschied liegt nur in der **
 | **6/8** | ♪♪♪ ♪♪♪ | zwei Gruppen à drei | **eins**-und-a **zwei**-und-a |
 
 **Hör-Tipp:** Wippe mit dem Fuß. Wippt er im Takt **dreimal**, ist es 3/4; wippt er **zweimal**
-und dazwischen laufen jeweils drei Töne, ist es 6/8. Bei einem langsamen Arpeggio wie am Anfang von
+und dazwischen laufen jeweils drei Töne, ist es 6/8. Bei einem langsamen Arpeggio (Akkord, dessen Töne einzeln nacheinander gezupft werden) wie am Anfang von
 „Nothing Else Matters“ hört man die Dreiergruppen gut.
 
 ---
@@ -106,7 +107,7 @@ kurze Schläge. So bekommt der Takt sein typisches Wiegen.
 ### „Money“ – 7/4
 
 Pink Floyds „Money“ (1973, *The Dark Side of the Moon*) gilt als das bekannteste Rock-Beispiel für
-7/4. Der Bass-Riff stammt von **Roger Waters**, der die Taktart nach eigenem Bekunden wählte, weil
+7/4. Der Bass-Riff (eine kurze, immer wiederkehrende Tonfolge) stammt von **Roger Waters**, der die Taktart nach eigenem Bekunden wählte, weil
 sie zum bluesigen Gefühl des Riffs passte. Für das lange Gitarrensolo wechselt das Stück in einen
 4/4-Takt; David Gilmour hat erzählt, dass die Band das Solo bewusst gerade angelegt hat, während
 das Saxofon vorher im 7/4 spielen musste.

@@ -2,6 +2,7 @@
 
 *Nachschlagewerk Musiktheorie · Artikel 10 · Stand: 22.12.2026 · mit Quellen*
 
+**Fachwörter** erklärt das [Kleine Wörterbuch](kleines-woerterbuch.md).
 **Vorher hilfreich:** [Wie Akkorde zusammenspielen](wie-akkorde-zusammenspielen.md) (Hauptakkorde,
 Parallelen, Doppeldominante), [Wie ein Akkord gebaut ist](wie-ein-akkord-gebaut-ist.md),
 [Rhythmus und Groove](rhythmus-und-groove.md) (betonte Zählzeiten).
@@ -31,7 +32,8 @@ Grundton, Terz oder Quinte (bei Septakkorden auch die Septime). Wichtig sind vor
 den **betonten Zählzeiten** (im 4/4-Takt die 1 und die 3) und die **langen** Töne.
 
 Jeder Ton steckt in mehreren Akkorden. In C-Dur ist jeder Ton der Tonleiter in genau drei der
-leitereigenen Dreiklänge enthalten:
+leitereigenen Dreiklänge enthalten (leitereigen heißt: Der Akkord besteht nur aus Tönen der
+Tonleiter, hier C-Dur):
 
 | Melodieton | steckt in | dazu als Septime in |
 |---|---|---|
@@ -43,7 +45,8 @@ leitereigenen Dreiklänge enthalten:
 | A | **F**, Am, Dm | Hm7♭5 |
 | H | **G**, Em, H° | Cmaj7 |
 
-Fett sind die drei **Hauptakkorde** C, F und G (Tonika, Subdominante, Dominante). Zwei
+Fett sind die drei **Hauptakkorde** C, F und G: die **Tonika** (C, das „Zuhause“), die
+**Subdominante** (F, Bewegung weg vom Zuhause) und die **Dominante** (G, Spannung, will zurück). Zwei
 Beobachtungen, die beim Begleiten helfen:
 
 - **Jeder Ton der Tonleiter steckt in mindestens einem der drei Hauptakkorde.** Deshalb lassen sich
@@ -97,7 +100,7 @@ nicht mehr passen. Ein guter Anfang: pro Takt nur fragen, ob der bisherige Akkor
 ## 4. Schritt für Schritt: ein Lied harmonisieren
 
 1. **Tonart bestimmen.** Lieder beginnen und enden meist auf der Tonika; der letzte Melodieton ist
-   sehr oft der Grundton. Vorzeichen und häufige Töne helfen weiter (siehe
+   sehr oft der Grundton. Vorzeichen (die ♯ oder ♭ am Zeilenanfang der Noten) und häufige Töne helfen weiter (siehe
    [Tonleitern und Tonarten](tonleitern-und-tonarten.md)).
 2. **Mit den Hauptakkorden beginnen.** Für jeden Takt prüfen: Stecken die betonten und langen Töne
    in I, IV oder V? Meist passt einer davon.
@@ -140,7 +143,7 @@ ist die Stelle vor dem G:
 | | Dm (leitereigen, IIm) | D bzw. D7 (Doppeldominante) |
 |---|---|---|
 | Töne | D – F – A | D – **Fis** – A (– C) |
-| Wirkung | weich, „bleibt zu Hause“ | heller, drängend; das Fis zieht als Leitton zum G |
+| Wirkung | weich, „bleibt zu Hause“ | heller, drängend; das Fis zieht als Leitton (einen Halbton darunter) zum G |
 | passt nicht, wenn die Melodie dort … | … ein Fis singt | … ein **F** auf einer betonten Zeit singt (F gegen Fis reibt sich) |
 
 So entscheidet man:
