@@ -119,8 +119,8 @@ F auf einer betonten Zählzeit singt (es würde sich mit dem Fis reiben). Welche
 steht, ist nicht geprüft.
 
 Harmonisierungsprogramme (regelbasiert oder mit maschinellem Lernen) liefern ebenfalls nur
-wahrscheinliche Lösungen, nicht *die* Lösung. Vertiefung geplant: Artikel „Melodie und Akkord:
-harmonisieren“ (`docs/wissen/README.md`).
+wahrscheinliche Lösungen, nicht *die* Lösung. Vertiefung: Artikel 10 „Melodie und Akkord:
+harmonisieren“ (`docs/wissen/melodie-und-akkord.md`, 22.12.2026).
 
 ### Warum gibt es zwischen E und F (und H und C) keinen Zwischenton – und woher kommen Quinte, sieben Töne und Terzschichtung? (17.12.2026)
 
@@ -161,8 +161,8 @@ Musik Cluster.
 drücken, anschlagen. 12. Bund = 2. Oberton (Oktave), 7. Bund = 3. Oberton (Oktave + Quinte),
 5. Bund = 4. Oberton (zwei Oktaven), knapp vor dem 4. Bund = 5. Oberton (zwei Oktaven + große Terz).
 Der Ton am 4. Bund klingt etwas tiefer als die gegriffene Terz: Die gleichstufige Stimmung macht die
-große Terz 400 Cent breit, die reine Terz hat 386 Cent (Vertiefung im geplanten Artikel „Stimmung
-und Klang“).
+große Terz 400 Cent breit, die reine Terz hat 386 Cent (Vertiefung: Artikel 11 „Stimmung
+und Klang“, `docs/wissen/stimmung-und-klang.md`).
 
 Quellen: Wikipedia (Pythagorean comma; 53 equal temperament; Major third), J. Baez (Tuning-
 Notizen, Jing Fang), Plomp/Levelt 1965 und SFU Handbook for Acoustic Ecology (Konsonanz nach

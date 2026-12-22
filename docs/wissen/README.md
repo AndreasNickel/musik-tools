@@ -42,6 +42,9 @@ Strg+Umschalt+V).
 | 7 | [Tonleitern und Tonarten](tonleitern-und-tonarten.md) | mit Quellen |
 | 8 | [Wie ein Akkord gebaut ist](wie-ein-akkord-gebaut-ist.md) | mit Quellen |
 | 9 | [Rhythmus und Groove](rhythmus-und-groove.md) | mit Quellen |
+| 10 | [Melodie und Akkord: harmonisieren](melodie-und-akkord.md) | mit Quellen |
+| 11 | [Stimmung und Klang](stimmung-und-klang.md) | mit Quellen |
+| 12 | [Kapo und Transponieren](kapo-und-transponieren.md) | mit Quellen |
 
 ## Geplante Themen (logische Reihenfolge)
 
@@ -50,7 +53,5 @@ Einsteiger, dann Vertiefung.
 
 | Nr. | Thema | Warum jetzt |
 |---|---|---|
-| 6a | **Melodie und Akkord: harmonisieren** – Akkordtöne und Nichtakkordtöne (Durchgang, Vorhalt), betonte Zählzeiten, Auswahl nach Funktion, typische Ersatzakkorde (Dm ↔ D, F ↔ Fm, C ↔ Am), Begleiten nach Gehör | Frage von Andreas 17.12.2026 (Beispiel „Rhinestone Cowboy“, Dm oder D) |
 | 8 | **Kirchentonarten in der Praxis** – wann Dorisch, Mixolydisch, Lydisch klingen | vertieft „Skala erklärt“ |
-| 10 | **Stimmung und Klang** – Obertöne, gleichstufige Stimmung, warum Gitarren nie ganz rein stimmen | Hintergrund, auch für den Klavierklang |
 | 11 | **Stile, Teil 1: Funk-Gitarre** – Sechzehntel-Anschlag mit Dämpfen, kleine Akkordformen (9, 7♯9, m7), Slides und Verzierungen in der Griffform, Einzeltonlinien; Beispiele „im Stil von“ als Tabulatur | Beginn einer Reihe zu Stilen (danach z. B. Blues, Rock, Country, Reggae, Bossa Nova); Wunsch von Andreas 15.12.2026 |

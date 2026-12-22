@@ -216,7 +216,10 @@ erledigte Aufgaben in `ARCHIV.md`.
   Testanleitung. Bei Lizenzzweifeln oder wenn eine Quelle nicht passt: unten fragen statt selbst wählen
   Dazu (Chat, 22.12.2026, 22:50): Artikel 5 „Der Blues“ ergänzt (Abschnitt 6: Septime, verschiebbare
   Form, Chuck Berry; Abschnitt 7: Shuffle in der App) und Artikel 9 Abschnitt 8 (Schlagmuster und
-  Shuffle in der App, 23:00); beide im PR von 5c neu einbetten.
+  Shuffle in der App, 23:00); beide im PR von 5c neu einbetten. Ebenso den neuen Artikel 10
+  `docs/wissen/melodie-und-akkord.md` (23:30) und den geänderten Kopf von Artikel 8; dazu die neuen
+  Artikel 11 `stimmung-und-klang.md` und 12 `kapo-und-transponieren.md` (23.12.2026) und Artikel 8
+  (Link auf Artikel 11).
   Dazu (Chat, 22.12.2026): Sobald 5b fertig ist, passt der Chat Abschnitt 8 des
   Artikels an (Schlagmuster und Shuffle in der App)
 - **Fragen an den Chat:**
