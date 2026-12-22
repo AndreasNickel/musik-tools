@@ -54,12 +54,14 @@ erledigte Aufgaben in `ARCHIV.md`.
     `werkzeuge/hilfe_pruefen.py` und `werkzeuge/griffe_pruefen.py` ohne Fehler
   - Eigener Branch und PR mit Testanleitung; README (Weichen, „Eine Stelle je Regel“)
   - **Vor** der Idee „Erklären statt still schlucken“ (`IDEEN.md`), die auf diese Stelle aufbaut
+  - **Reihenfolge:** nach Teilstufe 5a (Andreas, 22.12.2026: reiner Umbau im Inneren, 5a bringt
+    zuerst den Klang; gebraucht erst für die Lernhinweise)
 - **Punkte:**
   - [ ] Tabelle anlegen, drei Stellen umstellen (Claude Code)
   - [ ] Vergleich vorher/nachher und Prüfwerkzeuge (Claude Code)
   - [ ] Test durch Andreas
-- **Nächster Handgriff:** Reihenfolge mit Stufe 5 klären (Andreas bzw. Chat); bis dahin nicht beginnen
-- **Wartet auf Andreas:** Wann: vor oder nach Stufe 5a?
+- **Nächster Handgriff:** Claude Code: nach Teilstufe 5a (Entscheidung Andreas, 22.12.2026); bis dahin nicht beginnen
+- **Wartet auf Andreas:** –
 - **Wo:** `pentatonik/index.html`
 - **Nicht gesichert:** –
 - **Auftrag:**
@@ -261,12 +263,41 @@ erledigte Aufgaben in `ARCHIV.md`.
         Folgen und Vorlagen bleibt als Tatsache der Daten), Tempo auf die Grenze in `app.setzeTempo`
         und beim Start, `werkzeuge/hilfe_pruefen.py` (40 Beispiele lesbar); Edge automatisch geprüft
   - [x] Block „Akkordtypen: eine Tabelle der Grundformen“ unter „Geplant“ angelegt (21.12.2026)
-  - [ ] Test PR #17 durch Andreas (Laptop Schritte 0–5, nach dem Merge iPad Schritte 1–3)
-- **Nächster Handgriff:** Andreas: PR #17 testen (Testanleitung im PR); nach Merge und iPad-Test Block ins Archiv, danach Teilstufe 5a
-- **Wartet auf Andreas:** Test PR #17
+  - [x] Befund 1 zu PR #17 (Andreas, 22.12.2026, beim Test): `Am | Dm` versehentlich ins Feld
+        „Akkordname“ (Einstieg „Akkord“) getippt; nach dem ersten `|` erscheint „Den Zusatz nach dem
+        Grundton verstehe ich nicht“. Untersuchung im Chat: kein neuer Fehler (Lesart unverändert gegen
+        `main`), das Feld nimmt einen Akkord; aber die Meldung führt in die Irre
+  - [ ] Befund 1 beheben, noch in PR #17 (Entscheidung Chat und Andreas, 22.12.2026; Auftrag
+        freigegeben 22.12.2026): Enthält die Eingabe im Feld „Akkordname“ `|` (oder mehrere durch
+        Leerzeichen getrennte gültige Akkordnamen), meldet die App statt des Fehlers zum Zusatz:
+        „Hier steht ein einzelner Akkord. Eine Folge mit „|“ gehört in den Einstieg „Lied /
+        Akkordfolge“.“ mit Knopf **„In „Lied“ übernehmen“** (übernimmt den Text als Folge, wechselt den
+        Einstieg; über die zentralen Regeln der Akkord-Eingabe). Text in `TEXTE`
+  - [x] Befund 2 zu PR #17 (Andreas, 22.12.2026, Testschritt 1): Andreas tippte `f#-moll` ins Feld
+        „Akkorde“ und bekam „Nicht erkannt: f#-moll“. Anlass war die Testanleitung („Feld „Tonart“:
+        `Am | Dm | E7` eintippen“; „Tonart“ ist eine Auswahl, getippt wird ins Feld „Akkorde“, und die
+        Tonartnamen „f♯-Moll“ der Auswahl lasen sich wie Eingaben)
+  - [ ] Befund 2 beheben, noch in PR #17 (Entscheidung Chat und Andreas, 22.12.2026; Auftrag
+        freigegeben 22.12.2026): Die zentralen Regeln der Akkord-Eingabe verstehen die Zusätze
+        „-moll“, „moll“, „-dur“, „dur“ (jede Groß- und Kleinschreibung, auch `a-Moll`, `C-Dur`,
+        `fis-moll`) und korrigieren sichtbar mit dem vorhandenen „korrigiert … rückgängig“, mit
+        Erklärung: „korrigiert: f#-moll → F♯m (Tonartname; als Akkord schreibt man m)“. Gilt in
+        beiden Feldern („Akkorde“ und „Akkordname“); Text in `TEXTE`; Beispiel in die Hilfe „?“
+        (`hilfe_pruefen.py` deckt es dann ab)
+  - **Hinweis für Testanleitungen (Chat, 22.12.2026, gilt ab jetzt):** Jeder Schritt nennt das
+    Bedienelement so, wie es in der App heißt, und die Art der Bedienung (tippen in …, wählen in …,
+    tippen auf …). Erwartete Anzeigen stehen getrennt von Eingaben, damit man sie nicht für
+    Eingaben hält
+  - [x] Test PR #17 durch Andreas am Laptop (22.12.2026): abgeschlossen; Befunde 1 und 2, sonst in
+        Ordnung
+  - [ ] Nach Befund 1 und 2: kurzer Nachtest am Laptop, mergen, dann iPad (Schritte 1–3 und die neuen)
+- **Nächster Handgriff:** Claude Code: Befunde 1 und 2 in PR #17; danach Andreas: Nachtest, mergen, iPad; dann Block ins Archiv und Teilstufe 5a
+- **Wartet auf Andreas:** –
 - **Wo:** Branch `tonartnamen` (PR #17); PR #16 gemergt, Branch `eingabe-hilfe` besteht noch; `pentatonik/index.html`, `README.md`, `werkzeuge/hilfe_pruefen.py`
 - **Nicht gesichert:** –
-- **Auftrag:**
+- **Auftrag:** (Chat, 22.12.2026) Befunde 1 und 2 zu PR #17 beheben wie unter „Punkte“, im selben
+  Branch `tonartnamen` und PR #17; Testanleitung um zwei Schritte ergänzen und dabei den „Hinweis für
+  Testanleitungen“ beachten (auch Schritt 1 der bestehenden Anleitung entsprechend klarstellen)
 - **Fragen an den Chat:**
   1. **Tonart-Namen an drei Stellen, uneinheitlich** (Durchsicht Befund 2): Das Feld „Tonart“ der
      Folge schreibt „A-Moll“ (`TEXTE.folge.tonartName`). „Skala erklärt“ schreibt bei „Deutsch“
