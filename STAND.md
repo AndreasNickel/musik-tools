@@ -11,7 +11,7 @@ erledigte Aufgaben in `ARCHIV.md`.
 
 | Tool | Status | Nächster Schritt | Wo |
 |---|---|---|---|
-| Skalen & Akkorde – Griffbrett | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz; Akkordname und Griffliste gemergt (PR #1), iPad getestet; Erklär-Knöpfe gemergt (PR #2, 07.12.2026); Positionen-Text und Funktionstexte gemergt (PR #3, 09.12.2026); Skala erklärt gemergt (PR #4, 09.12.2026), iPad getestet; Töne abspielen gemergt (PR #5, 09.12.2026), iPad getestet; Skala über Akkord nach Position gemergt (PR #6, 14.12.2026), iPad getestet; Doppel- und Zwischendominanten gemergt (PR #7, 14.12.2026), iPad getestet; Dur-Dominante in Moll und Moll-Skalennamen gemergt (PR #8, 14.12.2026), iPad getestet; Klavierklang und gemeinsames Tempo gemergt (PR #9, 14.12.2026), iPad getestet; Umbau Stufe 1 „Neuer Rahmen“ mit Akkordfolge, Tonart/Transponieren und Moll-Blues gemergt (PR #11, enthält PR #10, 15.12.2026), Laptop und iPad getestet; Nacharbeit Stufe 1 und Umbau Stufe 2 „Akkord Einfach“ (gängige Akkorde, senkrechtes Griffbild, Fingersatz, Ansichtsstufen) gemergt (PR #12, #13, 15.12.2026), Laptop und iPad getestet; Umbau Stufe 3 „Lied“ (Griffbilder, Kapo, Zieltöne, Tonart korrigieren) gemergt (PR #14, 17.12.2026), Laptop und iPad getestet; Umbau Stufe 4 „Metronom und Taktarten“ gemergt (PR #15, 17.12.2026), Laptop und iPad getestet; Eingabe der Folge (Vereinheitlichen, Kleinbuchstaben, Hilfe „?“, Rücksprung aus Artikeln) gemergt (PR #16, 17.12.2026), Laptop und iPad getestet (21.12.2026); Antworten 1, 3–6 der Durchsicht (Tonartnamen, Rückfall-Taktart, Tempo-Grenze, Prüfwerkzeug Hilfe) als PR #17 (21.12.2026) | Andreas: Test PR #17 (siehe Block „Eingabe der Folge“); dann Stufe 5a | `pentatonik/` |
+| Skalen & Akkorde – Griffbrett | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz; Akkordname und Griffliste gemergt (PR #1), iPad getestet; Erklär-Knöpfe gemergt (PR #2, 07.12.2026); Positionen-Text und Funktionstexte gemergt (PR #3, 09.12.2026); Skala erklärt gemergt (PR #4, 09.12.2026), iPad getestet; Töne abspielen gemergt (PR #5, 09.12.2026), iPad getestet; Skala über Akkord nach Position gemergt (PR #6, 14.12.2026), iPad getestet; Doppel- und Zwischendominanten gemergt (PR #7, 14.12.2026), iPad getestet; Dur-Dominante in Moll und Moll-Skalennamen gemergt (PR #8, 14.12.2026), iPad getestet; Klavierklang und gemeinsames Tempo gemergt (PR #9, 14.12.2026), iPad getestet; Umbau Stufe 1 „Neuer Rahmen“ mit Akkordfolge, Tonart/Transponieren und Moll-Blues gemergt (PR #11, enthält PR #10, 15.12.2026), Laptop und iPad getestet; Nacharbeit Stufe 1 und Umbau Stufe 2 „Akkord Einfach“ (gängige Akkorde, senkrechtes Griffbild, Fingersatz, Ansichtsstufen) gemergt (PR #12, #13, 15.12.2026), Laptop und iPad getestet; Umbau Stufe 3 „Lied“ (Griffbilder, Kapo, Zieltöne, Tonart korrigieren) gemergt (PR #14, 17.12.2026), Laptop und iPad getestet; Umbau Stufe 4 „Metronom und Taktarten“ gemergt (PR #15, 17.12.2026), Laptop und iPad getestet; Eingabe der Folge (Vereinheitlichen, Kleinbuchstaben, Hilfe „?“, Rücksprung aus Artikeln) gemergt (PR #16, 17.12.2026), Laptop und iPad getestet (21.12.2026); Antworten 1, 3–6 der Durchsicht (Tonartnamen, Rückfall-Taktart, Tempo-Grenze, Prüfwerkzeug Hilfe) als PR #17 (21.12.2026) | Andreas: Nachtest PR #17 (Befunde 1 und 2, siehe Block „Eingabe der Folge“); dann Stufe 5a | `pentatonik/` |
 
 ## Geplant
 
@@ -139,7 +139,7 @@ erledigte Aufgaben in `ARCHIV.md`.
 ### Skalen & Akkorde – Eingabe der Folge: Korrektur und Hilfe
 - **Zustand:** unterbrochen
 - **Tool:** Skalen & Akkorde – Griffbrett
-- **Seit:** 17.12.2026 · **Zuletzt:** 21.12.2026
+- **Seit:** 17.12.2026 · **Zuletzt:** 22.12.2026
 - **Schlagworte:** Eingabe, Akkordfolge, Schreibweise, Korrektur, Hilfe, Fragezeichen, Liederbuch
 - **Ziel:** Die Eingabe der Akkordfolge vereinheitlicht sich selbst und erklärt sich; dazu ein
   einheitliches Hilfe-Muster („?“) für die ganze App
@@ -267,7 +267,7 @@ erledigte Aufgaben in `ARCHIV.md`.
         „Akkordname“ (Einstieg „Akkord“) getippt; nach dem ersten `|` erscheint „Den Zusatz nach dem
         Grundton verstehe ich nicht“. Untersuchung im Chat: kein neuer Fehler (Lesart unverändert gegen
         `main`), das Feld nimmt einen Akkord; aber die Meldung führt in die Irre
-  - [ ] Befund 1 beheben, noch in PR #17 (Entscheidung Chat und Andreas, 22.12.2026; Auftrag
+  - [x] Befund 1 behoben (Claude Code, 22.12.2026, `istFolgeText`, `Akkordfolge.uebernimmText`; Edge automatisch geprüft), noch in PR #17 (Entscheidung Chat und Andreas, 22.12.2026; Auftrag
         freigegeben 22.12.2026): Enthält die Eingabe im Feld „Akkordname“ `|` (oder mehrere durch
         Leerzeichen getrennte gültige Akkordnamen), meldet die App statt des Fehlers zum Zusatz:
         „Hier steht ein einzelner Akkord. Eine Folge mit „|“ gehört in den Einstieg „Lied /
@@ -277,7 +277,7 @@ erledigte Aufgaben in `ARCHIV.md`.
         „Akkorde“ und bekam „Nicht erkannt: f#-moll“. Anlass war die Testanleitung („Feld „Tonart“:
         `Am | Dm | E7` eintippen“; „Tonart“ ist eine Auswahl, getippt wird ins Feld „Akkorde“, und die
         Tonartnamen „f♯-Moll“ der Auswahl lasen sich wie Eingaben)
-  - [ ] Befund 2 beheben, noch in PR #17 (Entscheidung Chat und Andreas, 22.12.2026; Auftrag
+  - [x] Befund 2 behoben (Claude Code, 22.12.2026, `tonartAlsAkkord`; `hilfe_pruefen.py` 43 Beispiele lesbar; Edge automatisch geprüft), noch in PR #17 (Entscheidung Chat und Andreas, 22.12.2026; Auftrag
         freigegeben 22.12.2026): Die zentralen Regeln der Akkord-Eingabe verstehen die Zusätze
         „-moll“, „moll“, „-dur“, „dur“ (jede Groß- und Kleinschreibung, auch `a-Moll`, `C-Dur`,
         `fis-moll`) und korrigieren sichtbar mit dem vorhandenen „korrigiert … rückgängig“, mit
@@ -290,14 +290,13 @@ erledigte Aufgaben in `ARCHIV.md`.
     Eingaben hält
   - [x] Test PR #17 durch Andreas am Laptop (22.12.2026): abgeschlossen; Befunde 1 und 2, sonst in
         Ordnung
-  - [ ] Nach Befund 1 und 2: kurzer Nachtest am Laptop, mergen, dann iPad (Schritte 1–3 und die neuen)
-- **Nächster Handgriff:** Claude Code: Befunde 1 und 2 in PR #17; danach Andreas: Nachtest, mergen, iPad; dann Block ins Archiv und Teilstufe 5a
-- **Wartet auf Andreas:** –
+  - [x] Testanleitung im PR #17 neu nach dem „Hinweis für Testanleitungen“ (22.12.2026): Schritte 6 und 7 neu, Schritt 1 klargestellt
+  - [ ] Nach Befund 1 und 2: kurzer Nachtest am Laptop (Schritte 6 und 7), mergen, dann iPad (Schritte 1–3, 6, 7)
+- **Nächster Handgriff:** Andreas: Nachtest PR #17 am Laptop (Schritte 6 und 7), mergen, iPad; dann Block ins Archiv und Teilstufe 5a
+- **Wartet auf Andreas:** Nachtest PR #17 (Schritte 6 und 7)
 - **Wo:** Branch `tonartnamen` (PR #17); PR #16 gemergt, Branch `eingabe-hilfe` besteht noch; `pentatonik/index.html`, `README.md`, `werkzeuge/hilfe_pruefen.py`
 - **Nicht gesichert:** –
-- **Auftrag:** (Chat, 22.12.2026) Befunde 1 und 2 zu PR #17 beheben wie unter „Punkte“, im selben
-  Branch `tonartnamen` und PR #17; Testanleitung um zwei Schritte ergänzen und dabei den „Hinweis für
-  Testanleitungen“ beachten (auch Schritt 1 der bestehenden Anleitung entsprechend klarstellen)
+- **Auftrag:**
 - **Fragen an den Chat:**
   1. **Tonart-Namen an drei Stellen, uneinheitlich** (Durchsicht Befund 2): Das Feld „Tonart“ der
      Folge schreibt „A-Moll“ (`TEXTE.folge.tonartName`). „Skala erklärt“ schreibt bei „Deutsch“
