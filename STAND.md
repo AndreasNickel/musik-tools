@@ -139,16 +139,31 @@ erledigte Aufgaben in `ARCHIV.md`.
   - [x] Entscheidung E-Gitarre (Andreas, 22.12.2026): bleibt drin (Herkunft Karoryfer, CC0 bzw. CC BY 3.0)
   - [x] Lokaler Server auf Port 8080 (22.12.2026): 8000 belegt auf dem Laptop Autodesk Dynamo
         („DynamoHelperService“), README und Testanleitung umgestellt
-  - [ ] Test PR #19 am Laptop (Andreas, Schritte 0–7, mit Ton), mergen, dann iPad (Schritte 1–6 und offline)
+  - [x] Test PR #19 am Laptop durch Andreas (22.12.2026): alles in Ordnung bis auf Befund 1. Merge
+        auf Wunsch von Andreas angehalten
+  - [x] Befund 1 zu PR #19 (Andreas, 22.12.2026): Knopf „Anschlag“ spielt nichts, bei keinem
+        Instrument; „Ton für Ton“ geht. Prüfung im Chat am Code (`klang-5a` und `main`): Der Knopf ist
+        mit `$('cStrum').addEventListener('click', anschlag)` verbunden, `anschlag` bekommt also das
+        Klick-Ereignis als `wann`. `ton()` rechnet dann `wann + …` und ruft `wann.toFixed(3)` auf –
+        mit einem Ereignis statt einer Zahl bricht das mit einem Fehler ab. **Der Fehler steckt schon in
+        `main`** (seit `ton()` das Protokoll führt), ist also auch in der veröffentlichten App; die
+        automatischen Tests rufen `anschlag()` vermutlich direkt auf statt den Knopf zu klicken
+  - [ ] Befund 1 beheben, noch in PR #19: Knopf mit `() => anschlag()` verbinden (und die übrigen
+        Knöpfe auf dieselbe Falle prüfen: jede Funktion mit Parametern, die direkt als Klick-Handler
+        hängt); `ton()` gegen eine Zeit, die keine Zahl ist, absichern; automatischer Test, der die
+        Knöpfe wirklich anklickt und prüft, dass Töne im Protokoll landen. Dann Nachtest (Andreas),
+        mergen, iPad (Schritte 1–6 und offline)
   - [ ] 5b umsetzen (Claude Code), Test, mergen
   - [ ] Probeaufnahme mit drei Tönen (Andreas, jederzeit)
   - [ ] 5c umsetzen (Claude Code), Test, mergen
-- **Nächster Handgriff:** Andreas: PR #19 am Laptop testen (mit Ton, Server auf Port 8080);
-  dann mergen, iPad; danach 5b. Jederzeit: Probeaufnahme nach `docs/eigene-samples.md` (drei Töne E2, E4, E5)
-- **Wartet auf Andreas:** Test PR #19 (Laptop, mit Ton, Schritte 0–7)
+- **Nächster Handgriff:** Claude Code: Befund 1 in PR #19; dann Andreas: Nachtest „Anschlag“, mergen,
+  iPad; danach 5b. Jederzeit: Probeaufnahme nach `docs/eigene-samples.md` (drei Töne E2, E4, E5)
+- **Wartet auf Andreas:** – (Nachtest nach Befund 1)
 - **Wo:** Branch `klang-5a` (PR #19); `pentatonik/` (`klang/`, `sw.js`), `werkzeuge/klang_holen.py`, `README.md`; später `samples-roh/`
 - **Nicht gesichert:** –
-- **Auftrag:** (Chat, 22.12.2026; Artikel 9 erledigt am 22.12.2026) 5b mit den Zusätzen unter
+- **Auftrag:** (Chat, 22.12.2026, 16:00) Zuerst Befund 1 zu PR #19 wie unter „Punkte“, im selben Branch;
+  nicht mergen, bis Andreas nachgetestet hat.
+  (Chat, 22.12.2026; Artikel 9 erledigt am 22.12.2026) 5b mit den Zusätzen unter
   „Schlagmuster“ (Raster in Sechzehnteln, `x`, `>`, tiefe/hohe Saiten).
   (Chat, 17.12.2026; Befund 1 PR #16 und Teilstufe 5a erledigt am 22.12.2026) 5b und 5c
   wie unter „Fertig, wenn“, jeweils erst nach Merge der vorigen Teilstufe, eigener Branch und PR mit
