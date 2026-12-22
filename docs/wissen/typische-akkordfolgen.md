@@ -1,10 +1,10 @@
 # Typische Akkordfolgen
 
-*Nachschlagewerk Musiktheorie · Artikel 2 · geschrieben im Chat am 14.12.2026 · Stand: mit Quellen*
+*Nachschlagewerk Musiktheorie · Artikel 2 · Stand: 14.12.2026 · mit Quellen*
 
 **Vorher hilfreich:** [Wie Akkorde zusammenspielen](wie-akkorde-zusammenspielen.md) – dort stehen
 Tonika, Subdominante, Dominante, Parallelen und die Stufenzahlen I bis VII.
-**Danach passt:** Der Blues (geplant), Rhythmus, Takt und Groove (geplant).
+**Danach passt:** [Der Blues](der-blues.md), [Taktarten](taktarten.md), Rhythmus und Groove (geplant).
 
 ---
 
@@ -80,7 +80,7 @@ festgeschrieben; W. C. Handy legte die Blues-Form fest, damit sich Musiker über
 verständigen konnten. In den 1950er-Jahren trug die Form den frühen Rock'n'Roll, etwa „Johnny B.
 Goode“, „Hound Dog“ und „Rock Around the Clock“.
 
-Mehr dazu im geplanten Artikel „Der Blues“.
+Mehr dazu im Artikel [Der Blues](der-blues.md).
 
 ---
 
@@ -255,5 +255,5 @@ E-Phrygisch-Dominant (gleiche Töne wie harmonisches A-Moll) mit dem Gis besonde
   https://en.wikipedia.org/wiki/Andalusian_cadence
 
 Die Abschnitte zu Funktionen, IIm – V – I, Moll-Folgen und dem Hören sind allgemeines
-Lehrbuchwissen. Die Beispiele „All Along the Watchtower“ und „Hit the Road Jack“ stammen aus dem
-Wissen des Chats und sind nicht eigens belegt.
+Lehrbuchwissen. Die Beispiele „All Along the Watchtower“ und „Hit the Road Jack“ sind nicht eigens
+belegt.

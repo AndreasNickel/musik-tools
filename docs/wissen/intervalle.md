@@ -1,9 +1,9 @@
 # Intervalle
 
-*Nachschlagewerk Musiktheorie · Artikel 6 · geschrieben im Chat am 17.12.2026 · Stand: mit Quellen*
+*Nachschlagewerk Musiktheorie · Artikel 6 · Stand: 17.12.2026 · mit Quellen*
 
 **Vorher hilfreich:** nichts – der Artikel fängt bei null an.
-**Danach passt:** Tonleitern und Tonarten (geplant), Wie ein Akkord gebaut ist (geplant).
+**Danach passt:** [Tonleitern und Tonarten](tonleitern-und-tonarten.md), [Wie ein Akkord gebaut ist](wie-ein-akkord-gebaut-ist.md).
 
 ---
 
@@ -144,8 +144,8 @@ Akkordnamen wie C9, C11 oder C13 meinen Intervalle **über der Oktave**:
 | 13 | Tredezime | große Sexte | A |
 
 Die 9 ist also „eigentlich eine 2“, nur eine Oktave höher gedacht. Man schreibt 9 statt 2, wenn
-der Akkord schon eine Septime hat (C9 = C7 plus D) – mehr dazu im geplanten Artikel „Wie ein Akkord
-gebaut ist“ und in der App unter „Akkordlehre“.
+der Akkord schon eine Septime hat (C9 = C7 plus D) – mehr dazu im Artikel [Wie ein Akkord
+gebaut ist](wie-ein-akkord-gebaut-ist.md) und in der App unter „Akkordlehre“.
 
 ---
 
@@ -181,5 +181,4 @@ gebaut ist“ und in der App unter „Akkordlehre“.
 
 Die Merkhilfen „Maria“ (*West Side Story*) für den Tritonus und „Morgen kommt der Weihnachtsmann“
 für die Quinte, der Name „Tredezime“, die Tabellen zum
-Griffbrett und die Merkregel „zusammen 9“ stammen aus dem Wissen des Chats bzw. sind daraus
-abgeleitet und nicht eigens belegt.
+Griffbrett und die Merkregel „zusammen 9“ sind nicht eigens belegt bzw. daraus abgeleitet.

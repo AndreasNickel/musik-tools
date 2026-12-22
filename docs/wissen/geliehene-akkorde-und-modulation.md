@@ -1,10 +1,10 @@
 # Geliehene Akkorde und Modulation
 
-*Nachschlagewerk Musiktheorie · Artikel 4 · geschrieben im Chat am 17.12.2026 · Stand: mit Quellen*
+*Nachschlagewerk Musiktheorie · Artikel 4 · Stand: 17.12.2026 · mit Quellen*
 
 **Vorher hilfreich:** [Wie Akkorde zusammenspielen](wie-akkorde-zusammenspielen.md) (Stufen,
 Funktionen, Zwischendominanten) und [Typische Akkordfolgen](typische-akkordfolgen.md).
-**Danach passt:** Tonleitern und Tonarten (geplant), Kirchentonarten in der Praxis (geplant).
+**Danach passt:** [Tonleitern und Tonarten](tonleitern-und-tonarten.md), Kirchentonarten in der Praxis (geplant).
 
 ---
 
@@ -230,5 +230,4 @@ geliehener Akkord. Fühlt sich ein anderer Akkord wie „angekommen“ an, hat d
   Prayer“. https://ukulelemagazine.com/?p=27020
 
 Abschnitte 1 (Tabelle), 4, 5 b/c und 6 sind allgemeines Lehrbuchwissen. Der deutsche Begriff
-„Rückung“ und „Variante“ für die gleichnamige Tonart stammen aus dem Wissen des Chats und sind nicht
-eigens belegt.
+„Rückung“ und „Variante“ für die gleichnamige Tonart sind nicht eigens belegt.

@@ -1,9 +1,9 @@
 # Taktarten
 
-*Nachschlagewerk Musiktheorie · Artikel 3 · geschrieben im Chat am 17.12.2026 · Stand: mit Quellen*
+*Nachschlagewerk Musiktheorie · Artikel 3 · Stand: 17.12.2026 · mit Quellen*
 
 **Vorher hilfreich:** nichts – der Artikel fängt bei null an.
-**Danach passt:** Der Blues (geplant), Rhythmus und Groove (geplant).
+**Danach passt:** [Der Blues](der-blues.md), Rhythmus und Groove (geplant).
 
 ---
 
@@ -190,7 +190,7 @@ Stücke wie „Take Five“ und „Money“ einem breiten Publikum bekannt.
 
 ## 7. Zum Ausprobieren in der App
 
-Sobald das **Metronom** in der App ist (Umbau Stufe 4, geplant), lässt sich alles hier hören:
+Mit dem **Metronom** der App lässt sich alles hier hören:
 
 1. **Taktart einstellen**, z. B. `6/8`, `5/4 (3+2)`, `7/8 (2+2+3)`, und auf die Betonungen im Klick
    achten. Bei 6/8 betont das Metronom die 1 und die 4.
@@ -248,4 +248,4 @@ Sobald das **Metronom** in der App ist (Umbau Stufe 4, geplant), lässt sich all
 - Musicnotes und Musical U: „Nothing Else Matters“ in 6/8; Unterschied 3/4 und 6/8.
 
 Die Abschnitte 1, 2 (ohne Liedbeispiele) und 6 sind allgemeines Lehrbuchwissen. Die Merkhilfe
-„Kaffee, Schokolade“ ist eine Erfindung des Chats.
+„Kaffee, Schokolade“ ist für diesen Artikel erfunden.

@@ -1,6 +1,6 @@
 # Tonleitern und Tonarten
 
-*Nachschlagewerk Musiktheorie · Artikel 7 · geschrieben im Chat am 17.12.2026 · Stand: mit Quellen*
+*Nachschlagewerk Musiktheorie · Artikel 7 · Stand: 17.12.2026 · mit Quellen*
 
 **Vorher hilfreich:** [Intervalle](intervalle.md) (Halbtöne, Ganztöne, Terzen).
 **Danach passt:** [Wie Akkorde zusammenspielen](wie-akkorde-zusammenspielen.md), Kirchentonarten in

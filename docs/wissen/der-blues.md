@@ -1,6 +1,6 @@
 # Der Blues
 
-*Nachschlagewerk Musiktheorie · Artikel 5 · geschrieben im Chat am 17.12.2026 · Stand: mit Quellen*
+*Nachschlagewerk Musiktheorie · Artikel 5 · Stand: 17.12.2026 · mit Quellen*
 
 **Vorher hilfreich:** [Typische Akkordfolgen](typische-akkordfolgen.md) (Abschnitt 2: das
 12-Takt-Schema mit Quick Change und Turnaround) und [Taktarten](taktarten.md).
@@ -185,7 +185,7 @@ Mit Dämpfen der rechten Hand (Handballen leicht auf den Saiten) klingt es kompa
    Abschnitt 5.
 3. **Vorlage „Moll-Blues“** in A-Moll zum Vergleich.
 4. Den **Shuffle** kann die App noch nicht abspielen; er kommt mit Schlagmustern und Backing Tracks.
-   Bis dahin: Metronom (sobald vorhanden) auf ein ruhiges Tempo stellen und das Muster aus Abschnitt 6
+   Bis dahin: das Metronom auf ein ruhiges Tempo stellen und das Muster aus Abschnitt 6
    selbst dazu spielen.
 
 ---
@@ -223,5 +223,5 @@ Mit Dämpfen der rechten Hand (Handballen leicht auf den Saiten) klingt es kompa
   und Sexte vom Boogie-Woogie-Klavier; Moll-Blues „The Thrill Is Gone“.
   https://www.guitarplayer.com/technique/how-to-play-the-blues-chords-patterns-and-fills-for-major-and-minor-blues
 
-Abschnitte 3, 5 (Tabelle) und 6 (Tabulatur) sind allgemeines Lehrbuchwissen bzw. vom Chat
-ausgearbeitet.
+Abschnitte 3, 5 (Tabelle) und 6 (Tabulatur) sind allgemeines Lehrbuchwissen bzw. eigens für diesen
+Artikel ausgearbeitet und nicht eigens belegt.

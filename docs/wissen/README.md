@@ -20,6 +20,14 @@ Strg+Umschalt+V).
 - Fragen aus dem Alltag sammelt weiterhin `docs/theorie.md` („Theorie:“); was sich bewährt, wandert
   in einen Artikel.
 - Der Chat schlägt zwischendurch das nächste Thema aus der Liste unten vor.
+- **Artikel sind für Leser der App geschrieben** (festgelegt 22.12.2026): keine Verweise auf interne
+  Dateien (`docs/…`, `STAND.md`, Werkzeuge), keine Umbaustufen oder Daten aus der Entwicklung. Was in
+  `docs/theorie.md` steht, wird im Artikel selbst kurz erklärt. Verweise auf andere Artikel immer als
+  Link; „(geplant)“ nur für Artikel, die es noch nicht gibt. Erscheint ein neuer Artikel, passt der
+  Chat die Verweise in den übrigen Artikeln an.
+- **Kopfzeile und Belege ohne „Chat“** (festgelegt 22.12.2026): Kopfzeile
+  `*Nachschlagewerk Musiktheorie · Artikel n · Stand: TT.MM.JJJJ · mit Quellen*`; was nicht belegt
+  ist, steht am Ende als „nicht eigens belegt: …“. Wer einen Artikel geschrieben hat, steht nur hier
 
 ## Inhalt
 

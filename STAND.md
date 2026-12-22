@@ -319,11 +319,30 @@ erledigte Aufgaben in `ARCHIV.md`.
         gemergt (22.12.2026, `c408894`; Pages-Stand gleich `main`) (Freigabe Chat, 22.12.2026: nur Text, kein Eingriff in
         die Bedienung, darum kein eigener PR); dann mergen, iPad (Schritte 1–3, 6–8, dazu
         „Nachschlagen“ zeigt acht Artikel, Artikel 8 öffnet sich)
-- **Nächster Handgriff:** Andreas: iPad-Test PR #17 (Schritte 1–3, 6–9); dann Claude Code: Block ins Archiv, dann Teilstufe 5a
-- **Wartet auf Andreas:** iPad-Test PR #17 (Schritte 1–3, 6–9)
+  - [x] Befund 4 (Andreas, 22.12.2026, beim Lesen von Artikel 8 in der App): Der Artikel verweist auf
+        `docs/theorie.md` – eine interne Datei, die es in der App nicht gibt. Durchsicht aller Artikel
+        im Chat: weitere interne oder veraltete Stellen gefunden und korrigiert (Chat, 22.12.2026):
+        Artikel 8 (Verweis auf `theorie.md` durch kurze Erklärung und Link ersetzt, Datum der
+        Entdeckung entfernt), Artikel 1 (`docs/skalen.md`, „noch nicht geschrieben“), Artikel 2, 3, 4,
+        6 („(geplant)“ bei inzwischen vorhandenen Artikeln, jetzt als Link), Artikel 3 und 5
+        („sobald das Metronom in der App ist“). Regel dazu in `docs/wissen/README.md`
+  - [x] iPad-Test PR #17 durch Andreas (22.12.2026): in Ordnung
+  - [x] Befund 4, Nachtrag (Andreas, 22.12.2026): In allen acht Artikeln steht kein „Chat“ mehr –
+        Kopfzeile jetzt „Stand: TT.MM.JJJJ · mit Quellen“, Unbelegtes als „nicht eigens belegt“ (Chat,
+        22.12.2026). Die Übersicht in „Nachschlagen“ liest den Stand weiter aus „Stand: …“ und zeigt
+        damit Datum und Art
+  - [ ] Alle acht Artikel neu einbetten (`werkzeuge/akkordtypen_einbauen.py`), eigener
+        kleiner Branch und PR; dabei prüfen, ob irgendein Artikel noch `docs/`, `.py`, `STAND` oder
+        einen Link auf eine nicht eingebettete Datei enthält (am besten als Prüfung im Werkzeug)
+- **Nächster Handgriff:** Claude Code: alle acht Artikel neu einbetten (Befund 4, eigener PR); Andreas: PR kurz prüfen; dann Block ins Archiv und Teilstufe 5a
+- **Wartet auf Andreas:** –
 - **Wo:** `main` (PR #17 gemergt am 22.12.2026, Branch `tonartnamen` besteht noch); PR #16 gemergt, Branch `eingabe-hilfe` besteht noch; `pentatonik/index.html`, `README.md`, `werkzeuge/hilfe_pruefen.py`
 - **Nicht gesichert:** –
-- **Auftrag:**
+- **Auftrag:** (Chat, 22.12.2026) Befund 4: alle acht Artikel neu einbetten, mit Prüfung auf
+  interne Verweise im Einbau-Werkzeug (Treffer = Fehlermeldung), eigener kleiner Branch und PR mit
+  Testanleitung (Artikel 8, Abschnitt 1: kein `docs/theorie.md`, Link „Intervalle“ öffnet den Artikel;
+  Kopfzeilen der Artikel 1–4, 6 zeigen Links statt „(geplant)“; kein Artikel enthält „Chat“; die
+  Übersicht zeigt „Stand: Datum · mit Quellen“)
 - **Fragen an den Chat:**
   1. **Tonart-Namen an drei Stellen, uneinheitlich** (Durchsicht Befund 2): Das Feld „Tonart“ der
      Folge schreibt „A-Moll“ (`TEXTE.folge.tonartName`). „Skala erklärt“ schreibt bei „Deutsch“

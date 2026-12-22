@@ -1,10 +1,12 @@
 # Wie Akkorde zusammenspielen
 
-*Nachschlagewerk Musiktheorie · Artikel 1 · geschrieben im Chat am 14.12.2026 · Stand: mit Quellen*
+*Nachschlagewerk Musiktheorie · Artikel 1 · Stand: 14.12.2026 · mit Quellen*
 
-**Vorher hilfreich:** Was Dur und Moll, Ganz- und Halbton und Stufen sind (Grundbegriffe in
-„Skala erklärt“ bzw. `docs/skalen.md`).
-**Danach passt:** Kadenzen im Detail, Modulation, geliehene Akkorde (noch nicht geschrieben).
+**Vorher hilfreich:** Was Dur und Moll, Ganz- und Halbton und Stufen sind: [Intervalle](intervalle.md),
+[Tonleitern und Tonarten](tonleitern-und-tonarten.md), in der App „Skala erklärt“.
+**Danach passt:** [Typische Akkordfolgen](typische-akkordfolgen.md),
+[Geliehene Akkorde und Modulation](geliehene-akkorde-und-modulation.md),
+[Wie ein Akkord gebaut ist](wie-ein-akkord-gebaut-ist.md).
 
 ---
 

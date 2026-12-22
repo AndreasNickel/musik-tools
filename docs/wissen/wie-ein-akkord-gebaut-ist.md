@@ -1,6 +1,6 @@
 # Wie ein Akkord gebaut ist
 
-*Nachschlagewerk Musiktheorie · Artikel 8 · geschrieben im Chat am 22.12.2026 · Stand: mit Quellen*
+*Nachschlagewerk Musiktheorie · Artikel 8 · Stand: 22.12.2026 · mit Quellen*
 
 **Vorher hilfreich:** [Intervalle](intervalle.md) (Terzen, Quinte, Septime, die Zahlen 9, 11, 13),
 [Tonleitern und Tonarten](tonleitern-und-tonarten.md).
@@ -36,9 +36,13 @@ Stapelt man weiter, kommen die **Septime** (7), dann die **None** (9), **Undezim
 **Tredezime** (13) dazu. Bei der nächsten Terz wäre man wieder beim Grundton, zwei Oktaven höher –
 mehr als sieben verschiedene Töne gibt es auf diesem Weg also nicht.
 
-Warum gerade Terzen und nicht zum Beispiel Quarten? Weil Terzen und Quinten besonders gut
-verschmelzen; die ausführliche Antwort steht in `docs/theorie.md` (Frage zur Terzschichtung vom
-17.12.2026).
+Warum gerade Terzen und nicht zum Beispiel Quarten? Grundton, große Terz und Quinte schwingen im
+Verhältnis **4 : 5 : 6**. Genau diese Verhältnisse haben auch der 4., 5. und 6. Oberton, die in
+jedem einzelnen Ton mitklingen. Der Dur-Dreiklang steckt also schon im Klang eines einzigen Tons,
+und deshalb verschmelzen seine Töne so gut. Stapelt man stattdessen Quarten (C – F – B), entsteht
+ein offener, schwebender Klang, den man vor allem aus dem modernen Jazz kennt. Mehr zu Terz und
+Quinte steht im Artikel [Intervalle](intervalle.md), mehr zu Obertönen im geplanten Artikel
+„Stimmung und Klang“.
 
 **Ein Stück Geschichte:** Dass ein Akkord derselbe bleibt, egal welcher seiner Töne unten liegt,
 und dass man ihn auf seinen Grundton zurückführen kann, hat der französische Komponist
@@ -149,7 +153,7 @@ als ♯9 das G – große und kleine Terz zugleich, das macht seinen rauen Klang
 ### Wenn ein Zusatz gar nichts ändert
 
 Manche Zusätze fügen **keinen neuen Ton** hinzu, weil der Ton schon im Akkord ist – nur unter
-anderem Namen. Ein Beispiel, das beim Ausprobieren der App aufgefallen ist (22.12.2026):
+anderem Namen. Ein Beispiel:
 
 `Am7♭5` besteht aus A – C – Es – G. Hängt man ♯9, ♯11 oder ♯13 an, entsteht jedes Mal wieder
 derselbe Akkord:
@@ -320,7 +324,8 @@ dasselbe. Mit dieser Reihenfolge lässt sich trotzdem fast jedes lesen:
   weggelassen). https://people.uncw.edu/russellr/ShellVoicings.html
 - musicgurus: sus = *suspended*, vorgehaltene Quarte.
 
-Aus dem Wissen des Chats bzw. daraus abgeleitet und nicht eigens belegt: die Bezeichnung
-„James-Bond-Akkord“ für m(maj7), die Symmetrie des °7 (drei verschiedene Klänge), das Weglassen der
+Nicht eigens belegt bzw. daraus abgeleitet: die Bezeichnung
+„James-Bond-Akkord“ für m(maj7), das Verhältnis 4 : 5 : 6 und die Obertöne 4 bis 6, Quartenakkorde im
+modernen Jazz, die Symmetrie des °7 (drei verschiedene Klänge), das Weglassen der
 11 bei 13er-Akkorden, die Griffbeispiele (offenes C und G, G7 `3 x 3 4 x x`), die Tabelle in
 Abschnitt 4 „Wenn ein Zusatz gar nichts ändert“ (nachgerechnet) und die Hinweise zur App.
