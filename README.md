@@ -722,4 +722,7 @@ deutsch und international mit Erklärung und „rückgängig“, `A-`, `Cdim`, `
 nach 1 s Pause „verstehe ich nicht“ bzw. „Nicht erkannt“ und durchgestrichen; `fis-moll` ohne Enter
 als Fism in beiden Feldern, Tonart fis-Moll; Meldung sofort nach Enter und Verlassen, weg beim
 Weitertippen; Hinweis „Folge im Feld“ erst nach der Pause; frühere Prüfungen ohne neue Fehler, die
-Prüfung der Taktmeldung wartet jetzt die Pause ab); Nachtest und iPad offen.
+Prüfung der Taktmeldung wartet jetzt die Pause ab); Nachtest Schritte 6–8 (Andreas, 22.12.2026).
+Artikel 8 „Wie ein Akkord gebaut ist“ eingebettet (22.12.2026): Edge, automatisch (acht Artikel in
+der Reihenfolge von `docs/wissen/README.md`, Artikel 8 öffnet sich ohne rohes Markdown, Links auf
+andere Artikel aller Artikel auflösbar; frühere Prüfungen ohne neue Fehler); iPad offen.
