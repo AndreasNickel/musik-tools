@@ -314,16 +314,16 @@ erledigte Aufgaben in `ARCHIV.md`.
         - Testanleitung: Schritt „fis-moll vollständig tippen und warten, ohne Enter“ (erwartet: Fism,
           keine Meldung), dazu eine unfertige Eingabe (Meldung erst nach der Pause)
   - [x] Nachtest PR #17 am Laptop durch Andreas (22.12.2026, Schritte 6–8): in Ordnung
-  - [ ] Artikel 8 einbetten, noch in PR #17 (Freigabe Chat, 22.12.2026: nur Text, kein Eingriff in
+  - [x] Artikel 8 eingebettet (Claude Code, 22.12.2026, `987a968`; Edge automatisch: acht Artikel in der
+        Reihenfolge der README, Artikel 8 öffnet sich, Links auflösbar; Testanleitung Schritt 9), PR #17
+        gemergt (22.12.2026, `c408894`; Pages-Stand gleich `main`) (Freigabe Chat, 22.12.2026: nur Text, kein Eingriff in
         die Bedienung, darum kein eigener PR); dann mergen, iPad (Schritte 1–3, 6–8, dazu
         „Nachschlagen“ zeigt acht Artikel, Artikel 8 öffnet sich)
-- **Nächster Handgriff:** Claude Code: Artikel 8 einbetten (PR #17), mergen; dann Andreas: iPad-Test; dann Block ins Archiv und Teilstufe 5a
-- **Wartet auf Andreas:** – (iPad-Test nach dem Merge)
-- **Wo:** Branch `tonartnamen` (PR #17); PR #16 gemergt, Branch `eingabe-hilfe` besteht noch; `pentatonik/index.html`, `README.md`, `werkzeuge/hilfe_pruefen.py`
+- **Nächster Handgriff:** Andreas: iPad-Test PR #17 (Schritte 1–3, 6–9); dann Claude Code: Block ins Archiv, dann Teilstufe 5a
+- **Wartet auf Andreas:** iPad-Test PR #17 (Schritte 1–3, 6–9)
+- **Wo:** `main` (PR #17 gemergt am 22.12.2026, Branch `tonartnamen` besteht noch); PR #16 gemergt, Branch `eingabe-hilfe` besteht noch; `pentatonik/index.html`, `README.md`, `werkzeuge/hilfe_pruefen.py`
 - **Nicht gesichert:** –
-- **Auftrag:** (Chat, 22.12.2026; Befund 3 erledigt; der Rest kam danach dazu und ist vom Chat am
-  22.12.2026 um 13:15 freigegeben) Neuen Artikel `docs/wissen/wie-ein-akkord-gebaut-ist.md` (Nr. 8) mit
-  `werkzeuge/akkordtypen_einbauen.py` einbetten (Reihenfolge nach `docs/wissen/README.md`)
+- **Auftrag:**
 - **Fragen an den Chat:**
   1. **Tonart-Namen an drei Stellen, uneinheitlich** (Durchsicht Befund 2): Das Feld „Tonart“ der
      Folge schreibt „A-Moll“ (`TEXTE.folge.tonartName`). „Skala erklärt“ schreibt bei „Deutsch“
