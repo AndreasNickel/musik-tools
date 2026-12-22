@@ -1,0 +1,112 @@
+{
+ "format": "klangsaetze",
+ "version": 1,
+ "saetze": [
+  {
+   "id": "akustikgitarre-sparsam",
+   "instrument": "gitarre",
+   "stufe": "sparsam",
+   "ordner": "akustikgitarre",
+   "toene": {
+    "40": "E2-91782098.mp3",
+    "43": "G2-9be6ff13.mp3",
+    "46": "As2-c18a73a2.mp3",
+    "49": "Cs3-fa6ba9fe.mp3",
+    "52": "E3-ffd6add4.mp3",
+    "55": "G3-8a8ddf06.mp3",
+    "58": "As3-fa417b5b.mp3",
+    "61": "Cs4-220a4f2b.mp3",
+    "64": "E4-3b02f544.mp3",
+    "67": "G4-f2637197.mp3",
+    "70": "As4-ccd50d52.mp3",
+    "73": "Cs5-43cf3fff.mp3"
+   },
+   "bytes": 2152572,
+   "quelle": {
+    "name": "tonejs-instruments (Nicholaus P. Brosowsky)",
+    "adresse": "https://github.com/nbrosowsky/tonejs-instruments",
+    "lizenz": "CC BY 3.0",
+    "lizenzAdresse": "https://creativecommons.org/licenses/by/3.0/",
+    "commit": "622c2f1c32c8cfce4158ddc3eb26e518ddef37e5",
+    "ordner": "guitar-acoustic",
+    "herkunft": "University of Iowa Electronic Music Studios, Musical Instrument Samples (frei ohne Einschränkung)",
+    "herkunftAdresse": "https://theremin.music.uiowa.edu/MIS.html"
+   }
+  },
+  {
+   "id": "egitarre-sparsam",
+   "instrument": "egitarre",
+   "stufe": "sparsam",
+   "ordner": "egitarre",
+   "toene": {
+    "42": "Fs2-217477bb.mp3",
+    "45": "A2-cef8d3fe.mp3",
+    "48": "C3-4859bcaf.mp3",
+    "51": "Ds3-0b6e6957.mp3",
+    "54": "Fs3-c8ac921a.mp3",
+    "57": "A3-b840f271.mp3",
+    "60": "C4-b2252b95.mp3",
+    "63": "Ds4-0d9d732f.mp3",
+    "66": "Fs4-ff8045e8.mp3",
+    "69": "A4-a817ca1e.mp3",
+    "72": "C5-6b067119.mp3",
+    "75": "Ds5-f8c690e0.mp3",
+    "78": "Fs5-ded100a2.mp3",
+    "81": "A5-19756be9.mp3",
+    "84": "C6-0d170c00.mp3"
+   },
+   "bytes": 1540440,
+   "quelle": {
+    "name": "tonejs-instruments (Nicholaus P. Brosowsky)",
+    "adresse": "https://github.com/nbrosowsky/tonejs-instruments",
+    "lizenz": "CC BY 3.0",
+    "lizenzAdresse": "https://creativecommons.org/licenses/by/3.0/",
+    "commit": "622c2f1c32c8cfce4158ddc3eb26e518ddef37e5",
+    "ordner": "guitar-electric",
+    "herkunft": "Karoryfer Samples (freie Bibliothek; genaue Bibliothek in der Quelle nicht genannt)",
+    "herkunftAdresse": "https://shop.karoryfer.com/"
+   }
+  },
+  {
+   "id": "klavier-sparsam",
+   "instrument": "klavier",
+   "stufe": "sparsam",
+   "ordner": "klavier",
+   "toene": {
+    "33": "A1-31cac79b.mp3",
+    "36": "C2-4fb4d2a4.mp3",
+    "39": "Ds2-c8432e4d.mp3",
+    "42": "Fs2-131eed91.mp3",
+    "45": "A2-557d4530.mp3",
+    "48": "C3-27714924.mp3",
+    "51": "Ds3-357ee7ef.mp3",
+    "54": "Fs3-d43f5837.mp3",
+    "57": "A3-fdd984a8.mp3",
+    "60": "C4-a265c8cf.mp3",
+    "63": "Ds4-98138327.mp3",
+    "66": "Fs4-0b23feb9.mp3",
+    "69": "A4-a3b829eb.mp3",
+    "72": "C5-54a9304d.mp3",
+    "75": "Ds5-30f6a5ba.mp3",
+    "78": "Fs5-2ed25faa.mp3",
+    "81": "A5-d1210125.mp3",
+    "84": "C6-c3c9ee31.mp3",
+    "87": "Ds6-be47d97f.mp3",
+    "90": "Fs6-10630698.mp3",
+    "93": "A6-857dd0df.mp3",
+    "96": "C7-438e3aa9.mp3"
+   },
+   "bytes": 4380826,
+   "quelle": {
+    "name": "tonejs-instruments (Nicholaus P. Brosowsky)",
+    "adresse": "https://github.com/nbrosowsky/tonejs-instruments",
+    "lizenz": "CC BY 3.0",
+    "lizenzAdresse": "https://creativecommons.org/licenses/by/3.0/",
+    "commit": "622c2f1c32c8cfce4158ddc3eb26e518ddef37e5",
+    "ordner": "piano",
+    "herkunft": "Versilian Studios, VSCO 2 Community Edition",
+    "herkunftAdresse": "https://vis.versilstudios.net/vsco-community.html"
+   }
+  }
+ ]
+}

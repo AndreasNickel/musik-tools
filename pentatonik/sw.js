@@ -6,6 +6,12 @@
 //   nie mitten in einer laufenden Sitzung, und immer vollständig.
 // - Auf localhost (Entwicklung) gilt „Netz zuerst“, damit Änderungen sofort sichtbar sind.
 //
+// - Klänge (Umbau Stufe 5, Teilstufe 5a): Die Liste klang/klangsaetze.json gehört zu den App-Dateien; alle
+//   Töne der Stufe „sparsam“ darin werden mitgespeichert. Ihre Dateinamen enthalten eine Prüfsumme des Inhalts
+//   (werkzeuge/klang_holen.py): Was unter demselben Namen schon im Cache liegt, wird übernommen statt neu geladen,
+//   damit die Update-Prüfung nicht bei jedem Start alle Töne herunterlädt. Spätere Stufen („hoch“) lädt die App
+//   bei Bedarf; der Service Worker merkt sie sich dann beim Ausliefern (liefere).
+//
 // Wichtig: Alle Apps unter andreasnickel.github.io teilen sich einen Cache-Speicher.
 // Die Cache-Namen müssen deshalb je App eindeutig sein (hier „griffbrett-…“).
 
@@ -17,7 +23,10 @@ const DATEIEN = [
   './icons/icon-512.png',
   './icons/icon-maskable-512.png',
   './icons/apple-touch-icon.png',
+  './klang/klangsaetze.json',
 ];
+const KLANGSAETZE = './klang/klangsaetze.json';
+const KLANG_STUFE = 'sparsam';                 // Stufe, die offline mitgespeichert wird
 
 const AKTIV = 'griffbrett-app';
 const NEU = 'griffbrett-app-neu';
@@ -26,12 +35,33 @@ const LOKAL = ['localhost', '127.0.0.1'].includes(self.location.hostname);
 
 const url = (pfad) => new URL(pfad, self.registration.scope).href;
 
+/** Töne der Klangsätze aus der (frisch geladenen) Liste: Pfade relativ zur App. */
+async function klangDateien(cache) {
+  const antwort = await cache.match(url(KLANGSAETZE));
+  if (!antwort) return [];
+  const daten = await antwort.json();
+  return (daten.saetze || [])
+    .filter((satz) => satz.stufe === KLANG_STUFE)
+    .flatMap((satz) => Object.values(satz.toene).map((datei) => `./klang/${satz.ordner}/${datei}`));
+}
+
 /** Lädt alle Dateien frisch in den angegebenen Cache. Wirft, wenn eine fehlt. */
 async function ladeAlle(name) {
   await caches.delete(name);
   const cache = await caches.open(name);
   await Promise.all(
     DATEIEN.map(async (pfad) => {
+      const antwort = await fetch(url(pfad), { cache: 'reload' });
+      if (!antwort.ok) throw new Error(`${pfad}: ${antwort.status}`);
+      await cache.put(url(pfad), antwort);
+    })
+  );
+  // Töne: gleichnamige aus dem aktiven Cache übernehmen (Prüfsumme im Namen), fehlende laden
+  const aktiv = name === AKTIV ? null : await caches.open(AKTIV);
+  await Promise.all(
+    (await klangDateien(cache)).map(async (pfad) => {
+      const vorhanden = aktiv && (await aktiv.match(url(pfad)));
+      if (vorhanden) return cache.put(url(pfad), vorhanden);
       const antwort = await fetch(url(pfad), { cache: 'reload' });
       if (!antwort.ok) throw new Error(`${pfad}: ${antwort.status}`);
       await cache.put(url(pfad), antwort);
@@ -46,8 +76,10 @@ async function istLeer(name) {
   return !(await (await caches.open(name)).match(url('./index.html')));
 }
 
-/** Vergleicht zwei Caches inhaltlich (ohne den Zeitstempel). */
+/** Vergleicht zwei Caches inhaltlich (ohne den Zeitstempel): App-Dateien und Töne der Klangsätze. */
 async function unterscheiden(a, b) {
+  const [ka, kb] = await Promise.all([klangDateien(a), klangDateien(b)]);
+  if (ka.length !== kb.length || ka.some((pfad) => !kb.includes(pfad))) return true;   // andere Töne: Namen genügen
   for (const pfad of DATEIEN) {
     const [x, y] = await Promise.all([a.match(url(pfad)), b.match(url(pfad))]);
     if (!x || !y) return true;

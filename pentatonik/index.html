@@ -55,6 +55,10 @@
              background: var(--bg); color: var(--ink); cursor: pointer; touch-action: manipulation; }
   .zahnrad.on { border-color: var(--root); box-shadow: inset 0 0 0 1px var(--root); }
   .kopf .einstellungen { max-width: 1460px; margin: 6px auto 12px; }
+  .einstellungen .klaenge { flex-basis: 100%; font-size: 14px; }
+  .einstellungen .klaenge summary { cursor: pointer; font-weight: 600; }
+  .einstellungen .klaenge p { margin: 6px 0; max-width: 860px; }
+  .einstellungen .klaenge ul { margin: 4px 0 8px; padding-left: 20px; max-width: 860px; }
   @media (max-width: 1520px) { .kopf .einstellungen { margin-left: 20px; margin-right: 20px; } }
   /* Fußleiste: Abspielen, Tempo, Klang, Ton; Platz für das spätere Metronom */
   .leiste { position: sticky; bottom: 0; z-index: 5; background: var(--panel); border-top: 1px solid var(--line);
@@ -328,6 +332,7 @@
     <div class="ctl"><span data-t="einst.namen"></span>
       <label class="chk"><input type="checkbox" id="german"> <span data-t="einst.deutsch"></span></label>
     </div>
+    <details class="klaenge" id="klaenge"><summary data-t="einst.klaenge"></summary><div id="klaengeInhalt"></div></details>
   </div>
 </header>
 
@@ -540,7 +545,7 @@
       <span class="muted" id="mTaktLied"></span>
       <span class="schlag" id="mSchlag" role="img" data-t-aria="leiste.schlagAria"></span>
     </div>
-    <div class="seg klang" id="klang" role="group" data-t-aria="leiste.klang"><button data-v="gitarre" data-t="leiste.gitarre"></button><button data-v="klavier" data-t="leiste.klavier"></button></div>
+    <div class="seg klang" id="klang" role="group" data-t-aria="leiste.klang"><button data-v="gitarre" data-t="leiste.gitarre"></button><button data-v="egitarre" data-t="leiste.egitarre"></button><button data-v="klavier" data-t="leiste.klavier"></button></div>
     <label class="chk" data-t-title="leiste.tonTitel"><input type="checkbox" id="ton"> <span data-t="leiste.ton"></span></label>
   </div>
 </footer>
@@ -3753,7 +3758,15 @@ const TEXTE = {
   stufe: { titel: 'Ansichtsstufe', einfach: 'Einfach', mehr: 'Mehr', alles: 'Alles',
            hinweis: 'Ansichtsstufe: wie viel die App zeigt (wirkt bisher im Einstieg „Akkord“)' },
   einst: { titel: 'Einstellungen', stimmung: 'Stimmung', buende: 'Bünde', beschriftung: 'Beschriftung', tonnamen: 'Tonnamen',
-           intervalle: 'Intervalle', namen: 'Namen', deutsch: 'Deutsch (H, B, Fis…)' },
+           intervalle: 'Intervalle', namen: 'Namen', deutsch: 'Deutsch (H, B, Fis…)',
+           // Klänge und Urheber (Teilstufe 5a): Namensnennung der Samples, Stand des Ladens
+           klaenge: 'Klänge und Urheber',
+           klaengeEinleitung: 'Gitarre, E-Gitarre und Klavier klingen nach Aufnahmen echter Instrumente (Samples). Bis sie geladen sind oder wenn sie fehlen, spielt die App einen selbst erzeugten Klang.',
+           instrument: { gitarre: 'Gitarre (Akustik, Stahlsaiten)', egitarre: 'E-Gitarre', klavier: 'Klavier' },
+           klangStand: { geladen: 'geladen', laedt: 'wird geladen …', geholt: 'heruntergeladen, bereit ab der ersten Berührung', aus: 'noch nicht geladen (selbst erzeugter Klang)', fehlt: 'nicht verfügbar (selbst erzeugter Klang)' },
+           klangZeile: (toene, mb) => `${toene} Töne, ${mb} MB`,
+           klangQuelle: 'Samples', klangHerkunft: 'Aufnahmen', klangLizenz: 'Lizenz',
+           klangOhne: 'Die Liste der Klänge ließ sich nicht laden; es spielt der selbst erzeugte Klang.' },
   skala: { grundton: 'Grundton', skala: 'Skala', optionen: 'Optionen', blue: 'Blue Note ergänzen', char: 'Charakterton hervorheben',
            box: 'Box', position: 'Position', boxTitel: 'Box (2 Töne/Saite)', posTitel: 'Position (3 Töne/Saite)', ganz: 'ganze Skala',
            teil: (art, nr, bis) => `${art} ${nr} reicht bis Bund ${bis} – für die ganze ${art} mehr Bünde einstellen`,
@@ -3816,7 +3829,7 @@ const TEXTE = {
             taktartAria: 'Taktart des Metronoms', taktartPh: 'z. B. 7/8 (2+2+3)', andere: 'andere …',
             taktartSo: 'Taktart bitte so: „7/8“ oder „7/8 (2+2+3)“ (Zähler 2–15, Notenwert 4 oder 8)',
             liedTakt: t => `Taktart ${t} (Lied)`, tempoZahlAria: 'Tempo als Zahl (40–300), Enter übernimmt', schlagAria: 'Schlaganzeige: ein Kreis je Klick, große Kreise beginnen eine Gruppe',
-            klang: 'Klang', gitarre: 'Gitarre', klavier: 'Klavier', ton: 'Ton an',
+            klang: 'Klang', gitarre: 'Gitarre', egitarre: 'E-Gitarre', klavier: 'Klavier', ton: 'Ton an',
             tonTitel: 'Töne abspielen: Punkte antippen, Abspielen' },
   wissen: { uebersicht: '← Übersicht', stand: 'Stand: ', leer: 'Noch keine Artikel eingebaut.',
             zurueckZu: einstieg => `← zurück zu ${einstieg}` },
@@ -3978,7 +3991,7 @@ const state = {
   mTakt: TAKTART_RUECKFALL,        // Taktart des Metronoms außerhalb des Lieds (im Lied gilt die Taktart der Folge)
   vorzaehler: true,                // Lied: ein Takt Klick vor der Folge
   wdhSkala: false, wdhArp: false,  // Wiederholen in „Griffbrett lernen“ (Skala) bzw. im Einstieg „Akkord“ (Arpeggio)
-  klang: 'gitarre',                // Klang beim Abspielen: gitarre | klavier
+  klang: 'gitarre',                // Klang beim Abspielen: gitarre | egitarre | klavier
   cRate: {},                       // eigene Bewertung: { Akkordschlüssel: { Griff: 1 (★) | -1 (✕) } }
   cStil: 'lagerfeuer',             // Griffstil im Einstieg „Akkord“: lagerfeuer (Tabelle der gängigen Griffe) | standard
   cZeige: 'finger',                // senkrechtes Griffbild: finger (Fingersatz) | ton (Rolle des Tons, farbig)
@@ -4019,7 +4032,7 @@ state.tempo = Number.isFinite(+state.tempo) && state.tempo !== null && state.tem
 if (!taktart(state.mTakt)) state.mTakt = TAKTART_RUECKFALL;
 state.vorzaehler = state.vorzaehler !== false;
 state.wdhSkala = state.wdhSkala === true; state.wdhArp = state.wdhArp === true;
-if (!['gitarre', 'klavier'].includes(state.klang)) state.klang = 'gitarre';
+if (!['gitarre', 'egitarre', 'klavier'].includes(state.klang)) state.klang = 'gitarre';
 if (!['lagerfeuer', 'standard'].includes(state.cStil)) state.cStil = 'lagerfeuer';
 if (!['finger', 'ton'].includes(state.cZeige)) state.cZeige = 'finger';
 state.lZiel = state.lZiel === true;
@@ -6093,6 +6106,7 @@ function audio() {
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return null;
     audioCtx = new AC();
+    setTimeout(entpacke, 0);                      // schon geholte Samples auspacken (nach diesem Ton)
   }
   if (audioCtx.state === 'suspended') audioCtx.resume();
   return audioCtx;
@@ -6169,23 +6183,147 @@ function klavierPufferFuer(ctx, midi) {
 //     üblich 0,26–0,32), dauer in Sekunden oder null (ausklingen lassen). Liefert einen Ton mit stopp() oder
 //     null (kein Ton möglich). Die heutigen Klänge klingen immer aus und übergehen die Dauer.
 //   anschlag(n) – wie ein Akkord aus n Tönen angeschlagen wird: je Ton { wann, laut }.
-// Ausgewählt nach „Gitarre | Klavier“ (state.klang).
-function pufferTon(ctx, { buf, rate }, wann, laut) {
+// Ausgewählt nach „Gitarre | E-Gitarre | Klavier“ (state.klang).
+// Ein Ton aus einem Puffer; ab: Startpunkt im Puffer (Sekunden, Stille am Anfang übersprungen). stopp() blendet
+// in wenigen Millisekunden aus (kein Knacken). quelle: 'sample' oder 'synth' (für Tests und die Anzeige)
+function pufferTon(ctx, { buf, rate, ab = 0 }, wann, laut, quelle = 'synth') {
   const q = ctx.createBufferSource(), g = ctx.createGain();
   q.buffer = buf; q.playbackRate.value = rate; g.gain.value = laut;
   q.connect(g); g.connect(ctx.destination);
-  q.start(ctx.currentTime + 0.02 + wann);
-  return { stopp() { try { q.stop(); } catch (e) {} } };
+  q.start(ctx.currentTime + 0.02 + wann, ab);
+  return { quelle, stopp() {
+    try { const t = ctx.currentTime; g.gain.cancelScheduledValues(t); g.gain.setTargetAtTime(0, t, 0.012); q.stop(t + 0.08); }
+    catch (e) { try { q.stop(); } catch (e2) {} }
+  } };
 }
+
+// ================= Samples (Umbau Stufe 5, Teilstufe 5a) =================
+// Klangsätze als Daten in klang/klangsaetze.json (Werkzeug werkzeuge/klang_holen.py): je Satz Instrument, Stufe,
+// Töne (MIDI -> Datei im Ordner klang/<ordner>/), Größe, Quelle und Lizenz. Gespielt wird vom nächstgelegenen
+// Ton des Satzes, höher bzw. tiefer abgespielt. Geladen wird nur der Satz des gewählten Instruments; bis ein
+// Ton geladen ist und wenn er fehlt (z. B. file://, ohne Netz beim ersten Start), spielt der selbst erzeugte
+// Klang (Rückfall). Die Stufe „hoch“ ist vorgesehen (KLANG_STUFE, Satz mit stufe: 'hoch'), aber nicht geliefert.
+// Speicher: Jeder Ton wird beim Laden auf KLANG_DAUER Sekunden mono gekürzt (mit Ausklingen), auf Spitze
+// 0,9 gebracht und die Stille am Anfang übersprungen.
+const KLANG_DATEN = 'klang/klangsaetze.json';
+const KLANG_STUFE = 'sparsam';                    // später Einstellung „Klangqualität: sparsam | hoch“
+const KLANG_DAUER = { gitarre: 3.2, egitarre: 3.2, klavier: 4 };
+const samples = { saetze: null, fehler: false, toene: {} };   // toene[satzId][midi] = { buf, rate: 1, ab } | 'laedt' | 'geholt' | 'fehlt'
+async function ladeKlangsaetze() {
+  try {
+    const r = await fetch(KLANG_DATEN, { cache: 'no-cache' });
+    if (!r.ok) throw new Error(r.status);
+    const d = await r.json();
+    samples.saetze = Array.isArray(d.saetze) ? d.saetze : [];
+  } catch (e) { samples.fehler = true; samples.saetze = []; }
+  zeigeKlaenge();
+  ladeSatz(state.klang);
+}
+// Satz eines Instruments in der gewünschten Stufe, sonst „sparsam“
+const satzFuer = instr => samples.saetze && (samples.saetze.find(x => x.instrument === instr && x.stufe === KLANG_STUFE)
+  || samples.saetze.find(x => x.instrument === instr && x.stufe === 'sparsam')) || null;
+// Dateien holen (Service Worker bzw. Netz) und, sobald es einen AudioContext gibt, auspacken
+const rohDaten = {};                              // satzId -> { midi: ArrayBuffer }
+function ladeSatz(instr) {
+  const satz = satzFuer(instr);
+  if (!satz || rohDaten[satz.id]) { entpacke(); return; }
+  rohDaten[satz.id] = {};
+  samples.toene[satz.id] = samples.toene[satz.id] || {};
+  Object.entries(satz.toene).forEach(([midi, datei]) => {
+    samples.toene[satz.id][midi] = 'laedt';
+    fetch(`klang/${satz.ordner}/${datei}`).then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
+      .then(b => { rohDaten[satz.id][midi] = b; samples.toene[satz.id][midi] = 'geholt'; entpacke(); zeigeKlaenge(); })
+      .catch(() => { samples.toene[satz.id][midi] = 'fehlt'; zeigeKlaenge(); });
+  });
+  zeigeKlaenge();
+}
+function entpacke() {
+  if (!audioCtx) return;                          // erst nach der ersten Berührung (Safari)
+  Object.entries(rohDaten).forEach(([id, roh]) => Object.keys(roh).forEach(midi => {
+    const b = roh[midi]; delete roh[midi];
+    const satz = samples.saetze.find(x => x.id === id), fertig = buf => {
+      samples.toene[id][midi] = buf ? kuerzeSample(audioCtx, buf, KLANG_DAUER[satz.instrument] || 3) : 'fehlt';
+      zeigeKlaenge();
+    };
+    // Safari kennt nur die Form mit Rückruf
+    try { const p = audioCtx.decodeAudioData(b, fertig, () => fertig(null)); if (p && p.catch) p.catch(() => {}); }
+    catch (e) { fertig(null); }
+  }));
+}
+// mono, Stille am Anfang übersprungen (ab), höchstens dauer Sekunden mit Ausklingen, Spitze 0,9
+function kuerzeSample(ctx, buf, dauer) {
+  const sr = buf.sampleRate, kanaele = [];
+  for (let k = 0; k < buf.numberOfChannels; k++) kanaele.push(buf.getChannelData(k));
+  const n = buf.length;
+  let spitze = 0;
+  const mono = i => { let x = 0; for (const c of kanaele) x += c[i]; return x / kanaele.length; };
+  for (let i = 0; i < n; i++) spitze = Math.max(spitze, Math.abs(mono(i)));
+  if (!spitze) return 'fehlt';
+  let a = 0;
+  while (a < n && Math.abs(mono(a)) < spitze * 0.03) a++;
+  a = Math.max(0, a - Math.floor(sr * 0.003));
+  const len = Math.min(n - a, Math.floor(sr * dauer)), y = new Float32Array(len), aus = Math.min(len, Math.floor(sr * 0.6));
+  for (let i = 0; i < len; i++) y[i] = mono(a + i) * 0.9 / spitze * (i >= len - aus ? (len - i) / aus : 1);
+  const neu = ctx.createBuffer(1, len, sr);
+  neu.copyToChannel ? neu.copyToChannel(y, 0) : neu.getChannelData(0).set(y);
+  return { buf: neu, rate: 1, ab: 0 };
+}
+// nächstgelegener geladener Ton des Satzes; null, wenn keiner (oder der nächste noch lädt): Rückfall
+function samplePuffer(instr, midi) {
+  const satz = satzFuer(instr), t = satz && samples.toene[satz.id];
+  if (!t) return null;
+  let best = null;
+  Object.keys(satz.toene).forEach(m => { if (best === null || Math.abs(m - midi) < Math.abs(best - midi)) best = +m; });
+  const x = t[best];
+  return x && typeof x === 'object' ? { ...x, rate: Math.pow(2, (midi - best) / 12) } : null;
+}
+// Einstellungen „Klänge und Urheber“: je Instrument Stand, Größe, Quelle und Lizenz
+function zeigeKlaenge() {
+  const box = $('klaengeInhalt');
+  if (!box) return;
+  const E = TEXTE.einst, link = (text, url) => url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(text)}</a>` : esc(text);
+  if (!samples.saetze) { box.innerHTML = `<p>${esc(E.klaengeEinleitung)}</p>`; return; }
+  if (samples.fehler) { box.innerHTML = `<p>${esc(E.klaengeEinleitung)}</p><p class="muted">${esc(E.klangOhne)}</p>`; return; }
+  box.innerHTML = `<p>${esc(E.klaengeEinleitung)}</p>` + ['gitarre', 'egitarre', 'klavier'].map(instr => {
+    const satz = satzFuer(instr);
+    if (!satz) return '';
+    const t = Object.values(samples.toene[satz.id] || {});
+    // geladen auch, wenn einzelne Töne fehlen (der nächstgelegene springt ein); fehlt nur, wenn keiner da ist
+    const stand = !t.length ? 'aus' : t.includes('laedt') ? 'laedt' : t.includes('geholt') ? 'geholt'
+      : t.some(x => typeof x === 'object') ? 'geladen' : 'fehlt';
+    const q = satz.quelle || {};
+    return `<p><b>${esc(E.instrument[instr])}</b> – ${esc(E.klangZeile(Object.keys(satz.toene).length, (satz.bytes / 1e6).toFixed(1).replace('.', ',')))}`
+      + ` · <span class="klang-stand" data-instr="${instr}" data-stand="${stand}">${esc(E.klangStand[stand])}</span></p><ul>`
+      + `<li>${esc(E.klangQuelle)}: ${link(q.name, q.adresse)}</li>`
+      + `<li>${esc(E.klangHerkunft)}: ${link(q.herkunft, q.herkunftAdresse)}</li>`
+      + `<li>${esc(E.klangLizenz)}: ${link(q.lizenz, q.lizenzAdresse)}</li></ul>`;
+  }).join('');
+}
+
+// Instrument mit Samples und Rückfall (selbst erzeugter Klang); laut: Ausgleich zwischen Sample und Rückfall
+function mitSamples(instr, rueckfall, lautSample, lautSynth) {
+  return (midi, wann, laut) => {
+    const ctx = audio();
+    if (!ctx) return null;
+    const s = samplePuffer(instr, midi);
+    return s ? pufferTon(ctx, s, wann, laut * lautSample, 'sample') : pufferTon(ctx, rueckfall(ctx, midi), wann, laut * lautSynth);
+  };
+}
+const gitarrenAnschlag = n => Array.from({ length: n }, (_, i) => ({ wann: i * 0.035, laut: 0.26 }));
 const INSTRUMENTE = {
-  // Gitarre: Abschlag, Saiten leicht versetzt
+  // Gitarre (Akustik): Abschlag, Saiten leicht versetzt
   gitarre: {
-    spiele(midi, wann, laut, dauer = null) { const ctx = audio(); return ctx && pufferTon(ctx, saitenPuffer(ctx, midi), wann, laut); },
-    anschlag: n => Array.from({ length: n }, (_, i) => ({ wann: i * 0.035, laut: 0.26 }))
+    spiele: mitSamples('gitarre', saitenPuffer, 0.8, 1),
+    anschlag: gitarrenAnschlag
+  },
+  // E-Gitarre (clean): wie die Gitarre angeschlagen; Rückfall wie die Gitarre
+  egitarre: {
+    spiele: mitSamples('egitarre', saitenPuffer, 0.85, 1),
+    anschlag: gitarrenAnschlag
   },
   // Klavier: alle Töne zugleich, leiser je mehr Töne; insgesamt etwas leiser als die Gitarre
   klavier: {
-    spiele(midi, wann, laut, dauer = null) { const ctx = audio(); return ctx && pufferTon(ctx, klavierPufferFuer(ctx, midi), wann, laut * 0.85); },
+    spiele: mitSamples('klavier', klavierPufferFuer, 0.8, 0.85),
     anschlag: n => Array.from({ length: n }, () => ({ wann: 0, laut: Math.min(0.26, 0.7 / n) }))
   }
 };
@@ -6195,9 +6333,11 @@ const instrument = () => INSTRUMENTE[state.klang] || INSTRUMENTE.gitarre;
 // Griffbrett zur selben Zeit mit. s/f: Saite und Bund des Punkts; fehlen sie, leuchten alle Punkte mit genau
 // dieser Tonhöhe. Während einer Folge merkt sich „wiedergabe“ Ton und Zeitgeber, damit stoppe() alles anhält
 function ton(midi, wann = 0, s = null, f = null, laut = 0.32, dauer = null) {
-  tonProtokoll.push({ midi, t: +wann.toFixed(3), s, f, klang: state.klang, a: audioCtx ? +(audioCtx.currentTime + 0.02 + wann).toFixed(4) : null });
+  const eintrag = { midi, t: +wann.toFixed(3), s, f, klang: state.klang, a: audioCtx ? +(audioCtx.currentTime + 0.02 + wann).toFixed(4) : null };
+  tonProtokoll.push(eintrag);
   if (tonProtokoll.length > 300) tonProtokoll.shift();
   const klang = instrument().spiele(midi, wann, laut, dauer);
+  eintrag.quelle = klang ? klang.quelle : null;
   const timer = setTimeout(() => leuchte(midi, s, f), Math.max(0, wann * 1000));
   if (wiedergabe) wiedergabe.timer.push(timer);
   if (klang && wiedergabe) wiedergabe.quellen.push(klang);
@@ -7496,7 +7636,7 @@ $('mTaktFrei').addEventListener('change', () => {
 $('mTaktFrei').addEventListener('input', () => $('mTaktFrei').setCustomValidity(''));
 $('mTaktFrei').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); $('mTaktFrei').dispatchEvent(new Event('change')); } });
 document.querySelectorAll('#klang button').forEach(b => b.addEventListener('click', () => {
-  if (state.klang !== b.dataset.v) { stoppe(); state.klang = b.dataset.v; }
+  if (state.klang !== b.dataset.v) { stoppe(); state.klang = b.dataset.v; ladeSatz(state.klang); }
   render();
 }));
 $('sPlay').addEventListener('click', () => spieleFolge('skala', skalenFolge()));
@@ -7778,6 +7918,10 @@ Akkordfolge.einbauen($('folge'), {
 });
 render();
 try { window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', render); } catch (e) {}
+ladeKlangsaetze();
+// Samples auspacken braucht einen AudioContext; Safari erlaubt ihn erst nach einer Berührung. Darum bei der ersten
+// Berührung irgendwo anlegen, damit schon der erste gespielte Ton ein Sample ist
+document.addEventListener('pointerdown', () => { if (!audioCtx) audio(); }, { once: true, capture: true });
 
 // ================= Offline-Betrieb =================
 // Service Worker anmelden (siehe sw.js). Danach im Hintergrund nach einer neuen Version sehen;

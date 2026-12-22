@@ -519,14 +519,55 @@ gespeichert; im Skript `zuArtikel(datei)`. Reihenfolge wie in der Tabelle „Inh
 
 ### Töne abspielen (Fußleiste)
 
-Schalter **„Ton an“** in der Fußleiste (gespeichert). Die App erzeugt den Klang selbst: gezupfte
-Saite nach Karplus-Strong über die Web Audio API, keine Audiodateien, keine Bibliothek, offline
-(alles über die Instrumente, siehe „Weichen“).
-Die Tonhöhe ergibt sich aus Stimmung und Bund.
+Schalter **„Ton an“** in der Fußleiste (gespeichert). Seit Umbau Stufe 5a (22.12.2026) klingen
+Gitarre, E-Gitarre und Klavier nach Aufnahmen echter Instrumente (**Samples**, siehe „Klänge und
+Urheber“); der früher allein genutzte, selbst erzeugte Klang (gezupfte Saite nach Karplus-Strong,
+Klavier per additiver Synthese, Web Audio API, keine Bibliothek) bleibt als **Rückfall**. Alles
+läuft über die Instrumente (siehe „Weichen“). Die Tonhöhe ergibt sich aus Stimmung und Bund.
 
-- **Klang „Gitarre | Klavier“:** Umschalter in der Fußleiste (gespeichert); gilt für alles, was
-  klingt (Antippen, Skala, Anschlag, Arpeggio, Folge). Ein Wechsel hält eine laufende Wiedergabe
-  an. Der Klavierklang ist ebenfalls selbst erzeugt (additive Synthese): je Ton zwei leicht
+- **Klang „Gitarre | E-Gitarre | Klavier“:** Umschalter in der Fußleiste (gespeichert); gilt für
+  alles, was klingt (Antippen, Skala, Anschlag, Arpeggio, Folge). Ein Wechsel hält eine laufende
+  Wiedergabe an. „E-Gitarre“ ist mit Stufe 5a dazugekommen (clean, wie die Gitarre angeschlagen).
+- **Samples (Stufe 5a, „sparsam“):** ein Ton je kleiner Terz, eine Lautstärkestufe, MP3 (spielen
+  iPad-Safari und Edge); andere Töne spielt die App vom nächstgelegenen Sample höher bzw. tiefer ab
+  (höchstens 1,5 Halbtöne im Bereich, darüber und darunter vom äußersten Ton). Die Klangsätze
+  stehen als Daten in `pentatonik/klang/klangsaetze.json` (Instrument, Stufe, Töne → Datei, Größe,
+  Quelle, Lizenz), die Töne in `pentatonik/klang/<Satz>/` (Dateiname mit Prüfsumme des Inhalts).
+  Geladen wird nur der Satz des gewählten Instruments, beim Wechsel der neue. Das Auspacken braucht
+  die Audio-Schnittstelle, die Safari erst nach einer Berührung erlaubt; die App legt sie deshalb
+  bei der ersten Berührung irgendwo an, damit schon der erste Ton ein Sample ist. Beim Auspacken
+  wird jeder Ton mono, die Stille am Anfang übersprungen, auf höchstens 3,2 s (Klavier 4 s) mit
+  Ausklingen gekürzt und auf Spitze 0,9 gebracht (Speicher auf dem iPad: rund 1 MB je Ton statt
+  bis zu 4 MB). Lautstärke gegenüber dem selbst erzeugten Klang je Instrument abgeglichen
+  (`mitSamples`). **Rückfall:** Bis ein Ton geladen ist, wenn die Liste oder ein Ton fehlt (z. B.
+  `file://`, ohne Netz beim allerersten Start) spielt der selbst erzeugte Klang.
+  **Klangqualität:** Die Daten kennen Stufen; geliefert wird nur „sparsam“ (`KLANG_STUFE`). Ein
+  Satz mit `stufe: 'hoch'` und eine Einstellung „Klangqualität: sparsam | hoch“ sind vorgesehen,
+  aber noch nicht gebaut.
+
+  | Instrument | Töne | Größe | Samples | Aufnahmen |
+  |---|---|---|---|---|
+  | Gitarre (Akustik, Stahlsaiten) | 12, E2 … Cis5 | 2,15 MB | tonejs-instruments | University of Iowa |
+  | E-Gitarre | 15, Fis2 … C6 | 1,54 MB | tonejs-instruments | Karoryfer |
+  | Klavier | 22, A1 … C7 | 4,38 MB | tonejs-instruments | Versilian Studios (VSCO 2 CE) |
+
+- **Klänge und Urheber** (Einstellungen, aufklappbar): je Instrument Zahl der Töne, Größe, Stand
+  des Ladens („geladen“, „wird geladen …“, „noch nicht geladen“, „nicht verfügbar“) und die
+  Namensnennung mit Links (Samples, Aufnahmen, Lizenz), aus `klangsaetze.json`. Lizenzen, geprüft
+  am 22.12.2026:
+  - **tonejs-instruments** von Nicholaus P. Brosowsky (https://github.com/nbrosowsky/tonejs-instruments,
+    Commit `622c2f1`): Samples unter **CC BY 3.0** (README des Repos, Abschnitt „LICENSE“; Code MIT).
+    Die MP3-Dateien sind unverändert übernommen; Namensnennung in der App.
+  - Herkunft laut `sample-source-info.txt` der Quelle: Akustikgitarre **University of Iowa**
+    Electronic Music Studios, Musical Instrument Samples („freely available … without any
+    restrictions“, https://theremin.music.uiowa.edu/MIS.html); E-Gitarre **Karoryfer** (welche
+    Bibliothek, nennt die Quelle nicht; die freien Karoryfer-Bibliotheken stehen unter CC0 bzw.
+    CC BY 3.0, beide erlauben die Nutzung mit Namensnennung; **offen:** genaue Bibliothek, Frage an
+    Andreas im PR); Klavier **Versilian Studios**, VSCO 2 Community Edition.
+  - Nicht genutzt: Salamander Grand Piano. Anders als im Block „Umbau Stufe 5“ notiert ist es
+    nicht gemeinfrei, sondern steht unter CC BY 3.0 (https://sfzinstruments.github.io/pianos/salamander);
+    die Klavier-Samples aus tonejs-instruments genügen für „sparsam“.
+- **Klavier (Rückfall):** selbst erzeugt (additive Synthese): je Ton zwei leicht
   verstimmte Saiten, Teiltöne mit Inharmonizität wie bei Klaviersaiten, Stärke nach dem
   Anschlagpunkt des Hammers, zweistufiges Abklingen (hohe Teiltöne und hohe Töne schneller),
   kurzer Anschlag mit leisem Hammergeräusch. Jeder Ton wird beim ersten Spielen berechnet und dann
@@ -614,8 +655,9 @@ Im Umbau Stufe 1 angelegt, noch nicht genutzt (Rahmen in `docs/anforderungen.md`
   Klick gelesen); eine Quelle (Akkordfolge, Skala, Arpeggio) sagt Takt für Takt, welche Taktart gilt
   und was erklingt. Spätere Schlagmuster und Backing Tracks hängen sich als Quelle an.
 - **Klang über eine Stelle** (für Samples in der Umbau-Stufe „Klang“, Anforderung A-04): Nur die
-  Instrumente in `INSTRUMENTE` (heute `gitarre` und `klavier`, beide synthetisch, dazu `klick` für
-  das Metronom) erzeugen Klang.
+  Instrumente in `INSTRUMENTE` (`gitarre`, `egitarre`, `klavier` mit Samples und Rückfall über
+  `mitSamples`, dazu `klick` für das Metronom, synthetisch) erzeugen Klang. Der Ton, den `spiele`
+  liefert, nennt seine `quelle` (`sample` bzw. `synth`, auch im `tonProtokoll` für Tests).
   Ein Instrument hat `spiele(midi, wann, laut, dauer)` (liefert einen Ton mit `stopp()`) und
   `anschlag(n)` (wie ein Akkord aus n Tönen angeschlagen wird: je Ton Zeitversatz und Lautstärke).
   Abspielen, Mitleuchten, Tempo und Akkordfolge spielen nur über `ton()` bzw. `instrument()`; das
@@ -637,9 +679,11 @@ Neue Versionen lädt die App bei Internetverbindung im Hintergrund und übernimm
 
 | Datei | Zweck |
 |---|---|
-| `index.html` | die App (alles in einer Datei) |
+| `index.html` | die App (Code und Texte in einer Datei) |
+| `klang/klangsaetze.json` | Klangsätze als Daten (Instrument, Stufe, Töne → Datei, Größe, Quelle, Lizenz); erzeugt von `werkzeuge/klang_holen.py` |
+| `klang/<Satz>/*.mp3` | die Samples (Umbau Stufe 5a), Dateiname mit Prüfsumme des Inhalts |
 | `manifest.webmanifest` | Name, Icon, Vollbild-Start für den Home-Bildschirm |
-| `sw.js` | Service Worker: Offline-Betrieb, Updates beim nächsten Start (Aufbau wie Setlist-Tool) |
+| `sw.js` | Service Worker: Offline-Betrieb, Updates beim nächsten Start (Aufbau wie Setlist-Tool); speichert die Töne aller Sätze der Stufe „sparsam“ aus `klangsaetze.json` mit und übernimmt bei der Update-Prüfung gleichnamige Töne aus dem Speicher statt sie neu zu laden |
 | `icons/` | App-Icons (192, 512, maskable 512, apple-touch 180) |
 | `../docs/akkordtypen.md` | Texte für „Akkord erklärt“ (Akkordtypen, Funktionen) und „Akkordlehre“ (im Chat gepflegt) |
 | `../docs/skalen.md` | Texte für „Skala erklärt“ (je Skala, Kirchentonarten, Grundbegriffe; im Chat gepflegt) |
@@ -648,10 +692,11 @@ Neue Versionen lädt die App bei Internetverbindung im Hintergrund und übernimm
 | `../docs/anforderungen.md` | Personen, Anforderungen und Grundgerüst der Oberfläche (Umbau in Stufen) |
 | `../werkzeuge/akkordtypen_einbauen.py` | kopiert `docs/akkordtypen.md`, `docs/skalen.md`, `docs/griffe-gaengig.md` und `docs/wissen/*.md` unverändert in `index.html` (Blöcke `mdAkkordtypen`, `mdSkalen`, `mdGriffe`, `mdWissen`); prüft vorher die Artikel auf interne Verweise (`docs/`, `.py`, `STAND`, „Chat“, `.md`-Dateien, die kein Artikel sind; Adressen ausgenommen) und meldet sie mit Datei und Zeile (Exitcode 1, eingebettet wird trotzdem; Befund 4); `--pruefen` prüft nur |
 | `../werkzeuge/hilfe_pruefen.py` | prüft die Beispiele der Hilfe „?“ (`TEXTE.hilfe`) gegen die App selbst: öffnet `index.html` unsichtbar in Edge, gibt jedes Beispiel in das echte Feld ein (Folge: ganze Zeile; Akkordname: jedes Beispiel einzeln), bestätigt mit Enter und meldet, was die App nicht lesen kann (Exitcode 1); nach jeder Änderung an der Hilfe oder an der Akkorderkennung ausführen (Antwort 6 des Chats, 21.12.2026) |
+| `../werkzeuge/klang_holen.py` | holt die Samples von tonejs-instruments (fester Commit), ein Ton je kleiner Terz je Instrument, prüft MP3 und legt sie mit Prüfsumme im Namen in `pentatonik/klang/<Satz>/` ab; schreibt `klangsaetze.json`; holt nur Fehlendes, löscht nichts (meldet überzählige Dateien); `--pruefen` prüft JSON und Dateien (Exitcode 1) |
 | `../werkzeuge/griffe_pruefen.py` | prüft `docs/griffe-gaengig.md` (jeder Griff ergibt die Töne seines Akkords, weggelassene reine Quinte erlaubt; Finger passen zu den Bünden, auch bei den anderen Fingersätzen im Hinweis; Barré ohne Leersaite darunter); läuft beim Einbauen mit, meldet statt still zu korrigieren (Exitcode 1) |
 
-Neue Dateien der App müssen in `sw.js` (Liste `DATEIEN`) eingetragen werden. Die App lädt nichts
-nach: Texte aus `docs/` werden mit dem Skript eingebaut, nach jeder Änderung an
+Neue Dateien der App müssen in `sw.js` (Liste `DATEIEN`) eingetragen werden; Töne nicht, die
+kommen aus `klang/klangsaetze.json`. Texte lädt die App nicht nach: Texte aus `docs/` werden mit dem Skript eingebaut, nach jeder Änderung an
 `docs/akkordtypen.md`, `docs/skalen.md`, `docs/griffe-gaengig.md` oder `docs/wissen/` also
 `python werkzeuge/akkordtypen_einbauen.py` ausführen.
 Cache-Namen in `sw.js` müssen je App eindeutig sein, weil sich alle Apps unter
@@ -664,7 +709,8 @@ python -m http.server 8000
 ```
 
 Dann `http://localhost:8000/pentatonik/` öffnen. Auf `localhost` gilt „Netz zuerst“,
-Änderungen sind also sofort sichtbar.
+Änderungen sind also sofort sichtbar. Über `file://` (Datei doppelklicken) kann die App keine
+Samples laden und spielt den selbst erzeugten Klang.
 
 Getestet: Chromium-Browser (Windows) und iPad-Safari. Akkordname und Griffliste (07.12.2026):
 Edge (Windows), automatisch über eine Testseite, und iPad-Safari (Andreas). Erklär-Knöpfe
@@ -731,4 +777,13 @@ absichtlich falscher Kopie (fünf Arten von Treffern gemeldet, Adressen und Arti
 Exitcode 1); Edge, automatisch (Übersicht „Stand: Datum · mit Quellen“ bei allen acht Artikeln, kein
 „Chat“, `docs/`, `.py`, `STAND` im Text, Kopfzeilen der Artikel 1–4 und 6 mit Links, kein „(geplant)“
 bei vorhandenen Artikeln, Artikel 8 ohne `theorie.md`, Link „Intervalle“ öffnet den Artikel; frühere
-Prüfungen ohne neue Fehler); Laptop offen.
+Prüfungen ohne neue Fehler); Laptop und iPad-Safari (Andreas, 22.12.2026). Umbau Stufe 5a „Mehrere
+Dateien und Samples“ (22.12.2026): Edge, automatisch über einen lokalen Server (Klangsätze geladen,
+nur das gewählte Instrument; vor der ersten Berührung heruntergeladen, danach ausgepackt, mono,
+höchstens 3,2 s, Stille am Anfang weg; Töne als Sample, Tonhöhe vom nächstgelegenen Ton; beim
+Wechsel erst Rückfall, dann Sample, für Klavier und E-Gitarre; Akkord ganz als Sample; „Klänge und
+Urheber“ mit drei Instrumenten, Lizenz und neun Links; Service Worker speichert alle 49 Töne,
+neu laden ohne Netz spielt Samples aus dem Speicher; Update-Prüfung lädt die App-Dateien, aber
+keinen Ton neu; `file://` spielt den Rückfall und meldet es; Lautstärke Sample gegen Rückfall
+gemessen; Knopf „E-Gitarre“ passt bei 390, 820 und 1280 px; frühere Prüfungen ohne neue Fehler);
+Laptop und iPad offen.
