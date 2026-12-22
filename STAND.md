@@ -205,23 +205,26 @@ erledigte Aufgaben in `ARCHIV.md`.
         50/50. Offen für den Chat: B-10 in `docs/anforderungen.md`, Abschnitt 8 von Artikel 9
   - [x] Test PR #21 am Laptop (Andreas, 22.12.2026, in Ordnung); gemergt als `1231f76`, Pages geprüft
   - [x] iPad-Test 5b (Andreas, 22.12.2026) in Ordnung
-  - [ ] Probeaufnahme mit drei Tönen (Andreas, jederzeit)
-  - [ ] 5c umsetzen (Claude Code), Test, mergen
-- **Nächster Handgriff:** Chat: Abschnitt 8 von Artikel 9 und B-10; dann 5c. Jederzeit: Probeaufnahme nach `docs/eigene-samples.md` (drei Töne E2, E4, E5)
-- **Wartet auf Andreas:** –
-- **Wo:** `main` (5b gemergt, PR #21); `werkzeuge/abspielen_pruefen.py`; `pentatonik/` (`klang/`, `sw.js`), `werkzeuge/klang_holen.py`, `README.md`; später `samples-roh/`
+  - [x] 5c umgesetzt (Claude Code, 22.12.2026, PR #22, Branch `klang-5c`, `f2ad727`): ffmpeg 9.1 per winget
+        installiert; Werkzeug `werkzeuge/eigene_klaenge.py` (Töne an der Stille finden, Anzahl und Tonhöhe prüfen –
+        falscher Ton bzw. Reihenfolge bricht ab, ab 30 Cent Warnung –, schneiden, auf −3 dBFS normalisieren, MP3
+        mono 96 kbit/s, Satz `eigen-<name>` mit `eigen`, `name`, `art` in `klangsaetze.json`; `--selbsttest`); in der
+        App weitere Knöpfe in der Fußleiste (Umbruch bei schmalem Bildschirm), „Klänge und Urheber“, offline;
+        `klang_holen.py` behält eigene Sätze (hätte sie vorher entfernt); `samples-roh/` in `.gitignore`. Geprüft
+        mit erzeugtem Probeklang in einer Kopie der App; `abspielen_pruefen.py` 24/24 (mit eigenem Klang)
+  - [x] Artikel 5, 8, 9 und neu 10–12 im PR #22 eingebettet (Claude Code, 22.12.2026; 12 Artikel, 0 interne Verweise)
+  - [ ] Probeaufnahme mit drei Tönen (Andreas): `samples-roh/strat-clean.wav` mit E2, E4, E5 und `LIESMICH.txt`
+  - [ ] Probeeinbau in PR #22 (Claude Code, nach der Aufnahme)
+  - [ ] Test PR #22 am Laptop (Andreas; Teil 1 jetzt, Teil 2 nach dem Probeeinbau), mergen, iPad
+- **Nächster Handgriff:** Andreas: PR #22 Teil 1 testen (Schritte 0–4, Server Port 8080) und die Probeaufnahme machen
+  (`samples-roh/strat-clean.wav`, E2, E4, E5); dann Claude Code: Probeeinbau in PR #22; dann Teil 2 (Schritte 5–8),
+  mergen, iPad. Danach Chat: B-10 in `docs/anforderungen.md`; dann Block „Begleitfigur Boogie“
+- **Wartet auf Andreas:** Test PR #22 Teil 1 (Schritte 0–4); Probeaufnahme E2, E4, E5 in `samples-roh/`
+- **Wo:** Branch `klang-5c` (PR #22); `werkzeuge/eigene_klaenge.py`; `werkzeuge/abspielen_pruefen.py`; `pentatonik/` (`klang/`, `sw.js`), `werkzeuge/klang_holen.py`, `README.md`; später `samples-roh/`
 - **Nicht gesichert:** –
-- **Auftrag:** (Chat, 17.12.2026; Befund 1 PR #16, Teilstufen 5a und 5b erledigt am 22.12.2026) 5c
-  wie unter „Fertig, wenn“, jeweils erst nach Merge der vorigen Teilstufe, eigener Branch und PR mit
-  Testanleitung. Bei Lizenzzweifeln oder wenn eine Quelle nicht passt: unten fragen statt selbst wählen
-  Dazu (Chat, 22.12.2026, 22:50): Artikel 5 „Der Blues“ ergänzt (Abschnitt 6: Septime, verschiebbare
-  Form, Chuck Berry; Abschnitt 7: Shuffle in der App) und Artikel 9 Abschnitt 8 (Schlagmuster und
-  Shuffle in der App, 23:00); beide im PR von 5c neu einbetten. Ebenso den neuen Artikel 10
-  `docs/wissen/melodie-und-akkord.md` (23:30) und den geänderten Kopf von Artikel 8; dazu die neuen
-  Artikel 11 `stimmung-und-klang.md` und 12 `kapo-und-transponieren.md` (23.12.2026) und Artikel 8
-  (Link auf Artikel 11).
-  Dazu (Chat, 22.12.2026): Sobald 5b fertig ist, passt der Chat Abschnitt 8 des
-  Artikels an (Schlagmuster und Shuffle in der App)
+- **Auftrag:** (Chat, 17.12.2026; 5a–5c und das Einbetten der Artikel erledigt am 22.12.2026) Rest:
+  Probeeinbau der Aufnahme von Andreas (E2, E4, E5) mit `werkzeuge/eigene_klaenge.py` in PR #22, sobald sie in
+  `samples-roh/` liegt
 - **Fragen an den Chat:**
   1. **Salamander Grand Piano nicht gemeinfrei** (Lizenzprüfung 5a, 22.12.2026): Laut SFZ Instruments
      und dem Repo der Version 3 steht es unter CC BY 3.0, nicht „seit 2022 gemeinfrei“ wie unter
