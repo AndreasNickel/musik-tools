@@ -148,7 +148,7 @@ erledigte Aufgaben in `ARCHIV.md`.
 ### Skalen & Akkorde – Umbau Stufe 5 – Klang
 - **Zustand:** unterbrochen
 - **Tool:** Skalen & Akkorde – Griffbrett
-- **Seit:** 17.12.2026 · **Zuletzt:** 22.12.2026
+- **Seit:** 17.12.2026 · **Zuletzt:** 23.12.2026
 - **Schlagworte:** Umbau, Klang, Samples, Service Worker, mehrere Dateien, Schlagmuster, Shuffle, eigene Aufnahmen
 - **Ziel:** Gitarre und Klavier klingen natürlich (A-04), Schlagmuster (B-10) und Shuffle sind
   abspielbar, eigene Aufnahmen von Andreas lassen sich einbauen. Die App wird dafür auf mehrere
@@ -270,16 +270,17 @@ erledigte Aufgaben in `ARCHIV.md`.
         schmalem Bildschirm waagerecht scrollbar statt umbrechen, Schrift etwas kleiner als der Fließtext;
         heller Hintergrund wie bei den Tabellen. Prüfung im Einbau-Werkzeug: kein ``` mehr im Ergebnis.
         Testschritt: Artikel 5, Abschnitt 6 – Tabulaturen sauber untereinander, Saiten bündig
-  - [ ] Test PR #22 Teil 1 am Laptop (Andreas, Schritte 0–4, dazu „Nachschlagen“: 13 Artikel, Wörterbuch
-        verlinkt), dann **mergen ohne Probeeinbau** und iPad (Entscheidung Chat, 22.12.2026, auf Wunsch von
+  - [x] Test PR #22 am Laptop (Andreas, 23.12.2026, in Ordnung, Schritte 0–4 mit 1, 1a, 1b); gemergt ohne
+        Probeeinbau als `6123649`, Pages geprüft (Live-Seite gleich `main`)
+  - [ ] iPad-Test PR #22 (Andreas: Schritte 1, 1a, 1b, 3, offline)
+  - Hinweis: Test Teil 1 und Merge ohne Probeeinbau (Entscheidung Chat, 22.12.2026, auf Wunsch von
         Andreas: Die Aufnahme dauert noch und soll nichts aufhalten)
   - [ ] Probeeinbau später in einem eigenen kleinen PR (Claude Code, nach der Aufnahme), dann Teil 2 der
         Testanleitung (Schritte 5–8)
-- **Nächster Handgriff:** Andreas: PR #22 testen (Schritte 0–4 mit 1, 1a „Nachschlagen“ und 1b Tabulaturen, Server Port 8080),
-  dann mergen ohne Probeeinbau, iPad. Probeaufnahme später (eigener PR). Danach Chat: B-10 in `docs/anforderungen.md`;
+- **Nächster Handgriff:** Andreas: PR #22 am iPad testen (Schritte 1, 1a, 1b, 3, offline). Probeaufnahme später (eigener PR). Danach Chat: B-10 in `docs/anforderungen.md`;
   dann Block „Begleitfigur Boogie“
-- **Wartet auf Andreas:** Test PR #22 (Schritte 0–4 mit 1b Tabulaturen); Probeaufnahme (ohne Eile)
-- **Wo:** Branch `klang-5c` (PR #22); `werkzeuge/eigene_klaenge.py`; `werkzeuge/abspielen_pruefen.py`; `pentatonik/` (`klang/`, `sw.js`), `werkzeuge/klang_holen.py`, `README.md`; später `samples-roh/`
+- **Wartet auf Andreas:** iPad-Test PR #22; Probeaufnahme (ohne Eile)
+- **Wo:** `main` (5c gemergt, PR #22); `werkzeuge/eigene_klaenge.py`; `werkzeuge/abspielen_pruefen.py`; `pentatonik/` (`klang/`, `sw.js`), `werkzeuge/klang_holen.py`, `README.md`; später `samples-roh/`
 - **Nicht gesichert:** –
 - **Auftrag:**
 - **Fragen an den Chat:**
