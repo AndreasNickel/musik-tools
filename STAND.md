@@ -260,7 +260,12 @@ erledigte Aufgaben in `ARCHIV.md`.
   - [x] Befund 1 zu PR #22 (Andreas, 22.12.2026, Artikel 5 in der App): Tabulaturen erscheinen als
         Fließtext mit ``` davor und dahinter („gruselig“). Prüfung im Chat: `mdArtikel` kennt keine
         Codeblöcke (```…```); betroffen sind Artikel 5 (Tabulaturen), 7 und 12
-  - [ ] Befund 1 beheben, noch in PR #22 (Entscheidung Chat, 22.12.2026): Codeblöcke zwischen ``` werden
+  - [x] Befund 1 behoben (Claude Code, 22.12.2026, PR #22, `ff22f4e`): `mdArtikel` zeigt Codeblöcke als `<pre>`;
+        Einbau-Werkzeug meldet ``` mitten in der Zeile und offene Blöcke; `hilfe_pruefen.py` prüft jeden
+        dargestellten Artikel (kein ```, je Block ein `<pre>`; am alten Stand 3 Meldungen, jetzt 63/63); Edge
+        390/820/1280 px: Saiten bündig, schmal waagerecht scrollbar; Testschritt 1b. Meine frühere Prüfung hatte
+        nur im angezeigten Text nach ``` gesucht – die Backticks wurden als Inline-Code verschluckt. Vorgabe war
+        (Entscheidung Chat, 22.12.2026): Codeblöcke zwischen ``` werden
         als Block in Festbreitenschrift gezeigt, Zeilen und Leerzeichen bleiben erhalten (`<pre>`), bei
         schmalem Bildschirm waagerecht scrollbar statt umbrechen, Schrift etwas kleiner als der Fließtext;
         heller Hintergrund wie bei den Tabellen. Prüfung im Einbau-Werkzeug: kein ``` mehr im Ergebnis.
@@ -270,14 +275,13 @@ erledigte Aufgaben in `ARCHIV.md`.
         Andreas: Die Aufnahme dauert noch und soll nichts aufhalten)
   - [ ] Probeeinbau später in einem eigenen kleinen PR (Claude Code, nach der Aufnahme), dann Teil 2 der
         Testanleitung (Schritte 5–8)
-- **Nächster Handgriff:** Andreas: PR #22 testen (Schritte 0–4 mit 1 und 1a „Nachschlagen“, Server Port 8080),
+- **Nächster Handgriff:** Andreas: PR #22 testen (Schritte 0–4 mit 1, 1a „Nachschlagen“ und 1b Tabulaturen, Server Port 8080),
   dann mergen ohne Probeeinbau, iPad. Probeaufnahme später (eigener PR). Danach Chat: B-10 in `docs/anforderungen.md`;
   dann Block „Begleitfigur Boogie“
-- **Wartet auf Andreas:** – (Test PR #22 nach Befund 1); Probeaufnahme (ohne Eile)
+- **Wartet auf Andreas:** Test PR #22 (Schritte 0–4 mit 1b Tabulaturen); Probeaufnahme (ohne Eile)
 - **Wo:** Branch `klang-5c` (PR #22); `werkzeuge/eigene_klaenge.py`; `werkzeuge/abspielen_pruefen.py`; `pentatonik/` (`klang/`, `sw.js`), `werkzeuge/klang_holen.py`, `README.md`; später `samples-roh/`
 - **Nicht gesichert:** –
-- **Auftrag:** (Chat, 22.12.2026, 23:45) Befund 1 zu PR #22 (Codeblöcke) beheben wie unter „Punkte“, im
-  selben Branch; Andreas testet danach weiter. Nicht mergen, bevor er den Test abgeschlossen hat
+- **Auftrag:**
 - **Fragen an den Chat:**
   1. **Salamander Grand Piano nicht gemeinfrei** (Lizenzprüfung 5a, 22.12.2026): Laut SFZ Instruments
      und dem Repo der Version 3 steht es unter CC BY 3.0, nicht „seit 2022 gemeinfrei“ wie unter
