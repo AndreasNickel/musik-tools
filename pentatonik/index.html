@@ -160,6 +160,9 @@
       border-color: transparent; -webkit-appearance: none; appearance: none; opacity: 1; cursor: default; }
   .tempo { flex-wrap: wrap; }
   .seg.klang button { min-height: 36px; }
+  /* Klangauswahl mit eigenen Aufnahmen (Teilstufe 5c): bricht auf schmalen Bildschirmen um statt abzuschneiden */
+  #klang { flex-wrap: wrap; max-width: 100%; }
+  #klang button { white-space: nowrap; flex: 1 0 auto; box-shadow: 0 1px 0 var(--line); }
   svg circle.punkt.spielbar { cursor: pointer; }
   svg circle.klingt { stroke: var(--klingt); stroke-width: 5px; }   /* Mitleuchten beim Abspielen */
   /* Einstieg „Akkord“: gängige Akkorde und senkrechtes Griffbild (Umbau Stufe 2) */
@@ -4143,7 +4146,11 @@ const TEXTE = {
            klangStand: { geladen: 'geladen', laedt: 'wird geladen …', geholt: 'heruntergeladen, bereit ab der ersten Berührung', aus: 'noch nicht geladen (selbst erzeugter Klang)', fehlt: 'nicht verfügbar (selbst erzeugter Klang)' },
            klangZeile: (toene, mb) => `${toene} Töne, ${mb} MB`,
            klangQuelle: 'Samples', klangHerkunft: 'Aufnahmen', klangLizenz: 'Lizenz',
-           klangOhne: 'Die Liste der Klänge ließ sich nicht laden; es spielt der selbst erzeugte Klang.' },
+           klangOhne: 'Die Liste der Klänge ließ sich nicht laden; es spielt der selbst erzeugte Klang.',
+           // eigene Aufnahmen (Teilstufe 5c)
+           klaengeEigen: 'Eigene Aufnahmen erscheinen als weitere Knöpfe neben Gitarre, E-Gitarre und Klavier.',
+           klangEigen: 'Eigene Aufnahme', klangGespielt: 'Gespielt wie',
+           klangArt: { gitarre: 'Gitarre', egitarre: 'E-Gitarre', klavier: 'Klavier' } },
   skala: { grundton: 'Grundton', skala: 'Skala', optionen: 'Optionen', blue: 'Blue Note ergänzen', char: 'Charakterton hervorheben',
            box: 'Box', position: 'Position', boxTitel: 'Box (2 Töne/Saite)', posTitel: 'Position (3 Töne/Saite)', ganz: 'ganze Skala',
            teil: (art, nr, bis) => `${art} ${nr} reicht bis Bund ${bis} – für die ganze ${art} mehr Bünde einstellen`,
@@ -4206,7 +4213,7 @@ const TEXTE = {
             taktartAria: 'Taktart des Metronoms', taktartPh: 'z. B. 7/8 (2+2+3)', andere: 'andere …',
             taktartSo: 'Taktart bitte so: „7/8“ oder „7/8 (2+2+3)“ (Zähler 2–15, Notenwert 4 oder 8)',
             liedTakt: t => `Taktart ${t} (Lied)`, tempoZahlAria: 'Tempo als Zahl (40–300), Enter übernimmt', schlagAria: 'Schlaganzeige: ein Kreis je Klick, große Kreise beginnen eine Gruppe',
-            klang: 'Klang', gitarre: 'Gitarre', egitarre: 'E-Gitarre', klavier: 'Klavier', ton: 'Ton an',
+            klang: 'Klang', gitarre: 'Gitarre', egitarre: 'E-Gitarre', klavier: 'Klavier', eigenTitel: name => `Eigene Aufnahme „${name}“`, ton: 'Ton an',
             gerade: 'gerade', shuffle: 'Shuffle', swingAria: 'Achtel gerade oder Shuffle',
             swingTitel: 'Shuffle: Achtel lang – kurz wie in einer Triole (das „und“ kommt erst auf dem letzten Drittel des Schlags); gilt für Schlagmuster, Skala, Arpeggio und Metronom (bei x/4)',
             tonTitel: 'Töne abspielen: Punkte antippen, Abspielen' },
@@ -4442,7 +4449,8 @@ state.tempo = Number.isFinite(+state.tempo) && state.tempo !== null && state.tem
 if (!taktart(state.mTakt)) state.mTakt = TAKTART_RUECKFALL;
 state.vorzaehler = state.vorzaehler !== false;
 state.wdhSkala = state.wdhSkala === true; state.wdhArp = state.wdhArp === true;
-if (!['gitarre', 'egitarre', 'klavier'].includes(state.klang)) state.klang = 'gitarre';
+// eigene Klänge (Teilstufe 5c) heißen eigen-…; ob es den Satz gibt, prüft ladeKlangsaetze(), sonst wieder Gitarre
+if (!['gitarre', 'egitarre', 'klavier'].includes(state.klang) && !/^eigen-[a-z0-9-]+$/.test(String(state.klang))) state.klang = 'gitarre';
 state.shuffle = state.shuffle === true;
 if (!['lagerfeuer', 'standard'].includes(state.cStil)) state.cStil = 'lagerfeuer';
 if (!['finger', 'ton'].includes(state.cZeige)) state.cZeige = 'finger';
@@ -6619,6 +6627,9 @@ function pufferTon(ctx, { buf, rate, ab = 0 }, wann, laut, quelle = 'synth') {
 // Klang (Rückfall). Die Stufe „hoch“ ist vorgesehen (KLANG_STUFE, Satz mit stufe: 'hoch'), aber nicht geliefert.
 // Speicher: Jeder Ton wird beim Laden auf KLANG_DAUER Sekunden mono gekürzt (mit Ausklingen), auf Spitze
 // 0,9 gebracht und die Stille am Anfang übersprungen.
+// Eigene Aufnahmen (Teilstufe 5c, Werkzeug werkzeuge/eigene_klaenge.py): Sätze mit eigen: true, name (Knopf) und art
+// (gitarre | egitarre | klavier: Anschlag, Versatz, Rückfall-Klang). Ihr instrument heißt eigen-…; beim Laden der
+// Liste bekommen sie einen Eintrag in INSTRUMENTE und einen Knopf in der Fußleiste hinter den mitgelieferten.
 const KLANG_DATEN = 'klang/klangsaetze.json';
 const KLANG_STUFE = 'sparsam';                    // später Einstellung „Klangqualität: sparsam | hoch“
 const KLANG_DAUER = { gitarre: 3.2, egitarre: 3.2, klavier: 4 };
@@ -6630,9 +6641,32 @@ async function ladeKlangsaetze() {
     const d = await r.json();
     samples.saetze = Array.isArray(d.saetze) ? d.saetze : [];
   } catch (e) { samples.fehler = true; samples.saetze = []; }
+  eigeneKlaenge();
   zeigeKlaenge();
   ladeSatz(state.klang);
 }
+// eigene Klangsätze: Instrument anlegen, Knopf in die Fußleiste; gespeicherter Klang ohne Satz -> Gitarre
+const KLAENGE_FEST = ['gitarre', 'egitarre', 'klavier'];
+const eigeneSaetze = () => (samples.saetze || []).filter(x => x.eigen === true && /^eigen-[a-z0-9-]+$/.test(x.instrument)
+  && KLAENGE_FEST.includes(x.art) && x.toene && Object.keys(x.toene).length);
+function eigeneKlaenge() {
+  const leiste = $('klang');
+  eigeneSaetze().forEach(satz => {
+    const id = satz.instrument;
+    if (!INSTRUMENTE[id]) INSTRUMENTE[id] = eigenesInstrument(id, satz.art);
+    if (!leiste.querySelector(`button[data-v="${id}"]`)) {
+      const b = document.createElement('button');
+      b.dataset.v = id; b.className = 'eigen';
+      b.textContent = satz.name || id.slice(6);
+      b.title = T('leiste.eigenTitel')(b.textContent);
+      leiste.appendChild(b);
+    }
+  });
+  if (!INSTRUMENTE[state.klang]) state.klang = 'gitarre';
+  syncSeg('klang', state.klang);
+}
+// wie ein mitgeliefertes Instrument gespielt wird (Versatz, Ausklingen): bei eigenen dessen art
+const artVon = klang => (INSTRUMENTE[klang] && INSTRUMENTE[klang].art) || klang;
 // Satz eines Instruments in der gewünschten Stufe, sonst „sparsam“
 const satzFuer = instr => samples.saetze && (samples.saetze.find(x => x.instrument === instr && x.stufe === KLANG_STUFE)
   || samples.saetze.find(x => x.instrument === instr && x.stufe === 'sparsam')) || null;
@@ -6656,7 +6690,7 @@ function entpacke() {
   Object.entries(rohDaten).forEach(([id, roh]) => Object.keys(roh).forEach(midi => {
     const b = roh[midi]; delete roh[midi];
     const satz = samples.saetze.find(x => x.id === id), fertig = buf => {
-      samples.toene[id][midi] = buf ? kuerzeSample(audioCtx, buf, KLANG_DAUER[satz.instrument] || 3) : 'fehlt';
+      samples.toene[id][midi] = buf ? kuerzeSample(audioCtx, buf, KLANG_DAUER[satz.art || satz.instrument] || 3) : 'fehlt';
       zeigeKlaenge();
     };
     // Safari kennt nur die Form mit Rückruf
@@ -6698,7 +6732,9 @@ function zeigeKlaenge() {
   const E = TEXTE.einst, link = (text, url) => url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(text)}</a>` : esc(text);
   if (!samples.saetze) { box.innerHTML = `<p>${esc(E.klaengeEinleitung)}</p>`; return; }
   if (samples.fehler) { box.innerHTML = `<p>${esc(E.klaengeEinleitung)}</p><p class="muted">${esc(E.klangOhne)}</p>`; return; }
-  box.innerHTML = `<p>${esc(E.klaengeEinleitung)}</p>` + ['gitarre', 'egitarre', 'klavier'].map(instr => {
+  const eigene = eigeneSaetze();
+  box.innerHTML = `<p>${esc(E.klaengeEinleitung)}${eigene.length ? ' ' + esc(E.klaengeEigen) : ''}</p>`
+    + [...KLAENGE_FEST, ...eigene.map(x => x.instrument)].map(instr => {
     const satz = satzFuer(instr);
     if (!satz) return '';
     const t = Object.values(samples.toene[satz.id] || {});
@@ -6706,8 +6742,11 @@ function zeigeKlaenge() {
     const stand = !t.length ? 'aus' : t.includes('laedt') ? 'laedt' : t.includes('geholt') ? 'geholt'
       : t.some(x => typeof x === 'object') ? 'geladen' : 'fehlt';
     const q = satz.quelle || {};
-    return `<p><b>${esc(E.instrument[instr])}</b> – ${esc(E.klangZeile(Object.keys(satz.toene).length, (satz.bytes / 1e6).toFixed(1).replace('.', ',')))}`
-      + ` · <span class="klang-stand" data-instr="${instr}" data-stand="${stand}">${esc(E.klangStand[stand])}</span></p><ul>`
+    const kopf = `<p><b>${esc(E.instrument[instr] || satz.name || instr)}</b> – ${esc(E.klangZeile(Object.keys(satz.toene).length, (satz.bytes / 1e6).toFixed(1).replace('.', ',')))}`
+      + ` · <span class="klang-stand" data-instr="${instr}" data-stand="${stand}">${esc(E.klangStand[stand])}</span></p><ul>`;
+    if (satz.eigen) return kopf + `<li>${esc(E.klangEigen)}${q.herkunft ? ': ' + esc(q.herkunft) : ''}</li>`
+      + `<li>${esc(E.klangGespielt)}: ${esc(E.klangArt[satz.art])}</li></ul>`;
+    return kopf
       + `<li>${esc(E.klangQuelle)}: ${link(q.name, q.adresse)}</li>`
       + `<li>${esc(E.klangHerkunft)}: ${link(q.herkunft, q.herkunftAdresse)}</li>`
       + `<li>${esc(E.klangLizenz)}: ${link(q.lizenz, q.lizenzAdresse)}</li></ul>`;
@@ -6741,6 +6780,12 @@ const INSTRUMENTE = {
     anschlag: n => Array.from({ length: n }, () => ({ wann: 0, laut: Math.min(0.26, 0.7 / n) }))
   }
 };
+// eigener Klang (Teilstufe 5c): Samples des eigenen Satzes, sonst wie das Instrument, nach dem er gespielt wird
+const LAUT_SAMPLE = { gitarre: [0.8, 1], egitarre: [0.85, 1], klavier: [0.8, 0.85] };
+function eigenesInstrument(id, art) {
+  return { art, spiele: mitSamples(id, art === 'klavier' ? klavierPufferFuer : saitenPuffer, ...LAUT_SAMPLE[art]),
+           anschlag: INSTRUMENTE[art].anschlag };
+}
 const instrument = () => INSTRUMENTE[state.klang] || INSTRUMENTE.gitarre;
 
 // Einen Ton zum Zeitpunkt „wann“ (Sekunden ab jetzt) auf dem gewählten Instrument spielen; leuchtet auf dem
@@ -6944,7 +6989,7 @@ function schlage(zelle, wann = 0, zd = 0.25) {
   if (zelle.art === 'U' || zelle.richtung === 'U') t = t.slice().reverse();
   const basis = instrument().anschlag(t.length);
   const faktor = (zelle.art === 'U' ? 0.7 : zelle.art === 'x' ? 0.55 : 0.9) * (zelle.betont ? 1.5 : 1);
-  const versatz = Math.min(SCHLAG_VERSATZ[state.klang] ?? 0.012, zd * 0.4 / Math.max(1, t.length));
+  const versatz = Math.min(SCHLAG_VERSATZ[artVon(state.klang)] ?? 0.012, zd * 0.4 / Math.max(1, t.length));
   const ctx = audio();
   if (zelle.art === 'x') { klingend.forEach(q => q.stopp(wann, 0.006)); klingend.clear(); if (ctx) daempfGeraeusch(ctx, wann, zelle.betont); }
   schlagProtokoll.push({ art: zelle.art, betont: !!zelle.betont, saiten: zelle.saiten || '', richtung: zelle.art === 'U' || zelle.richtung === 'U' ? 'U' : 'D',
@@ -8245,10 +8290,12 @@ $('mTaktFrei').addEventListener('change', () => {
 $('mTaktFrei').addEventListener('input', () => $('mTaktFrei').setCustomValidity(''));
 $('mTaktFrei').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); $('mTaktFrei').dispatchEvent(new Event('change')); } });
 document.querySelectorAll('#swing button').forEach(b => b.addEventListener('click', () => { state.shuffle = b.dataset.v === 'shuffle'; render(); }));
-document.querySelectorAll('#klang button').forEach(b => b.addEventListener('click', () => {
+$('klang').addEventListener('click', e => {        // ein Handler für alle Knöpfe, auch die eigenen (später angelegt)
+  const b = e.target.closest('button');
+  if (!b || !INSTRUMENTE[b.dataset.v]) return;
   if (state.klang !== b.dataset.v) { stoppe(); state.klang = b.dataset.v; ladeSatz(state.klang); }
   render();
-}));
+});
 $('sPlay').addEventListener('click', () => spieleFolge('skala', skalenFolge()));
 $('cStrum').addEventListener('click', () => anschlag());   // nicht direkt: der Klick käme sonst als Zeit „wann“ an
 $('cArp').addEventListener('click', arpeggio);

@@ -11,6 +11,8 @@
 //   (werkzeuge/klang_holen.py): Was unter demselben Namen schon im Cache liegt, wird übernommen statt neu geladen,
 //   damit die Update-Prüfung nicht bei jedem Start alle Töne herunterlädt. Spätere Stufen („hoch“) lädt die App
 //   bei Bedarf; der Service Worker merkt sie sich dann beim Ausliefern (liefere).
+// - Eigene Aufnahmen (Teilstufe 5c) stehen als Sätze der Stufe „sparsam“ in derselben Liste und werden genauso
+//   mitgespeichert.
 //
 // Wichtig: Alle Apps unter andreasnickel.github.io teilen sich einen Cache-Speicher.
 // Die Cache-Namen müssen deshalb je App eindeutig sein (hier „griffbrett-…“).

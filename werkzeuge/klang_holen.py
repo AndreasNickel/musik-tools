@@ -21,8 +21,9 @@ Aufruf aus dem Repo oder von überall:
     python werkzeuge/klang_holen.py            # Dateien holen (fehlende bzw. geänderte), JSON schreiben
     python werkzeuge/klang_holen.py --pruefen  # nur prüfen: JSON und Dateien stimmen überein (Exitcode 1, wenn nicht)
 
-Weitere Stufen („hoch“) oder Instrumente (eigene Aufnahmen, Teilstufe 5c) kommen als weitere Einträge in SAETZE
-bzw. aus eigenen Werkzeugen in dieselbe JSON-Datei.
+Weitere Stufen („hoch“) kommen als weitere Einträge in SAETZE. Eigene Aufnahmen (Teilstufe 5c) trägt
+werkzeuge/eigene_klaenge.py in dieselbe JSON-Datei ein; dieses Werkzeug lässt Sätze, die nicht in SAETZE stehen,
+unverändert stehen (hinter den mitgelieferten).
 """
 import hashlib
 import json
@@ -142,6 +143,11 @@ def main() -> int:
                                   "herkunftAdresse": s["herkunftAdresse"]}})
         print(f"{s['id']}: {len(toene)} Töne ({tonname(s['toene'][0])} … {tonname(s['toene'][-1])}), "
               f"{groesse / 1e6:.2f} MB")
+    # Sätze aus anderen Werkzeugen (eigene Aufnahmen) unverändert behalten
+    eigene = [s for sid, s in alt.items() if sid not in {x["id"] for x in SAETZE}]
+    for s in eigene:
+        print(f"{s['id']}: behalten (nicht aus dieser Quelle)")
+    saetze += eigene
     daten = {"format": "klangsaetze", "version": 1, "saetze": saetze}
     JSON_DATEI.write_text(json.dumps(daten, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
     print(f"zusammen {sum(s['bytes'] for s in saetze) / 1e6:.2f} MB -> {JSON_DATEI.relative_to(WURZEL)}")

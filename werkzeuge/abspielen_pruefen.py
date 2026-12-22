@@ -16,7 +16,12 @@ Geprüft wird, dass Töne im Protokoll der App landen (tonProtokoll, mit Zeit al
 Skriptfehler auftritt. Ob es gut klingt, prüft das Werkzeug nicht. Über file:// lädt die App keine Samples und
 spielt den selbst erzeugten Klang; für die Knöpfe ist das gleich.
 
-Ohne Bibliotheken (Edge und Hilfen aus hilfe_pruefen.py). Aufruf: python werkzeuge/abspielen_pruefen.py [Pfad zu index.html]
+Geprüft werden alle Klänge der Fußleiste, auch eigene Aufnahmen (Teilstufe 5c). Die erscheinen nur, wenn die App
+die Klangliste laden kann, also über einen Server: dann statt des Pfads die Adresse angeben, z. B.
+http://localhost:8080/pentatonik/ (Server wie in der README).
+
+Ohne Bibliotheken (Edge und Hilfen aus hilfe_pruefen.py).
+Aufruf: python werkzeuge/abspielen_pruefen.py [Pfad zu index.html | Adresse der App]
 Exitcode 0 = alles spielt, 1 = mindestens ein Knopf nicht, 2 = Edge nicht gefunden oder App lädt nicht.
 """
 import json, os, socket, subprocess, sys, tempfile, time, urllib.request
@@ -26,7 +31,7 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from hilfe_pruefen import APP, EDGE, WS, auswerten  # noqa: E402
 
-KLAENGE = ['gitarre', 'egitarre', 'klavier']
+KLAENGE = ['gitarre', 'egitarre', 'klavier']   # mitgeliefert; eigene kommen aus der Fußleiste dazu
 
 
 def klick(ws, selektor):
@@ -66,7 +71,8 @@ def pruefe_knopf(ws, name, selektor, warten, mindestens, klang, danach_stopp=Fal
 
 
 def main():
-    app = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else APP
+    ziel = sys.argv[1] if len(sys.argv) > 1 else str(APP)
+    adresse = ziel if ziel.startswith(('http://', 'https://')) else Path(ziel).resolve().as_uri()
     edge = next((e for e in EDGE if os.path.exists(e)), None)
     if not edge:
         print('Edge nicht gefunden:', ' bzw. '.join(EDGE))
@@ -78,7 +84,7 @@ def main():
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as profil:
         p = subprocess.Popen([edge, '--headless=new', '--disable-gpu', '--no-first-run', '--autoplay-policy=no-user-gesture-required',
                               f'--remote-debugging-port={port}', f'--user-data-dir={profil}', '--window-size=1280,1000',
-                              app.as_uri()], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                              adresse], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         try:
             ws = None
             for _ in range(100):
@@ -92,11 +98,17 @@ def main():
                     pass
                 time.sleep(0.2)
             else:
-                print('Die App lädt nicht:', app)
+                print('Die App lädt nicht:', adresse)
                 return 2
             auswerten(ws, "window.__fehler = []; addEventListener('error', e => __fehler.push(e.message)); "
                           "state.ton = true; state.vorzaehler = false; state.tempo = 200; render(); 1")
-            for klang in KLAENGE:
+            # eigene Klänge: Knöpfe erscheinen, sobald die Klangliste geladen ist (über file:// nie)
+            for _ in range(25):
+                if auswerten(ws, "typeof samples === 'undefined' || samples.saetze !== null"):
+                    break
+                time.sleep(0.2)
+            klaenge = auswerten(ws, "[...document.querySelectorAll('#klang button')].map(b => b.dataset.v)") or KLAENGE
+            for klang in klaenge:
                 auswerten(ws, "state.tab = 'akkord'; render(); 1")
                 if not klick(ws, f'#klang button[data-v="{klang}"]') or auswerten(ws, 'state.klang') != klang:
                     ergebnis.append((klang, 'Klang wählen', ['Knopf in der Fußleiste wählt den Klang nicht']))
@@ -138,7 +150,7 @@ def main():
                 p.kill()
     falsch = [e for e in ergebnis if e[2]]
     for klang, name, probleme in ergebnis:
-        print(f"{'FEHLER' if probleme else 'ok    '} {klang:<9} {name:<28}" + (f"  ({'; '.join(probleme)})" if probleme else ''))
+        print(f"{'FEHLER' if probleme else 'ok    '} {klang:<17} {name:<28}" + (f"  ({'; '.join(probleme)})" if probleme else ''))
     print(f"{len(ergebnis)} Knöpfe geprüft, {len(falsch)} spielen nicht")
     return 1 if falsch else 0
 
