@@ -8,7 +8,8 @@ E-Gitarre, Klavier):
 
 - Einstieg „Akkord“, Akkord C: „▶ Anschlag“ (alle Töne des Griffs), „▶ Ton für Ton“
 - Einstieg „Griffbrett lernen“: „▶ Skala“, ein Punkt auf dem Griffbrett (ein Ton)
-- Einstieg „Lied / Akkordfolge“: Vorlage „12-Takt-Blues“, „▶ Folge abspielen“
+- Einstieg „Lied / Akkordfolge“: Vorlage „12-Takt-Blues“, „▶ Folge abspielen“ mit „Ein Anschlag“ und mit dem
+  Schlagmuster „Pop“ (Umbau Stufe 5b: Ab- und Aufschläge im Protokoll schlagProtokoll)
 - Umschalten des Klangs über die Knöpfe der Fußleiste
 
 Geprüft wird, dass Töne im Protokoll der App landen (tonProtokoll, mit Zeit als Zahl und Klang) und kein
@@ -116,7 +117,19 @@ def main():
                     ergebnis.append((klang, '12-Takt-Blues', ['Vorlage nicht gefunden']))
                 else:
                     time.sleep(0.2)
+                    klick(ws, '.muster-vorlagen button[data-id="einzeln"]')
                     ergebnis.append((klang, *pruefe_knopf(ws, '▶ Folge abspielen', '#lPlay', 1.5, 3, klang, danach_stopp=True)))
+                    # Schlagmuster „Pop“ (D DU UDU): Ab- und Aufschläge
+                    if not klick(ws, '.muster-vorlagen button[data-id="pop"]'):
+                        ergebnis.append((klang, 'Folge mit Muster „Pop“', ['Knopf „Pop“ nicht gefunden']))
+                    else:
+                        auswerten(ws, "schlagProtokoll.length = 0; 1")
+                        name, probleme = pruefe_knopf(ws, 'Folge mit Muster „Pop“', '#lPlay', 1.5, 3, klang, danach_stopp=True)
+                        arten = auswerten(ws, "schlagProtokoll.map(s => s.art).join('')")
+                        if 'D' not in arten or 'U' not in arten:
+                            probleme.append(f'Anschläge „{arten}“ statt Ab- und Aufschlägen')
+                        ergebnis.append((klang, name, probleme))
+                        klick(ws, '.muster-vorlagen button[data-id="einzeln"]')
         finally:
             p.terminate()
             try:
@@ -125,7 +138,7 @@ def main():
                 p.kill()
     falsch = [e for e in ergebnis if e[2]]
     for klang, name, probleme in ergebnis:
-        print(f"{'FEHLER' if probleme else 'ok    '} {klang:<9} {name:<26}" + (f"  ({'; '.join(probleme)})" if probleme else ''))
+        print(f"{'FEHLER' if probleme else 'ok    '} {klang:<9} {name:<28}" + (f"  ({'; '.join(probleme)})" if probleme else ''))
     print(f"{len(ergebnis)} Knöpfe geprüft, {len(falsch)} spielen nicht")
     return 1 if falsch else 0
 
