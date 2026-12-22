@@ -646,7 +646,7 @@ Neue Versionen lädt die App bei Internetverbindung im Hintergrund und übernimm
 | `../docs/wissen/*.md` | Artikel des Nachschlagewerks für den Einstieg „Nachschlagen“ (im Chat gepflegt) |
 | `../docs/griffe-gaengig.md` | gängige Griffe mit Fingersatz, leichter Form und Liste ★ für den Einstieg „Akkord“ (im Chat gepflegt, von Andreas bestätigt) |
 | `../docs/anforderungen.md` | Personen, Anforderungen und Grundgerüst der Oberfläche (Umbau in Stufen) |
-| `../werkzeuge/akkordtypen_einbauen.py` | kopiert `docs/akkordtypen.md`, `docs/skalen.md`, `docs/griffe-gaengig.md` und `docs/wissen/*.md` unverändert in `index.html` (Blöcke `mdAkkordtypen`, `mdSkalen`, `mdGriffe`, `mdWissen`); `--pruefen` prüft nur |
+| `../werkzeuge/akkordtypen_einbauen.py` | kopiert `docs/akkordtypen.md`, `docs/skalen.md`, `docs/griffe-gaengig.md` und `docs/wissen/*.md` unverändert in `index.html` (Blöcke `mdAkkordtypen`, `mdSkalen`, `mdGriffe`, `mdWissen`); prüft vorher die Artikel auf interne Verweise (`docs/`, `.py`, `STAND`, „Chat“, `.md`-Dateien, die kein Artikel sind; Adressen ausgenommen) und meldet sie mit Datei und Zeile (Exitcode 1, eingebettet wird trotzdem; Befund 4); `--pruefen` prüft nur |
 | `../werkzeuge/hilfe_pruefen.py` | prüft die Beispiele der Hilfe „?“ (`TEXTE.hilfe`) gegen die App selbst: öffnet `index.html` unsichtbar in Edge, gibt jedes Beispiel in das echte Feld ein (Folge: ganze Zeile; Akkordname: jedes Beispiel einzeln), bestätigt mit Enter und meldet, was die App nicht lesen kann (Exitcode 1); nach jeder Änderung an der Hilfe oder an der Akkorderkennung ausführen (Antwort 6 des Chats, 21.12.2026) |
 | `../werkzeuge/griffe_pruefen.py` | prüft `docs/griffe-gaengig.md` (jeder Griff ergibt die Töne seines Akkords, weggelassene reine Quinte erlaubt; Finger passen zu den Bünden, auch bei den anderen Fingersätzen im Hinweis; Barré ohne Leersaite darunter); läuft beim Einbauen mit, meldet statt still zu korrigieren (Exitcode 1) |
 
@@ -725,4 +725,10 @@ Weitertippen; Hinweis „Folge im Feld“ erst nach der Pause; frühere Prüfung
 Prüfung der Taktmeldung wartet jetzt die Pause ab); Nachtest Schritte 6–8 (Andreas, 22.12.2026).
 Artikel 8 „Wie ein Akkord gebaut ist“ eingebettet (22.12.2026): Edge, automatisch (acht Artikel in
 der Reihenfolge von `docs/wissen/README.md`, Artikel 8 öffnet sich ohne rohes Markdown, Links auf
-andere Artikel aller Artikel auflösbar; frühere Prüfungen ohne neue Fehler); iPad offen.
+andere Artikel aller Artikel auflösbar; frühere Prüfungen ohne neue Fehler); iPad-Safari (Andreas,
+22.12.2026). Befund 4, Artikel ohne interne Verweise (22.12.2026): Prüfung im Einbau-Werkzeug mit
+absichtlich falscher Kopie (fünf Arten von Treffern gemeldet, Adressen und Artikel-Links still,
+Exitcode 1); Edge, automatisch (Übersicht „Stand: Datum · mit Quellen“ bei allen acht Artikeln, kein
+„Chat“, `docs/`, `.py`, `STAND` im Text, Kopfzeilen der Artikel 1–4 und 6 mit Links, kein „(geplant)“
+bei vorhandenen Artikeln, Artikel 8 ohne `theorie.md`, Link „Intervalle“ öffnet den Artikel; frühere
+Prüfungen ohne neue Fehler); Laptop offen.

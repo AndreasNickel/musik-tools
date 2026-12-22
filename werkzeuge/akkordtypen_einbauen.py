@@ -11,7 +11,11 @@ Die App bleibt eine einzelne Datei ohne Nachladen. Die Texte stehen deshalb als 
     docs/wissen/*.md    -> je Artikel ein Block class="mdWissen" (Einstieg „Nachschlagen“), zwischen
                            <!-- mdWissen-Anfang --> und <!-- mdWissen-Ende -->, in der Reihenfolge der
                            Tabelle „Inhalt“ in docs/wissen/README.md (dort fehlende Artikel dahinter,
-                           nach Dateinamen; README.md selbst nicht)
+                           nach Dateinamen; README.md selbst nicht). Vorher prüft das Werkzeug die Artikel auf
+                           interne Verweise (Regel „Artikel sind für Leser der App geschrieben“ in
+                           docs/wissen/README.md, Befund 4): „docs/“, „.py“, „STAND“, „Chat“ und Namen von
+                           .md-Dateien, die keine eingebetteten Artikel sind. Treffer werden mit Datei und Zeile
+                           gemeldet, eingebettet wird trotzdem, der Exitcode ist dann 1
 
 Nach jeder Änderung an einer dieser Dateien (Korrekturen und neue Artikel kommen über den Chat):
 
@@ -71,6 +75,34 @@ def wissen_artikel() -> list:
     return reihe + [d for d in vorhanden if d not in reihe]
 
 
+# Interne Verweise in Artikeln (Befund 4, 22.12.2026): Leser der App können mit Dateien des Repos nichts anfangen.
+# Adressen (http…) werden vorher entfernt, damit z. B. docs.python.org in einer Quelle nicht anschlägt.
+INTERN = [
+    (re.compile(r"docs/"), "Verweis auf eine interne Datei (docs/…)"),
+    (re.compile(r"\.py\b"), "Verweis auf ein Werkzeug (.py)"),
+    (re.compile(r"STAND"), "Verweis auf STAND.md"),
+    (re.compile(r"\bChat\b", re.I), "„Chat“ (Kopfzeile und Belege ohne „Chat“)"),
+]
+ADRESSE = re.compile(r"https?://[^\s)>\]]+")
+MD_DATEI = re.compile(r"[\w.-]+\.md\b")
+
+
+def artikel_pruefen() -> list:
+    """Meldungen „datei:zeile: Grund: Ausschnitt“ für interne Verweise in den Artikeln; leer, wenn alles passt."""
+    artikel = set(wissen_artikel())
+    meldungen = []
+    for d in wissen_artikel():
+        for nr, zeile in enumerate(lies(WISSEN / d).split("\n"), 1):
+            ohne = ADRESSE.sub("", zeile)
+            gruende = [grund for muster, grund in INTERN if muster.search(ohne)]
+            fremd = sorted({m.split("/")[-1] for m in MD_DATEI.findall(ohne)} - artikel)
+            if fremd:
+                gruende.append("Datei, die kein Artikel der App ist (" + ", ".join(fremd) + ")")
+            for grund in gruende:
+                meldungen.append(f"wissen/{d}:{nr}: {grund}: {zeile.strip()[:100]}")
+    return meldungen
+
+
 def wissen_einsetzen(html: str) -> str:
     if WISSEN_ANFANG not in html or WISSEN_ENDE not in html:
         raise ValueError("Marken <!-- mdWissen-Anfang --> / <!-- mdWissen-Ende --> fehlen in index.html.")
@@ -84,6 +116,11 @@ def wissen_einsetzen(html: str) -> str:
 def main() -> int:
     # gängige Griffe zuerst prüfen (Meldung statt stillem Übergehen)
     griffe_fehler = griffe_pruefen.main() != 0
+    # Artikel auf interne Verweise prüfen (Meldung statt stillem Übergehen; eingebettet wird trotzdem)
+    intern = artikel_pruefen()
+    for m in intern:
+        print("Interner Verweis:", m)
+    print(f"docs/wissen: {len(wissen_artikel())} Artikel geprüft, {len(intern)} interne Verweise")
     roh = APP.read_bytes().decode("utf-8")
     crlf = "\r\n" in roh
     html = roh.replace("\r\n", "\n")
@@ -99,7 +136,7 @@ def main() -> int:
         if neu == html:
             print("aktuell: Blöcke in index.html entsprechen docs/akkordtypen.md, docs/skalen.md, "
                   "docs/griffe-gaengig.md und docs/wissen/")
-            return 1 if griffe_fehler else 0
+            return 1 if griffe_fehler or intern else 0
         print("veraltet: python werkzeuge/akkordtypen_einbauen.py ausführen")
         return 1
     if crlf:
@@ -109,8 +146,9 @@ def main() -> int:
     print("eingebaut:", ", ".join(namen), "->", APP.relative_to(WURZEL))
     if griffe_fehler:
         print("Achtung: docs/griffe-gaengig.md hat Meldungen (siehe oben); eingebettet wie in der Datei")
-        return 1
-    return 0
+    if intern:
+        print("Achtung: Artikel mit internen Verweisen (siehe oben); eingebettet wie in der Datei")
+    return 1 if griffe_fehler or intern else 0
 
 
 if __name__ == "__main__":
