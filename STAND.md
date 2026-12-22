@@ -214,26 +214,22 @@ erledigte Aufgaben in `ARCHIV.md`.
         mit erzeugtem Probeklang in einer Kopie der App; `abspielen_pruefen.py` 24/24 (mit eigenem Klang)
   - [x] Artikel 5, 8, 9 und neu 10–12 im PR #22 eingebettet (Claude Code, 22.12.2026; 12 Artikel, 0 interne Verweise)
   - [ ] Probeaufnahme mit drei Tönen (Andreas): `samples-roh/strat-clean.wav` mit E2, E4, E5 und `LIESMICH.txt`
-  - [ ] Artikel neu einbetten in PR #22 (Claude Code, **zuerst**, siehe Auftrag)
+  - [x] Alle 13 Artikel in PR #22 neu eingebettet (Claude Code, 22.12.2026, `344c4cf`; Reihenfolge nach
+        `docs/wissen/README.md`, Artikel 11 mit „Warum nicht sechs Töne?“, Wörterbuch in jedem Kopf verlinkt,
+        0 interne Verweise; in Edge alle 13 ohne rohes Markdown, alle Links auflösbar); Testanleitung um Schritt
+        „Nachschlagen“ ergänzt, Teil 2 in den späteren PR verschoben
   - [ ] Test PR #22 Teil 1 am Laptop (Andreas, Schritte 0–4, dazu „Nachschlagen“: 13 Artikel, Wörterbuch
         verlinkt), dann **mergen ohne Probeeinbau** und iPad (Entscheidung Chat, 22.12.2026, auf Wunsch von
         Andreas: Die Aufnahme dauert noch und soll nichts aufhalten)
   - [ ] Probeeinbau später in einem eigenen kleinen PR (Claude Code, nach der Aufnahme), dann Teil 2 der
         Testanleitung (Schritte 5–8)
-- **Nächster Handgriff:** Claude Code: Artikel in PR #22 neu einbetten; dann Andreas: Teil 1 testen (mit „Nachschlagen“),
-  mergen ohne Probeeinbau, iPad. Probeaufnahme später (eigener PR). Danach Chat: B-10 in `docs/anforderungen.md`;
+- **Nächster Handgriff:** Andreas: PR #22 testen (Schritte 0–4 mit 1 und 1a „Nachschlagen“, Server Port 8080),
+  dann mergen ohne Probeeinbau, iPad. Probeaufnahme später (eigener PR). Danach Chat: B-10 in `docs/anforderungen.md`;
   dann Block „Begleitfigur Boogie“
-- **Wartet auf Andreas:** Test PR #22 Teil 1 (nach dem Einbetten); Probeaufnahme (ohne Eile)
+- **Wartet auf Andreas:** Test PR #22 (Schritte 0–4); Probeaufnahme (ohne Eile)
 - **Wo:** Branch `klang-5c` (PR #22); `werkzeuge/eigene_klaenge.py`; `werkzeuge/abspielen_pruefen.py`; `pentatonik/` (`klang/`, `sw.js`), `werkzeuge/klang_holen.py`, `README.md`; später `samples-roh/`
 - **Nicht gesichert:** –
-- **Auftrag:** (Chat, 22.12.2026, 23:30) Reihenfolge geändert: **zuerst** alle 13 Artikel aus `docs/wissen/` im
-  PR #22 neu einbetten (Artikel 11 neu gefasst, Fachwörter erklärt, neuer Artikel 13 `kleines-woerterbuch.md`,
-  jeder Artikel verlinkt im Kopf darauf; Reihenfolge nach `docs/wissen/README.md`) und die Testanleitung um
-  einen Schritt „Nachschlagen“ ergänzen. Dann testet Andreas Teil 1; danach PR #22 **ohne** Probeeinbau
-  mergen. Den Probeeinbau der Aufnahme (E2, E4, E5) später als eigenen kleinen PR, sobald sie in
-  `samples-roh/` liegt.
-  Nachtrag (Chat, 22.12.2026, 23:35): Artikel 11 hat einen neuen Absatz „Warum nicht sechs Töne?“ – beim
-  Einbetten den aktuellen Stand nehmen.
+- **Auftrag:**
 - **Fragen an den Chat:**
   1. **Salamander Grand Piano nicht gemeinfrei** (Lizenzprüfung 5a, 22.12.2026): Laut SFZ Instruments
      und dem Repo der Version 3 steht es unter CC BY 3.0, nicht „seit 2022 gemeinfrei“ wie unter
