@@ -55,6 +55,10 @@
              background: var(--bg); color: var(--ink); cursor: pointer; touch-action: manipulation; }
   .zahnrad.on { border-color: var(--root); box-shadow: inset 0 0 0 1px var(--root); }
   .kopf .einstellungen { max-width: 1460px; margin: 6px auto 12px; }
+  .einstellungen .klaenge { flex-basis: 100%; font-size: 14px; }
+  .einstellungen .klaenge summary { cursor: pointer; font-weight: 600; }
+  .einstellungen .klaenge p { margin: 6px 0; max-width: 860px; }
+  .einstellungen .klaenge ul { margin: 4px 0 8px; padding-left: 20px; max-width: 860px; }
   @media (max-width: 1520px) { .kopf .einstellungen { margin-left: 20px; margin-right: 20px; } }
   /* Fußleiste: Abspielen, Tempo, Klang, Ton; Platz für das spätere Metronom */
   .leiste { position: sticky; bottom: 0; z-index: 5; background: var(--panel); border-top: 1px solid var(--line);
@@ -328,6 +332,7 @@
     <div class="ctl"><span data-t="einst.namen"></span>
       <label class="chk"><input type="checkbox" id="german"> <span data-t="einst.deutsch"></span></label>
     </div>
+    <details class="klaenge" id="klaenge"><summary data-t="einst.klaenge"></summary><div id="klaengeInhalt"></div></details>
   </div>
 </header>
 
@@ -540,7 +545,7 @@
       <span class="muted" id="mTaktLied"></span>
       <span class="schlag" id="mSchlag" role="img" data-t-aria="leiste.schlagAria"></span>
     </div>
-    <div class="seg klang" id="klang" role="group" data-t-aria="leiste.klang"><button data-v="gitarre" data-t="leiste.gitarre"></button><button data-v="klavier" data-t="leiste.klavier"></button></div>
+    <div class="seg klang" id="klang" role="group" data-t-aria="leiste.klang"><button data-v="gitarre" data-t="leiste.gitarre"></button><button data-v="egitarre" data-t="leiste.egitarre"></button><button data-v="klavier" data-t="leiste.klavier"></button></div>
     <label class="chk" data-t-title="leiste.tonTitel"><input type="checkbox" id="ton"> <span data-t="leiste.ton"></span></label>
   </div>
 </footer>
@@ -1955,7 +1960,7 @@ Lehrbuchwissen der Harmonielehre.
 
 **Vorher hilfreich:** [Wie Akkorde zusammenspielen](wie-akkorde-zusammenspielen.md) – dort stehen
 Tonika, Subdominante, Dominante, Parallelen und die Stufenzahlen I bis VII.
-**Danach passt:** [Der Blues](der-blues.md), [Taktarten](taktarten.md), Rhythmus und Groove (geplant).
+**Danach passt:** [Der Blues](der-blues.md), [Taktarten](taktarten.md), [Rhythmus und Groove](rhythmus-und-groove.md).
 
 ---
 
@@ -2215,7 +2220,7 @@ belegt.
 *Nachschlagewerk Musiktheorie · Artikel 3 · Stand: 17.12.2026 · mit Quellen*
 
 **Vorher hilfreich:** nichts – der Artikel fängt bei null an.
-**Danach passt:** [Der Blues](der-blues.md), Rhythmus und Groove (geplant).
+**Danach passt:** [Der Blues](der-blues.md), [Rhythmus und Groove](rhythmus-und-groove.md).
 
 ---
 
@@ -2704,7 +2709,7 @@ Abschnitte 1 (Tabelle), 4, 5 b/c und 6 sind allgemeines Lehrbuchwissen. Der deut
 
 **Vorher hilfreich:** [Typische Akkordfolgen](typische-akkordfolgen.md) (Abschnitt 2: das
 12-Takt-Schema mit Quick Change und Turnaround) und [Taktarten](taktarten.md).
-**Danach passt:** Rhythmus und Groove (geplant), Stile (geplant).
+**Danach passt:** [Rhythmus und Groove](rhythmus-und-groove.md), Stile (geplant).
 
 ---
 
@@ -3663,6 +3668,311 @@ modernen Jazz, die Symmetrie des °7 (drei verschiedene Klänge), das Weglassen 
 11 bei 13er-Akkorden, die Griffbeispiele (offenes C und G, G7 `3 x 3 4 x x`), die Tabelle in
 Abschnitt 4 „Wenn ein Zusatz gar nichts ändert“ (nachgerechnet) und die Hinweise zur App.
 </script>
+<script type="text/markdown" class="mdWissen" data-datei="rhythmus-und-groove.md">
+# Rhythmus und Groove
+
+*Nachschlagewerk Musiktheorie · Artikel 9 · Stand: 22.12.2026 · mit Quellen*
+
+**Vorher hilfreich:** [Taktarten](taktarten.md) (Schlag, Takt, Betonung).
+**Danach passt:** [Der Blues](der-blues.md) (Shuffle-Begleitung), Stile, Teil 1: Funk-Gitarre
+(geplant).
+
+---
+
+## Worum es geht
+
+Akkorde sagen, **was** man spielt, der Rhythmus sagt, **wann**. Für die Begleitung ist der Rhythmus
+oft das Wichtigere: Ein einfacher Akkord im richtigen Moment klingt besser als ein schwieriger im
+falschen. Und Zuhörer merken einen wackelnden Rhythmus schneller als einen falschen Ton.
+
+Dieser Artikel erklärt, wie man Rhythmen zählt, was Betonung, Backbeat und Synkope sind, worin sich
+gerade Achtel und Shuffle unterscheiden, wie man Schlagmuster liest und spielt und was einen Groove
+ausmacht. Am Ende stehen typische Muster für Pop, Rock, Reggae, Funk, Walzer und Shuffle.
+
+---
+
+## 1. Zählen: Schlag und Unterteilung
+
+Der **Schlag** ist der Puls, bei dem man mit dem Fuß wippt. In einem 4/4-Takt zählt man ihn
+`1 2 3 4`. Was zwischen den Schlägen passiert, zählt man mit Silben:
+
+| Unterteilung | je Schlag | gezählt (4/4) | Notenwert |
+|---|---|---|---|
+| Viertel | 1 | `1 2 3 4` | ♩ |
+| Achtel | 2 | `1 + 2 + 3 + 4 +` („eins und zwei und …“) | ♪ |
+| Triolen | 3 | `1 + a 2 + a …` oder „eins-tri-ol zwei-tri-ol“ | ³ |
+| Sechzehntel | 4 | `1 e + a 2 e + a …` („eins e und a …“) | 𝅘𝅥𝅯 |
+
+Ganze Noten (eine je 4/4-Takt) und Halbe (zwei je Takt) sind dasselbe nach der anderen Richtung.
+
+**Warum zählen?** Weil man dann jeden Rhythmus Silbe für Silbe beschreiben kann: „Akkord auf 1,
+2-und und 4“ ist eindeutig. Gerade beim Üben hilft lautes Mitzählen mehr als jedes Notenbild.
+
+---
+
+## 2. Betonung: schwer und leicht, Backbeat und Synkope
+
+### Schwere und leichte Zeiten
+
+Nicht alle Schläge sind gleich stark. Im 4/4-Takt sind die **1** und die **3** die schweren
+Zeiten, die 2 und die 4 die leichten; die „und“ dazwischen sind noch leichter. Der Akkordwechsel
+fällt meistens auf die 1.
+
+### Backbeat
+
+In Rock, Pop, Soul und vielem mehr ist es genau umgekehrt: Die **2 und die 4** werden betont, meist
+von der Snare-Trommel. Das heißt **Backbeat**, und es ist der Grund, warum man bei Popmusik auf 2
+und 4 klatscht und nicht auf 1 und 3. In der klassischen Musik dagegen liegen die Betonungen auf 1
+und 3.
+
+### Synkope
+
+Eine **Synkope** betont eine Stelle, an der man keine Betonung erwartet – meist ein „und“ – und
+lässt dafür oft den folgenden schweren Schlag aus. Beispiel im 4/4: Akkord auf **2+**, gehalten
+über die 3 hinweg. Synkopen machen einen Rhythmus lebendig; ein Muster ganz ohne Synkopen klingt
+schnell steif.
+
+### Vorgezogener Wechsel
+
+Eine besonders häufige Synkope in der Begleitung: Der nächste Akkord kommt nicht erst auf der 1,
+sondern schon auf der **4+** des Takts davor. Das treibt nach vorn und ist in Pop und Rock so
+verbreitet, dass man es oft gar nicht mehr als Synkope bemerkt.
+
+---
+
+## 3. Gerade oder Shuffle
+
+**Gerade Achtel** teilen jeden Schlag in zwei gleich lange Hälften: `1 + 2 + …`, tick – tick –
+tick – tick.
+
+Beim **Shuffle** (im Jazz „Swing“) sind die beiden Achtel **ungleich**: Die erste ist lang, die
+zweite kurz. Man denkt sich dazu jeden Schlag in **drei** Teile geteilt (eine Triole) und spielt
+nur den ersten und den dritten: `1 – a 2 – a …`, also lang – kurz, lang – kurz. Daher das
+typische „hüpfende“ Gefühl, das man aus dem Blues und dem Rock'n'Roll kennt.
+
+| | Teilung des Schlags | angeschlagen | Gefühl |
+|---|---|---|---|
+| gerade | 2 gleiche Teile | 1 und 2 | gleichmäßig, „straight“ |
+| Shuffle | 3 Teile (Triole) | 1 und 3 | lang – kurz, hüpfend |
+
+In Noten schreibt man den Shuffle meist **nicht** als Triolen, sondern als gerade Achtel mit dem
+Hinweis „Shuffle“ oder „Swing“. Ein Stück im Shuffle lässt sich deshalb auch als 12/8-Takt denken:
+vier Schläge zu je drei Achteln. Mehr dazu und eine typische Shuffle-Begleitung im Artikel
+[Der Blues](der-blues.md).
+
+**Wie stark „lang – kurz“?** Im Blues-Shuffle ist das Verhältnis meist deutlich, etwa 2 : 1. Im
+Jazz-Swing ist es je nach Tempo und Spieler oft schwächer: Bei schnellen Stücken werden die
+Achtel fast gerade.
+
+---
+
+## 4. Schlagmuster lesen und spielen
+
+### Die Pendelregel
+
+Die meisten Schlagmuster beruhen auf einer einfachen Regel: **Die Schlaghand bewegt sich
+ununterbrochen auf und ab, wie ein Pendel.** Bei Achteln gilt:
+
+- **Jeder Abschlag fällt auf eine Zahl** (1, 2, 3, 4).
+- **Jeder Aufschlag fällt auf ein „und“.**
+- Wo kein Anschlag sein soll, bewegt sich die Hand trotzdem – nur **an den Saiten vorbei**
+  (Luftschlag).
+
+Der Rhythmus entsteht also nicht durch die Bewegung, sondern dadurch, **ob** die Hand die Saiten
+trifft. Das ist der Grund, warum Schlagmuster mit dieser Regel so stabil laufen: Die Hand ist
+immer im Takt, auch in den Pausen.
+
+Bei Sechzehnteln gilt dasselbe eine Stufe feiner: Abschlag auf `1` und `+`, Aufschlag auf `e` und
+`a`. Beim Shuffle geht der Abschlag auf die Zahl und der Aufschlag auf das `a` der Triole.
+
+### Schreibweise
+
+| Zeichen | Bedeutung |
+|---|---|
+| `↓` oder `D` | Abschlag (von den tiefen zu den hohen Saiten) |
+| `↑` oder `U` | Aufschlag (von den hohen zu den tiefen Saiten) |
+| `–` | Luftschlag: Hand bewegt sich, trifft aber nicht |
+| `x` | gedämpfter Anschlag: Saiten mit der Greifhand abgedämpft, klingt nur „tschk“ |
+| `>` | betont |
+
+Kurz schreibt man ein Muster oft nur als Folge der Anschläge, z. B. `D DU UDU`. Die Lücken
+dazwischen sind die Luftschläge – man muss sie sich dazudenken.
+
+### Tipps für den Anfang
+
+- **Fuß mitwippen** und die Schlaghand gedanklich mit dem Fuß verbinden: Fuß unten = Abschlag.
+- **Weit ausholen**: Die Hand bewegt sich etwa so weit, wie die Gitarre breit ist. Kleine,
+  hektische Bewegungen machen das Tempo unruhig.
+- **Laut mitzählen**, zuerst langsam, mit Metronom.
+- Beim Abschlag müssen **nicht alle Saiten** klingen; oft betont man auf der 1 die tiefen und auf
+  2 und 4 die hohen Saiten.
+
+---
+
+## 5. Typische Muster
+
+In den Tabellen steht über jeder Spalte die Zählzeit, darunter der Anschlag. Gespielt wird immer
+mit der Pendelregel; `–` ist ein Luftschlag.
+
+### Viertel: der Anfang
+
+| 1 | + | 2 | + | 3 | + | 4 | + |
+|---|---|---|---|---|---|---|---|
+| ↓ | – | ↓ | – | ↓ | – | ↓ | – |
+
+Gleichmäßig, ruhig, für alles geeignet. Gut zum Üben von Akkordwechseln.
+
+### Pop / „Lagerfeuerschlag“: `D DU UDU`
+
+| 1 | + | 2 | + | 3 | + | 4 | + |
+|---|---|---|---|---|---|---|---|
+| ↓ | – | ↓ | ↑ | – | ↑ | ↓ | ↑ |
+
+Das wohl häufigste Begleitmuster überhaupt. Die ausgelassene 3 ist eine Synkope: Der Aufschlag auf
+2+ klingt über die 3 hinweg.
+
+### Rock: durchgehende Achtel mit Backbeat
+
+| 1 | + | 2 | + | 3 | + | 4 | + |
+|---|---|---|---|---|---|---|---|
+| ↓ | ↑ | ↓> | ↑ | ↓ | ↑ | ↓> | ↑ |
+
+Alle Achtel, aber 2 und 4 betont. Mit Powerchords auf der E-Gitarre oft nur Abschläge.
+
+### Reggae: der „Skank“
+
+| 1 | + | 2 | + | 3 | + | 4 | + |
+|---|---|---|---|---|---|---|---|
+| – | x | – | x | – | x | – | x |
+
+Hier bedeutet `x`: **kurzer**, sofort abgedämpfter Akkord, nur auf den „und“, nie auf den Zahlen.
+Die Gitarre spielt also genau in die Lücken. Bei langsam gezählten Reggae-Stücken liegen dieselben
+Anschläge auf 2 und 4. Viele spielen den Skank bewusst als kurzen **Abschlag** und brechen dafür
+die Pendelregel. Das Schlagzeug lässt im typischen **One Drop** die 1 leer und betont stattdessen
+die 3.
+
+### Funk: Sechzehntel mit Dämpfen
+
+| 1 | e | + | a | 2 | e | + | a | 3 | e | + | a | 4 | e | + | a |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ↓> | x | x | ↑ | x | x | ↓> | x | x | ↑ | x | x | ↓> | x | x | x |
+
+Die Hand läuft **in Sechzehnteln** durch, ohne Luftschläge: Wo kein Akkord klingen soll, dämpft die
+Greifhand die Saiten (`x`, die „chicken scratch“-Töne). Die Akkorde sind kurz und meist hoch auf
+den dünnen Saiten. Die Betonungen sitzen oft auf Synkopen.
+
+### Walzer (3/4): „Um – pa – pa“
+
+| 1 | 2 | 3 |
+|---|---|---|
+| ↓ tief | ↓ hoch | ↓ hoch |
+
+Auf der 1 nur der Grundton (oder die tiefen Saiten), auf 2 und 3 der Akkord auf den hohen Saiten.
+
+### Shuffle
+
+| 1 | (tri) | a | 2 | (tri) | a | 3 | (tri) | a | 4 | (tri) | a |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| ↓ | – | ↑ | ↓ | – | ↑ | ↓ | – | ↑ | ↓ | – | ↑ |
+
+Wie durchgehende Achtel, aber lang – kurz: Der Aufschlag kommt erst auf dem letzten Drittel des
+Schlags.
+
+---
+
+## 6. Was ist ein Groove?
+
+„Groove“ ist schwer zu fassen; in Befragungen beschreiben Hörer ihn als das, was einen **angenehm
+dazu bringt, sich mitbewegen zu wollen**. Musiker meinen damit meist das Gefühl, das entsteht, wenn
+Schlagzeug, Bass und Begleitung ein wiederkehrendes Muster **gemeinsam** spielen.
+
+Woran es liegt, dass etwas groovt, ist auch in der Forschung umstritten. Einiges, was in der Praxis
+den Unterschied macht:
+
+- **Pausen und Kürze:** Wie lange ein Akkord klingt, ist so wichtig wie wann er beginnt. Kurze,
+  abgedämpfte Akkorde klingen straff, ausklingende weich.
+- **Dynamik:** Betonte und leise Anschläge im Wechsel statt alles gleich laut.
+- **Weniger ist mehr:** In einer Band spielt die Gitarre oft weniger, als sie könnte – die Lücken
+  gehören den anderen.
+- **Leicht vor oder hinter dem Schlag:** Musiker sprechen von „laid back“ (einen Hauch später, z. B.
+  die Snare) oder „treibend“ (einen Hauch früher). Solche winzigen Abweichungen heißen
+  **Microtiming**. Ob sie für einen Groove nötig sind, ist allerdings nicht geklärt: In Hörversuchen
+  wurden auch exakt quantisierte Fassungen als groovend bewertet; nur übertriebene Abweichungen
+  schadeten.
+
+---
+
+## 7. So übt man Rhythmus
+
+1. **Metronom auf 2 und 4** hören: Man stellt das halbe Tempo ein und denkt sich die Klicks als
+   Backbeat. Das schult das Gefühl für Pop und Rock.
+2. **Langsam beginnen**, laut zählen, erst wenn es ohne Nachdenken läuft, schneller werden.
+3. **Nur rechte Hand:** Saiten mit der Greifhand abdämpfen und das Muster nur als „tschk“ spielen.
+   So hört man den Rhythmus ohne Ablenkung durch die Akkorde.
+4. **Akkordwechsel vorbereiten:** Den letzten Anschlag vor dem Wechsel (oft die 4+) als Luftschlag
+   oder auf leeren Saiten spielen; die Greifhand gewinnt so Zeit.
+5. **Aufnehmen** und anhören: Wackler hört man von außen viel deutlicher als beim Spielen.
+6. **Zu Aufnahmen mitspielen** und auf Schlagzeug und Bass hören statt auf den Gesang.
+
+---
+
+## 8. Zum Ausprobieren in der App
+
+1. **Metronom** im Einstieg „Lied / Akkordfolge“: Taktart wählen und auf die Betonungen achten.
+   Die Klicks lassen sich als Backbeat denken (Tempo halbieren, Klicks = 2 und 4).
+2. **Mit dem Vorzähler** eine Folge abspielen und das Muster `D DU UDU` dazu spielen.
+3. **Punkt-Schreibweise für vorgezogene Wechsel:** In der Folge steht jedes Zeichen für einen
+   Schlag; `C . . G` lässt den Akkord auf der 4 wechseln.
+4. Schlagmuster und Shuffle kann die App noch nicht abspielen; bis dahin dienen die Tabellen in
+   Abschnitt 5 als Vorlage zum Mitspielen zum Metronom.
+
+---
+
+## Quellen
+
+- Wikipedia (englisch): Beat (music) – Backbeat als Betonung von 2 und 4 im 4/4-Takt; 1 als
+  stärkste Zeit und üblicher Ort des Akkordwechsels. https://en.wikipedia.org/wiki/Backbeat
+- Open Music Theory (University of Nebraska): Backbeat entgegen der klassischen Betonung von 1 und
+  3; Synkope. https://pressbooks.nebraska.edu/openmusictheory/?p=473
+- Soundbrenner: Syncopation – Synkope betont unerwartete Stellen wie Offbeats oder über schwere
+  Zeiten gebundene Noten; Unterschied zum Backbeat; Zählung 1 e + a.
+  https://www.soundbrenner.com/blogs/articles/syncopation
+- Wikibooks: Gitarre – Eisenbahn- und Westernschlag (Wechselschlag wie ein Pendel; jeder Abschlag
+  eine Zahl, jeder Aufschlag ein „und“). https://de.wikibooks.org/wiki/Gitarre:_Eisenbahn-_und_Westernschlag
+- Wikibooks: Gitarre – Schlagmuster erarbeiten (Abschlag, Aufschlag, Luftschläge).
+  https://de.wikibooks.org/wiki/Gitarre:_Schlagmuster_erarbeiten
+- Wikibooks: Gitarre – Lagerfeuerschlag (weit ausholen, Fuß und Hand parallel, Rhythmus durch
+  Treffen und Nicht-Treffen, laut mitzählen). https://de.wikibooks.org/wiki/Gitarre:_Lagerfeuerschlag
+- bonedo.de: Strumming Pattern leicht gemacht (Sechzehntel binär, Triolen mit wechselnder
+  Anschlagsrichtung); 8 Strumming Pattern (hohe Saiten auf dem Backbeat, Wechsel auf 4+).
+  https://www.bonedo.de/artikel/8-strumming-pattern-die-jeder-gitarrist-kennen-muss
+- Wikipedia (englisch): Reggae – entwickelt aus Ska und Rocksteady Ende der 1960er-Jahre;
+  kurze Akkorde von Gitarre oder Klavier auf den Offbeats. https://www.wikipedia.org/wiki/Reggae
+- Soundbrenner: Reggae Rhythm – Skank auf den „und“, still auf den Zählzeiten; One Drop lässt die 1
+  leer und betont die 3. https://www.soundbrenner.com/blogs/articles/rhythm-library-reggae-rhythm
+- bonedo.de: Reggae am Schlagzeug – One Drop („die Eins fallen lassen“).
+- Guitar World: Bob Marley's essential reggae rhythm styles – One Drop, Akzent auf der 3.
+  https://guitarworld.com/lessons/bob-marley-reggae-rhythm-guitar
+- bonedo.de: Mit vier Akkorden einen Song schreiben #7 – Funk (Sechzehntel-Grooves, synkopierte
+  Akzente, Ghostnotes, gedämpfte Saiten als „chicken scratch“ auf Jimmy Nolen zurückgehend,
+  konsequenter Sechzehntel-Wechselschlag).
+  https://www.bonedo.de/artikel/einzelansicht/mit-vier-akkorden-einen-song-schreiben-7-funk.html
+- Premier Guitar: How to play funk guitar – Jimmy Nolen, James Brown, Sechzehntel im Staccato.
+  https://www.premierguitar.com/lessons/rhythm/how-to-play-funk-guitar
+- Janata u. a., zitiert in PMC4137755: Groove als „angenehmes Gefühl, sich mitbewegen zu wollen“.
+  https://pmc.ncbi.nlm.nih.gov/articles/PMC4137755
+- Senn u. a. (PMC5050221): Microtiming und Groove – exakt quantisierte und original gespielte
+  Fassungen gleich hoch bewertet, übertriebene Abweichungen niedriger.
+  https://pmc.ncbi.nlm.nih.gov/articles/PMC5050221
+- Malt: The Concept of Groove (philarchive) – Groove als Gefühl; laid back durch Snare hinter dem
+  Schlag. https://philarchive.org/archive/MALTCO-26v1
+- Futurelearn (Music Moves): Groove wird von Bass und Schlagzeug gelegt (nach Allan Moore).
+
+Nicht eigens belegt bzw. daraus abgeleitet: die Zählsilben für Triolen, das Shuffle-Verhältnis
+etwa 2 : 1 und der schwächere Swing bei schnellen Tempi, die Muster-Tabellen in Abschnitt 5 (Pop,
+Rock, Reggae, Funk, Walzer, Shuffle) als typische Beispiele, der Skank als Abschlag, die Übetipps
+in Abschnitt 7 und die Hinweise zur App.
+</script>
 <!-- mdWissen-Ende -->
 
 <script>
@@ -3753,7 +4063,15 @@ const TEXTE = {
   stufe: { titel: 'Ansichtsstufe', einfach: 'Einfach', mehr: 'Mehr', alles: 'Alles',
            hinweis: 'Ansichtsstufe: wie viel die App zeigt (wirkt bisher im Einstieg „Akkord“)' },
   einst: { titel: 'Einstellungen', stimmung: 'Stimmung', buende: 'Bünde', beschriftung: 'Beschriftung', tonnamen: 'Tonnamen',
-           intervalle: 'Intervalle', namen: 'Namen', deutsch: 'Deutsch (H, B, Fis…)' },
+           intervalle: 'Intervalle', namen: 'Namen', deutsch: 'Deutsch (H, B, Fis…)',
+           // Klänge und Urheber (Teilstufe 5a): Namensnennung der Samples, Stand des Ladens
+           klaenge: 'Klänge und Urheber',
+           klaengeEinleitung: 'Gitarre, E-Gitarre und Klavier klingen nach Aufnahmen echter Instrumente (Samples). Bis sie geladen sind oder wenn sie fehlen, spielt die App einen selbst erzeugten Klang.',
+           instrument: { gitarre: 'Gitarre (Akustik, Stahlsaiten)', egitarre: 'E-Gitarre', klavier: 'Klavier' },
+           klangStand: { geladen: 'geladen', laedt: 'wird geladen …', geholt: 'heruntergeladen, bereit ab der ersten Berührung', aus: 'noch nicht geladen (selbst erzeugter Klang)', fehlt: 'nicht verfügbar (selbst erzeugter Klang)' },
+           klangZeile: (toene, mb) => `${toene} Töne, ${mb} MB`,
+           klangQuelle: 'Samples', klangHerkunft: 'Aufnahmen', klangLizenz: 'Lizenz',
+           klangOhne: 'Die Liste der Klänge ließ sich nicht laden; es spielt der selbst erzeugte Klang.' },
   skala: { grundton: 'Grundton', skala: 'Skala', optionen: 'Optionen', blue: 'Blue Note ergänzen', char: 'Charakterton hervorheben',
            box: 'Box', position: 'Position', boxTitel: 'Box (2 Töne/Saite)', posTitel: 'Position (3 Töne/Saite)', ganz: 'ganze Skala',
            teil: (art, nr, bis) => `${art} ${nr} reicht bis Bund ${bis} – für die ganze ${art} mehr Bünde einstellen`,
@@ -3816,7 +4134,7 @@ const TEXTE = {
             taktartAria: 'Taktart des Metronoms', taktartPh: 'z. B. 7/8 (2+2+3)', andere: 'andere …',
             taktartSo: 'Taktart bitte so: „7/8“ oder „7/8 (2+2+3)“ (Zähler 2–15, Notenwert 4 oder 8)',
             liedTakt: t => `Taktart ${t} (Lied)`, tempoZahlAria: 'Tempo als Zahl (40–300), Enter übernimmt', schlagAria: 'Schlaganzeige: ein Kreis je Klick, große Kreise beginnen eine Gruppe',
-            klang: 'Klang', gitarre: 'Gitarre', klavier: 'Klavier', ton: 'Ton an',
+            klang: 'Klang', gitarre: 'Gitarre', egitarre: 'E-Gitarre', klavier: 'Klavier', ton: 'Ton an',
             tonTitel: 'Töne abspielen: Punkte antippen, Abspielen' },
   wissen: { uebersicht: '← Übersicht', stand: 'Stand: ', leer: 'Noch keine Artikel eingebaut.',
             zurueckZu: einstieg => `← zurück zu ${einstieg}` },
@@ -3978,7 +4296,7 @@ const state = {
   mTakt: TAKTART_RUECKFALL,        // Taktart des Metronoms außerhalb des Lieds (im Lied gilt die Taktart der Folge)
   vorzaehler: true,                // Lied: ein Takt Klick vor der Folge
   wdhSkala: false, wdhArp: false,  // Wiederholen in „Griffbrett lernen“ (Skala) bzw. im Einstieg „Akkord“ (Arpeggio)
-  klang: 'gitarre',                // Klang beim Abspielen: gitarre | klavier
+  klang: 'gitarre',                // Klang beim Abspielen: gitarre | egitarre | klavier
   cRate: {},                       // eigene Bewertung: { Akkordschlüssel: { Griff: 1 (★) | -1 (✕) } }
   cStil: 'lagerfeuer',             // Griffstil im Einstieg „Akkord“: lagerfeuer (Tabelle der gängigen Griffe) | standard
   cZeige: 'finger',                // senkrechtes Griffbild: finger (Fingersatz) | ton (Rolle des Tons, farbig)
@@ -4019,7 +4337,7 @@ state.tempo = Number.isFinite(+state.tempo) && state.tempo !== null && state.tem
 if (!taktart(state.mTakt)) state.mTakt = TAKTART_RUECKFALL;
 state.vorzaehler = state.vorzaehler !== false;
 state.wdhSkala = state.wdhSkala === true; state.wdhArp = state.wdhArp === true;
-if (!['gitarre', 'klavier'].includes(state.klang)) state.klang = 'gitarre';
+if (!['gitarre', 'egitarre', 'klavier'].includes(state.klang)) state.klang = 'gitarre';
 if (!['lagerfeuer', 'standard'].includes(state.cStil)) state.cStil = 'lagerfeuer';
 if (!['finger', 'ton'].includes(state.cZeige)) state.cZeige = 'finger';
 state.lZiel = state.lZiel === true;
@@ -6093,6 +6411,7 @@ function audio() {
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return null;
     audioCtx = new AC();
+    setTimeout(entpacke, 0);                      // schon geholte Samples auspacken (nach diesem Ton)
   }
   if (audioCtx.state === 'suspended') audioCtx.resume();
   return audioCtx;
@@ -6169,23 +6488,147 @@ function klavierPufferFuer(ctx, midi) {
 //     üblich 0,26–0,32), dauer in Sekunden oder null (ausklingen lassen). Liefert einen Ton mit stopp() oder
 //     null (kein Ton möglich). Die heutigen Klänge klingen immer aus und übergehen die Dauer.
 //   anschlag(n) – wie ein Akkord aus n Tönen angeschlagen wird: je Ton { wann, laut }.
-// Ausgewählt nach „Gitarre | Klavier“ (state.klang).
-function pufferTon(ctx, { buf, rate }, wann, laut) {
+// Ausgewählt nach „Gitarre | E-Gitarre | Klavier“ (state.klang).
+// Ein Ton aus einem Puffer; ab: Startpunkt im Puffer (Sekunden, Stille am Anfang übersprungen). stopp() blendet
+// in wenigen Millisekunden aus (kein Knacken). quelle: 'sample' oder 'synth' (für Tests und die Anzeige)
+function pufferTon(ctx, { buf, rate, ab = 0 }, wann, laut, quelle = 'synth') {
   const q = ctx.createBufferSource(), g = ctx.createGain();
   q.buffer = buf; q.playbackRate.value = rate; g.gain.value = laut;
   q.connect(g); g.connect(ctx.destination);
-  q.start(ctx.currentTime + 0.02 + wann);
-  return { stopp() { try { q.stop(); } catch (e) {} } };
+  q.start(ctx.currentTime + 0.02 + wann, ab);
+  return { quelle, stopp() {
+    try { const t = ctx.currentTime; g.gain.cancelScheduledValues(t); g.gain.setTargetAtTime(0, t, 0.012); q.stop(t + 0.08); }
+    catch (e) { try { q.stop(); } catch (e2) {} }
+  } };
 }
+
+// ================= Samples (Umbau Stufe 5, Teilstufe 5a) =================
+// Klangsätze als Daten in klang/klangsaetze.json (Werkzeug werkzeuge/klang_holen.py): je Satz Instrument, Stufe,
+// Töne (MIDI -> Datei im Ordner klang/<ordner>/), Größe, Quelle und Lizenz. Gespielt wird vom nächstgelegenen
+// Ton des Satzes, höher bzw. tiefer abgespielt. Geladen wird nur der Satz des gewählten Instruments; bis ein
+// Ton geladen ist und wenn er fehlt (z. B. file://, ohne Netz beim ersten Start), spielt der selbst erzeugte
+// Klang (Rückfall). Die Stufe „hoch“ ist vorgesehen (KLANG_STUFE, Satz mit stufe: 'hoch'), aber nicht geliefert.
+// Speicher: Jeder Ton wird beim Laden auf KLANG_DAUER Sekunden mono gekürzt (mit Ausklingen), auf Spitze
+// 0,9 gebracht und die Stille am Anfang übersprungen.
+const KLANG_DATEN = 'klang/klangsaetze.json';
+const KLANG_STUFE = 'sparsam';                    // später Einstellung „Klangqualität: sparsam | hoch“
+const KLANG_DAUER = { gitarre: 3.2, egitarre: 3.2, klavier: 4 };
+const samples = { saetze: null, fehler: false, toene: {} };   // toene[satzId][midi] = { buf, rate: 1, ab } | 'laedt' | 'geholt' | 'fehlt'
+async function ladeKlangsaetze() {
+  try {
+    const r = await fetch(KLANG_DATEN, { cache: 'no-cache' });
+    if (!r.ok) throw new Error(r.status);
+    const d = await r.json();
+    samples.saetze = Array.isArray(d.saetze) ? d.saetze : [];
+  } catch (e) { samples.fehler = true; samples.saetze = []; }
+  zeigeKlaenge();
+  ladeSatz(state.klang);
+}
+// Satz eines Instruments in der gewünschten Stufe, sonst „sparsam“
+const satzFuer = instr => samples.saetze && (samples.saetze.find(x => x.instrument === instr && x.stufe === KLANG_STUFE)
+  || samples.saetze.find(x => x.instrument === instr && x.stufe === 'sparsam')) || null;
+// Dateien holen (Service Worker bzw. Netz) und, sobald es einen AudioContext gibt, auspacken
+const rohDaten = {};                              // satzId -> { midi: ArrayBuffer }
+function ladeSatz(instr) {
+  const satz = satzFuer(instr);
+  if (!satz || rohDaten[satz.id]) { entpacke(); return; }
+  rohDaten[satz.id] = {};
+  samples.toene[satz.id] = samples.toene[satz.id] || {};
+  Object.entries(satz.toene).forEach(([midi, datei]) => {
+    samples.toene[satz.id][midi] = 'laedt';
+    fetch(`klang/${satz.ordner}/${datei}`).then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
+      .then(b => { rohDaten[satz.id][midi] = b; samples.toene[satz.id][midi] = 'geholt'; entpacke(); zeigeKlaenge(); })
+      .catch(() => { samples.toene[satz.id][midi] = 'fehlt'; zeigeKlaenge(); });
+  });
+  zeigeKlaenge();
+}
+function entpacke() {
+  if (!audioCtx) return;                          // erst nach der ersten Berührung (Safari)
+  Object.entries(rohDaten).forEach(([id, roh]) => Object.keys(roh).forEach(midi => {
+    const b = roh[midi]; delete roh[midi];
+    const satz = samples.saetze.find(x => x.id === id), fertig = buf => {
+      samples.toene[id][midi] = buf ? kuerzeSample(audioCtx, buf, KLANG_DAUER[satz.instrument] || 3) : 'fehlt';
+      zeigeKlaenge();
+    };
+    // Safari kennt nur die Form mit Rückruf
+    try { const p = audioCtx.decodeAudioData(b, fertig, () => fertig(null)); if (p && p.catch) p.catch(() => {}); }
+    catch (e) { fertig(null); }
+  }));
+}
+// mono, Stille am Anfang übersprungen (ab), höchstens dauer Sekunden mit Ausklingen, Spitze 0,9
+function kuerzeSample(ctx, buf, dauer) {
+  const sr = buf.sampleRate, kanaele = [];
+  for (let k = 0; k < buf.numberOfChannels; k++) kanaele.push(buf.getChannelData(k));
+  const n = buf.length;
+  let spitze = 0;
+  const mono = i => { let x = 0; for (const c of kanaele) x += c[i]; return x / kanaele.length; };
+  for (let i = 0; i < n; i++) spitze = Math.max(spitze, Math.abs(mono(i)));
+  if (!spitze) return 'fehlt';
+  let a = 0;
+  while (a < n && Math.abs(mono(a)) < spitze * 0.03) a++;
+  a = Math.max(0, a - Math.floor(sr * 0.003));
+  const len = Math.min(n - a, Math.floor(sr * dauer)), y = new Float32Array(len), aus = Math.min(len, Math.floor(sr * 0.6));
+  for (let i = 0; i < len; i++) y[i] = mono(a + i) * 0.9 / spitze * (i >= len - aus ? (len - i) / aus : 1);
+  const neu = ctx.createBuffer(1, len, sr);
+  neu.copyToChannel ? neu.copyToChannel(y, 0) : neu.getChannelData(0).set(y);
+  return { buf: neu, rate: 1, ab: 0 };
+}
+// nächstgelegener geladener Ton des Satzes; null, wenn keiner (oder der nächste noch lädt): Rückfall
+function samplePuffer(instr, midi) {
+  const satz = satzFuer(instr), t = satz && samples.toene[satz.id];
+  if (!t) return null;
+  let best = null;
+  Object.keys(satz.toene).forEach(m => { if (best === null || Math.abs(m - midi) < Math.abs(best - midi)) best = +m; });
+  const x = t[best];
+  return x && typeof x === 'object' ? { ...x, rate: Math.pow(2, (midi - best) / 12) } : null;
+}
+// Einstellungen „Klänge und Urheber“: je Instrument Stand, Größe, Quelle und Lizenz
+function zeigeKlaenge() {
+  const box = $('klaengeInhalt');
+  if (!box) return;
+  const E = TEXTE.einst, link = (text, url) => url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(text)}</a>` : esc(text);
+  if (!samples.saetze) { box.innerHTML = `<p>${esc(E.klaengeEinleitung)}</p>`; return; }
+  if (samples.fehler) { box.innerHTML = `<p>${esc(E.klaengeEinleitung)}</p><p class="muted">${esc(E.klangOhne)}</p>`; return; }
+  box.innerHTML = `<p>${esc(E.klaengeEinleitung)}</p>` + ['gitarre', 'egitarre', 'klavier'].map(instr => {
+    const satz = satzFuer(instr);
+    if (!satz) return '';
+    const t = Object.values(samples.toene[satz.id] || {});
+    // geladen auch, wenn einzelne Töne fehlen (der nächstgelegene springt ein); fehlt nur, wenn keiner da ist
+    const stand = !t.length ? 'aus' : t.includes('laedt') ? 'laedt' : t.includes('geholt') ? 'geholt'
+      : t.some(x => typeof x === 'object') ? 'geladen' : 'fehlt';
+    const q = satz.quelle || {};
+    return `<p><b>${esc(E.instrument[instr])}</b> – ${esc(E.klangZeile(Object.keys(satz.toene).length, (satz.bytes / 1e6).toFixed(1).replace('.', ',')))}`
+      + ` · <span class="klang-stand" data-instr="${instr}" data-stand="${stand}">${esc(E.klangStand[stand])}</span></p><ul>`
+      + `<li>${esc(E.klangQuelle)}: ${link(q.name, q.adresse)}</li>`
+      + `<li>${esc(E.klangHerkunft)}: ${link(q.herkunft, q.herkunftAdresse)}</li>`
+      + `<li>${esc(E.klangLizenz)}: ${link(q.lizenz, q.lizenzAdresse)}</li></ul>`;
+  }).join('');
+}
+
+// Instrument mit Samples und Rückfall (selbst erzeugter Klang); laut: Ausgleich zwischen Sample und Rückfall
+function mitSamples(instr, rueckfall, lautSample, lautSynth) {
+  return (midi, wann, laut) => {
+    const ctx = audio();
+    if (!ctx) return null;
+    const s = samplePuffer(instr, midi);
+    return s ? pufferTon(ctx, s, wann, laut * lautSample, 'sample') : pufferTon(ctx, rueckfall(ctx, midi), wann, laut * lautSynth);
+  };
+}
+const gitarrenAnschlag = n => Array.from({ length: n }, (_, i) => ({ wann: i * 0.035, laut: 0.26 }));
 const INSTRUMENTE = {
-  // Gitarre: Abschlag, Saiten leicht versetzt
+  // Gitarre (Akustik): Abschlag, Saiten leicht versetzt
   gitarre: {
-    spiele(midi, wann, laut, dauer = null) { const ctx = audio(); return ctx && pufferTon(ctx, saitenPuffer(ctx, midi), wann, laut); },
-    anschlag: n => Array.from({ length: n }, (_, i) => ({ wann: i * 0.035, laut: 0.26 }))
+    spiele: mitSamples('gitarre', saitenPuffer, 0.8, 1),
+    anschlag: gitarrenAnschlag
+  },
+  // E-Gitarre (clean): wie die Gitarre angeschlagen; Rückfall wie die Gitarre
+  egitarre: {
+    spiele: mitSamples('egitarre', saitenPuffer, 0.85, 1),
+    anschlag: gitarrenAnschlag
   },
   // Klavier: alle Töne zugleich, leiser je mehr Töne; insgesamt etwas leiser als die Gitarre
   klavier: {
-    spiele(midi, wann, laut, dauer = null) { const ctx = audio(); return ctx && pufferTon(ctx, klavierPufferFuer(ctx, midi), wann, laut * 0.85); },
+    spiele: mitSamples('klavier', klavierPufferFuer, 0.8, 0.85),
     anschlag: n => Array.from({ length: n }, () => ({ wann: 0, laut: Math.min(0.26, 0.7 / n) }))
   }
 };
@@ -6195,9 +6638,11 @@ const instrument = () => INSTRUMENTE[state.klang] || INSTRUMENTE.gitarre;
 // Griffbrett zur selben Zeit mit. s/f: Saite und Bund des Punkts; fehlen sie, leuchten alle Punkte mit genau
 // dieser Tonhöhe. Während einer Folge merkt sich „wiedergabe“ Ton und Zeitgeber, damit stoppe() alles anhält
 function ton(midi, wann = 0, s = null, f = null, laut = 0.32, dauer = null) {
-  tonProtokoll.push({ midi, t: +wann.toFixed(3), s, f, klang: state.klang, a: audioCtx ? +(audioCtx.currentTime + 0.02 + wann).toFixed(4) : null });
+  const eintrag = { midi, t: +wann.toFixed(3), s, f, klang: state.klang, a: audioCtx ? +(audioCtx.currentTime + 0.02 + wann).toFixed(4) : null };
+  tonProtokoll.push(eintrag);
   if (tonProtokoll.length > 300) tonProtokoll.shift();
   const klang = instrument().spiele(midi, wann, laut, dauer);
+  eintrag.quelle = klang ? klang.quelle : null;
   const timer = setTimeout(() => leuchte(midi, s, f), Math.max(0, wann * 1000));
   if (wiedergabe) wiedergabe.timer.push(timer);
   if (klang && wiedergabe) wiedergabe.quellen.push(klang);
@@ -7496,7 +7941,7 @@ $('mTaktFrei').addEventListener('change', () => {
 $('mTaktFrei').addEventListener('input', () => $('mTaktFrei').setCustomValidity(''));
 $('mTaktFrei').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); $('mTaktFrei').dispatchEvent(new Event('change')); } });
 document.querySelectorAll('#klang button').forEach(b => b.addEventListener('click', () => {
-  if (state.klang !== b.dataset.v) { stoppe(); state.klang = b.dataset.v; }
+  if (state.klang !== b.dataset.v) { stoppe(); state.klang = b.dataset.v; ladeSatz(state.klang); }
   render();
 }));
 $('sPlay').addEventListener('click', () => spieleFolge('skala', skalenFolge()));
@@ -7778,6 +8223,10 @@ Akkordfolge.einbauen($('folge'), {
 });
 render();
 try { window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', render); } catch (e) {}
+ladeKlangsaetze();
+// Samples auspacken braucht einen AudioContext; Safari erlaubt ihn erst nach einer Berührung. Darum bei der ersten
+// Berührung irgendwo anlegen, damit schon der erste gespielte Ton ein Sample ist
+document.addEventListener('pointerdown', () => { if (!audioCtx) audio(); }, { once: true, capture: true });
 
 // ================= Offline-Betrieb =================
 // Service Worker anmelden (siehe sw.js). Danach im Hintergrund nach einer neuen Version sehen;
