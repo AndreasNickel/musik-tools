@@ -157,13 +157,12 @@ erledigte Aufgaben in `ARCHIV.md`.
         `pentatonik/README.md`
   - [x] Nachtest PR #20 am Laptop (Andreas, 22.12.2026) in Ordnung; gemergt (`5122bb7`), Pages
         veröffentlicht und gleich mit `main`
-  - [ ] iPad (Andreas): Schritte 1–6 aus PR #19 und offline, dazu „▶ Anschlag“ bei allen drei Klängen
+  - [x] iPad (Andreas, 22.12.2026) in Ordnung: Schritte 1–6 aus PR #19, offline, „▶ Anschlag“ bei allen drei Klängen
   - [ ] 5b umsetzen (Claude Code), Test, mergen
   - [ ] Probeaufnahme mit drei Tönen (Andreas, jederzeit)
   - [ ] 5c umsetzen (Claude Code), Test, mergen
-- **Nächster Handgriff:** Andreas: iPad-Test (Schritte 1–6 aus PR #19, offline, „▶ Anschlag“); danach
-  Claude Code: 5b. Jederzeit: Probeaufnahme nach `docs/eigene-samples.md` (drei Töne E2, E4, E5)
-- **Wartet auf Andreas:** iPad-Test nach PR #19 und PR #20
+- **Nächster Handgriff:** Claude Code: 5b (begonnen 22.12.2026, Freigabe Andreas). Jederzeit: Probeaufnahme nach `docs/eigene-samples.md` (drei Töne E2, E4, E5)
+- **Wartet auf Andreas:** –
 - **Wo:** `main` (PR #19 und PR #20 gemergt); `werkzeuge/abspielen_pruefen.py`; `pentatonik/` (`klang/`, `sw.js`), `werkzeuge/klang_holen.py`, `README.md`; später `samples-roh/`
 - **Nicht gesichert:** –
 - **Auftrag:** (Chat, 22.12.2026; Artikel 9 und Befund 1 zu PR #19 erledigt am 22.12.2026) 5b mit den Zusätzen unter
