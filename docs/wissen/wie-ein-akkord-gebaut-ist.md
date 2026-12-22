@@ -4,8 +4,8 @@
 
 **Vorher hilfreich:** [Intervalle](intervalle.md) (Terzen, Quinte, Septime, die Zahlen 9, 11, 13),
 [Tonleitern und Tonarten](tonleitern-und-tonarten.md).
-**Danach passt:** [Wie Akkorde zusammenspielen](wie-akkorde-zusammenspielen.md), Melodie und Akkord:
-harmonisieren (geplant). In der App: Einstieg „Akkord“, Knopf „Akkordlehre“.
+**Danach passt:** [Wie Akkorde zusammenspielen](wie-akkorde-zusammenspielen.md), [Melodie und Akkord:
+harmonisieren](melodie-und-akkord.md). In der App: Einstieg „Akkord“, Knopf „Akkordlehre“.
 
 ---
 
@@ -41,8 +41,8 @@ Verhältnis **4 : 5 : 6**. Genau diese Verhältnisse haben auch der 4., 5. und 6
 jedem einzelnen Ton mitklingen. Der Dur-Dreiklang steckt also schon im Klang eines einzigen Tons,
 und deshalb verschmelzen seine Töne so gut. Stapelt man stattdessen Quarten (C – F – B), entsteht
 ein offener, schwebender Klang, den man vor allem aus dem modernen Jazz kennt. Mehr zu Terz und
-Quinte steht im Artikel [Intervalle](intervalle.md), mehr zu Obertönen im geplanten Artikel
-„Stimmung und Klang“.
+Quinte steht im Artikel [Intervalle](intervalle.md), mehr zu Obertönen im Artikel
+[Stimmung und Klang](stimmung-und-klang.md).
 
 **Ein Stück Geschichte:** Dass ein Akkord derselbe bleibt, egal welcher seiner Töne unten liegt,
 und dass man ihn auf seinen Grundton zurückführen kann, hat der französische Komponist
