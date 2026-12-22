@@ -139,8 +139,9 @@ erledigte Aufgaben in `ARCHIV.md`.
   - [x] Entscheidung E-Gitarre (Andreas, 22.12.2026): bleibt drin (Herkunft Karoryfer, CC0 bzw. CC BY 3.0)
   - [x] Lokaler Server auf Port 8080 (22.12.2026): 8000 belegt auf dem Laptop Autodesk Dynamo
         („DynamoHelperService“), README und Testanleitung umgestellt
-  - [x] Test PR #19 am Laptop durch Andreas (22.12.2026): alles in Ordnung bis auf Befund 1. Merge
-        auf Wunsch von Andreas angehalten
+  - [x] Test PR #19 am Laptop durch Andreas (22.12.2026): alles in Ordnung bis auf Befund 1. Berichtigt
+        (Claude Code, 22.12.2026): PR #19 war schon gemergt (`9177c5f`, veröffentlicht), als das „stop“
+        ankam; nicht zurückgenommen, Befund 1 deshalb im eigenen PR #20
   - [x] Befund 1 zu PR #19 (Andreas, 22.12.2026): Knopf „Anschlag“ spielt nichts, bei keinem
         Instrument; „Ton für Ton“ geht. Prüfung im Chat am Code (`klang-5a` und `main`): Der Knopf ist
         mit `$('cStrum').addEventListener('click', anschlag)` verbunden, `anschlag` bekommt also das
@@ -148,28 +149,28 @@ erledigte Aufgaben in `ARCHIV.md`.
         mit einem Ereignis statt einer Zahl bricht das mit einem Fehler ab. **Der Fehler steckt schon in
         `main`** (seit `ton()` das Protokoll führt), ist also auch in der veröffentlichten App; die
         automatischen Tests rufen `anschlag()` vermutlich direkt auf statt den Knopf zu klicken
-  - [ ] Befund 1 beheben, noch in PR #19: Knopf mit `() => anschlag()` verbinden (und die übrigen
-        Knöpfe auf dieselbe Falle prüfen: jede Funktion mit Parametern, die direkt als Klick-Handler
-        hängt); `ton()` gegen eine Zeit, die keine Zahl ist, absichern; automatischer Test, der die
-        Knöpfe wirklich anklickt und prüft, dass Töne im Protokoll landen. Dann Nachtest (Andreas),
-        mergen, iPad (Schritte 1–6 und offline)
+  - [x] Befund 1 behoben (Claude Code, 22.12.2026, PR #20, Branch `anschlag-fix`, `9084b86`): Knopf mit
+        `() => anschlag()`; übrige direkt verbundene Handler geprüft, alle ohne Parameter; `ton()` nimmt
+        eine Zeit, die keine Zahl ist, als „sofort“; neues `werkzeuge/abspielen_pruefen.py` klickt je Klang
+        „▶ Anschlag“, „▶ Ton für Ton“, „▶ Skala“, Griffbrett-Punkt, „▶ Folge abspielen“ wirklich an (ohne
+        Fix 3 von 15 ohne Ton, mit Fix 15 von 15); frühere Prüfungen ohne neue Fehler; Regel in
+        `pentatonik/README.md`
+  - [ ] Nachtest PR #20 am Laptop (Andreas, Schritte 0–3), mergen, dann iPad (Schritte 1–6 aus PR #19
+        und offline, dazu „▶ Anschlag“ bei allen drei Klängen)
   - [ ] 5b umsetzen (Claude Code), Test, mergen
   - [ ] Probeaufnahme mit drei Tönen (Andreas, jederzeit)
   - [ ] 5c umsetzen (Claude Code), Test, mergen
-- **Nächster Handgriff:** Claude Code: Befund 1 in PR #19; dann Andreas: Nachtest „Anschlag“, mergen,
+- **Nächster Handgriff:** Andreas: PR #20 am Laptop nachtesten (Server auf Port 8080), dann mergen,
   iPad; danach 5b. Jederzeit: Probeaufnahme nach `docs/eigene-samples.md` (drei Töne E2, E4, E5)
-- **Wartet auf Andreas:** – (Nachtest nach Befund 1)
-- **Wo:** Branch `klang-5a` (PR #19); `pentatonik/` (`klang/`, `sw.js`), `werkzeuge/klang_holen.py`, `README.md`; später `samples-roh/`
+- **Wartet auf Andreas:** Nachtest PR #20 (Laptop, Schritte 0–3)
+- **Wo:** Branch `anschlag-fix` (PR #20; PR #19 gemergt); `werkzeuge/abspielen_pruefen.py`; `pentatonik/` (`klang/`, `sw.js`), `werkzeuge/klang_holen.py`, `README.md`; später `samples-roh/`
 - **Nicht gesichert:** –
-- **Auftrag:** (Chat, 22.12.2026, 16:00) Zuerst Befund 1 zu PR #19 wie unter „Punkte“, im selben Branch;
-  nicht mergen, bis Andreas nachgetestet hat.
-  (Chat, 22.12.2026; Artikel 9 erledigt am 22.12.2026) 5b mit den Zusätzen unter
+- **Auftrag:** (Chat, 22.12.2026; Artikel 9 und Befund 1 zu PR #19 erledigt am 22.12.2026) 5b mit den Zusätzen unter
   „Schlagmuster“ (Raster in Sechzehnteln, `x`, `>`, tiefe/hohe Saiten).
   (Chat, 17.12.2026; Befund 1 PR #16 und Teilstufe 5a erledigt am 22.12.2026) 5b und 5c
   wie unter „Fertig, wenn“, jeweils erst nach Merge der vorigen Teilstufe, eigener Branch und PR mit
   Testanleitung. Bei Lizenzzweifeln oder wenn eine Quelle nicht passt: unten fragen statt selbst wählen
-  Dazu (Chat, 22.12.2026): neuen Artikel `docs/wissen/rhythmus-und-groove.md` (Nr. 9) im PR von 5a mit
-  `werkzeuge/akkordtypen_einbauen.py` einbetten. Sobald 5b fertig ist, passt der Chat Abschnitt 8 des
+  Dazu (Chat, 22.12.2026): Sobald 5b fertig ist, passt der Chat Abschnitt 8 des
   Artikels an (Schlagmuster und Shuffle in der App)
 - **Fragen an den Chat:**
   1. **Salamander Grand Piano nicht gemeinfrei** (Lizenzprüfung 5a, 22.12.2026): Laut SFZ Instruments
