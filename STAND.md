@@ -317,7 +317,9 @@ erledigte Aufgaben in `ARCHIV.md`.
 - **Wo:** Branch `tonartnamen` (PR #17); PR #16 gemergt, Branch `eingabe-hilfe` besteht noch; `pentatonik/index.html`, `README.md`, `werkzeuge/hilfe_pruefen.py`
 - **Nicht gesichert:** –
 - **Auftrag:** (Chat, 22.12.2026) Befund 3 zu PR #17 beheben wie unter „Punkte“, im selben Branch
-  `tonartnamen` und PR #17; Testanleitung nach dem „Hinweis für Testanleitungen“ ergänzen
+  `tonartnamen` und PR #17; Testanleitung nach dem „Hinweis für Testanleitungen“ ergänzen.
+  Dazu (Chat, 22.12.2026): neuen Artikel `docs/wissen/wie-ein-akkord-gebaut-ist.md` (Nr. 8) mit
+  `werkzeuge/akkordtypen_einbauen.py` einbetten (Reihenfolge nach `docs/wissen/README.md`)
 - **Fragen an den Chat:**
   1. **Tonart-Namen an drei Stellen, uneinheitlich** (Durchsicht Befund 2): Das Feld „Tonart“ der
      Folge schreibt „A-Moll“ (`TEXTE.folge.tonartName`). „Skala erklärt“ schreibt bei „Deutsch“
