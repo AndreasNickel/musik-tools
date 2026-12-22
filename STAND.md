@@ -204,11 +204,11 @@ erledigte Aufgaben in `ARCHIV.md`.
         Richtung, Shuffle 2 : 1, Speichern, 390/820/1280 px); `abspielen_pruefen.py` 18/18, `hilfe_pruefen.py`
         50/50. Offen für den Chat: B-10 in `docs/anforderungen.md`, Abschnitt 8 von Artikel 9
   - [x] Test PR #21 am Laptop (Andreas, 22.12.2026, in Ordnung); gemergt als `1231f76`, Pages geprüft
-  - [ ] iPad-Test 5b (Andreas, Schritte 1–5, 7, offline)
+  - [x] iPad-Test 5b (Andreas, 22.12.2026) in Ordnung
   - [ ] Probeaufnahme mit drei Tönen (Andreas, jederzeit)
   - [ ] 5c umsetzen (Claude Code), Test, mergen
-- **Nächster Handgriff:** Andreas: 5b am iPad testen (Schritte 1–5, 7, offline); danach Chat: Abschnitt 8 von Artikel 9 und B-10; dann 5c. Jederzeit: Probeaufnahme nach `docs/eigene-samples.md` (drei Töne E2, E4, E5)
-- **Wartet auf Andreas:** iPad-Test 5b (Schritte 1–5, 7, offline)
+- **Nächster Handgriff:** Chat: Abschnitt 8 von Artikel 9 und B-10; dann 5c. Jederzeit: Probeaufnahme nach `docs/eigene-samples.md` (drei Töne E2, E4, E5)
+- **Wartet auf Andreas:** –
 - **Wo:** `main` (5b gemergt, PR #21); `werkzeuge/abspielen_pruefen.py`; `pentatonik/` (`klang/`, `sw.js`), `werkzeuge/klang_holen.py`, `README.md`; später `samples-roh/`
 - **Nicht gesichert:** –
 - **Auftrag:** (Chat, 17.12.2026; Befund 1 PR #16, Teilstufen 5a und 5b erledigt am 22.12.2026) 5c
