@@ -272,17 +272,31 @@ erledigte Aufgaben in `ARCHIV.md`.
         Testschritt: Artikel 5, Abschnitt 6 – Tabulaturen sauber untereinander, Saiten bündig
   - [x] Test PR #22 am Laptop (Andreas, 23.12.2026, in Ordnung, Schritte 0–4 mit 1, 1a, 1b); gemergt ohne
         Probeeinbau als `6123649`, Pages geprüft (Live-Seite gleich `main`)
-  - [ ] iPad-Test PR #22 (Andreas: Schritte 1, 1a, 1b, 3, offline)
+  - [x] iPad-Test PR #22 (Andreas, 23.12.2026): alles in Ordnung. Schritt 3 („lässt sich seitlich
+        schieben“) trifft auf dem iPad nicht zu – die Tabulaturen passen in die Breite, Schieben gibt es nur
+        auf schmalen Bildschirmen (Handy); Testanleitungen künftig mit „nur bei schmalem Bildschirm“.
+        Wunsch „echte Tabulatur-Darstellung“ als Idee in `IDEEN.md` (23.12.2026)
   - Hinweis: Test Teil 1 und Merge ohne Probeeinbau (Entscheidung Chat, 22.12.2026, auf Wunsch von
         Andreas: Die Aufnahme dauert noch und soll nichts aufhalten)
   - [ ] Probeeinbau später in einem eigenen kleinen PR (Claude Code, nach der Aufnahme), dann Teil 2 der
         Testanleitung (Schritte 5–8)
-- **Nächster Handgriff:** Andreas: PR #22 am iPad testen (Schritte 1, 1a, 1b, 3, offline). Probeaufnahme später (eigener PR). Danach Chat: B-10 in `docs/anforderungen.md`;
+- **Nächster Handgriff:** Claude Code: Artikel 13 neu einbetten (Auftrag). Probeaufnahme später (eigener PR). Danach Chat: B-10 in `docs/anforderungen.md`;
   dann Block „Begleitfigur Boogie“
-- **Wartet auf Andreas:** iPad-Test PR #22; Probeaufnahme (ohne Eile)
+- **Wartet auf Andreas:** Probeaufnahme (ohne Eile); Test des PR zu Artikel 13 (Wörterbuch als Tabelle)
+- **Pause (Andreas, 23.12.2026, 00:10):** Stand zum Wiedereinstieg – 5a, 5b, 5c gemergt (PR #19, #21, #22),
+  13 Artikel eingebettet (Codeblöcke jetzt als Block). Offen: (1) iPad-Test PR #22 (Andreas); (2) Probeaufnahme
+  E2, E4, E5 und Probeeinbau als eigener PR (Andreas, dann Claude Code); (3) Chat: B-10 in
+  `docs/anforderungen.md` nachtragen (Schlagmuster umgesetzt); (4) dann Block „Begleitfigur Boogie“ (Claude
+  Code), danach „Backing Tracks“ (zuerst Stile und Grooves im Chat), dann „Tabelle der Grundformen“, dann
+  Stufe 6. Nebenher Chat: Artikel „Kirchentonarten in der Praxis“, später „Stile, Teil 1: Funk“, Block „Texte
+  in akkordtypen.md durchsehen“. Die Fragen 1 und 2 unten sind erledigt (Salamander berichtigt, E-Gitarre
+  bleibt)
 - **Wo:** `main` (5c gemergt, PR #22); `werkzeuge/eigene_klaenge.py`; `werkzeuge/abspielen_pruefen.py`; `pentatonik/` (`klang/`, `sw.js`), `werkzeuge/klang_holen.py`, `README.md`; später `samples-roh/`
 - **Nicht gesichert:** –
-- **Auftrag:**
+- **Auftrag:** (Chat, 23.12.2026, 07:45) Artikel 13 „Kleines Wörterbuch“ ist jetzt eine Tabelle (Begriff,
+  Erklärung, Mehr dazu; Wunsch Andreas). Bitte neu einbetten, eigener kleiner PR mit Testschritt: Tabelle
+  dreispaltig, Links in der rechten Spalte öffnen die Artikel, auf dem iPad im Hochformat lesbar (bei Bedarf
+  waagerecht scrollbar wie die übrigen Tabellen). Kann zusammen mit dem iPad-Test von PR #22 getestet werden
 - **Fragen an den Chat:**
   1. **Salamander Grand Piano nicht gemeinfrei** (Lizenzprüfung 5a, 22.12.2026): Laut SFZ Instruments
      und dem Repo der Version 3 steht es unter CC BY 3.0, nicht „seit 2022 gemeinfrei“ wie unter

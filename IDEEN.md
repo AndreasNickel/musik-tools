@@ -119,6 +119,13 @@ Die beiden Ideen vom 06.12.2026 sind seit 07.12.2026 eine Aufgabe in `STAND.md`
   nach Themen geordnet, jeder Artikel nennt oben die Voraussetzungen mit Link; `docs/theorie.md`
   bleibt Eingang für Fragen, Bewährtes wandert in die Artikel.
 
+- **23.12.2026 – Tabulaturen im Nachschlagewerk als echte Grafik.** Anlass: iPad-Test von PR #22
+  (Andreas: Darstellung als Festbreitenschrift „okay“, „vielleicht später mal in echte
+  Tabulatur-Darstellung“). Idee: Codeblöcke, die als Tabulatur markiert sind (z. B. ```tab), zeichnet die
+  App mit derselben Tabulatur-Darstellung wie im Einstieg „Griffbrett lernen“ (Linien, Zahlen, Zählzeiten),
+  mit „Abspielen“ und Mitleuchten auf dem Griffbrett. Passt gut nach der „Begleitfigur Boogie“, deren
+  Figuren ohnehin als Tabulatur angezeigt werden.
+
 - **17.12.2026 – Melodieton → passende Akkorde.** Anlass: Frage von Andreas, wie Melodie und
   Akkord zusammenhängen (Dm oder D in „Rhinestone Cowboy“). Idee: Melodieton (oder mehrere Töne
   einer Stelle) auf dem Griffbrett antippen, die App zeigt, welche Akkorde der Tonart ihn enthalten
