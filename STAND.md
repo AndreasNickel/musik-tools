@@ -280,13 +280,13 @@ erledigte Aufgaben in `ARCHIV.md`.
         Andreas: Die Aufnahme dauert noch und soll nichts aufhalten)
   - [ ] Probeeinbau später in einem eigenen kleinen PR (Claude Code, nach der Aufnahme), dann Teil 2 der
         Testanleitung (Schritte 5–8)
-- **Nächster Handgriff:** Claude Code: Artikel 13 neu einbetten (Auftrag). Probeaufnahme später (eigener PR). Danach Chat: B-10 in `docs/anforderungen.md`;
+- **Nächster Handgriff:** Claude Code: Artikel 13 neu einbetten (Auftrag). Probeaufnahme später (eigener PR). B-10 in `docs/anforderungen.md` erledigt (Chat, 25.12.2026, neuer Abschnitt 7 „Stand der Umsetzung“);
   dann Block „Begleitfigur Boogie“
 - **Wartet auf Andreas:** Probeaufnahme (ohne Eile); Test des PR zu Artikel 13 (Wörterbuch als Tabelle)
 - **Pause (Andreas, 23.12.2026, 00:10):** Stand zum Wiedereinstieg – 5a, 5b, 5c gemergt (PR #19, #21, #22),
   13 Artikel eingebettet (Codeblöcke jetzt als Block). Offen: (1) iPad-Test PR #22 (Andreas); (2) Probeaufnahme
-  E2, E4, E5 und Probeeinbau als eigener PR (Andreas, dann Claude Code); (3) Chat: B-10 in
-  `docs/anforderungen.md` nachtragen (Schlagmuster umgesetzt); (4) dann Block „Begleitfigur Boogie“ (Claude
+  E2, E4, E5 und Probeeinbau als eigener PR (Andreas, dann Claude Code); (3) ~~B-10 in
+  `docs/anforderungen.md` nachtragen~~ erledigt 25.12.2026; (4) dann Block „Begleitfigur Boogie“ (Claude
   Code), danach „Backing Tracks“ (zuerst Stile und Grooves im Chat), dann „Tabelle der Grundformen“, dann
   Stufe 6. Nebenher Chat: Artikel „Kirchentonarten in der Praxis“, später „Stile, Teil 1: Funk“, Block „Texte
   in akkordtypen.md durchsehen“. Die Fragen 1 und 2 unten sind erledigt (Salamander berichtigt, E-Gitarre

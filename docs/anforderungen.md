@@ -6,7 +6,7 @@ Arbeitsdokument für die Neuordnung der App nach Anforderungen statt nach Funkti
 **Vorgehen:** (1) Personen → (2) Anforderungen „Ich möchte …, damit …“ → (3) Abgleich mit dem
 Ist-Stand → (4) neue Ordnung als Skizze → (5) Umbau in Schritten, die App bleibt benutzbar.
 
-**Stand:** Schritt 1 (Personen) und Rahmen bestätigt am 15.12.2026; Schritt 2 abgeschlossen (P1, P2, P3 bestätigt); Schritt 3 (Abgleich mit dem Ist-Stand) abgeschlossen (von Andreas bestätigt 15.12.2026); Schritt 4 (Skizze) abgeschlossen; Schritt 5 (Umbau in Stufen) läuft, siehe `STAND.md`.
+**Stand:** Schritt 1 (Personen) und Rahmen bestätigt am 15.12.2026; Schritt 2 abgeschlossen (P1, P2, P3 bestätigt); Schritt 3 (Abgleich mit dem Ist-Stand) abgeschlossen (von Andreas bestätigt 15.12.2026); Schritt 4 (Skizze) abgeschlossen; Schritt 5 (Umbau in Stufen) läuft, siehe `STAND.md` und Abschnitt 7 (Stand der Umsetzung, zuletzt 25.12.2026).
 
 ---
 
@@ -416,3 +416,30 @@ Fingersatz fest hinterlegt in `docs/griffe-gaengig.md` (nicht berechnet). Neue N
 - Eigene Aufnahmen von Andreas (Gitarre über den Kemper) werden fester Bestandteil: Anleitung
   `docs/eigene-samples.md`, Werkzeug zum Einbauen.
 - Schlagmuster (B-10) und Shuffle gehören in diese Stufe.
+- Schlagmuster (B-10): Zeichen `↓`/`D`, `↑`/`U`, `–` Luftschlag, `x` gedämpft, `>` betont, tiefe und hohe
+  Saiten getrennt; Raster in Achteln oder Sechzehnteln; Vorlagen nach Artikel 9 „Rhythmus und Groove“
+  (Andreas, 22.12.2026).
+- E-Gitarre aus tonejs-instruments bleibt (Herkunft Karoryfer nicht eindeutig; vor einer kommerziellen
+  Nutzung prüfen oder durch eigene Aufnahmen ersetzen). Salamander-Klavier steht unter CC BY 3.0, nicht
+  gemeinfrei.
+
+### Danach geplant (entschieden 22.12.2026)
+
+- **Begleitfigur Boogie:** Quinte – Sexte bzw. Quinte – Sexte – Septime – Sexte über dem Grundton, wandert
+  mit der Folge, gerade oder Shuffle; Figuren als Daten (Grundlage für Bass und weitere Figuren).
+- **Backing Tracks** in drei Teilstufen: Bass, Schlagzeug, Stil und Mischpult (C-06, D-08, Rest von A-05:
+  Teile, Wiederholungen, Stopps).
+- Danach „Akkordtypen: eine Tabelle der Grundformen“ (Umbau im Inneren), dann Stufe 6 „Griffbrett lernen“.
+
+## 7. Stand der Umsetzung
+
+Laufend nachgeführt vom Chat; der Abgleich in Abschnitt 5 bleibt als Stand vom 15.12.2026 stehen.
+Zeichen: ✓ umgesetzt, ◐ teilweise, ✗ offen.
+
+| Anforderung | Stand | wodurch |
+|---|---|---|
+| A-03 Ein Tempo für alles | ✓ | Metronom mit Taktarten, Vorzähler, Tap, Tempo 40–300 (Stufe 4, PR #15); Schlagmuster im selben Tempo (5b) |
+| A-04 Natürlicher Klang | ✓ | Samples für Akustikgitarre, E-Gitarre, Klavier, offline (5a, PR #19); eigene Aufnahmen über ein Werkzeug (5c, PR #22; Probeeinbau folgt) |
+| A-05 Rhythmus in der Akkordfolge | ◐ | Dauer je Akkord (Punkt-Schreibweise), Taktwechsel `[3/4]` (Stufe 4); Teile, Wiederholungen, Stopps folgen mit den Backing Tracks (BT-3) |
+| B-10 Schlagmuster | ✓ | Raster ↓↑ in Achteln oder Sechzehnteln, `x`, `>`, tiefe/hohe Saiten, sieben Vorlagen, eigene Eingabe, gerade/Shuffle (5b, PR #21) |
+| C-06 / D-08 Backing Track | ◐ | Folge spielt mit Schlagmuster und Shuffle (5b); Begleitfigur Boogie, Bass, Schlagzeug, Mischpult geplant |
