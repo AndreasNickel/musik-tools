@@ -148,7 +148,7 @@ erledigte Aufgaben in `ARCHIV.md`.
 ### Skalen & Akkorde – Umbau Stufe 5 – Klang
 - **Zustand:** unterbrochen
 - **Tool:** Skalen & Akkorde – Griffbrett
-- **Seit:** 17.12.2026 · **Zuletzt:** 23.12.2026
+- **Seit:** 17.12.2026 · **Zuletzt:** 25.12.2026
 - **Schlagworte:** Umbau, Klang, Samples, Service Worker, mehrere Dateien, Schlagmuster, Shuffle, eigene Aufnahmen
 - **Ziel:** Gitarre und Klavier klingen natürlich (A-04), Schlagmuster (B-10) und Shuffle sind
   abspielbar, eigene Aufnahmen von Andreas lassen sich einbauen. Die App wird dafür auf mehrere
@@ -278,11 +278,15 @@ erledigte Aufgaben in `ARCHIV.md`.
         Wunsch „echte Tabulatur-Darstellung“ als Idee in `IDEEN.md` (23.12.2026)
   - Hinweis: Test Teil 1 und Merge ohne Probeeinbau (Entscheidung Chat, 22.12.2026, auf Wunsch von
         Andreas: Die Aufnahme dauert noch und soll nichts aufhalten)
+  - [x] Artikel 13 „Kleines Wörterbuch“ als Tabelle neu eingebettet (Auftrag Chat 23.12.2026; Claude Code,
+        25.12.2026, PR #23, Branch `woerterbuch-tabelle`): 45 Begriffe, 43 Links geprüft; Links in Tabellenzellen
+        werden nicht mehr mitten im Wort umbrochen; 820 px passt, 390 px scrollt waagerecht
+  - [ ] Test PR #23 (Andreas: Schritte 0–3 am Laptop, danach iPad auf der Live-Seite)
   - [ ] Probeeinbau später in einem eigenen kleinen PR (Claude Code, nach der Aufnahme), dann Teil 2 der
         Testanleitung (Schritte 5–8)
-- **Nächster Handgriff:** Claude Code: Artikel 13 neu einbetten (Auftrag). Probeaufnahme später (eigener PR). B-10 in `docs/anforderungen.md` erledigt (Chat, 25.12.2026, neuer Abschnitt 7 „Stand der Umsetzung“);
+- **Nächster Handgriff:** Andreas: PR #23 testen (Wörterbuch als Tabelle). Probeaufnahme später (eigener PR). B-10 in `docs/anforderungen.md` erledigt (Chat, 25.12.2026, neuer Abschnitt 7 „Stand der Umsetzung“);
   dann Block „Begleitfigur Boogie“
-- **Wartet auf Andreas:** Probeaufnahme (ohne Eile); Test des PR zu Artikel 13 (Wörterbuch als Tabelle)
+- **Wartet auf Andreas:** Test PR #23 (Wörterbuch als Tabelle); Probeaufnahme (ohne Eile)
 - **Pause (Andreas, 23.12.2026, 00:10):** Stand zum Wiedereinstieg – 5a, 5b, 5c gemergt (PR #19, #21, #22),
   13 Artikel eingebettet (Codeblöcke jetzt als Block). Offen: (1) iPad-Test PR #22 (Andreas); (2) Probeaufnahme
   E2, E4, E5 und Probeeinbau als eigener PR (Andreas, dann Claude Code); (3) ~~B-10 in
@@ -291,12 +295,9 @@ erledigte Aufgaben in `ARCHIV.md`.
   Stufe 6. Nebenher Chat: Artikel „Kirchentonarten in der Praxis“, später „Stile, Teil 1: Funk“, Block „Texte
   in akkordtypen.md durchsehen“. Die Fragen 1 und 2 unten sind erledigt (Salamander berichtigt, E-Gitarre
   bleibt)
-- **Wo:** `main` (5c gemergt, PR #22); `werkzeuge/eigene_klaenge.py`; `werkzeuge/abspielen_pruefen.py`; `pentatonik/` (`klang/`, `sw.js`), `werkzeuge/klang_holen.py`, `README.md`; später `samples-roh/`
+- **Wo:** Branch `woerterbuch-tabelle` (PR #23, Artikel 13); sonst `main` (5c gemergt, PR #22); `werkzeuge/eigene_klaenge.py`; `werkzeuge/abspielen_pruefen.py`; `pentatonik/` (`klang/`, `sw.js`), `werkzeuge/klang_holen.py`, `README.md`; später `samples-roh/`
 - **Nicht gesichert:** –
-- **Auftrag:** (Chat, 23.12.2026, 07:45) Artikel 13 „Kleines Wörterbuch“ ist jetzt eine Tabelle (Begriff,
-  Erklärung, Mehr dazu; Wunsch Andreas). Bitte neu einbetten, eigener kleiner PR mit Testschritt: Tabelle
-  dreispaltig, Links in der rechten Spalte öffnen die Artikel, auf dem iPad im Hochformat lesbar (bei Bedarf
-  waagerecht scrollbar wie die übrigen Tabellen). Kann zusammen mit dem iPad-Test von PR #22 getestet werden
+- **Auftrag:**
 - **Fragen an den Chat:**
   1. **Salamander Grand Piano nicht gemeinfrei** (Lizenzprüfung 5a, 22.12.2026): Laut SFZ Instruments
      und dem Repo der Version 3 steht es unter CC BY 3.0, nicht „seit 2022 gemeinfrei“ wie unter
