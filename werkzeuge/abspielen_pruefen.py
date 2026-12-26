@@ -9,7 +9,8 @@ E-Gitarre, Klavier):
 - Einstieg „Akkord“, Akkord C: „▶ Anschlag“ (alle Töne des Griffs), „▶ Ton für Ton“
 - Einstieg „Griffbrett lernen“: „▶ Skala“, ein Punkt auf dem Griffbrett (ein Ton)
 - Einstieg „Lied / Akkordfolge“: Vorlage „12-Takt-Blues“, „▶ Folge abspielen“ mit „Ein Anschlag“ und mit dem
-  Schlagmuster „Pop“ (Umbau Stufe 5b: Ab- und Aufschläge im Protokoll schlagProtokoll)
+  Schlagmuster „Pop“ (Umbau Stufe 5b: Ab- und Aufschläge im Protokoll schlagProtokoll) und mit der Begleitfigur
+  „Boogie 5–6–♭7–6“ (Zweiklänge Grundton + Stufe, Töne der Figur im Griffbild)
 - Umschalten des Klangs über die Knöpfe der Fußleiste
 
 Geprüft wird, dass Töne im Protokoll der App landen (tonProtokoll, mit Zeit als Zahl und Klang) und kein
@@ -141,7 +142,21 @@ def main():
                         if 'D' not in arten or 'U' not in arten:
                             probleme.append(f'Anschläge „{arten}“ statt Ab- und Aufschlägen')
                         ergebnis.append((klang, name, probleme))
-                        klick(ws, '.muster-vorlagen button[data-id="einzeln"]')
+                    # Begleitfigur „Boogie 5–6–♭7–6“: Zweiklang Grundton + Stufe, A7 auf der leeren A-Saite
+                    if not klick(ws, '.muster-vorlagen button[data-id="boogie5676"]'):
+                        ergebnis.append((klang, 'Folge mit „Boogie 5–6–♭7–6“', ['Knopf „Boogie 5–6–♭7–6“ nicht gefunden']))
+                    else:
+                        auswerten(ws, "schlagProtokoll.length = 0; 1")
+                        name, probleme = pruefe_knopf(ws, 'Folge mit „Boogie 5–6–♭7–6“', '#lPlay', 1.5, 4, klang, danach_stopp=True)
+                        fig = auswerten(ws, "schlagProtokoll.filter(s => s.figur).map(s => ({ stufe: s.stufe, midi: s.midi }))")
+                        if not fig or any(len(x['midi']) != 2 for x in fig):
+                            probleme.append('keine Zweiklänge der Figur im Protokoll')
+                        elif [x['stufe'] for x in fig[:5]] != ['5', '5', '6', '6', '♭7'] or fig[0]['midi'] != [45, 52]:
+                            probleme.append(f"Figur {[x['stufe'] for x in fig[:5]]}, erster Zweiklang {fig[0]['midi']} statt A + E")
+                        if not auswerten(ws, "document.querySelectorAll('#lBilder circle.figur').length"):
+                            probleme.append('Töne der Figur fehlen im Griffbild')
+                        ergebnis.append((klang, name, probleme))
+                    klick(ws, '.muster-vorlagen button[data-id="einzeln"]')
         finally:
             p.terminate()
             try:

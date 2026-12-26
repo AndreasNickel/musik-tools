@@ -5113,7 +5113,9 @@ const TEXTE = {
                ['DUD>UDUD>U', '„>“ hinter einem Anschlag betont ihn (lauter), hier der Backbeat auf 2 und 4.'],
                ['-x-x-x-x', '„x“ ist ein gedämpfter Anschlag: kurz, nur „tschk“. Hier der Reggae-Skank auf jedem „und“.'],
                ['DtDhDh', '„t“ bzw. „h“ hinter einem Anschlag: nur die tiefen bzw. hohen Saiten. Hier Walzer im 3/4-Takt.'],
-               ['D>xxU|xxD>x|xUxx|D>xxx', 'Mehr Felder ergeben Sechzehntel (1 e + a). „|“ gliedert nur und zählt nicht.']],
+               ['D>xxU|xxD>x|xUxx|D>xxx', 'Mehr Felder ergeben Sechzehntel (1 e + a). „|“ gliedert nur und zählt nicht.'],
+               ['5 5 6 6 5 5 6 6', 'Zahlen statt D und U: eine Begleitfigur. Je Feld eine Stufe über dem Grundton des Akkords, zusammen mit dem Grundton gespielt; Felder durch Leerzeichen getrennt. Hier Boogie mit Quinte und Sexte.'],
+               ['5 5 6 6 ♭7 ♭7 6 6', 'Mit kleiner Septime (b7 geht auch). „-“ ist eine Pause, „x“ gedämpft, „>“ dahinter betont.']],
       artikel: ['Mehr dazu: Artikel „Rhythmus und Groove“', 'rhythmus-und-groove.md'] },
     akkordname: { knopf: 'Hilfe zur Eingabe des Akkordnamens', titel: 'So schreibt man einen Akkordnamen',
       zeilen: [['C  Am', 'Dur ohne Zusatz, Moll mit m (auch min oder -).'],
@@ -5164,8 +5166,17 @@ const TEXTE = {
                              reggae: ['Reggae', 'Skank: kurzer, gedämpfter Anschlag auf jedem „und“'],
                              funk: ['Funk', 'Sechzehntel, dazwischen gedämpfte Anschläge („tschk“)'],
                              walzer: ['Walzer', '3/4: auf 1 die tiefen Saiten, auf 2 und 3 die hohen'],
-                             shuffle: ['Shuffle', 'Achtel lang – kurz; schaltet in der Fußleiste „Shuffle“ ein'] },
-           musterEigen: 'eigenes', musterTextAria: 'Schlagmuster als Text, z. B. D DU UDU',
+                             shuffle: ['Shuffle', 'Achtel lang – kurz; schaltet in der Fußleiste „Shuffle“ ein'],
+                             // Begleitfiguren (Block „Begleitfigur Boogie“)
+                             boogie56: ['Boogie 5–6', 'Grundton liegt, darüber Quinte und Sexte im Wechsel – Blues und Rock\'n\'Roll'],
+                             boogie5676: ['Boogie 5–6–♭7–6', 'Mit kleiner Septime: Quinte – Sexte – Septime – Sexte'] },
+           figur: 'Begleitfigur',
+           figurLegende: 'Zahl: Stufe über dem Grundton, zusammen mit dem Grundton gespielt (Zweiklang) · – Pause · x gedämpft · > betont',
+           figurHinweis: 'Die Figur wandert mit jedem Akkord mit: Grundton als leere Saite (A, D, E), sonst gegriffen auf der E- oder A-Saite, die Stufen auf der Saite darüber. Die Töne leuchten beim Abspielen mit. Mehr dazu: ',
+           figurArtikel: 'Artikel „Der Blues“, Abschnitt 6',
+           figurStufe: w => `„${w}“ ist keine Stufe der Begleitfigur (möglich: ♭3 3 4 ♭5 5 ♯5 6 ♭7 7, dazu - Pause, x gedämpft, dahinter >).`,
+           figurLeer: 'Bitte mindestens eine Stufe eingeben (z. B. 5 5 6 6 5 5 6 6).',
+           musterEigen: 'eigenes', musterTextAria: 'Schlagmuster oder Begleitfigur als Text, z. B. D DU UDU oder 5 5 6 6',
            musterPh: 'z. B. D DU UDU', musterUebernehmen: 'Übernehmen',
            musterEinzeln: 'Ohne Muster: ein Anschlag je Akkord, auf seinem Schlag.',
            musterLegende: '↓ Abschlag · ↑ Aufschlag · – Luftschlag (die Hand bewegt sich, trifft aber nicht) · x gedämpft („tschk“) · > betont · tief / hoch: nur die tiefen bzw. hohen Saiten',
@@ -6074,6 +6085,14 @@ function drawBoard(marks, opts = {}) {
       el('text', { x, y: y + 4, 'text-anchor': 'middle', 'font-size': t.length > 2 ? 9 : 11, 'font-weight': 700, fill: c('--blue'), 'pointer-events': 'none' }, t);
       continue;
     }
+    // Begleitfigur (Lied): gestrichelter Ring mit der Stufe (1, 5, 6, ♭7 …), antippbar, leuchtet beim Abspielen mit
+    if (m.kind === 'figur') {
+      const r = el('circle', { cx: x, cy: y, r: 12, fill: c('--bg'), stroke: c('--ink'), 'stroke-width': 2, 'stroke-dasharray': '4 3',
+                               class: 'punkt figur' + (state.ton ? ' spielbar' : ''), 'data-s': m.s, 'data-f': m.f });
+      r.addEventListener('click', () => spieleEinzelton(m.s, m.f));
+      el('text', { x, y: y + 4, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 700, fill: c('--ink'), 'pointer-events': 'none' }, m.text || '');
+      continue;
+    }
     // Zieltöne: übrige Skalentöne als Ring (antippbar)
     if (m.kind === 'ring') {
       const r = el('circle', { cx: x, cy: y, r: 11, fill: c('--bg'), stroke: c('--ink'), 'stroke-width': 2, class: 'punkt ring' + (state.ton ? ' spielbar' : ''), 'data-s': m.s, 'data-f': m.f });
@@ -6427,9 +6446,19 @@ function renderChords() {
       else if (zs.ints.includes(iv)) marks.push({ s, f, kind: 'ring' });
     }
   }
+  // Lied, Begleitfigur (Block „Begleitfigur Boogie“): ihre Töne als Ring mit der Stufe; wo schon ein Punkt des Griffs
+  // bzw. der Zieltöne liegt, bleibt dieser (er leuchtet mit), blasse Akkordtöne weichen
+  if (lied && pick) {
+    const fp = figurPunkte(pick.root);
+    if (fp.length) {
+      const an = m => m.s + ':' + m.f, fest = new Set(marks.filter(m => m.kind !== 'dim').map(an)), neu = new Set(fp.map(an));
+      marks = marks.filter(m => m.kind !== 'dim' || !neu.has(an(m)))
+        .concat(fp.filter(p => !fest.has(an(p))).map(p => ({ s: p.s, f: p.f, kind: 'figur', text: p.text })));
+    }
+  }
   // Kapo: alles um k Bünde nach oben an die wirkliche Stelle; Tonnamen klingend
   if (k) {
-    marks = marks.map(m => ({ ...m, f: m.f + k, text: m.kind !== 'rolle' && m.kind !== 'blauring' && m.text && state.label === 'note' ? plainName(mod12(open[m.s] + m.f + k)) : m.text }))
+    marks = marks.map(m => ({ ...m, f: m.f + k, text: m.kind !== 'rolle' && m.kind !== 'blauring' && m.kind !== 'figur' && m.text && state.label === 'note' ? plainName(mod12(open[m.s] + m.f + k)) : m.text }))
       .filter(m => m.f <= state.frets);
   }
   // Überlagerung (alle Eingabearten): Skalentöne als Ringe, nur in der gewählten Box bzw. Position und nur dort,
@@ -6614,7 +6643,9 @@ const ROLLE_TINTE = { r1: '#1d1a17', r3: '#fff', r5: '#1d1a17', r7: '#fff', rx: 
 // tonVon(pc): Akkordton { iv, label } oder undefined; opts.neben: Nebenbild (leuchtet beim Abspielen nicht mit)
 function zeichneGriffbild(sv, frets, finger, tonVon, opts = {}) {
   const n = frets.length, open = TUNING[state.tuning].open, zeige = state.cZeige;
-  const gegriffen = frets.filter(f => f > 0);
+  // opts.figur: Töne der Begleitfigur [{ s, f, text }] (Lied, aktuelles Bild); sie zählen für den gezeigten Bundbereich mit
+  const figur = (opts.figur || []).filter(p => frets[p.s] !== p.f);
+  const gegriffen = frets.filter(f => f > 0).concat(figur.map(p => p.f).filter(f => f > 0));
   const max = gegriffen.length ? Math.max(...gegriffen) : 0, min = gegriffen.length ? Math.min(...gegriffen) : 0;
   const start = max <= 5 ? 1 : min;                  // bis zum 5. Bund vom Sattel aus, sonst ab dem tiefsten Bund
   const reihen = Math.max(4, max - start + 1);
@@ -6704,6 +6735,13 @@ function zeichneGriffbild(sv, frets, finger, tonVon, opts = {}) {
     antippen(e('circle', { cx: p.x, cy: p.y, r: 13, fill, stroke: c('--ink'), 'stroke-width': 1, class: klasse, 'data-s': s, 'data-f': f }), s, f);
     if (text) e('text', { x: p.x, y: p.y + 5, 'text-anchor': 'middle', 'font-size': text.length > 2 ? 10 : 14, 'font-weight': 700, fill: tinte, 'pointer-events': 'none' }, text);
   }
+  // Begleitfigur: gestrichelte Ringe mit der Stufe, wo der Griff keinen Ton hat (leer: über dem Sattel)
+  figur.forEach(pt => {
+    const p = pt.f === 0 ? { x: koordSenk(pt.s, 0).x, y: koordSenk(pt.s, 0).y - 19 } : koordSenk(pt.s, pt.f - start + 0.5);
+    antippen(e('circle', { cx: p.x, cy: p.y, r: 11, fill: c('--bg'), stroke: c('--ink'), 'stroke-width': 2, 'stroke-dasharray': '4 3',
+                           class: klasse + ' figur', 'data-s': pt.s, 'data-f': pt.f }), pt.s, pt.f);
+    e('text', { x: p.x, y: p.y + 4, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 700, fill: c('--ink'), 'pointer-events': 'none' }, pt.text);
+  });
   return { start, rollen: frets.map((f, s) => f === null ? null : rolle(tonVon(mod12(open[s] + f)))).filter(Boolean) };
 }
 zeichneGriffbild.zaehler = 0;     // für eindeutige ids der Verläufe (mehrere Griffbilder auf der Seite)
@@ -6861,7 +6899,8 @@ function zeichneLiedBilder(liste, aktiv, waehle) {
       const sv = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
       sv.setAttribute('role', 'img'); sv.setAttribute('aria-label', b.griff + ': ' + T('akkord.griffbild')(voice.key));
       kt.appendChild(sv);
-      zeichneGriffbild(sv, voice.frets, finger, pc => r.gripTones.find(t => t.pc === pc), { neben: b.griff !== aktiv, kapo: k })
+      zeichneGriffbild(sv, voice.frets, finger, pc => r.gripTones.find(t => t.pc === pc),
+                       { neben: b.griff !== aktiv, kapo: k, figur: jetzt ? figurPunkte(r.pick.root) : null })
         .rollen.forEach(x => rollen.add(x));
     }
     const n = document.createElement('div'); n.className = 'lied-name'; n.textContent = b.griff; kt.appendChild(n);
@@ -7800,13 +7839,18 @@ const SCHLAGMUSTER = [
   { id: 'reggae', text: '-x-x-x-x' },
   { id: 'funk', text: 'D>xxU|xxD>x|xUxx|D>xxx' },
   { id: 'walzer', text: 'DtDhDh', taktart: '3/4' },
-  { id: 'shuffle', text: 'DUDUDUDU', shuffle: true }
+  { id: 'shuffle', text: 'DUDUDUDU', shuffle: true },
+  // Begleitfiguren (Block „Begleitfigur Boogie“): je Feld eine Stufe über dem Grundton des Akkords (figurLesen)
+  { id: 'boogie56', text: '5 5 6 6 5 5 6 6', figur: true },
+  { id: 'boogie5676', text: '5 5 6 6 ♭7 ♭7 6 6', figur: true }
 ];
 const MUSTER_ART = { D: 'D', d: 'D', '↓': 'D', U: 'U', u: 'U', '↑': 'U', x: 'x', X: 'x', ' ': '-', '-': '-', '–': '-', '·': '-' };
 const jeKlickMoeglich = ta => ta.nenner === 4 ? [1, 2, 4] : [1, 2];
 // Text → { zellen: [{ art 'D'|'U'|'x'|'-', betont, saiten ''|'t'|'h' }], jeKlick, felder } oder { fehler }
 function musterLesen(text, taktText) {
-  const F = TEXTE.folge, ta = taktart(taktText) || taktart(TAKTART_RUECKFALL), zellen = [];
+  const F = TEXTE.folge, ta = taktart(taktText) || taktart(TAKTART_RUECKFALL);
+  if (istFigurText(text)) return figurLesen(text, ta);
+  const zellen = [];
   for (const z of String(text)) {
     if (z === '|') continue;
     if (MUSTER_ART[z]) { zellen.push({ art: MUSTER_ART[z], betont: false, saiten: '' }); continue; }
@@ -7819,11 +7863,39 @@ function musterLesen(text, taktText) {
     return { fehler: F.musterZeichen(z) };
   }
   if (!zellen.some(z => z.art !== '-')) return { fehler: F.musterLeer };
-  const k = jeKlickMoeglich(ta).find(k => ta.einheiten * k >= zellen.length);
+  return rasterFuellen(zellen, ta);
+}
+// Felder ans Raster anpassen: so wenige Felder je Klick wie möglich, fehlende am Ende sind Luftschläge
+function rasterFuellen(zellen, ta, extra = {}) {
+  const F = TEXTE.folge, k = jeKlickMoeglich(ta).find(k => ta.einheiten * k >= zellen.length);
   if (!k) return { fehler: F.musterLang(zellen.length, ta.einheiten * Math.max(...jeKlickMoeglich(ta)), ta.text) };
   const felder = zellen.length;
-  while (zellen.length < ta.einheiten * k) zellen.push({ art: '-', betont: false, saiten: '' });
-  return { zellen, jeKlick: k, felder, taktart: ta.text };
+  while (zellen.length < ta.einheiten * k) zellen.push({ art: '-', betont: false, saiten: '', ...extra });
+  return { zellen, jeKlick: k, felder, taktart: ta.text, ...(extra.figur ? { figur: true, ivs: extra.ivs } : {}) };
+}
+// Begleitfigur (Block „Begleitfigur Boogie“): Eine Ziffer im Text macht aus dem Muster eine Figur. Je Feld, durch
+// Leerzeichen bzw. „|“ getrennt, eine Stufe über dem Grundton (5, 6, ♭7 …, b und # gehen auch), - Pause, x gedämpft;
+// dahinter wahlweise > (betont). Gespielt als Zweiklang Grundton + Stufe (figurSchlag), x mit der Stufe davor
+const FIGUR_STUFEN = { '♭3': 3, '3': 4, '4': 5, '♭5': 6, '5': 7, '♯5': 8, '6': 9, '♭7': 10, '7': 11 };
+const istFigurText = text => /\d/.test(String(text));
+function figurLesen(text, ta) {
+  const F = TEXTE.folge, zellen = [];
+  const teile = String(text).split(/[\s|]+/).filter(Boolean);
+  for (const roh of teile) {
+    const betont = roh.endsWith('>'), w = (betont ? roh.slice(0, -1) : roh).replace(/^b/, '♭').replace(/^#/, '♯');
+    if (w === '-' || w === '–' || w === '·') { if (betont) return { fehler: F.musterVorn('>') }; zellen.push({ art: '-', betont: false, saiten: '', figur: true }); continue; }
+    if (w === 'x' || w === 'X') {
+      const vor = [...zellen].reverse().find(z => z.art === 'F');
+      zellen.push({ art: 'x', betont, saiten: '', figur: true, stufe: vor ? vor.stufe : '5', iv: vor ? vor.iv : 7 });
+      continue;
+    }
+    if (!(w in FIGUR_STUFEN)) return { fehler: F.figurStufe(roh) };
+    zellen.push({ art: 'F', betont, saiten: '', figur: true, stufe: w, iv: FIGUR_STUFEN[w] });
+  }
+  if (!zellen.some(z => z.art !== '-')) return { fehler: F.figurLeer };
+  const ivs = [...new Set(zellen.filter(z => z.iv !== undefined).map(z => z.iv))];
+  zellen.forEach(z => { z.ivs = ivs; });
+  return rasterFuellen(zellen, ta, { figur: true, ivs });
 }
 // Felder je Klick in einem Takt der Taktart ta (ein Muster aus x/4 in einem x/8-Takt: halb so viele, mindestens 1)
 function jeKlickIn(m, ta) {
@@ -7852,6 +7924,7 @@ const schlagProtokoll = [];                       // die letzten Anschläge { ar
 const SCHLAG_VERSATZ = { gitarre: 0.014, egitarre: 0.012, klavier: 0 };
 function schlage(zelle, wann = 0, zd = 0.25) {
   if (!state.ton || !zelle || zelle.art === '-') return;
+  if (zelle.figur) return figurSchlag(zelle, wann, zd);
   const alle = akkordToene();
   if (!alle.length) return;
   const n = alle.length;
@@ -7872,6 +7945,52 @@ function schlage(zelle, wann = 0, zd = 0.25) {
     const alt = klingend.get(schluessel);
     if (alt) alt.stopp(w, 0.015);
     const q = ton(x.midi, w, x.s, x.f, basis[i].laut * faktor, zelle.art === 'x' ? 0.05 : null);
+    if (q && zelle.art !== 'x') klingend.set(schluessel, q); else klingend.delete(schluessel);
+  });
+}
+// Lage einer Begleitfigur zum Grundton pc (Block „Begleitfigur Boogie“, Artikel „Der Blues“, Abschnitt 6): Grundton
+// auf einer der drei tiefsten Saiten, die Stufen (ivs, Halbtöne über dem Grundton) auf der Saite darüber. Vorrang hat
+// der Grundton als leere Saite (A, D, E in Standardstimmung, die tiefste passende), sonst gegriffen auf der E- bzw.
+// A-Saite im niedrigeren Bund. Bünde ab dem Kapo (wie die Griffe im Lied). Ergebnis { s, n, bund: { iv: Bund } } oder null
+function figurLage(pc, ivs) {
+  const open = TUNING[state.tuning].open, N = state.frets - kapoJetzt(), kand = [];
+  for (let s = 0; s < Math.min(3, open.length - 1); s++) {
+    const n = mod12(pc - open[s]), bund = {};
+    ivs.forEach(iv => { bund[iv] = open[s] + n + iv - open[s + 1]; });
+    if (n > N || Object.values(bund).some(b => b < 0 || b > N)) continue;
+    kand.push({ s, n, bund });
+  }
+  return kand.find(x => x.n === 0)
+    || kand.filter(x => x.s <= 1).sort((a, b) => a.n - b.n || a.s - b.s)[0]
+    || kand.sort((a, b) => a.n - b.n)[0] || null;
+}
+// Begleitfigur des Lieds, wenn eine gewählt ist (sonst null): das gelesene Muster aus der Akkordfolge
+const figurJetzt = () => state.tab === 'lied' ? (m => m && m.figur ? m : null)(Akkordfolge.muster()) : null;
+const STUFE_NAME = Object.fromEntries(Object.entries(FIGUR_STUFEN).map(([n, iv]) => [iv, n]));
+// Punkte der Figur zum Grundton pc für Griffbrett und Griffbild: [{ s, f (ab dem Kapo), text }]
+function figurPunkte(pc) {
+  const m = figurJetzt(), l = m && figurLage(pc, m.ivs);
+  if (!l) return [];
+  return [{ s: l.s, f: l.n, text: '1' }].concat(m.ivs.map(iv => ({ s: l.s + 1, f: l.bund[iv], text: STUFE_NAME[iv] })));
+}
+// Ein Feld der Begleitfigur: Zweiklang Grundton + Stufe mit dem Grundton des aktuellen Akkords, abwärts leicht versetzt;
+// betont lauter, x kurz (mit der Handkante gedämpft). Klingt bis zum nächsten Anschlag derselben Saite
+function figurSchlag(zelle, wann, zd) {
+  const d = erklDaten;
+  if (!d || !d.pick) return;
+  const open = TUNING[state.tuning].open, k = kapoJetzt(), l = figurLage(d.pick.root, zelle.ivs || [zelle.iv]);
+  const toene = l ? [{ s: l.s, f: l.n + k }, { s: l.s + 1, f: l.bund[zelle.iv] + k }].map(x => ({ ...x, midi: open[x.s] + x.f }))
+    : [0, zelle.iv].map(iv => ({ s: null, f: null, midi: 40 + mod12(d.pick.root + k - 40) + iv }));   // ohne passende Lage: klingend wie gegriffen
+  const basis = instrument().anschlag(2), faktor = (zelle.art === 'x' ? 0.6 : 0.95) * (zelle.betont ? 1.5 : 1);
+  const versatz = Math.min(SCHLAG_VERSATZ[artVon(state.klang)] ?? 0.012, zd * 0.2), ctx = audio();
+  schlagProtokoll.push({ art: zelle.art, figur: true, stufe: zelle.stufe, betont: !!zelle.betont, saiten: '', richtung: 'D',
+                         t: ctx ? +(ctx.currentTime + 0.02 + wann).toFixed(4) : null, midi: toene.map(x => x.midi), s: toene.map(x => x.s), f: toene.map(x => x.f) });
+  if (schlagProtokoll.length > 300) schlagProtokoll.shift();
+  toene.forEach((x, i) => {
+    const w = wann + i * versatz, schluessel = x.s !== null ? 's' + x.s : 'm' + x.midi;
+    const alt = klingend.get(schluessel);
+    if (alt) alt.stopp(w, 0.015);
+    const q = ton(x.midi, w, x.s, x.f, basis[i].laut * faktor, zelle.art === 'x' ? Math.min(0.09, zd * 0.6) : null);
     if (q && zelle.art !== 'x') klingend.set(schluessel, q); else klingend.delete(schluessel);
   });
 }
@@ -8212,7 +8331,8 @@ const Akkordfolge = (() => {
   function waehleMuster(v) {
     z.muster = { id: v.id, text: v.text, taktart: v.taktart || RUECKFALL };   // Vorlagen stehen im 4/4-Takt, wenn nicht anders angegeben
     musterFehler = ''; sichern();
-    if (v.shuffle) app.setzeShuffle(true); else zeige();
+    // neu zeichnen (nicht nur zeige): Griffbild und Griffbrett zeigen die Töne einer Begleitfigur
+    if (v.shuffle) app.setzeShuffle(true); else app.neuZeichnen();
   }
   function musterEingabe() {
     const text = d.musterText.value;
@@ -8221,11 +8341,11 @@ const Akkordfolge = (() => {
     if (m.fehler) { musterFehler = m.fehler; zeige(); return; }
     const v = app.schlagmuster.find(v => v.text === text && (v.taktart || RUECKFALL) === ta);
     z.muster = v ? { id: v.id, text, taktart: ta } : { id: 'eigen', text, taktart: ta };
-    musterFehler = ''; sichern(); zeige();
+    musterFehler = ''; sichern(); app.neuZeichnen();
   }
   // Raster wie in Artikel 9: über dem Zeichen Betonung bzw. tief/hoch, darunter die Zählzeit; je Klick eine Gruppe
   function zeigeMuster() {
-    d.musterVorlagen.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.id === z.muster.id));
+    [d.musterVorlagen, d.musterFiguren].forEach(g => g.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.id === z.muster.id)));
     if (document.activeElement !== d.musterText) d.musterText.value = z.muster.text;
     d.musterFehler.textContent = musterFehler;
     d.musterFehler.classList.toggle('hidden', !musterFehler);
@@ -8234,6 +8354,8 @@ const Akkordfolge = (() => {
     d.musterHinweis.textContent = !m ? T.musterEinzeln
       : m.taktart !== ta.text && m.felder !== ta.einheiten * app.jeKlickIn(m, ta) ? T.musterFremd(m.taktart, ta.text) : '';
     d.musterLegende.classList.toggle('hidden', !m);
+    d.musterLegende.textContent = m && m.figur ? T.figurLegende : T.musterLegende;
+    d.musterFigur.classList.toggle('hidden', !(m && m.figur));
     if (!m) return;
     const k = app.jeKlickIn(m, ta), namen = app.zaehlNamen(ta, k), zeichen = { D: '↓', U: '↑', x: 'x', '-': '–' };
     d.musterRaster.setAttribute('aria-label', T.musterRasterAria(z.muster.text));
@@ -8243,7 +8365,7 @@ const Akkordfolge = (() => {
       const x = m.zellen[c % m.zellen.length], e = document.createElement('span');
       e.className = 'muster-zelle' + (x.art === '-' ? ' luft' : '') + (x.betont ? ' betont' : '') + (c === feldJetzt ? ' jetzt' : '');
       e.dataset.feld = c;
-      e.innerHTML = `<i>${x.betont ? '>' : x.saiten === 't' ? T.tief : x.saiten === 'h' ? T.hoch : ''}</i><b>${zeichen[x.art]}</b><small>${name}</small>`;
+      e.innerHTML = `<i>${x.betont ? '>' : x.saiten === 't' ? T.tief : x.saiten === 'h' ? T.hoch : ''}</i><b>${x.art === 'F' ? x.stufe : zeichen[x.art]}</b><small>${name}</small>`;
       gruppe.appendChild(e);
     });
   }
@@ -8634,13 +8756,15 @@ const Akkordfolge = (() => {
           <span class="muted folge-tempo"></span>
         </div>
         <div class="folge-muster">
-          <div class="muster-kopf"><span class="titel">${e(T.muster)}</span><div class="muster-vorlagen"></div></div>
+          <div class="muster-kopf"><span class="titel">${e(T.muster)}</span><div class="muster-vorlagen muster-schlag"></div>
+            <span class="titel">${e(T.figur)}</span><div class="muster-vorlagen muster-figuren"></div></div>
           <div class="muster-raster" role="img"></div>
           <div class="muted muster-legende" style="font-size:13px;">${e(T.musterLegende)}</div>
           <div class="muster-eingabe" data-ab="mehr"><input type="text" class="muster-text" placeholder="${e(T.musterPh)}" aria-label="${e(T.musterTextAria)}" autocomplete="off" spellcheck="false" autocapitalize="off">
             <button class="btn muster-uebernehmen">${e(T.musterUebernehmen)}</button></div>
           <div class="err muster-fehler hidden"></div>
           <div class="muted muster-hinweis" style="font-size:13px;"></div>
+          <div class="muted muster-figur hidden" style="font-size:13px;">${e(T.figurHinweis)}<a href="#" data-datei="der-blues.md">${e(T.figurArtikel)}</a></div>
         </div>
         <div class="folge-zeile">
           <div class="ctl"><span>${e(T.name)}</span><input type="text" class="folge-name" placeholder="${e(T.namePh)}" autocomplete="off" aria-label="${e(T.nameAria)}"></div>
@@ -8657,7 +8781,7 @@ const Akkordfolge = (() => {
           name: q('folge-name'), liste: q('folge-liste'), hinweis: q('folge-hinweis'), meldung: q('folge-meldung'),
           kapo: q('folge-kapo'), vorschlag: q('kapo-vorschlag'), tonartKnopf: q('folge-tonart-knopf'), tonartFix: q('folge-tonart-fix'),
           taktart: q('folge-taktart'), taktartFrei: q('folge-taktart-frei'), taktartTitel: q('folge-taktart-titel'),
-          musterVorlagen: q('muster-vorlagen'), musterRaster: q('muster-raster'), musterText: q('muster-text'),
+          musterVorlagen: q('muster-schlag'), musterFiguren: q('muster-figuren'), musterFigur: q('muster-figur'), musterRaster: q('muster-raster'), musterText: q('muster-text'),
           musterFehler: q('muster-fehler'), musterHinweis: q('muster-hinweis'), musterLegende: q('muster-legende'),
           km: a.eingabe.korrektur('folge', { rueckgaengig, waehleKlein }) };
     d.meldung.before(d.km.korrektur, d.km.frage);
@@ -8668,8 +8792,10 @@ const Akkordfolge = (() => {
       const b = document.createElement('button'); b.className = 'btn'; b.dataset.id = v.id;
       [b.textContent, b.title] = T.musterVorlagen[v.id];
       b.onclick = () => waehleMuster(v);
-      d.musterVorlagen.appendChild(b);
+      (v.figur ? d.musterFiguren : d.musterVorlagen).appendChild(b);
     });
+    // Begleitfigur: Link in den Artikel (Rücksprung über die App)
+    d.musterFigur.querySelector('a').onclick = ev => { ev.preventDefault(); if (a.zuArtikel) a.zuArtikel('der-blues.md'); };
     d.musterText.addEventListener('change', musterEingabe);
     d.musterText.addEventListener('keydown', ev => { if (ev.key === 'Enter' && !ev.isComposing) { ev.preventDefault(); musterEingabe(); } });
     q('muster-uebernehmen').onclick = musterEingabe;
@@ -9368,6 +9494,7 @@ Akkordfolge.einbauen($('folge'), {
              vereinheitliche: (text, ersetze, klein) => vereinheitlicheEingabe(text, ersetze, klein),
              korrektur: (art, h) => korrekturBaustein(art, h) },
   hilfe: schluessel => hilfeBaustein(schluessel),
+  zuArtikel: datei => zuArtikel(datei),
   waehleAkkord(name, lage) {
     state.tab = 'lied'; state.lied.cName = name; state.lied.cPick = 0;
     folgeGriff = { lage };
