@@ -1,6 +1,6 @@
 # Stand musik-tools
 
-Stand: 22.12.2026
+Stand: 26.12.2026
 
 Arbeitsstand des Repos: was fertig ist, was als Nächstes kommt, was zurückgestellt ist.
 Aufbau und Regeln wie in `cad_tools` (siehe `cad_tools/docs/sitzungsende.md`). Ideen, die noch
@@ -11,7 +11,7 @@ erledigte Aufgaben in `ARCHIV.md`.
 
 | Tool | Status | Nächster Schritt | Wo |
 |---|---|---|---|
-| Skalen & Akkorde – Griffbrett | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz; Akkordname und Griffliste gemergt (PR #1), iPad getestet; Erklär-Knöpfe gemergt (PR #2, 07.12.2026); Positionen-Text und Funktionstexte gemergt (PR #3, 09.12.2026); Skala erklärt gemergt (PR #4, 09.12.2026), iPad getestet; Töne abspielen gemergt (PR #5, 09.12.2026), iPad getestet; Skala über Akkord nach Position gemergt (PR #6, 14.12.2026), iPad getestet; Doppel- und Zwischendominanten gemergt (PR #7, 14.12.2026), iPad getestet; Dur-Dominante in Moll und Moll-Skalennamen gemergt (PR #8, 14.12.2026), iPad getestet; Klavierklang und gemeinsames Tempo gemergt (PR #9, 14.12.2026), iPad getestet; Umbau Stufe 1 „Neuer Rahmen“ mit Akkordfolge, Tonart/Transponieren und Moll-Blues gemergt (PR #11, enthält PR #10, 15.12.2026), Laptop und iPad getestet; Nacharbeit Stufe 1 und Umbau Stufe 2 „Akkord Einfach“ (gängige Akkorde, senkrechtes Griffbild, Fingersatz, Ansichtsstufen) gemergt (PR #12, #13, 15.12.2026), Laptop und iPad getestet; Umbau Stufe 3 „Lied“ (Griffbilder, Kapo, Zieltöne, Tonart korrigieren) gemergt (PR #14, 17.12.2026), Laptop und iPad getestet; Umbau Stufe 4 „Metronom und Taktarten“ gemergt (PR #15, 17.12.2026), Laptop und iPad getestet; Eingabe der Folge (Vereinheitlichen, Kleinbuchstaben, Hilfe „?“, Rücksprung aus Artikeln) gemergt (PR #16, 17.12.2026), Laptop und iPad getestet (21.12.2026); Antworten 1, 3–6 der Durchsicht (Tonartnamen, Rückfall-Taktart, Tempo-Grenze, Prüfwerkzeug Hilfe) mit Befunden 1–3 (Folge im Feld „Akkordname“, Tonartnamen als Akkord, Auswertung beim Tippen) und Artikel 8 gemergt (PR #17, 22.12.2026), Laptop und iPad getestet; Artikel ohne interne Verweise, Prüfung im Einbau-Werkzeug gemergt (PR #18, 22.12.2026), Laptop und iPad getestet; Umbau Stufe 5a „Samples“ als PR #19 (22.12.2026) | Andreas: Test PR #19 (mit Ton), Entscheidung E-Gitarre | `pentatonik/` |
+| Skalen & Akkorde – Griffbrett | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz; Akkordname und Griffliste gemergt (PR #1), iPad getestet; Erklär-Knöpfe gemergt (PR #2, 07.12.2026); Positionen-Text und Funktionstexte gemergt (PR #3, 09.12.2026); Skala erklärt gemergt (PR #4, 09.12.2026), iPad getestet; Töne abspielen gemergt (PR #5, 09.12.2026), iPad getestet; Skala über Akkord nach Position gemergt (PR #6, 14.12.2026), iPad getestet; Doppel- und Zwischendominanten gemergt (PR #7, 14.12.2026), iPad getestet; Dur-Dominante in Moll und Moll-Skalennamen gemergt (PR #8, 14.12.2026), iPad getestet; Klavierklang und gemeinsames Tempo gemergt (PR #9, 14.12.2026), iPad getestet; Umbau Stufe 1 „Neuer Rahmen“ mit Akkordfolge, Tonart/Transponieren und Moll-Blues gemergt (PR #11, enthält PR #10, 15.12.2026), Laptop und iPad getestet; Nacharbeit Stufe 1 und Umbau Stufe 2 „Akkord Einfach“ (gängige Akkorde, senkrechtes Griffbild, Fingersatz, Ansichtsstufen) gemergt (PR #12, #13, 15.12.2026), Laptop und iPad getestet; Umbau Stufe 3 „Lied“ (Griffbilder, Kapo, Zieltöne, Tonart korrigieren) gemergt (PR #14, 17.12.2026), Laptop und iPad getestet; Umbau Stufe 4 „Metronom und Taktarten“ gemergt (PR #15, 17.12.2026), Laptop und iPad getestet; Eingabe der Folge (Vereinheitlichen, Kleinbuchstaben, Hilfe „?“, Rücksprung aus Artikeln) gemergt (PR #16, 17.12.2026), Laptop und iPad getestet (21.12.2026); Antworten 1, 3–6 der Durchsicht (Tonartnamen, Rückfall-Taktart, Tempo-Grenze, Prüfwerkzeug Hilfe) mit Befunden 1–3 (Folge im Feld „Akkordname“, Tonartnamen als Akkord, Auswertung beim Tippen) und Artikel 8 gemergt (PR #17, 22.12.2026), Laptop und iPad getestet; Artikel ohne interne Verweise, Prüfung im Einbau-Werkzeug gemergt (PR #18, 22.12.2026), Laptop und iPad getestet; Umbau Stufe 5a „Samples“ als PR #19 (22.12.2026); 5a–5c gemergt (PR #19–#22); Begleitfigur Boogie als PR #24 (26.12.2026) | Andreas: Test PR #23 (Wörterbuch als Tabelle) und PR #24 (Begleitfigur Boogie, mit Ton) | `pentatonik/` |
 
 ## Geplant
 
@@ -38,9 +38,9 @@ erledigte Aufgaben in `ARCHIV.md`.
 - **Fragen an den Chat:**
 
 ### Skalen & Akkorde – Begleitfigur Boogie
-- **Zustand:** geplant
+- **Zustand:** in Arbeit
 - **Tool:** Skalen & Akkorde – Griffbrett
-- **Seit:** 22.12.2026 · **Zuletzt:** 22.12.2026
+- **Seit:** 22.12.2026 · **Zuletzt:** 26.12.2026
 - **Schlagworte:** Begleitfigur, Boogie, Rock'n'Roll, Blues, Shuffle, Quinte, Sexte, Septime, Chuck Berry
 - **Ziel:** Im Einstieg „Lied“ lässt sich die Folge mit der klassischen Blues- und Rock'n'Roll-Begleitung
   spielen: Grundton liegt, darüber wechseln Quinte und Sexte (bzw. Quinte – Sexte – kleine Septime –
@@ -64,14 +64,25 @@ erledigte Aufgaben in `ARCHIV.md`.
     Branch und PR mit Testanleitung; README ergänzt
 - **Grenzen:** keine weiteren Figuren in diesem Block (nur vorsehen); kein Schlagzeug, kein Bass
 - **Punkte:**
-  - [ ] Umsetzen (Claude Code), nach 5c
-  - [ ] Test durch Andreas (Laptop mit Ton, iPad)
-- **Nächster Handgriff:** Claude Code: nach 5c; bis dahin nicht beginnen
-- **Wartet auf Andreas:** –
-- **Wo:** `pentatonik/`
+  - [x] Umgesetzt (Claude Code, 26.12.2026, PR #24, Branch `boogie`, `7a58b0f`): Figuren sind Muster mit Ziffern
+        (`musterLesen` → `figurLesen`), Vorlagen „Boogie 5–6“ und „Boogie 5–6–♭7–6“ unter „Begleitfigur“ neben den
+        Schlagmustern; Zweiklang Grundton + Stufe (`figurSchlag`), gerade und Shuffle; Lage `figurLage` (leere Saite A,
+        D, E, sonst gegriffen auf E- bzw. A-Saite im niedrigeren Bund), Kapo; Töne als gestrichelter Ring mit Stufe im
+        Griffbild und auf dem Griffbrett, leuchten mit; Hinweis mit Link auf Artikel 5; eigene Figuren im Feld des
+        Schlagmusters (`5 x 6> -`), Hilfe „?“ mit zwei Beispielen. Edge automatisch, `abspielen_pruefen.py` 21/21
+        (Datei und Server mit Samples). Arbeitsordner `D:\dev\musik-tools-boogie` (git worktree), damit
+        `woerterbuch-tabelle` für den Test von PR #23 ausgecheckt bleibt
+  - [ ] Test PR #24 durch Andreas (Laptop mit Ton, Schritte 0–7; Server auf 8081), danach iPad
+- **Nächster Handgriff:** Andreas: PR #24 testen (nach oder neben PR #23)
+- **Wartet auf Andreas:** Test PR #24 mit Ton
+- **Wo:** Branch `boogie` (PR #24), Ordner `D:\dev\musik-tools-boogie`; `pentatonik/index.html`, `werkzeuge/abspielen_pruefen.py`
 - **Nicht gesichert:** –
 - **Auftrag:**
 - **Fragen an den Chat:**
+  1. **Stufen für spätere Figuren** (für BT-1 Bass, Walking Bass): Die Figur kennt jetzt `♭3 3 4 ♭5 5 ♯5 6 ♭7 7`
+     über dem Grundton, immer als Zweiklang mit dem Grundton. Eine Bassfigur braucht Einzeltöne, den Grundton
+     selbst (`1`), die Oktave (`8`) und Töne unter dem Grundton. Bitte beim Festlegen der Grooves angeben, welche
+     Stufen und ob Einzelton oder Zweiklang; das Format (je Feld eine Stufe, `-`, `x`, `>`) lässt sich erweitern
 
 ### Skalen & Akkorde – Backing Tracks: Bass, Schlagzeug, Stil
 - **Zustand:** geplant
@@ -285,7 +296,7 @@ erledigte Aufgaben in `ARCHIV.md`.
   - [ ] Probeeinbau später in einem eigenen kleinen PR (Claude Code, nach der Aufnahme), dann Teil 2 der
         Testanleitung (Schritte 5–8)
 - **Nächster Handgriff:** Andreas: PR #23 testen (Wörterbuch als Tabelle). Probeaufnahme später (eigener PR). B-10 in `docs/anforderungen.md` erledigt (Chat, 25.12.2026, neuer Abschnitt 7 „Stand der Umsetzung“);
-  dann Block „Begleitfigur Boogie“
+  Block „Begleitfigur Boogie“ als PR #24 umgesetzt (26.12.2026)
 - **Wartet auf Andreas:** Test PR #23 (Wörterbuch als Tabelle); Probeaufnahme (ohne Eile)
 - **Pause (Andreas, 23.12.2026, 00:10):** Stand zum Wiedereinstieg – 5a, 5b, 5c gemergt (PR #19, #21, #22),
   13 Artikel eingebettet (Codeblöcke jetzt als Block). Offen: (1) iPad-Test PR #22 (Andreas); (2) Probeaufnahme
