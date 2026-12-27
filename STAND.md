@@ -73,11 +73,23 @@ erledigte Aufgaben in `ARCHIV.md`.
         (Datei und Server mit Samples). Arbeitsordner `D:\dev\musik-tools-boogie` (git worktree), damit
         `woerterbuch-tabelle` für den Test von PR #23 ausgecheckt bleibt
   - [ ] Test PR #24 durch Andreas (Laptop mit Ton, Schritte 0–7; Server auf 8081), danach iPad
+  - [x] ~~**Befund 1 zu PR #24**~~ kein Fehler: Andreas hatte den Server aus dem falschen Ordner gestartet (11:14). Ursprünglich: (Andreas, 27.12.2026, 11:10): Unter `http://localhost:8081/pentatonik/` (Firefox) fehlt
+        die Begleitfigur ganz: Neben den Schlagmustern (Ein Anschlag … Shuffle) steht kein „Begleitfigur“ mit „Boogie 5–6“
+        und „Boogie 5–6–♭7–6“. Laut Code auf `origin/boogie` (Zeile ~8760) stünde beides in derselben Zeile. Der Server
+        auf 8081 liefert also vermutlich nicht den Stand von `D:\dev\musik-tools-boogie` (anderer Ordner, alter Stand oder
+        Cache). Siehe Auftrag
 - **Nächster Handgriff:** Andreas: PR #24 testen (nach oder neben PR #23)
 - **Wartet auf Andreas:** Test PR #24 mit Ton
 - **Wo:** Branch `boogie` (PR #24), Ordner `D:\dev\musik-tools-boogie`; `pentatonik/index.html`, `werkzeuge/abspielen_pruefen.py`
 - **Nicht gesichert:** –
-- **Auftrag:**
+- **Auftrag:** (Chat, 27.12.2026, 11:14; ersetzt den Auftrag zu Befund 1, der sich erledigt hat) **Feste Regel für alle
+  Tests, auch künftig:** Claude Code startet die Server für einen Test selbst (richtiger Ordner bzw. Arbeitsordner,
+  richtiger Branch, eigener Port je Arbeitsordner) und beendet sie wieder, wenn der Test abgeschlossen ist oder der
+  Branch gemergt wird. Andreas startet keinen Server von Hand. Die Testanleitung nennt in Schritt 0 nur noch die
+  Adresse, die schon läuft, und woran man den richtigen Stand erkennt (hier: „Begleitfigur“ neben den
+  Schlagmustern). Laufen mehrere Server gleichzeitig (PR #23 auf 8080, PR #24 auf 8081), steht in „Wartet auf
+  Andreas“, welche Adresse zu welchem PR gehört. Die Regel bitte dauerhaft dort festhalten, wo Claude Code sie bei
+  jedem Start liest (`CLAUDE.md`), und in den offenen Testanleitungen (PR #23, PR #24) nachziehen
 - **Fragen an den Chat:**
   1. **Stufen für spätere Figuren** (für BT-1 Bass, Walking Bass): Die Figur kennt jetzt `♭3 3 4 ♭5 5 ♯5 6 ♭7 7`
      über dem Grundton, immer als Zweiklang mit dem Grundton. Eine Bassfigur braucht Einzeltöne, den Grundton
@@ -293,11 +305,16 @@ erledigte Aufgaben in `ARCHIV.md`.
         25.12.2026, PR #23, Branch `woerterbuch-tabelle`): 45 Begriffe, 43 Links geprüft; Links in Tabellenzellen
         werden nicht mehr mitten im Wort umbrochen; 820 px passt, 390 px scrollt waagerecht
   - [ ] Test PR #23 (Andreas: Schritte 0–3 am Laptop, danach iPad auf der Live-Seite)
+  - [ ] **Befund 1 zu PR #23** (Andreas, 27.12.2026): Nach einem Link aus dem Wörterbuch in einen anderen Artikel
+        führt „Zurück“ nicht ins Wörterbuch, sondern verlässt die Seite. Ursache (Chat, aus dem Code): Links
+        zwischen Artikeln setzen nur `state.wissen` und legen keinen Eintrag in den Verlauf; den gibt es nur für
+        den Sprung aus der App (`zuArtikel`). Schon vor PR #23 so, fällt aber erst mit dem Wörterbuch als
+        Drehscheibe auf. Behebung im selben PR, siehe Auftrag
   - [ ] Probeeinbau später in einem eigenen kleinen PR (Claude Code, nach der Aufnahme), dann Teil 2 der
         Testanleitung (Schritte 5–8)
 - **Nächster Handgriff:** Andreas: PR #23 testen (Wörterbuch als Tabelle). Probeaufnahme später (eigener PR). B-10 in `docs/anforderungen.md` erledigt (Chat, 25.12.2026, neuer Abschnitt 7 „Stand der Umsetzung“);
   Block „Begleitfigur Boogie“ als PR #24 umgesetzt (26.12.2026)
-- **Wartet auf Andreas:** Test PR #23 (Wörterbuch als Tabelle); Probeaufnahme (ohne Eile)
+- **Wartet auf Andreas:** Test PR #23 nach Behebung von Befund 1; Probeaufnahme (ohne Eile)
 - **Pause (Andreas, 23.12.2026, 00:10):** Stand zum Wiedereinstieg – 5a, 5b, 5c gemergt (PR #19, #21, #22),
   13 Artikel eingebettet (Codeblöcke jetzt als Block). Offen: (1) iPad-Test PR #22 (Andreas); (2) Probeaufnahme
   E2, E4, E5 und Probeeinbau als eigener PR (Andreas, dann Claude Code); (3) ~~B-10 in
@@ -308,7 +325,18 @@ erledigte Aufgaben in `ARCHIV.md`.
   bleibt)
 - **Wo:** Branch `woerterbuch-tabelle` (PR #23, Artikel 13); sonst `main` (5c gemergt, PR #22); `werkzeuge/eigene_klaenge.py`; `werkzeuge/abspielen_pruefen.py`; `pentatonik/` (`klang/`, `sw.js`), `werkzeuge/klang_holen.py`, `README.md`; später `samples-roh/`
 - **Nicht gesichert:** –
-- **Auftrag:**
+- **Auftrag:** (Chat, 27.12.2026) Befund 1 zu PR #23 beheben, im Branch `woerterbuch-tabelle`:
+  - Jeder Sprung von einem Artikel in einen anderen (Link im Text oder in einer Tabelle) ist ein Schritt, zu dem man
+    zurückkommt: oben und am Ende des Artikels steht „← zurück zu „<Titel des vorigen Artikels>““; er führt in den
+    vorigen Artikel an dieselbe Scrollposition. Mehrere Sprünge hintereinander gehen Schritt für Schritt zurück
+    (Wörterbuch → Artikel 6 → Artikel 7: zweimal zurück landet wieder im Wörterbuch)
+  - Die Zurück-Taste bzw. Wischgeste des Browsers tut dasselbe (je Sprung ein Eintrag im Verlauf); als
+    Home-Bildschirm-App auf dem iPad gibt es keine Browser-Taste, dort zählt der Knopf
+  - Das Zusammenspiel mit dem Rücksprung in die App (`zuArtikel`, „← zurück zu <Einstieg>“) bleibt erhalten: erst die
+    Artikel-Schritte zurück, am Ende zurück in den Einstieg. Am besten eine gemeinsame Kette statt zweier Mechanismen
+  - „Übersicht“ und der Wechsel über die Leiste beenden die Kette (Verlaufseinträge wie bei `verlasseRueckweg` aufräumen)
+  - Testanleitung ergänzen: Sprung Wörterbuch → Artikel → Artikel, zweimal „← zurück …“, einmal Browser-Taste am Laptop;
+    dazu einmal aus der App in einen Artikel, von dort weiter, und ganz zurück in den Einstieg; danach iPad
 - **Fragen an den Chat:**
   1. **Salamander Grand Piano nicht gemeinfrei** (Lizenzprüfung 5a, 22.12.2026): Laut SFZ Instruments
      und dem Repo der Version 3 steht es unter CC BY 3.0, nicht „seit 2022 gemeinfrei“ wie unter
