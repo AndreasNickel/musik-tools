@@ -11,7 +11,7 @@ erledigte Aufgaben in `ARCHIV.md`.
 
 | Tool | Status | Nächster Schritt | Wo |
 |---|---|---|---|
-| Skalen & Akkorde – Griffbrett | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz; Akkordname und Griffliste gemergt (PR #1), iPad getestet; Erklär-Knöpfe gemergt (PR #2, 07.12.2026); Positionen-Text und Funktionstexte gemergt (PR #3, 09.12.2026); Skala erklärt gemergt (PR #4, 09.12.2026), iPad getestet; Töne abspielen gemergt (PR #5, 09.12.2026), iPad getestet; Skala über Akkord nach Position gemergt (PR #6, 14.12.2026), iPad getestet; Doppel- und Zwischendominanten gemergt (PR #7, 14.12.2026), iPad getestet; Dur-Dominante in Moll und Moll-Skalennamen gemergt (PR #8, 14.12.2026), iPad getestet; Klavierklang und gemeinsames Tempo gemergt (PR #9, 14.12.2026), iPad getestet; Umbau Stufe 1 „Neuer Rahmen“ mit Akkordfolge, Tonart/Transponieren und Moll-Blues gemergt (PR #11, enthält PR #10, 15.12.2026), Laptop und iPad getestet; Nacharbeit Stufe 1 und Umbau Stufe 2 „Akkord Einfach“ (gängige Akkorde, senkrechtes Griffbild, Fingersatz, Ansichtsstufen) gemergt (PR #12, #13, 15.12.2026), Laptop und iPad getestet; Umbau Stufe 3 „Lied“ (Griffbilder, Kapo, Zieltöne, Tonart korrigieren) gemergt (PR #14, 17.12.2026), Laptop und iPad getestet; Umbau Stufe 4 „Metronom und Taktarten“ gemergt (PR #15, 17.12.2026), Laptop und iPad getestet; Eingabe der Folge (Vereinheitlichen, Kleinbuchstaben, Hilfe „?“, Rücksprung aus Artikeln) gemergt (PR #16, 17.12.2026), Laptop und iPad getestet (21.12.2026); Antworten 1, 3–6 der Durchsicht (Tonartnamen, Rückfall-Taktart, Tempo-Grenze, Prüfwerkzeug Hilfe) mit Befunden 1–3 (Folge im Feld „Akkordname“, Tonartnamen als Akkord, Auswertung beim Tippen) und Artikel 8 gemergt (PR #17, 22.12.2026), Laptop und iPad getestet; Artikel ohne interne Verweise, Prüfung im Einbau-Werkzeug gemergt (PR #18, 22.12.2026), Laptop und iPad getestet; Umbau Stufe 5a „Samples“ als PR #19 (22.12.2026); 5a–5c gemergt (PR #19–#22); Begleitfigur Boogie gemergt (PR #24, 27.12.2026), Laptop und iPad getestet; Folge läuft beim Wechsel des Einstiegs weiter gemergt (PR #25, 27.12.2026), Laptop und iPad getestet; Kleines Wörterbuch als Tabelle gemergt (PR #23, 27.12.2026), Laptop und iPad getestet | Andreas: Probeaufnahme (ohne Eile) | `pentatonik/` |
+| Skalen & Akkorde – Griffbrett | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz; Akkordname und Griffliste gemergt (PR #1), iPad getestet; Erklär-Knöpfe gemergt (PR #2, 07.12.2026); Positionen-Text und Funktionstexte gemergt (PR #3, 09.12.2026); Skala erklärt gemergt (PR #4, 09.12.2026), iPad getestet; Töne abspielen gemergt (PR #5, 09.12.2026), iPad getestet; Skala über Akkord nach Position gemergt (PR #6, 14.12.2026), iPad getestet; Doppel- und Zwischendominanten gemergt (PR #7, 14.12.2026), iPad getestet; Dur-Dominante in Moll und Moll-Skalennamen gemergt (PR #8, 14.12.2026), iPad getestet; Klavierklang und gemeinsames Tempo gemergt (PR #9, 14.12.2026), iPad getestet; Umbau Stufe 1 „Neuer Rahmen“ mit Akkordfolge, Tonart/Transponieren und Moll-Blues gemergt (PR #11, enthält PR #10, 15.12.2026), Laptop und iPad getestet; Nacharbeit Stufe 1 und Umbau Stufe 2 „Akkord Einfach“ (gängige Akkorde, senkrechtes Griffbild, Fingersatz, Ansichtsstufen) gemergt (PR #12, #13, 15.12.2026), Laptop und iPad getestet; Umbau Stufe 3 „Lied“ (Griffbilder, Kapo, Zieltöne, Tonart korrigieren) gemergt (PR #14, 17.12.2026), Laptop und iPad getestet; Umbau Stufe 4 „Metronom und Taktarten“ gemergt (PR #15, 17.12.2026), Laptop und iPad getestet; Eingabe der Folge (Vereinheitlichen, Kleinbuchstaben, Hilfe „?“, Rücksprung aus Artikeln) gemergt (PR #16, 17.12.2026), Laptop und iPad getestet (21.12.2026); Antworten 1, 3–6 der Durchsicht (Tonartnamen, Rückfall-Taktart, Tempo-Grenze, Prüfwerkzeug Hilfe) mit Befunden 1–3 (Folge im Feld „Akkordname“, Tonartnamen als Akkord, Auswertung beim Tippen) und Artikel 8 gemergt (PR #17, 22.12.2026), Laptop und iPad getestet; Artikel ohne interne Verweise, Prüfung im Einbau-Werkzeug gemergt (PR #18, 22.12.2026), Laptop und iPad getestet; Umbau Stufe 5a „Samples“ als PR #19 (22.12.2026); 5a–5c gemergt (PR #19–#22); Begleitfigur Boogie gemergt (PR #24, 27.12.2026), Laptop und iPad getestet; Folge läuft beim Wechsel des Einstiegs weiter gemergt (PR #25, 27.12.2026), Laptop und iPad getestet; Kleines Wörterbuch als Tabelle gemergt (PR #23, 27.12.2026), Laptop und iPad getestet | Andreas: Test PR #26 (Bass BT-1 anhören; :8083); Probeaufnahme (ohne Eile) | `pentatonik/` |
 
 ## Geplant
 
@@ -38,9 +38,9 @@ erledigte Aufgaben in `ARCHIV.md`.
 - **Fragen an den Chat:**
 
 ### Skalen & Akkorde – Backing Tracks: Bass, Schlagzeug, Stil
-- **Zustand:** geplant
+- **Zustand:** in Arbeit
 - **Tool:** Skalen & Akkorde – Griffbrett
-- **Seit:** 22.12.2026 · **Zuletzt:** 22.12.2026
+- **Seit:** 22.12.2026 · **Zuletzt:** 27.12.2026
 - **Schlagworte:** Backing Track, Bass, Schlagzeug, Stil, Mischpult, Üben, Teile, Wiederholung
 - **Ziel:** Zu einer Akkordfolge spielt die App eine einfache Band: Bass, Schlagzeug und Begleitung im
   gewählten Stil, jede Spur einzeln laut, leise oder stumm, damit Andreas dazu spielen und solieren kann
@@ -68,20 +68,20 @@ erledigte Aufgaben in `ARCHIV.md`.
         Ballade ergänzt). Endgültig erst nach Gehör: Andreas kann Basslinien und Grooves nicht vom Papier entscheiden
         (27.12.2026), daher sind alle Figuren Vorlagen als Daten, die sich nach dem Anhören leicht ändern lassen;
         Tabelle unter „Entwurf Stile und Grooves“ unten
-  - [ ] BT-1 umsetzen (Claude Code), Test, mergen
+  - [x] BT-1 umgesetzt (Claude Code, 27.12.2026, PR #26, Branch `bass`, `4760b78`): Zeile „Bass“ im Lied mit „Ohne“,
+        „Grundton“, „Wechselbass“, „Boogie A“, „Boogie B“ (Daten `BASSMUSTER`), Raster mit Stufen; Stufen nach dem Akkord
+        (`bassIv`), Lage ab E1; E-Bass-Samples tonejs-instruments `bass-electric` (Karoryfer, CC BY 3.0), E1 … G3, 3,4 MB,
+        in „Klänge und Urheber“; Edge automatisch 14 von 14, `abspielen_pruefen.py` 24 von 24 (Datei und Server).
+        Arbeitsordner `D:\dev\musik-tools-bass` (git worktree)
+  - [ ] Test PR #26 durch Andreas (Anhören je Figur, Schritte 0–10), danach iPad; Nachbesserung der Daten nach Gehör
   - [ ] BT-2 umsetzen (Claude Code), Test, mergen
   - [ ] BT-3 umsetzen (Claude Code), Test, mergen
-- **Nächster Handgriff:** Claude Code: BT-1 Bass beginnen (Auftrag), der Block „Folge läuft beim Wechsel des
-  Einstiegs weiter“ ist abgeschlossen (27.12.2026)
-- **Wartet auf Andreas:** –
-- **Wo:** `pentatonik/`, `werkzeuge/`
+- **Nächster Handgriff:** Andreas: PR #26 anhören und je Figur „passt / passt nicht / anders“ sagen
+- **Wartet auf Andreas:** Test PR #26 mit Ton unter `http://localhost:8083/pentatonik/` (Server läuft, Branch `bass`;
+  einziger laufender Testserver)
+- **Wo:** Branch `bass` (PR #26), Ordner `D:\dev\musik-tools-bass`; `pentatonik/`, `werkzeuge/`
 - **Nicht gesichert:** –
-- **Auftrag:** (Chat, 27.12.2026) BT-1 Bass nach „Fertig, wenn“ und dem Entwurf unten. Wichtig für den Test: Andreas
-  entscheidet nach Gehör. Die Testanleitung soll deshalb jede Bassfigur einzeln zum Anhören anbieten (eine Folge, z. B.
-  12-Takt-Blues in A, und je Figur ein Schritt „anhören, passt / passt nicht / anders“), auch die beiden Varianten
-  der Boogie-Basslinie (siehe unten). Was nicht passt, bessern wir im Chat nach, Claude Code ändert nur die Daten.
-  Bass-Samples: freie Quelle, Lizenz prüfen und in „Klänge und Urheber“; ohne passende freie Quelle bitte als Frage an
-  den Chat statt eines Ersatzklangs
+- **Auftrag:**
 - **Entwurf Stile und Grooves** (Chat, 27.12.2026; Antwort auf Frage 1):
   - **Schreibweise Bass:** Einzeltöne, kein Zweiklang. Raster und Zeichen wie bei der Begleitfigur (je Feld eine Stufe,
     `-` Pause, `x` gedämpft, `>` betont). **Ziffern ohne Vorzeichen folgen dem Akkord:** `1` Grundton, `3` Terz des
@@ -115,6 +115,9 @@ erledigte Aufgaben in `ARCHIV.md`.
      über dem Grundton, immer als Zweiklang mit dem Grundton. Eine Bassfigur braucht Einzeltöne, den Grundton
      selbst (`1`), die Oktave (`8`) und Töne unter dem Grundton. Bitte beim Festlegen der Grooves angeben, welche
      Stufen und ob Einzelton oder Zweiklang; das Format (je Feld eine Stufe, `-`, `x`, `>`) lässt sich erweitern (übernommen aus „Begleitfigur Boogie“, 27.12.2026) **Beantwortet (Chat, 27.12.2026):** siehe „Entwurf Stile und Grooves“, Schreibweise Bass
+  2. **Bass, vorläufig entschieden (Claude Code, 27.12.2026, PR #26), bitte bestätigen oder ändern:** `3` bei sus-Akkorden
+     der Ton statt der Terz (sus4 → 4, sus2 → 2), bei Akkorden ohne Terz (z. B. `A5`) die große Terz; `1` bei Akkord mit
+     Basston (C/E) der Basston, die übrigen Stufen über dem Grundton; noch keine eigene Eingabe für den Bass (nur Vorlagen)
 
 ### Skalen & Akkorde – Akkordtypen: eine Tabelle der Grundformen
 - **Zustand:** geplant
