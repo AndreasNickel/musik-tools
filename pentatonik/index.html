@@ -144,6 +144,7 @@
   .nav #cStar { margin-left: 10px; }
   .nav.play button { font-size: 15px; padding: 0 14px; min-width: 0; }
   .nav.play button.laeuft { border-color: var(--root); color: var(--root); font-weight: 650; }
+  .nav.play .folge-jetzt { align-self: center; margin-left: 8px; font-weight: 650; white-space: nowrap; }
   .tempo { display: flex; align-items: center; gap: 8px; }
   .tempo input[type=range] { width: 140px; min-height: 36px; accent-color: var(--root); }
   .tempo output { min-width: 1.5em; color: var(--muted); font-size: 15px; }
@@ -561,7 +562,7 @@
 <footer class="leiste bedienung" id="leiste">
   <div class="leiste-innen">
     <div class="nav play" id="abspielen">
-      <button id="sPlay" data-t-title="leiste.skalaTitel"></button><button id="cStrum" data-t="leiste.anschlag" data-t-title="leiste.anschlagTitel"></button><button id="cArp" data-t-title="leiste.arpTitel"></button><button id="lPlay" data-t-title="leiste.folgeTitel"></button>
+      <button id="sPlay" data-t-title="leiste.skalaTitel"></button><button id="cStrum" data-t="leiste.anschlag" data-t-title="leiste.anschlagTitel"></button><button id="cArp" data-t-title="leiste.arpTitel"></button><button id="lPlay" data-t-title="leiste.folgeTitel"></button><span class="folge-jetzt hidden" id="lJetzt" data-t-title="leiste.folgeJetztTitel"></span>
     </div>
     <label class="chk" id="wdhWrap" data-t-title="leiste.wiederholenTitel"><input type="checkbox" id="wdh"> <span data-t="leiste.wiederholen"></span></label>
     <label class="chk" id="vorzaehlerWrap" data-t-title="leiste.vorzaehlerTitel"><input type="checkbox" id="vorzaehler"> <span data-t="leiste.vorzaehler"></span></label>
@@ -4997,6 +4998,8 @@ const TEXTE = {
             anschlag: '▶ Anschlag', anschlagTitel: 'Griff anschlagen (Gitarre: Abschlag, Klavier: alle Töne zugleich); bei „alle Akkordtöne“ eng in Grundstellung',
             arpeggio: '▶ Arpeggio', tonFuerTon: '▶ Ton für Ton', arpTitel: 'Saiten einzeln nacheinander; nochmal tippen hält an',
             folgeTitel: 'Folge im Tempo abspielen, mit dem gewählten Schlagmuster (sonst ein Anschlag je Akkord); nochmal tippen hält an', stopp: '■ Stopp',
+            // laufende Folge in einem anderen Einstieg: klingender und nächster Akkord neben „■ Stopp“
+            folgeJetzt: (jetzt, naechster) => naechster ? `${jetzt} → ${naechster}` : jetzt, folgeJetztTitel: 'Akkord der Folge, der gerade klingt, und der nächste',
             tempo: 'Tempo', tempoAria: 'Tempo in gezählten Schlägen pro Minute (♩ Viertel; bei 6/8, 9/8, 12/8 ♩. punktierte Viertel; bei 5/8, 7/8 … ♪ Achtel); gilt für alles, was abgespielt wird',
             tap: 'Tap', tapTitel: 'Im Takt mindestens dreimal antippen: übernimmt das Tempo',
             wiederholen: 'Wiederholen', wiederholenTitel: 'Am Ende wieder von vorn (Skala, Arpeggio bzw. Folge)',
@@ -6468,6 +6471,7 @@ function renderChords() {
   if (K === state) renderSenkrecht({ pick, voice, eintrag, reihe, tones: gripTones || (pick ? pick.tones : null) });
   erklDaten = { pick, cands, voice, gripTones: gripTones || (pick ? pick.tones : null),
                 tiefster: modus() === 'grip' ? gripBass : bassPc };
+  if (K === state.lied) liedKlang = { name: state.lied.cName, pick, voice, tiefster: erklDaten.tiefster };
   const L = TEXTE.akkord.legende, F = TEXTE.folge;
   if (zs) {
     const R = T('akkord.rollen'), da = new Set(marks.filter(m => m.kind === 'rolle').map(m => m.rolle));
@@ -6807,8 +6811,8 @@ function zeichneLiedBilder(liste, aktiv, waehle) {
   liste.forEach(b => {
     const r = griffeZuName(b.griff);
     if (!r) return;
-    const jetzt = b.griff === aktiv && erklDaten && erklDaten.voice && state.lied.cName === b.griff;
-    const voice = jetzt ? erklDaten.voice : liedGriff(r, lage);
+    const jetzt = b.griff === aktiv && liedKlang && liedKlang.voice && liedKlang.name === b.griff;
+    const voice = jetzt ? liedKlang.voice : liedGriff(r, lage);
     const kt = document.createElement('div'); kt.className = 'senk-karte lied-karte' + (b.griff === aktiv ? ' on' : '');
     kt.onclick = () => waehle(b.index);
     if (voice) {
@@ -7045,6 +7049,10 @@ function griffZeilen(frets, pick, gripTones, g) {
   return z;
 }
 let erklDaten = null;              // von renderChords: { pick, cands, voice, gripTones, tiefster }
+// Akkord, mit dem die Folge klingt (getrennt von der Anzeige, damit sie in jedem Einstieg weiterläuft): { name, pick,
+// voice, tiefster }; gesetzt von renderChords im Lied, in einem anderen Einstieg von waehleAkkord (dann aussen: true
+// und lageVorher, damit das Lied danach denselben Griff zeigt)
+let liedKlang = null;
 // Funktion je Stufe in Dur und natürlichem Moll (Abschnitt „Funktionen“ in docs/akkordtypen.md):
 // „Funktion (Erklärung)“, Text wie in der Datei (Entscheidung ae); FUNKTION_EINTRAG: der ganze Eintrag
 // (für „Was bedeuten die Funktionen?“, Entscheidung af), dazu DOPPEL bzw. ZWISCHEN für die Dominanten von
@@ -7717,12 +7725,12 @@ function skalenFolge() {
 }
 // Akkord: gewählter Griff (Griffliste bzw. „Griff eingeben“) von der tiefen zur hohen Saite; ohne Griff
 // („alle Akkordtöne“) eng in Grundstellung, Grundton zwischen C3 und H3, Optionstöne eine Oktave höher,
-// ein abweichender Bass darunter
-function akkordToene() {
-  const d = erklDaten, open = TUNING[state.tuning].open;
+// ein abweichender Bass darunter. d: Akkord (erklDaten der Anzeige bzw. liedKlang der Folge), k: Kapo (Lied: Griff
+// hinter dem Kapo, klingt um k Halbtöne höher), grip: Griff aus „Griff eingeben“
+function akkordToene(d = erklDaten, k = kapoJetzt(), grip = modus() === 'grip' ? state.grip : null) {
+  const open = TUNING[state.tuning].open;
   if (!d || !d.pick) return [];
-  const frets = d.voice ? d.voice.frets : modus() === 'grip' ? state.grip : null;
-  const k = kapoJetzt();             // Lied mit Kapo: Griff hinter dem Kapo, klingt um k Halbtöne höher
+  const frets = d.voice ? d.voice.frets : grip;
   if (frets) return frets.map((f, s) => f === null || f + k > state.frets ? null : { midi: open[s] + f + k, s, f: f + k }).filter(Boolean);
   const grund = 48 + d.pick.root + k;
   const hoch = t => t.iv + (degreeOf(t.label) >= 9 ? 12 : 0);
@@ -7731,9 +7739,10 @@ function akkordToene() {
     toene.unshift({ midi: grund - 12 + mod12(d.tiefster - d.pick.root), s: null, f: null });
   return toene;
 }
-// wann: Sekunden ab jetzt (Akkordfolge: genau auf dem Schlag)
-function anschlag(wann = 0) {
-  const t = akkordToene();
+// Töne der Folge: ihr Akkord und ihr Kapo, in jedem Einstieg (die Anzeige kann einen anderen Akkord zeigen)
+const folgeToene = () => akkordToene(liedKlang, Akkordfolge.zustand.kapo || 0, null);
+// wann: Sekunden ab jetzt (Akkordfolge: genau auf dem Schlag); t: Töne (Folge: folgeToene)
+function anschlag(wann = 0, t = akkordToene()) {
   if (!state.ton || !t.length) return;
   stoppe();
   // wie angeschlagen wird (versetzt, Lautstärke), bestimmt das Instrument
@@ -7845,7 +7854,7 @@ const SCHLAG_VERSATZ = { gitarre: 0.014, egitarre: 0.012, klavier: 0 };
 function schlage(zelle, wann = 0, zd = 0.25) {
   if (!state.ton || !zelle || zelle.art === '-') return;
   if (zelle.figur) return figurSchlag(zelle, wann, zd);
-  const alle = akkordToene();
+  const alle = folgeToene();         // nur die Folge schlägt Muster an
   if (!alle.length) return;
   const n = alle.length;
   let t = zelle.saiten === 't' ? alle.slice(0, Math.min(3, Math.max(1, n - 3)))
@@ -7873,7 +7882,7 @@ function schlage(zelle, wann = 0, zd = 0.25) {
 // der Grundton als leere Saite (A, D, E in Standardstimmung, die tiefste passende), sonst gegriffen auf der E- bzw.
 // A-Saite im niedrigeren Bund. Bünde ab dem Kapo (wie die Griffe im Lied). Ergebnis { s, n, bund: { iv: Bund } } oder null
 function figurLage(pc, ivs) {
-  const open = TUNING[state.tuning].open, N = state.frets - kapoJetzt(), kand = [];
+  const open = TUNING[state.tuning].open, N = state.frets - (Akkordfolge.zustand.kapo || 0), kand = [];   // Kapo des Lieds, auch draußen
   for (let s = 0; s < Math.min(3, open.length - 1); s++) {
     const n = mod12(pc - open[s]), bund = {};
     ivs.forEach(iv => { bund[iv] = open[s] + n + iv - open[s + 1]; });
@@ -7896,9 +7905,9 @@ function figurPunkte(pc) {
 // Ein Feld der Begleitfigur: Zweiklang Grundton + Stufe mit dem Grundton des aktuellen Akkords, abwärts leicht versetzt;
 // betont lauter, x kurz (mit der Handkante gedämpft). Klingt bis zum nächsten Anschlag derselben Saite
 function figurSchlag(zelle, wann, zd) {
-  const d = erklDaten;
+  const d = liedKlang;
   if (!d || !d.pick) return;
-  const open = TUNING[state.tuning].open, k = kapoJetzt(), l = figurLage(d.pick.root, zelle.ivs || [zelle.iv]);
+  const open = TUNING[state.tuning].open, k = Akkordfolge.zustand.kapo || 0, l = figurLage(d.pick.root, zelle.ivs || [zelle.iv]);
   const toene = l ? [{ s: l.s, f: l.n + k }, { s: l.s + 1, f: l.bund[zelle.iv] + k }].map(x => ({ ...x, midi: open[x.s] + x.f }))
     : [0, zelle.iv].map(iv => ({ s: null, f: null, midi: 40 + mod12(d.pick.root + k - 40) + iv }));   // ohne passende Lage: klingend wie gegriffen
   const basis = instrument().anschlag(2), faktor = (zelle.art === 'x' ? 0.6 : 0.95) * (zelle.betont ? 1.5 : 1);
@@ -8558,6 +8567,19 @@ const Akkordfolge = (() => {
     app.stoppeTakte(lauf);
     lauf = null; feldJetzt = -1;
     if (d) zeige();
+    app.folgeLeiste();                                     // Fußleiste in den anderen Einstiegen
+  }
+  // klingender und nächster Akkord (Fußleiste in den anderen Einstiegen): der nächste mit anderem Namen; nach dem
+  // letzten Akkord nur beim Wiederholen wieder von vorn
+  function jetztUndNaechster() {
+    const l = akkorde(), i = z.index;
+    if (i < 0 || i >= l.length) return null;
+    let naechster = null;
+    for (let j = i + 1; j < i + l.length && !naechster; j++) {
+      if (j >= l.length && !z.wiederholen) break;
+      if (l[j % l.length].name !== l[i].name) naechster = l[j % l.length].name;
+    }
+    return { jetzt: l[i].name, naechster };
   }
   // Akkord i wählen; der erste Akkord der Folge nimmt die Lage nach w), die übrigen die Lage des vorigen Griffs
   function waehle(i) {
@@ -8584,7 +8606,7 @@ const Akkordfolge = (() => {
       muster: () => musterJetzt(),
       schlag: (zelle, wann, zd) => { if (lauf === ich) app.schlage(zelle, wann(), zd); },
       feld: c => { if (lauf === ich) markiereFeld(c); },
-      ende: () => { if (lauf === ich) { lauf = null; feldJetzt = -1; zeige(); } }
+      ende: () => { if (lauf === ich) { lauf = null; feldJetzt = -1; zeige(); app.folgeLeiste(); } }
     });
     lauf = ich;
     zeige();
@@ -8903,7 +8925,7 @@ const Akkordfolge = (() => {
     ['folge-laden', 'folge-umbenennen', 'folge-loeschen'].forEach(c => d.inhalt.querySelector('.' + c).disabled = !z.gespeichert.length);
     zeigeMuster();
   }
-  return { einbauen, zeige, stopp, spiele, setze, uebernimmText, abgleichen, verschiebe, laeuft: () => !!lauf, folge, akkorde, klingt, zustand: z, VORLAGEN,
+  return { einbauen, zeige, stopp, spiele, setze, uebernimmText, abgleichen, verschiebe, laeuft: () => !!lauf, jetztUndNaechster, folge, akkorde, klingt, zustand: z, VORLAGEN,
            analyse, setzeTaktart, startTaktart, wiederholen: () => z.wiederholen, setzeWiederholen: an => { z.wiederholen = !!an; sichern(); },
            muster: () => musterJetzt(), waehleMuster: id => { const v = app.schlagmuster.find(v => v.id === id); if (v) waehleMuster(v); } };
 })();
@@ -9109,7 +9131,12 @@ function render() {
   // ein Tempo für alles, was abgespielt wird (Fußleiste); der Notenwert nach der Taktart (zeigeSchlag)
   $('tempo').value = state.tempo;
   zeigeSchlag(Uhr.laeuft() ? Uhr.takt() : null, -2);
-  if (state.tab !== letzterReiter) { letzterReiter = state.tab; stoppe(); Akkordfolge.stopp(); }   // Wechsel des Einstiegs hält die Wiedergabe an
+  // Wechsel des Einstiegs hält Skala und Arpeggio an; die Folge läuft weiter (Block „Folge läuft beim Wechsel des
+  // Einstiegs weiter“). Zurück im Lied wählt renderChords den Griff, den die Folge draußen gewählt hat (gleiche Regel)
+  if (state.tab !== letzterReiter) {
+    letzterReiter = state.tab; stoppe();
+    if (state.tab === 'lied' && liedKlang && liedKlang.aussen) folgeGriff = { lage: liedKlang.lageVorher };
+  }
   if (document.activeElement !== $('cTextIn')) $('cTextIn').value = state.cText;
   if (document.activeElement !== $('cNameIn')) $('cNameIn').value = state.cName;
   zeigeAkkordEingabe();
@@ -9159,7 +9186,7 @@ function render() {
   $('sPlay').classList.toggle('hidden', !sc);
   $('cStrum').classList.toggle('hidden', !(ak || li));
   $('cArp').classList.toggle('hidden', !(ak || li));
-  $('lPlay').classList.toggle('hidden', !li);
+  zeigeFolgeLeiste();
   $('sPlay').disabled = !state.ton;
   $('cStrum').disabled = $('cArp').disabled = !state.ton || !akkordDa;
   // Wiederholen neben dem Abspielknopf: im Lied für die Folge, in „Griffbrett lernen“ für die Skala, im Einstieg
@@ -9184,6 +9211,14 @@ function render() {
   try { localStorage.setItem('skalen-v3', JSON.stringify(state)); } catch (e) {}
 }
 
+// Fußleiste der Folge: im Lied ihr Knopf; in den anderen Einstiegen, solange sie läuft, „■ Stopp“ und daneben der
+// klingende und der nächste Akkord (Text und Zustand des Knopfs setzt Akkordfolge.zeige)
+function zeigeFolgeLeiste() {
+  const li = state.tab === 'lied', laeuft = Akkordfolge.laeuft(), info = !li && laeuft ? Akkordfolge.jetztUndNaechster() : null;
+  $('lPlay').classList.toggle('hidden', !li && !laeuft);
+  $('lJetzt').classList.toggle('hidden', !info);
+  $('lJetzt').textContent = info ? T('leiste.folgeJetzt')(info.jetzt, info.naechster) : '';
+}
 fillStatic();
 const on = (id, ev, fn) => $(id).addEventListener(ev, e => { fn(e); render(); });
 on('root', 'change', e => state.root = +e.target.value);
@@ -9241,7 +9276,8 @@ $('klang').addEventListener('click', e => {        // ein Handler für alle Knö
   render();
 });
 $('sPlay').addEventListener('click', () => spieleFolge('skala', skalenFolge()));
-$('cStrum').addEventListener('click', () => anschlag());   // nicht direkt: der Klick käme sonst als Zeit „wann“ an
+// nicht direkt: der Klick käme sonst als Zeit „wann“ an; hält eine laufende Folge an (eine Wiedergabe zugleich)
+$('cStrum').addEventListener('click', () => { Akkordfolge.stopp(); anschlag(); });
 $('cArp').addEventListener('click', arpeggio);
 on('cRoot', 'change', e => { state.cRoot = +e.target.value; state.cPick = 0; });
 on('cBase', 'change', e => { state.cBase = e.target.value; state.cPick = 0; });
@@ -9437,12 +9473,21 @@ Akkordfolge.einbauen($('folge'), {
   hilfe: schluessel => hilfeBaustein(schluessel),
   zuArtikel: datei => zuArtikel(datei),
   waehleAkkord(name, lage) {
-    state.tab = 'lied'; state.lied.cName = name; state.lied.cPick = 0;
+    state.lied.cName = name; state.lied.cPick = 0;
+    // Folge läuft in einem anderen Einstieg weiter: Griff wie im Lied wählen (liedGriff), ohne die Anzeige zu wechseln
+    if (state.tab !== 'lied' && Akkordfolge.laeuft()) {
+      const r = griffeZuName(name), voice = r ? liedGriff(r, lage) : null;
+      state.lied.cVoice = voice ? voice.key : '';
+      liedKlang = r ? { name, pick: r.pick, voice, tiefster: r.bassPc, aussen: true, lageVorher: lage } : null;
+      return zeigeFolgeLeiste();
+    }
+    state.tab = 'lied';
     folgeGriff = { lage };
     render();
   },
-  lage: () => erklDaten && erklDaten.voice ? erklDaten.voice.lage : null,
-  anschlag: (wann = 0) => anschlag(wann),
+  lage: () => liedKlang && liedKlang.voice ? liedKlang.voice.lage : null,
+  anschlag: (wann = 0) => anschlag(wann, folgeToene()),
+  folgeLeiste: () => zeigeFolgeLeiste(),
   stoppeAndere: () => stoppe(),
   tempo: () => state.tempo,
   // außerhalb des Bereichs auf die Grenze wie Tap, Zahlenfeld und Taktartwechsel (Antwort 5), z. B. geladene Folge mit Tempo 20
