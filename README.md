@@ -38,7 +38,9 @@ Abschnitte 5 und 6). Sie kann dasselbe wie vorher.
   abspielen“ im Lied, „▶ Skala“ in „Griffbrett lernen“), daneben „Wiederholen“ (und im Lied
   „Vorzähler“), der Tempo-Regler mit „Tap“, das Metronom mit Taktart und Schlaganzeige (seit Umbau
   Stufe 4), „Gitarre | Klavier“ und „Ton an“. Details unter „Töne abspielen“.
-- Ein Wechsel des Einstiegs hält eine laufende Wiedergabe an. Gespeicherte Daten von vorher
+- Ein Wechsel des Einstiegs hält Skala, Arpeggio und Anschlag an; eine laufende **Akkordfolge spielt
+  weiter** (Block „Folge läuft beim Wechsel des Einstiegs weiter“, 27.12.2026), damit man z. B. in
+  „Griffbrett lernen“ die Skala einblenden und dazu spielen kann. Gespeicherte Daten von vorher
   (Bewertungen ★/✕, gespeicherte Folgen, Einstellungen, Tempo, Klang) bleiben erhalten; der
   frühere Reiter wird in den passenden Einstieg übersetzt.
 
@@ -410,9 +412,18 @@ aufklappbarer Bereich im Reiter „Akkorde“.
   Schläge – 4/4 „1 – 2 – | 1 2 3 4“, 3/4 „1 – – | 1 2 3“, 6/8 „1 – 2 – | 1 2“ (dazwischen leise
   Achtel-Klicks), 7/8 (2+2+3) „1 – 2 – 3 – – | 1 2 3 4 5 6 7“; lesbar aus Spielabstand. **„Wiederholen“** (Fußleiste, neben dem Abspielknopf) beginnt am Ende
   von vorn (ohne Vorzähler). Nochmal tippen („■ Stopp“) hält an, ebenso Antippen, ◀ ▶, eine
-  Änderung der Folge oder der Taktart, ein Wechsel des Einstiegs, „Ton an“ aus, „▶ Arpeggio“. Das
+  Änderung der Folge oder der Taktart, „Ton an“ aus, „▶ Anschlag“, „▶ Arpeggio“, „▶ Skala“. Das
   Tempo kann während des Abspielens geändert werden. Ist das Metronom an, klickt es im Takt der
   Folge mit und läuft nach dem Ende weiter. Unter der Folge steht nur noch die Zahl der Takte.
+- **Folge läuft weiter** (Block „Folge läuft beim Wechsel des Einstiegs weiter“, 27.12.2026): Ein
+  Wechsel in „Akkord“, „Griffbrett lernen“ oder „Nachschlagen“ hält die Folge nicht an; sie bleibt im
+  Takt und klingt mit ihrem Akkord, Muster und Kapo, auch wenn die Anzeige einen anderen Akkord zeigt.
+  Solange sie läuft, steht ihr Knopf „■ Stopp“ in jedem Einstieg in der Fußleiste, daneben der Akkord,
+  der gerade klingt, und der nächste mit anderem Namen (z. B. „A7 → D7“; am Ende ohne „Wiederholen“ nur
+  der letzte). Tempo, gerade/Shuffle, Klang und Metronom wirken sofort. Auf dem Griffbrett angetippte
+  Töne klingen dazu. „▶ Skala“, „▶ Arpeggio“ und „▶ Anschlag“ halten sie an (eine Wiedergabe
+  zugleich). Zurück im Lied steht die Anzeige auf dem Akkord, der gerade klingt, mit dem Griff, den die
+  Folge draußen gewählt hat. Im Hintergrund (App verlassen, iPad gesperrt) läuft sie nicht weiter.
 - **Schlagmuster** (Umbau Stufe 5b, Anforderung B-10, in jeder Ansichtsstufe): unter der Folge die
   Vorlagen „Ein Anschlag“ (ohne Muster: ein Anschlag je Akkord auf seinem Schlag, wie bisher;
   Standard), „Viertel“, „Pop“ (`D DU UDU`), „Rock“ (Achtel, Backbeat auf 2 und 4), „Reggae“ (Skank:
@@ -680,7 +691,8 @@ läuft über die Instrumente (siehe „Weichen“). Die Tonhöhe ergibt sich aus
   einer 1 (Taktart des Metronoms). Mit gewählter
   Position bzw. Box deren Töne von der tiefen zur hohen Saite (nur der erste Bundbereich, falls sich
   die Box weiter oben wiederholt), bei „ganze Skala“ eine Oktave ab dem tiefsten Grundton auf dem
-  Griffbrett. Nochmal tippen („■ Stopp“) hält an, ein Wechsel des Einstiegs ebenso.
+  Griffbrett. Nochmal tippen („■ Stopp“) hält an, ein Wechsel des Einstiegs ebenso; eine laufende
+  Akkordfolge hält sie an.
 - **„▶ Anschlag“** (im Einstieg „Akkord“ und im Lied) spielt den gewählten Griff (Griffliste oder
   „Griff eingeben“) als Abschlag, die Saiten 35 ms versetzt (mit Klavier: alle Töne zugleich);
   **„▶ Arpeggio“** die Saiten einzeln im Tempo. Gedämpfte Saiten bleiben stumm. Bei „alle
@@ -917,3 +929,14 @@ A2 + E3, F♯3, G3 im Achtelabstand 0,25 s, im Shuffle 2 : 1; Kapo 2 mit „G | 
 klingt G; Töne der Figur im Griffbild (auch in „Einfach“) und auf dem Griffbrett; Raster, Legende,
 Hinweis mit Link bei 390 und 1280 px; `abspielen_pruefen.py` 21 von 21 (über die Datei und über den
 lokalen Server mit Samples), `hilfe_pruefen.py` alle Beispiele lesbar (zwei neue der Muster-Hilfe).
+
+Folge läuft beim Wechsel des Einstiegs weiter (27.12.2026, Edge automatisch, echte Mausklicks):
+12-Takt-Blues in A bei Tempo 200 läuft im Einstieg „Akkord“ weiter, der Einstieg bleibt, alle Töne sind
+Töne von A7, D7, E7, die Anzeige zeigt weiter C; „■ Stopp“ und „A7 → D7“ in der Fußleiste, die Anzeige
+wechselt mit; in „Griffbrett lernen“ und „Nachschlagen“ läuft sie weiter, ein angetippter Ton klingt
+dazu; zurück im Lied steht der klingende Akkord mit demselben Griff wie draußen (Lagerfeuer und
+Lage); „▶ Skala“ und „▶ Anschlag“ halten sie an (Anschlag spielt dann den Akkord der Anzeige),
+„■ Stopp“ und „Ton an“ aus im anderen Einstieg ebenso; Boogie 5–6–♭7–6 mit Shuffle und Kapo 2
+draußen: Zweiklänge mit Saite und Bund; Ende ohne „Wiederholen“ draußen blendet „■ Stopp“ aus;
+Fußleiste bei 390 und 1280 px; keine Skriptfehler; `abspielen_pruefen.py` 21 von 21,
+`hilfe_pruefen.py` alle Beispiele lesbar.
