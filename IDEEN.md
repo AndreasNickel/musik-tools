@@ -118,6 +118,11 @@ Die beiden Ideen vom 06.12.2026 sind seit 07.12.2026 eine Aufgabe in `STAND.md`
   Blues) oder „Skala je Akkord“, dazu wählbar, welche Skala zu welchem Akkordtyp gehört. Passt zu „Skala über dem
   Akkord“ im Einstieg „Lied“ und zu den Zieltönen.
 
+- **27.12.2026 – Klavierläufe in der Ballade.** Wunsch Andreas: Im Stil „Ballade“ schlägt das Klavier nicht nur
+  Akkorde an, sondern spielt typische Läufe mit ein, z. B. kurze Verbindungen zum nächsten Akkord (Tonleiterlauf,
+  Durchgangston im Bass, Arpeggio nach oben am Taktende). Skizze: Läufe als kleine Muster je Übergang (Stufe nach
+  Stufe), wie die Begleitfiguren als Daten; nur zum Taktende vor einem Wechsel. Frühestens nach BT-3.
+
 ## Nachschlagewerk Musiktheorie
 
 - **07.12.2026 – Offline-Nachschlagewerk.** *Begonnen 14.12.2026: erster Artikel
