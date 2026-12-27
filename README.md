@@ -436,6 +436,23 @@ aufklappbarer Bereich im Reiter „Akkorde“.
   denselben Saiten (Walzer: der Bass klingt über 2 und 3 weiter). Pendelregel: `x` auf einem „und“
   ist ein Aufschlag. Der Akkord wechselt auf seinem Schlag; liegt dort ein Luftschlag, klingt der
   alte weiter. Eine Änderung des Musters wirkt beim Abspielen ab dem nächsten Takt.
+- **Begleitfigur** (Block „Begleitfigur Boogie“, in jeder Ansichtsstufe): neben den Schlagmustern die
+  Vorlagen „Boogie 5–6“ (`5 5 6 6 5 5 6 6`) und „Boogie 5–6–♭7–6“ (`5 5 6 6 ♭7 ♭7 6 6`), die klassische
+  Blues- und Rock'n'Roll-Begleitung nach Artikel „Der Blues“, Abschnitt 6. Je Feld eine **Stufe über dem
+  Grundton** des aktuellen Akkords, gespielt als Zweiklang Grundton + Stufe; die Figur wandert bei jedem
+  Akkordwechsel mit. Raster, Zählzeiten, Achtel/Sechzehntel und „gerade | Shuffle“ wie bei den
+  Schlagmustern (die Vorlagen schalten Shuffle nicht um: Chuck Berry spielte oft gerade Achtel). Eigene
+  Figuren im selben Feld wie die Schlagmuster: Eine Ziffer im Text macht eine Figur daraus; Felder durch
+  Leerzeichen bzw. `|` getrennt, Stufen `♭3 3 4 ♭5 5 ♯5 6 ♭7 7` (`b` und `#` gehen auch), `-` Pause, `x`
+  gedämpft (mit der Stufe davor, kurz), `>` dahinter betont. **Lage:** Grundton als leere Saite, wo
+  möglich (A, D, E in Standardstimmung, die tiefste passende Saite), sonst gegriffen auf der E- bzw.
+  A-Saite im niedrigeren Bund (G: E-Saite 3, A-Saite 5 – 7 – 8; C: A-Saite 3, D-Saite 5 – 7 – 8); die
+  Stufen liegen auf der Saite darüber. Moll-Akkorde gleich. Mit Kapo gilt die Lage ab dem Kapo, die
+  Figur klingt wie die Griffe. **Anzeige:** Die Töne der Figur stehen im Griffbild des aktuellen
+  Akkords und auf dem Griffbrett als gestrichelter Ring mit der Stufe (wo der Griff schon einen Ton
+  hat, bleibt dessen Punkt) und leuchten beim Abspielen mit; darunter ein Hinweis mit Link auf den
+  Artikel. Klavier: derselbe Zweiklang (linke Hand). Gespeichert wie ein Schlagmuster (`muster.id`
+  `boogie56`, `boogie5676` oder `eigen`).
 - **Speichern:** Name eingeben, „Speichern“ (gleicher Name: Rückfrage vor dem Überschreiben); mit
   Tonart, Schreibweise, Kapo, Taktart, Tempo und Schlagmuster. „Gespeichert“ wählt eine Folge: „Laden“ (setzt auch das Tempo),
   „Umbenennen“ (neuer Name ins Feld „Name“), „Löschen“ (mit Rückfrage).
@@ -466,7 +483,7 @@ aufklappbarer Bereich im Reiter „Akkorde“.
   Stufe 3, laden ohne Kapo), `klein` (wahlweise, `"dur"` oder `"moll"`): Antwort auf die Rückfrage,
   was ein einzelner Kleinbuchstabe heißt; fehlt = noch nicht gefragt (Dur), `muster` (wahlweise, seit
   Stufe 5b): Schlagmuster der Folge mit Vorlage (`id`: `viertel`, `pop`, `rock`, `reggae`, `funk`,
-  `walzer`, `shuffle` oder `eigen`), `text` in der Schreibweise der Eingabe und `taktart`, für die es
+  `walzer`, `shuffle`, die Begleitfiguren `boogie56`, `boogie5676` oder `eigen`), `text` in der Schreibweise der Eingabe und `taktart`, für die es
   geschrieben ist; fehlt = „Ein Anschlag“ (auch bei Folgen von vorher). Folgen ohne `deutsch` (von
   vor dieser Version) gelten als in der Schreibweise der App und werden beim Laden einmal sauber
   geschrieben. Der Eintrag `akkordfolgen-v1` enthält dazu den Arbeitsstand (`text`, `grundton`,
@@ -718,6 +735,10 @@ Im Umbau Stufe 1 angelegt, noch nicht genutzt (Rahmen in `docs/anforderungen.md`
   nur `jeKlickIn`, Zählzeiten nur `zaehlNamen`, Zeitpunkte im Shuffle nur `zellAnteil` mit
   `swingAn` (auch Skala, Arpeggio, Metronom); ein Feld schlägt nur `schlage` an (über `ton()` und das
   Instrument; `klingend` merkt je Saite den letzten Ton zum Dämpfen, `schlagProtokoll` für Tests).
+  Begleitfiguren (Block „Begleitfigur Boogie“) sind Muster mit Ziffern: `musterLesen` gibt sie an
+  `figurLesen` (Stufen `FIGUR_STUFEN`), `schlage` an `figurSchlag`; die Lage zum Grundton bestimmt nur
+  `figurLage`, die Punkte für Griffbild und Griffbrett nur `figurPunkte`. Weitere Figuren (z. B. Walking
+  Bass) sind weitere Einträge in `SCHLAGMUSTER` mit `figur: true`.
   `ton()` liefert den Ton mit `stopp(wann, weich)`, der jetzt auch später ausblenden kann.
 - **Klang über eine Stelle** (für Samples in der Umbau-Stufe „Klang“, Anforderung A-04): Nur die
   Instrumente in `INSTRUMENTE` (`gitarre`, `egitarre`, `klavier` mit Samples und Rückfall über
@@ -757,7 +778,7 @@ Neue Versionen lädt die App bei Internetverbindung im Hintergrund und übernimm
 | `../docs/anforderungen.md` | Personen, Anforderungen und Grundgerüst der Oberfläche (Umbau in Stufen) |
 | `../werkzeuge/akkordtypen_einbauen.py` | kopiert `docs/akkordtypen.md`, `docs/skalen.md`, `docs/griffe-gaengig.md` und `docs/wissen/*.md` unverändert in `index.html` (Blöcke `mdAkkordtypen`, `mdSkalen`, `mdGriffe`, `mdWissen`); prüft vorher die Artikel auf interne Verweise (`docs/`, `.py`, `STAND`, „Chat“, `.md`-Dateien, die kein Artikel sind; Adressen ausgenommen) und meldet sie mit Datei und Zeile (Exitcode 1, eingebettet wird trotzdem; Befund 4); ebenso ``` mitten in einer Zeile und Codeblöcke ohne schließendes ``` (Befund 1 zu PR #22); `--pruefen` prüft nur |
 | `../werkzeuge/hilfe_pruefen.py` | prüft die Beispiele der Hilfe „?“ (`TEXTE.hilfe`) gegen die App selbst: öffnet `index.html` unsichtbar in Edge, gibt jedes Beispiel in das echte Feld ein (Folge: ganze Zeile; Akkordname: jedes Beispiel einzeln; Schlagmuster: jedes Beispiel ganz, gelesen mit `musterLesen`), bestätigt mit Enter und meldet, was die App nicht lesen kann (Exitcode 1); stellt außerdem jeden Artikel dar wie die App und meldet ``` im Ergebnis bzw. Codeblöcke, die nicht als Block erscheinen (Befund 1 zu PR #22); nach jeder Änderung an der Hilfe oder an der Akkorderkennung ausführen (Antwort 6 des Chats, 21.12.2026) |
-| `../werkzeuge/abspielen_pruefen.py` | prüft die Abspielknöpfe mit echten Mausklicks: öffnet `index.html` unsichtbar in Edge und klickt je Klang (Gitarre, E-Gitarre, Klavier) „▶ Anschlag“, „▶ Ton für Ton“, „▶ Skala“, einen Punkt auf dem Griffbrett und „▶ Folge abspielen“ (Vorlage „12-Takt-Blues“, einmal mit „Ein Anschlag“, einmal mit dem Schlagmuster „Pop“: Ab- und Aufschläge) an; geprüft wird, dass Töne mit dem gewählten Klang im Protokoll der App landen und kein Skriptfehler auftritt (wie es klingt, prüft es nicht); Exitcode 1, wenn ein Knopf nicht spielt. Statt des Pfads geht eine Adresse (`http://localhost:8080/pentatonik/`): dann prüft es auch die eigenen Klänge der Fußleiste |
+| `../werkzeuge/abspielen_pruefen.py` | prüft die Abspielknöpfe mit echten Mausklicks: öffnet `index.html` unsichtbar in Edge und klickt je Klang (Gitarre, E-Gitarre, Klavier) „▶ Anschlag“, „▶ Ton für Ton“, „▶ Skala“, einen Punkt auf dem Griffbrett und „▶ Folge abspielen“ (Vorlage „12-Takt-Blues“, einmal mit „Ein Anschlag“, einmal mit dem Schlagmuster „Pop“: Ab- und Aufschläge, einmal mit der Begleitfigur „Boogie 5–6–♭7–6“: Zweiklänge A + E …, Töne der Figur im Griffbild) an; geprüft wird, dass Töne mit dem gewählten Klang im Protokoll der App landen und kein Skriptfehler auftritt (wie es klingt, prüft es nicht); Exitcode 1, wenn ein Knopf nicht spielt. Statt des Pfads geht eine Adresse (`http://localhost:8080/pentatonik/`): dann prüft es auch die eigenen Klänge der Fußleiste |
 | `../werkzeuge/eigene_klaenge.py` | baut eigene Aufnahmen aus `samples-roh/` als Klangsatz ein (Töne finden, Anzahl und Tonhöhe prüfen, schneiden, normalisieren, mit ffmpeg in MP3; Satz in `klangsaetze.json`); `--toene E2,E4,E5` für den Probeeinbau, `--name`, `--art`, `--notiz`, `--nur-pruefen` (nichts schreiben); löscht nichts; `--selbsttest` prüft das Werkzeug mit erzeugten Test-Aufnahmen (Tonnamen, drei und 16 Töne, falsche Anzahl, falsche Reihenfolge, Verstimmung, Tonhöhe nach MP3) |
 | `../werkzeuge/klang_holen.py` | holt die Samples von tonejs-instruments (fester Commit), ein Ton je kleiner Terz je Instrument, prüft MP3 und legt sie mit Prüfsumme im Namen in `pentatonik/klang/<Satz>/` ab; schreibt `klangsaetze.json` (eigene Sätze bleiben stehen); holt nur Fehlendes, löscht nichts (meldet überzählige Dateien); `--pruefen` prüft JSON und Dateien (Exitcode 1) |
 | `../werkzeuge/griffe_pruefen.py` | prüft `docs/griffe-gaengig.md` (jeder Griff ergibt die Töne seines Akkords, weggelassene reine Quinte erlaubt; Finger passen zu den Bünden, auch bei den anderen Fingersätzen im Hinweis; Barré ohne Leersaite darunter); läuft beim Einbauen mit, meldet statt still zu korrigieren (Exitcode 1) |
@@ -887,3 +908,12 @@ Notiz und „Gespielt wie: E-Gitarre“, Service Worker speichert die Töne, Kla
 unbekannter eigener Klang wird zu „Gitarre“; drei eigene Knöpfe brechen bei 390 px um, bei 820 und
 1280 px eine Reihe; `abspielen_pruefen.py` über die Adresse 24 von 24, über die Datei 18 von 18;
 `klang_holen.py` behält den eigenen Satz; frühere Prüfungen ohne neue Fehler. Echte Aufnahme offen.
+
+Begleitfigur Boogie (26.12.2026, Edge automatisch): Vorlagen lesbar (8 Felder, Achtel), eigene Eingabe
+mit `x`, `>`, `-`, `b7`, `#5`, Meldungen bei unbekannter Stufe, zu vielen Feldern und nur Pausen; Lage
+A7/Am auf der leeren A-Saite (D-Saite 2 – 4 – 5), D7 auf der leeren D-Saite, E7 auf der leeren E-Saite,
+G und F gegriffen auf der E-Saite, C, B♭, Hm auf der A-Saite; 12-Takt-Blues bei Tempo 120: Zweiklänge
+A2 + E3, F♯3, G3 im Achtelabstand 0,25 s, im Shuffle 2 : 1; Kapo 2 mit „G | C | D“: Griff F, Figur
+klingt G; Töne der Figur im Griffbild (auch in „Einfach“) und auf dem Griffbrett; Raster, Legende,
+Hinweis mit Link bei 390 und 1280 px; `abspielen_pruefen.py` 21 von 21 (über die Datei und über den
+lokalen Server mit Samples), `hilfe_pruefen.py` alle Beispiele lesbar (zwei neue der Muster-Hilfe).
