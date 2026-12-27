@@ -15,6 +15,40 @@ erledigte Aufgaben in `ARCHIV.md`.
 
 ## Geplant
 
+### Skalen & Akkorde – Folge läuft beim Wechsel des Einstiegs weiter
+- **Zustand:** geplant
+- **Tool:** Skalen & Akkorde – Griffbrett
+- **Seit:** 27.12.2026 · **Zuletzt:** 27.12.2026
+- **Schlagworte:** Akkordfolge, Wiedergabe, Einstieg wechseln, Skala, Improvisieren, Backing Track
+- **Ziel:** Eine laufende Akkordfolge (später der Backing Track) spielt weiter, wenn Andreas den Einstieg wechselt,
+  damit er sich z. B. in „Griffbrett lernen“ die passende Skala einblenden und dazu spielen kann (Andreas,
+  27.12.2026). Heute hält jeder Wechsel des Einstiegs die Wiedergabe an (`render`: „Wechsel des Einstiegs hält die
+  Wiedergabe an“, `stoppe(); Akkordfolge.stopp();`) – das war so gewollt und wird hiermit für die Folge geändert
+- **Fertig, wenn:**
+  - **Reihenfolge:** sofort, vor dem Block „Backing Tracks“ (dort gilt es dann genauso)
+  - Die Folge läuft beim Wechsel in jeden Einstieg weiter (Akkord, Griffbrett lernen, Nachschlagen) und bleibt im
+    Takt; zurück im Lied steht die Anzeige auf dem aktuellen Akkord
+  - **Steuerung überall:** Solange die Folge läuft, steht ihr Knopf „■ Stopp“ in jedem Einstieg in der Fußleiste;
+    daneben kurz, welcher Akkord gerade klingt und welcher als Nächstes kommt (z. B. „A7 → D7“), damit man ohne das
+    Lied weiß, wo man ist. Tempo, gerade/Shuffle, Instrument und Kapo wirken weiter sofort
+  - **Was die Folge weiterhin anhält:** ihr eigener Stopp, „Ton an“ aus, eine andere Folge laden oder die Folge ändern
+    (wie heute). „Skala abspielen“, „Arpeggio“ und „Anschlag“ in einem anderen Einstieg halten sie ebenfalls an (eine
+    Wiedergabe zugleich); Töne, die man auf dem Griffbrett antippt, klingen dagegen **dazu**, ohne zu stoppen (bitte
+    prüfen, ob das heute schon so ist)
+  - Skala, Arpeggio und Anschlag in den anderen Einstiegen verhalten sich ohne laufende Folge wie bisher
+  - Läuft auf dem iPad als Home-Bildschirm-App; eigener Branch und PR mit Testanleitung (Server startet Claude Code)
+- **Grenzen:** Die Skala in „Griffbrett lernen“ folgt nicht von selbst dem laufenden Akkord (wäre eine eigene Idee);
+  kein Weiterlaufen, wenn die App in den Hintergrund geht oder das iPad gesperrt wird
+- **Punkte:**
+  - [ ] Umsetzen (Claude Code)
+  - [ ] Test durch Andreas (Laptop mit Ton, dann iPad)
+- **Nächster Handgriff:** Claude Code: umsetzen
+- **Wartet auf Andreas:** –
+- **Wo:** `pentatonik/index.html` (`render`, Fußleiste `lPlay`, `Akkordfolge`)
+- **Nicht gesichert:** –
+- **Auftrag:** (Chat, 27.12.2026) Block umsetzen wie unter „Fertig, wenn“ beschrieben
+- **Fragen an den Chat:**
+
 ### Skalen & Akkorde – Texte in akkordtypen.md durchsehen
 - **Zustand:** geplant
 - **Tool:** Skalen & Akkorde – Griffbrett
@@ -68,7 +102,7 @@ erledigte Aufgaben in `ARCHIV.md`.
   - [ ] BT-1 umsetzen (Claude Code), Test, mergen
   - [ ] BT-2 umsetzen (Claude Code), Test, mergen
   - [ ] BT-3 umsetzen (Claude Code), Test, mergen
-- **Nächster Handgriff:** Chat: Stile und Grooves festlegen, „Begleitfigur Boogie“ läuft seit 27.12.2026; Claude Code:
+- **Nächster Handgriff:** Chat: Stile und Grooves festlegen (Vorschlag im Chat 27.12.2026, Entscheidung durch Andreas offen; zurückgestellt zugunsten „Folge läuft beim Wechsel des Einstiegs weiter“); Claude Code:
   nicht vorher beginnen
 - **Wartet auf Andreas:** –
 - **Wo:** `pentatonik/`, `werkzeuge/`

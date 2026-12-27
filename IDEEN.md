@@ -105,6 +105,19 @@ Die beiden Ideen vom 06.12.2026 sind seit 07.12.2026 eine Aufgabe in `STAND.md`
   „Eingabe der Folge“). Laut Andreas auch ein interessantes Merkmal für eine mögliche
   kommerzielle Version.
 
+- **27.12.2026 – Streicher als Flächenklang.** Wunsch Andreas: ein Streicher-Sound, der einfach über die Akkorde
+  gehalten wird (Fläche, englisch „Pad“), zu einer Akkordfolge oder später zum Backing Track. Skizze: eigene Spur
+  „Streicher“ neben Gitarre, Bass und Schlagzeug, je Akkord ein gehaltener Akkord bis zum Wechsel, weich ein- und
+  ausgeblendet; im Mischpult (BT-3) laut, leise oder stumm. Streicher-Samples aus freier Quelle, Lizenz prüfen.
+  Passt frühestens zu BT-3, nicht vorher.
+
+- **27.12.2026 – Skala folgt der laufenden Folge.** Anlass: Block „Folge läuft beim Wechsel des Einstiegs weiter“.
+  Idee: Läuft eine Akkordfolge (oder später ein Backing Track) und Andreas ist in „Griffbrett lernen“, wechselt die
+  angezeigte Skala mit dem Akkord, z. B. über A7 die A-Mixolydisch, über D7 die D-Mixolydisch. **Muss einstellbar
+  sein** (Andreas, 27.12.2026): z. B. „Skala fest“ (eine Skala für die ganze Folge, etwa A-Moll-Pentatonik über den
+  Blues) oder „Skala je Akkord“, dazu wählbar, welche Skala zu welchem Akkordtyp gehört. Passt zu „Skala über dem
+  Akkord“ im Einstieg „Lied“ und zu den Zieltönen.
+
 ## Nachschlagewerk Musiktheorie
 
 - **07.12.2026 – Offline-Nachschlagewerk.** *Begonnen 14.12.2026: erster Artikel
