@@ -105,21 +105,57 @@ erledigte Aufgaben in `ARCHIV.md`.
 - **Grenzen:** klingt wie eine Begleitautomatik, nicht wie eine Band; keine Fills und Variationen außer
   einem einfachen Übergang am Teilende (falls leicht); kein Export als Audiodatei
 - **Punkte:**
-  - [ ] Stile und Grooves im Chat festlegen (Tabelle wie in Artikel 9), mit Andreas nach Gehör nachbessern
+  - [x] Stile und Grooves als **Entwurf** festgelegt (Chat, 27.12.2026; Auswahl von Andreas bestätigt, um Country und
+        Ballade ergänzt). Endgültig erst nach Gehör: Andreas kann Basslinien und Grooves nicht vom Papier entscheiden
+        (27.12.2026), daher sind alle Figuren Vorlagen als Daten, die sich nach dem Anhören leicht ändern lassen;
+        Tabelle unter „Entwurf Stile und Grooves“ unten
   - [ ] BT-1 umsetzen (Claude Code), Test, mergen
   - [ ] BT-2 umsetzen (Claude Code), Test, mergen
   - [ ] BT-3 umsetzen (Claude Code), Test, mergen
-- **Nächster Handgriff:** Chat: Stile und Grooves festlegen (Vorschlag im Chat 27.12.2026, Entscheidung durch Andreas offen; zurückgestellt zugunsten „Folge läuft beim Wechsel des Einstiegs weiter“); Claude Code:
-  nicht vorher beginnen
+- **Nächster Handgriff:** Claude Code: BT-1 Bass beginnen (Auftrag), sobald der Block „Folge läuft beim Wechsel des
+  Einstiegs weiter“ abgeschlossen ist (iPad-Test PR #25)
 - **Wartet auf Andreas:** –
 - **Wo:** `pentatonik/`, `werkzeuge/`
 - **Nicht gesichert:** –
-- **Auftrag:**
+- **Auftrag:** (Chat, 27.12.2026) BT-1 Bass nach „Fertig, wenn“ und dem Entwurf unten. Wichtig für den Test: Andreas
+  entscheidet nach Gehör. Die Testanleitung soll deshalb jede Bassfigur einzeln zum Anhören anbieten (eine Folge, z. B.
+  12-Takt-Blues in A, und je Figur ein Schritt „anhören, passt / passt nicht / anders“), auch die beiden Varianten
+  der Boogie-Basslinie (siehe unten). Was nicht passt, bessern wir im Chat nach, Claude Code ändert nur die Daten.
+  Bass-Samples: freie Quelle, Lizenz prüfen und in „Klänge und Urheber“; ohne passende freie Quelle bitte als Frage an
+  den Chat statt eines Ersatzklangs
+- **Entwurf Stile und Grooves** (Chat, 27.12.2026; Antwort auf Frage 1):
+  - **Schreibweise Bass:** Einzeltöne, kein Zweiklang. Raster und Zeichen wie bei der Begleitfigur (je Feld eine Stufe,
+    `-` Pause, `x` gedämpft, `>` betont). **Ziffern ohne Vorzeichen folgen dem Akkord:** `1` Grundton, `3` Terz des
+    Akkords (bei Am also C, bei A C♯), `5` Quinte des Akkords (bei vermindert ♭5), `7` Septime des Akkords, falls er
+    eine hat, sonst kleine Septime. **Mit Vorzeichen fest:** `♭3`, `♭7`, `6` (große Sexte, ohne Vorzeichen, aber fest,
+    weil kein Akkordton) usw. `8` Oktave über dem Grundton; angehängtes `u` = eine Oktave tiefer, `5u` also die Quinte
+    unter dem Grundton. Diese Regel „folgt dem Akkord“ gilt nur für den Bass; die Begleitfigur der Gitarre bleibt wie
+    sie ist (fest)
+  - **Bassfiguren für BT-1:** „Grundton“ (`1 - 1 - 1 - 1 -`), „Wechselbass“ (`1 - - - 5u - - -`), „Boogie“ in zwei
+    Varianten zum Anhören: A über die Oktave `1 3 5 6 8 6 5 3`, B bis zur Septime und zurück `1 3 5 6 ♭7 6 5 3`.
+    Walking Bass nur vorsehen
+  - **Stile** (ein Stil wählt Schlagmuster, Begleitfigur, Bass und Schlagzeug zusammen; Raster Achtel, wo nicht anders
+    angegeben):
+
+    | Stil | Schlagmuster | Begleitfigur | Bass | Schlagzeug |
+    |---|---|---|---|---|
+    | Pop | Pop `D DU UDU` | – | `1 - 1 - 5u - 1 -` | Bassdrum 1 und 3, Snare 2 und 4, Hi-Hat Achtel |
+    | Rock | Rock | – | `1 1 1 1 1 1 1 1` | wie Pop, Bassdrum zusätzlich 3+ |
+    | Rock'n'Roll | – | Boogie 5–6 (gerade) | Boogie | Snare 2 und 4, Hi-Hat Achtel, gerade |
+    | Blues-Shuffle | Shuffle | Boogie 5–6–♭7–6 | Boogie, Shuffle | wie Rock, Shuffle |
+    | Reggae | Reggae | – | `1 - - - 5u - 1 -` | One Drop: Bassdrum und Snare nur auf 3, Hi-Hat Achtel |
+    | Funk | Funk (Sechzehntel) | – | `1 - - 1 - - 8 -` (Sechzehntel, halber Takt) | Bassdrum 1 und 3+, Snare 2 und 4, Hi-Hat Sechzehntel |
+    | Walzer (3/4) | Walzer | – | `1 - 5u - 5u -` | Bassdrum 1, Hi-Hat 2 und 3 |
+    | Country | neu „Country (Boom-Chick)“ `t - h - t - h -` (tief einzeln, hoch angeschlagen) | – | Wechselbass `1 - - - 5u - - -` | Two-Beat: Bassdrum 1 und 3, Snare 2 und 4 (gern Besen), Hi-Hat Achtel |
+    | Ballade | Viertel, weich | – | `1 - - - 5 - - -` (Halbe) | ruhig: Bassdrum 1, Rimclick 3, Hi-Hat Achtel leise |
+
+  - **Ballade, Klavier:** Akkorde gehalten; typische Läufe zum nächsten Akkord sind ein eigener Wunsch (siehe `IDEEN.md`,
+    „Klavierläufe in der Ballade“), nicht Teil von BT-1 bis BT-3
 - **Fragen an den Chat:**
   1. **Stufen für spätere Figuren** (für BT-1 Bass, Walking Bass): Die Figur kennt jetzt `♭3 3 4 ♭5 5 ♯5 6 ♭7 7`
      über dem Grundton, immer als Zweiklang mit dem Grundton. Eine Bassfigur braucht Einzeltöne, den Grundton
      selbst (`1`), die Oktave (`8`) und Töne unter dem Grundton. Bitte beim Festlegen der Grooves angeben, welche
-     Stufen und ob Einzelton oder Zweiklang; das Format (je Feld eine Stufe, `-`, `x`, `>`) lässt sich erweitern (übernommen aus „Begleitfigur Boogie“, 27.12.2026)
+     Stufen und ob Einzelton oder Zweiklang; das Format (je Feld eine Stufe, `-`, `x`, `>`) lässt sich erweitern (übernommen aus „Begleitfigur Boogie“, 27.12.2026) **Beantwortet (Chat, 27.12.2026):** siehe „Entwurf Stile und Grooves“, Schreibweise Bass
 
 ### Skalen & Akkorde – Akkordtypen: eine Tabelle der Grundformen
 - **Zustand:** geplant
