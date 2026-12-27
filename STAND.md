@@ -11,7 +11,7 @@ erledigte Aufgaben in `ARCHIV.md`.
 
 | Tool | Status | Nächster Schritt | Wo |
 |---|---|---|---|
-| Skalen & Akkorde – Griffbrett | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz; Akkordname und Griffliste gemergt (PR #1), iPad getestet; Erklär-Knöpfe gemergt (PR #2, 07.12.2026); Positionen-Text und Funktionstexte gemergt (PR #3, 09.12.2026); Skala erklärt gemergt (PR #4, 09.12.2026), iPad getestet; Töne abspielen gemergt (PR #5, 09.12.2026), iPad getestet; Skala über Akkord nach Position gemergt (PR #6, 14.12.2026), iPad getestet; Doppel- und Zwischendominanten gemergt (PR #7, 14.12.2026), iPad getestet; Dur-Dominante in Moll und Moll-Skalennamen gemergt (PR #8, 14.12.2026), iPad getestet; Klavierklang und gemeinsames Tempo gemergt (PR #9, 14.12.2026), iPad getestet; Umbau Stufe 1 „Neuer Rahmen“ mit Akkordfolge, Tonart/Transponieren und Moll-Blues gemergt (PR #11, enthält PR #10, 15.12.2026), Laptop und iPad getestet; Nacharbeit Stufe 1 und Umbau Stufe 2 „Akkord Einfach“ (gängige Akkorde, senkrechtes Griffbild, Fingersatz, Ansichtsstufen) gemergt (PR #12, #13, 15.12.2026), Laptop und iPad getestet; Umbau Stufe 3 „Lied“ (Griffbilder, Kapo, Zieltöne, Tonart korrigieren) gemergt (PR #14, 17.12.2026), Laptop und iPad getestet; Umbau Stufe 4 „Metronom und Taktarten“ gemergt (PR #15, 17.12.2026), Laptop und iPad getestet; Eingabe der Folge (Vereinheitlichen, Kleinbuchstaben, Hilfe „?“, Rücksprung aus Artikeln) gemergt (PR #16, 17.12.2026), Laptop und iPad getestet (21.12.2026); Antworten 1, 3–6 der Durchsicht (Tonartnamen, Rückfall-Taktart, Tempo-Grenze, Prüfwerkzeug Hilfe) mit Befunden 1–3 (Folge im Feld „Akkordname“, Tonartnamen als Akkord, Auswertung beim Tippen) und Artikel 8 gemergt (PR #17, 22.12.2026), Laptop und iPad getestet; Artikel ohne interne Verweise, Prüfung im Einbau-Werkzeug gemergt (PR #18, 22.12.2026), Laptop und iPad getestet; Umbau Stufe 5a „Samples“ als PR #19 (22.12.2026); 5a–5c gemergt (PR #19–#22); Begleitfigur Boogie als PR #24 (26.12.2026) | Andreas: Test iPad PR #23 (gemergt) und PR #24 (Begleitfigur Boogie, mit Ton; :8081) | `pentatonik/` |
+| Skalen & Akkorde – Griffbrett | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz; Akkordname und Griffliste gemergt (PR #1), iPad getestet; Erklär-Knöpfe gemergt (PR #2, 07.12.2026); Positionen-Text und Funktionstexte gemergt (PR #3, 09.12.2026); Skala erklärt gemergt (PR #4, 09.12.2026), iPad getestet; Töne abspielen gemergt (PR #5, 09.12.2026), iPad getestet; Skala über Akkord nach Position gemergt (PR #6, 14.12.2026), iPad getestet; Doppel- und Zwischendominanten gemergt (PR #7, 14.12.2026), iPad getestet; Dur-Dominante in Moll und Moll-Skalennamen gemergt (PR #8, 14.12.2026), iPad getestet; Klavierklang und gemeinsames Tempo gemergt (PR #9, 14.12.2026), iPad getestet; Umbau Stufe 1 „Neuer Rahmen“ mit Akkordfolge, Tonart/Transponieren und Moll-Blues gemergt (PR #11, enthält PR #10, 15.12.2026), Laptop und iPad getestet; Nacharbeit Stufe 1 und Umbau Stufe 2 „Akkord Einfach“ (gängige Akkorde, senkrechtes Griffbild, Fingersatz, Ansichtsstufen) gemergt (PR #12, #13, 15.12.2026), Laptop und iPad getestet; Umbau Stufe 3 „Lied“ (Griffbilder, Kapo, Zieltöne, Tonart korrigieren) gemergt (PR #14, 17.12.2026), Laptop und iPad getestet; Umbau Stufe 4 „Metronom und Taktarten“ gemergt (PR #15, 17.12.2026), Laptop und iPad getestet; Eingabe der Folge (Vereinheitlichen, Kleinbuchstaben, Hilfe „?“, Rücksprung aus Artikeln) gemergt (PR #16, 17.12.2026), Laptop und iPad getestet (21.12.2026); Antworten 1, 3–6 der Durchsicht (Tonartnamen, Rückfall-Taktart, Tempo-Grenze, Prüfwerkzeug Hilfe) mit Befunden 1–3 (Folge im Feld „Akkordname“, Tonartnamen als Akkord, Auswertung beim Tippen) und Artikel 8 gemergt (PR #17, 22.12.2026), Laptop und iPad getestet; Artikel ohne interne Verweise, Prüfung im Einbau-Werkzeug gemergt (PR #18, 22.12.2026), Laptop und iPad getestet; Umbau Stufe 5a „Samples“ als PR #19 (22.12.2026); 5a–5c gemergt (PR #19–#22); Begleitfigur Boogie als PR #24 (26.12.2026) | Andreas: Freigabe Merge PR #24 (Laptop getestet), danach iPad-Test | `pentatonik/` |
 
 ## Geplant
 
@@ -75,15 +75,15 @@ erledigte Aufgaben in `ARCHIV.md`.
   - [x] Regel Testserver (Auftrag Chat, 27.12.2026, 11:14): in `C:\Users\andre\.claude\CLAUDE.md` (gilt in allen Repos);
         Claude Code startet und beendet die Testserver, Schritt 0 nennt nur die laufende Adresse; Testanleitungen PR #23 und
         PR #24 nachgezogen; Server laufen: 8080 = `D:\Dev\musik-tools` (PR #23, nach dem Merge beendet), 8081 = `D:\dev\musik-tools-boogie` (PR #24)
-  - [ ] Test PR #24 durch Andreas (Laptop mit Ton, Schritte 0–7), danach iPad
+  - [x] Test PR #24 durch Andreas (Laptop mit Ton, Schritte 0–7; 27.12.2026, in Ordnung)
+  - [ ] Merge PR #24 (Freigabe Andreas), danach Server 8081 beenden und iPad-Test auf der Live-Seite
   - [x] ~~**Befund 1 zu PR #24**~~ kein Fehler: Andreas hatte den Server aus dem falschen Ordner gestartet (11:14). Ursprünglich: (Andreas, 27.12.2026, 11:10): Unter `http://localhost:8081/pentatonik/` (Firefox) fehlt
         die Begleitfigur ganz: Neben den Schlagmustern (Ein Anschlag … Shuffle) steht kein „Begleitfigur“ mit „Boogie 5–6“
         und „Boogie 5–6–♭7–6“. Laut Code auf `origin/boogie` (Zeile ~8760) stünde beides in derselben Zeile. Der Server
         auf 8081 liefert also vermutlich nicht den Stand von `D:\dev\musik-tools-boogie` (anderer Ordner, alter Stand oder
         Cache). Siehe Auftrag
-- **Nächster Handgriff:** Andreas: PR #24 testen (nach oder neben PR #23)
-- **Wartet auf Andreas:** Test PR #24 mit Ton unter `http://localhost:8081/pentatonik/` (Server läuft, Branch `boogie`);
-  (einziger laufender Testserver)
+- **Nächster Handgriff:** Claude Code: PR #24 mergen, sobald Andreas freigibt
+- **Wartet auf Andreas:** Freigabe Merge PR #24; Server 8081 (`D:\dev\musik-tools-boogie`) läuft noch bis zum Merge
 - **Wo:** Branch `boogie` (PR #24), Ordner `D:\dev\musik-tools-boogie`; `pentatonik/index.html`, `werkzeuge/abspielen_pruefen.py`
 - **Nicht gesichert:** –
 - **Auftrag:**
@@ -303,7 +303,7 @@ erledigte Aufgaben in `ARCHIV.md`.
         werden nicht mehr mitten im Wort umbrochen; 820 px passt, 390 px scrollt waagerecht
   - [x] Test PR #23 am Laptop (Andreas, 27.12.2026, in Ordnung, Schritte 0–8); gemergt als `c21b907`, Pages geprüft
         (Live-Seite gleich `main`), Server 8080 beendet
-  - [ ] iPad-Test PR #23 auf der Live-Seite (Wörterbuch als Tabelle, „← zurück zu „Kleines Wörterbuch““)
+  - [x] iPad-Test PR #23 auf der Live-Seite (Andreas, 27.12.2026, in Ordnung)
   - [x] **Befund 1 zu PR #23** (Andreas, 27.12.2026): Nach einem Link aus dem Wörterbuch in einen anderen Artikel
         führt „Zurück“ nicht ins Wörterbuch, sondern verlässt die Seite. Ursache (Chat, aus dem Code): Links
         zwischen Artikeln setzen nur `state.wissen` und legen keinen Eintrag in den Verlauf; den gibt es nur für
@@ -313,9 +313,9 @@ erledigte Aufgaben in `ARCHIV.md`.
         ein Eintrag im Verlauf, „← Übersicht“ und Leiste beenden die Kette; Edge automatisch; Testanleitung Schritte 4–8
   - [ ] Probeeinbau später in einem eigenen kleinen PR (Claude Code, nach der Aufnahme), dann Teil 2 der
         Testanleitung (Schritte 5–8)
-- **Nächster Handgriff:** Andreas: iPad-Test PR #23 (gemergt 27.12.2026). Probeaufnahme später (eigener PR). B-10 in `docs/anforderungen.md` erledigt (Chat, 25.12.2026, neuer Abschnitt 7 „Stand der Umsetzung“);
+- **Nächster Handgriff:** Andreas: Probeaufnahme (ohne Eile), danach Probeeinbau (Claude Code, eigener PR). B-10 in `docs/anforderungen.md` erledigt (Chat, 25.12.2026, neuer Abschnitt 7 „Stand der Umsetzung“);
   Block „Begleitfigur Boogie“ als PR #24 umgesetzt (26.12.2026)
-- **Wartet auf Andreas:** iPad-Test PR #23 (Live-Seite); Probeaufnahme (ohne Eile)
+- **Wartet auf Andreas:** Probeaufnahme (ohne Eile)
 - **Pause (Andreas, 23.12.2026, 00:10):** Stand zum Wiedereinstieg – 5a, 5b, 5c gemergt (PR #19, #21, #22),
   13 Artikel eingebettet (Codeblöcke jetzt als Block). Offen: (1) iPad-Test PR #22 (Andreas); (2) Probeaufnahme
   E2, E4, E5 und Probeeinbau als eigener PR (Andreas, dann Claude Code); (3) ~~B-10 in
