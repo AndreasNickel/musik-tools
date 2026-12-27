@@ -1646,3 +1646,57 @@ Erledigte, zurückgestellte und verworfene Aufgaben. Format wie die Blöcke unte
   6. **Hinweis:** Die Schreibweisen in der Hilfe „?“ zum Akkordnamen (`TEXTE.hilfe`) sind von Hand
      geschrieben; was `parseChordSuffix` versteht, steht nur im Code. Bei neuen Schreibweisen
      beide nachziehen
+
+### Skalen & Akkorde – Begleitfigur Boogie
+- **Zustand:** erledigt
+- **Tool:** Skalen & Akkorde – Griffbrett
+- **Seit:** 22.12.2026 · **Zuletzt:** 27.12.2026
+- **Schlagworte:** Begleitfigur, Boogie, Rock'n'Roll, Blues, Shuffle, Quinte, Sexte, Septime, Chuck Berry
+- **Ziel:** Im Einstieg „Lied“ lässt sich die Folge mit der klassischen Blues- und Rock'n'Roll-Begleitung
+  spielen: Grundton liegt, darüber wechseln Quinte und Sexte (bzw. Quinte – Sexte – kleine Septime –
+  Sexte), und die Figur wandert bei jedem Akkordwechsel mit (Wunsch Andreas, 22.12.2026). Erste
+  Begleitfigur der App; weitere (z. B. Walking Bass) sollen sich später als Daten anhängen lassen
+- **Fertig, wenn:**
+  - **Reihenfolge:** nach 5c, **vor** dem Block „Akkordtypen: eine Tabelle der Grundformen“
+    (Andreas, 22.12.2026)
+  - **Figur als Daten:** je Achtel (bzw. Sechzehntel) eine Stufe über dem Grundton des Akkords, gespielt
+    als Zweiklang Grundton + Stufe auf den zwei tiefsten passenden Saiten; Raster und Zeichen wie bei
+    den Schlagmustern aus 5b (Luftschlag, `x`, `>` gelten auch hier)
+  - **Zwei Vorlagen:** „Boogie 5–6“ (`5 5 6 6 5 5 6 6`) und „Boogie 5–6–♭7–6“ (`5 5 6 6 ♭7 ♭7 6 6`);
+    als Auswahl neben den Schlagmustern; spielt im Takt der Folge, **gerade und Shuffle** (Schalter
+    aus 5b; Chuck Berry spielte oft gerade Achtel über einem Shuffle)
+  - **Lage:** Grundton als leere Saite, wo möglich (A, D, E in Standardstimmung), sonst verschiebbar mit
+    gegriffenem Grundton auf der E- bzw. A-Saite (Tabelle in Artikel 5, Abschnitt 6). Bei Moll-Akkorden
+    gleich (Quinte, Sexte, kleine Septime über dem Grundton); bei Kapo klingend wie die übrigen Töne
+  - **Anzeige:** die Töne der Figur leuchten im Griffbild/Griffbrett mit; im Einstieg „Lied“ ein kurzer
+    Hinweis mit Link auf Artikel 5, Abschnitt 6
+  - Funktioniert mit allen Instrumenten aus 5a (Klavier: Zweiklang in der linken Hand), offline; eigener
+    Branch und PR mit Testanleitung; README ergänzt
+- **Grenzen:** keine weiteren Figuren in diesem Block (nur vorsehen); kein Schlagzeug, kein Bass
+- **Punkte:**
+  - [x] Umgesetzt (Claude Code, 26.12.2026, PR #24, Branch `boogie`, `7a58b0f`): Figuren sind Muster mit Ziffern
+        (`musterLesen` → `figurLesen`), Vorlagen „Boogie 5–6“ und „Boogie 5–6–♭7–6“ unter „Begleitfigur“ neben den
+        Schlagmustern; Zweiklang Grundton + Stufe (`figurSchlag`), gerade und Shuffle; Lage `figurLage` (leere Saite A,
+        D, E, sonst gegriffen auf E- bzw. A-Saite im niedrigeren Bund), Kapo; Töne als gestrichelter Ring mit Stufe im
+        Griffbild und auf dem Griffbrett, leuchten mit; Hinweis mit Link auf Artikel 5; eigene Figuren im Feld des
+        Schlagmusters (`5 x 6> -`), Hilfe „?“ mit zwei Beispielen. Edge automatisch, `abspielen_pruefen.py` 21/21
+        (Datei und Server mit Samples). Arbeitsordner `D:\dev\musik-tools-boogie` (git worktree), damit
+        `woerterbuch-tabelle` für den Test von PR #23 ausgecheckt bleibt
+  - [x] Regel Testserver (Auftrag Chat, 27.12.2026, 11:14): in `C:\Users\andre\.claude\CLAUDE.md` (gilt in allen Repos);
+        Claude Code startet und beendet die Testserver, Schritt 0 nennt nur die laufende Adresse; Testanleitungen PR #23 und
+        PR #24 nachgezogen; Server laufen: 8080 = `D:\Dev\musik-tools` (PR #23, nach dem Merge beendet), 8081 = `D:\dev\musik-tools-boogie` (PR #24)
+  - [x] Test PR #24 durch Andreas (Laptop mit Ton, Schritte 0–7; 27.12.2026, in Ordnung)
+  - [x] Merge PR #24 (Freigabe Andreas, 27.12.2026): gemergt als `5c2b1ec`, Pages geprüft (Live-Seite mit Begleitfigur),
+        Server 8081 beendet
+  - [x] iPad-Test PR #24 auf der Live-Seite (Andreas, 27.12.2026, in Ordnung)
+  - [x] ~~**Befund 1 zu PR #24**~~ kein Fehler: Andreas hatte den Server aus dem falschen Ordner gestartet (11:14). Ursprünglich: (Andreas, 27.12.2026, 11:10): Unter `http://localhost:8081/pentatonik/` (Firefox) fehlt
+        die Begleitfigur ganz: Neben den Schlagmustern (Ein Anschlag … Shuffle) steht kein „Begleitfigur“ mit „Boogie 5–6“
+        und „Boogie 5–6–♭7–6“. Laut Code auf `origin/boogie` (Zeile ~8760) stünde beides in derselben Zeile. Der Server
+        auf 8081 liefert also vermutlich nicht den Stand von `D:\dev\musik-tools-boogie` (anderer Ordner, alter Stand oder
+        Cache). Siehe Auftrag
+- **Nächster Handgriff:** –
+- **Wartet auf Andreas:** –
+- **Wo:** `main` (PR #24 gemergt, `5c2b1ec`); `pentatonik/index.html`, `werkzeuge/abspielen_pruefen.py`
+- **Nicht gesichert:** –
+- **Auftrag:**
+- **Fragen an den Chat:** – (Frage 1 zu den Stufen am 27.12.2026 in den Block „Backing Tracks“ übernommen)
