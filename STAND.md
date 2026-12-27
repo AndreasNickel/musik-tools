@@ -73,11 +73,23 @@ erledigte Aufgaben in `ARCHIV.md`.
         (Datei und Server mit Samples). Arbeitsordner `D:\dev\musik-tools-boogie` (git worktree), damit
         `woerterbuch-tabelle` für den Test von PR #23 ausgecheckt bleibt
   - [ ] Test PR #24 durch Andreas (Laptop mit Ton, Schritte 0–7; Server auf 8081), danach iPad
+  - [x] ~~**Befund 1 zu PR #24**~~ kein Fehler: Andreas hatte den Server aus dem falschen Ordner gestartet (11:14). Ursprünglich: (Andreas, 27.12.2026, 11:10): Unter `http://localhost:8081/pentatonik/` (Firefox) fehlt
+        die Begleitfigur ganz: Neben den Schlagmustern (Ein Anschlag … Shuffle) steht kein „Begleitfigur“ mit „Boogie 5–6“
+        und „Boogie 5–6–♭7–6“. Laut Code auf `origin/boogie` (Zeile ~8760) stünde beides in derselben Zeile. Der Server
+        auf 8081 liefert also vermutlich nicht den Stand von `D:\dev\musik-tools-boogie` (anderer Ordner, alter Stand oder
+        Cache). Siehe Auftrag
 - **Nächster Handgriff:** Andreas: PR #24 testen (nach oder neben PR #23)
 - **Wartet auf Andreas:** Test PR #24 mit Ton
 - **Wo:** Branch `boogie` (PR #24), Ordner `D:\dev\musik-tools-boogie`; `pentatonik/index.html`, `werkzeuge/abspielen_pruefen.py`
 - **Nicht gesichert:** –
-- **Auftrag:**
+- **Auftrag:** (Chat, 27.12.2026, 11:14; ersetzt den Auftrag zu Befund 1, der sich erledigt hat) **Feste Regel für alle
+  Tests, auch künftig:** Claude Code startet die Server für einen Test selbst (richtiger Ordner bzw. Arbeitsordner,
+  richtiger Branch, eigener Port je Arbeitsordner) und beendet sie wieder, wenn der Test abgeschlossen ist oder der
+  Branch gemergt wird. Andreas startet keinen Server von Hand. Die Testanleitung nennt in Schritt 0 nur noch die
+  Adresse, die schon läuft, und woran man den richtigen Stand erkennt (hier: „Begleitfigur“ neben den
+  Schlagmustern). Laufen mehrere Server gleichzeitig (PR #23 auf 8080, PR #24 auf 8081), steht in „Wartet auf
+  Andreas“, welche Adresse zu welchem PR gehört. Die Regel bitte dauerhaft dort festhalten, wo Claude Code sie bei
+  jedem Start liest (`CLAUDE.md`), und in den offenen Testanleitungen (PR #23, PR #24) nachziehen
 - **Fragen an den Chat:**
   1. **Stufen für spätere Figuren** (für BT-1 Bass, Walking Bass): Die Figur kennt jetzt `♭3 3 4 ♭5 5 ♯5 6 ♭7 7`
      über dem Grundton, immer als Zweiklang mit dem Grundton. Eine Bassfigur braucht Einzeltöne, den Grundton
