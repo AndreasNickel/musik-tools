@@ -107,6 +107,35 @@
     "herkunft": "Versilian Studios, VSCO 2 Community Edition",
     "herkunftAdresse": "https://vis.versilstudios.net/vsco-community.html"
    }
+  },
+  {
+   "id": "bass-sparsam",
+   "instrument": "bass",
+   "stufe": "sparsam",
+   "ordner": "bass",
+   "toene": {
+    "28": "E1-41fd9172.mp3",
+    "31": "G1-fd14e6e0.mp3",
+    "34": "As1-45bdecf4.mp3",
+    "37": "Cs2-7558885c.mp3",
+    "40": "E2-6a3c1218.mp3",
+    "43": "G2-b5990f64.mp3",
+    "46": "As2-c6f79e3e.mp3",
+    "49": "Cs3-5bd48a16.mp3",
+    "52": "E3-48948266.mp3",
+    "55": "G3-4c2f27ab.mp3"
+   },
+   "bytes": 3407638,
+   "quelle": {
+    "name": "tonejs-instruments (Nicholaus P. Brosowsky)",
+    "adresse": "https://github.com/nbrosowsky/tonejs-instruments",
+    "lizenz": "CC BY 3.0",
+    "lizenzAdresse": "https://creativecommons.org/licenses/by/3.0/",
+    "commit": "622c2f1c32c8cfce4158ddc3eb26e518ddef37e5",
+    "ordner": "bass-electric",
+    "herkunft": "Karoryfer Samples (freie Bibliothek; genaue Bibliothek in der Quelle nicht genannt)",
+    "herkunftAdresse": "https://shop.karoryfer.com/"
+   }
   }
  ]
 }

@@ -281,6 +281,8 @@
   .muster-vorlagen button.on { border-color: var(--root); box-shadow: inset 0 0 0 1px var(--root); font-weight: 650; }
   .muster-raster { display: flex; flex-wrap: wrap; gap: 6px 10px; }
   .muster-raster:empty { display: none; }
+  .bass-raster .muster-zelle b { font-size: 18px; }
+  .bass-kopf { margin-top: 6px; }
   .muster-gruppe { display: flex; gap: 2px; padding-left: 6px; border-left: 2px solid var(--line); }
   .muster-zelle { display: flex; flex-direction: column; align-items: center; width: 30px; border-radius: 6px; }
   .muster-zelle i { font-style: normal; font-size: 11px; line-height: 14px; height: 14px; color: var(--muted); }
@@ -4935,7 +4937,7 @@ const TEXTE = {
            // Klänge und Urheber (Teilstufe 5a): Namensnennung der Samples, Stand des Ladens
            klaenge: 'Klänge und Urheber',
            klaengeEinleitung: 'Gitarre, E-Gitarre und Klavier klingen nach Aufnahmen echter Instrumente (Samples). Bis sie geladen sind oder wenn sie fehlen, spielt die App einen selbst erzeugten Klang.',
-           instrument: { gitarre: 'Gitarre (Akustik, Stahlsaiten)', egitarre: 'E-Gitarre', klavier: 'Klavier' },
+           instrument: { gitarre: 'Gitarre (Akustik, Stahlsaiten)', egitarre: 'E-Gitarre', klavier: 'Klavier', bass: 'E-Bass (Bassfiguren im Lied)' },
            klangStand: { geladen: 'geladen', laedt: 'wird geladen …', geholt: 'heruntergeladen, bereit ab der ersten Berührung', aus: 'noch nicht geladen (selbst erzeugter Klang)', fehlt: 'nicht verfügbar (selbst erzeugter Klang)' },
            klangZeile: (toene, mb) => `${toene} Töne, ${mb} MB`,
            klangQuelle: 'Samples', klangHerkunft: 'Aufnahmen', klangLizenz: 'Lizenz',
@@ -5094,6 +5096,17 @@ const TEXTE = {
                              boogie56: ['Boogie 5–6', 'Grundton liegt, darüber Quinte und Sexte im Wechsel – Blues und Rock\'n\'Roll'],
                              boogie5676: ['Boogie 5–6–♭7–6', 'Mit kleiner Septime: Quinte – Sexte – Septime – Sexte'] },
            figur: 'Begleitfigur',
+           // Bassfiguren (Backing Tracks, Teilstufe BT-1)
+           bass: 'Bass',
+           bassVorlagen: { ohne: ['Ohne', 'Kein Bass'],
+                           grundton: ['Grundton', 'Grundton auf jedem Schlag (Viertel)'],
+                           wechsel: ['Wechselbass', 'Grundton und Quinte darunter im Wechsel (Halbe)'],
+                           boogieA: ['Boogie A', 'Boogie über die Oktave: 1 3 5 6 8 6 5 3'],
+                           boogieB: ['Boogie B', 'Boogie bis zur Septime und zurück: 1 3 5 6 ♭7 6 5 3'] },
+           bassLegende: 'Bass, Einzeltöne: 1 Grundton · 3, 5, 7 Terz, Quinte, Septime des Akkords · 6, 8 (Oktave) und Stufen mit ♭ oder ♯ fest · u eine Oktave tiefer · – Pause (der Ton klingt weiter) · x gedämpft · > betont',
+           bassRasterAria: text => `Bassfigur: ${text}`,
+           bassStufe: w => `„${w}“ ist keine Stufe der Bassfigur (möglich: 1 bis 8, davor ♭ oder ♯, dahinter u für eine Oktave tiefer, dazu - Pause, x gedämpft, dahinter >).`,
+           bassLeer: 'Bitte mindestens eine Stufe eingeben (z. B. 1 - 5u -).',
            figurLegende: 'Zahl: Stufe über dem Grundton, zusammen mit dem Grundton gespielt (Zweiklang) · – Pause · x gedämpft · > betont',
            figurHinweis: 'Die Figur wandert mit jedem Akkord mit: Grundton als leere Saite (A, D, E), sonst gegriffen auf der E- oder A-Saite, die Stufen auf der Saite darüber. Die Töne leuchten beim Abspielen mit. Mehr dazu: ',
            figurArtikel: 'Artikel „Der Blues“, Abschnitt 6',
@@ -7471,7 +7484,7 @@ function pufferTon(ctx, { buf, rate, ab = 0 }, wann, laut, quelle = 'synth') {
 // Liste bekommen sie einen Eintrag in INSTRUMENTE und einen Knopf in der Fußleiste hinter den mitgelieferten.
 const KLANG_DATEN = 'klang/klangsaetze.json';
 const KLANG_STUFE = 'sparsam';                    // später Einstellung „Klangqualität: sparsam | hoch“
-const KLANG_DAUER = { gitarre: 3.2, egitarre: 3.2, klavier: 4 };
+const KLANG_DAUER = { gitarre: 3.2, egitarre: 3.2, klavier: 4, bass: 2.6 };
 const samples = { saetze: null, fehler: false, toene: {} };   // toene[satzId][midi] = { buf, rate: 1, ab } | 'laedt' | 'geholt' | 'fehlt'
 async function ladeKlangsaetze() {
   try {
@@ -7483,6 +7496,7 @@ async function ladeKlangsaetze() {
   eigeneKlaenge();
   zeigeKlaenge();
   ladeSatz(state.klang);
+  if (Akkordfolge.bass()) ladeSatz('bass');      // Bassfigur gewählt: Bass-Töne gleich mitladen
 }
 // eigene Klangsätze: Instrument anlegen, Knopf in die Fußleiste; gespeicherter Klang ohne Satz -> Gitarre
 const KLAENGE_FEST = ['gitarre', 'egitarre', 'klavier'];
@@ -7573,7 +7587,7 @@ function zeigeKlaenge() {
   if (samples.fehler) { box.innerHTML = `<p>${esc(E.klaengeEinleitung)}</p><p class="muted">${esc(E.klangOhne)}</p>`; return; }
   const eigene = eigeneSaetze();
   box.innerHTML = `<p>${esc(E.klaengeEinleitung)}${eigene.length ? ' ' + esc(E.klaengeEigen) : ''}</p>`
-    + [...KLAENGE_FEST, ...eigene.map(x => x.instrument)].map(instr => {
+    + [...KLAENGE_FEST, 'bass', ...eigene.map(x => x.instrument)].map(instr => {
     const satz = satzFuer(instr);
     if (!satz) return '';
     const t = Object.values(samples.toene[satz.id] || {});
@@ -7619,6 +7633,9 @@ const INSTRUMENTE = {
     anschlag: n => Array.from({ length: n }, () => ({ wann: 0, laut: Math.min(0.26, 0.7 / n) }))
   }
 };
+// E-Bass (Backing Tracks, Teilstufe BT-1): spielt nur die Bassfiguren der Folge (bassSchlag), kein Knopf in der
+// Fußleiste; Rückfall wie die Gitarre (Saite, selbst erzeugt)
+INSTRUMENTE.bass = { spiele: mitSamples('bass', saitenPuffer, 0.9, 1), anschlag: n => Array.from({ length: n }, () => ({ wann: 0, laut: 0.3 })) };
 // eigener Klang (Teilstufe 5c): Samples des eigenen Satzes, sonst wie das Instrument, nach dem er gespielt wird
 const LAUT_SAMPLE = { gitarre: [0.8, 1], egitarre: [0.85, 1], klavier: [0.8, 0.85] };
 function eigenesInstrument(id, art) {
@@ -7826,6 +7843,73 @@ function figurLesen(text, ta) {
   zellen.forEach(z => { z.ivs = ivs; });
   return rasterFuellen(zellen, ta, { figur: true, ivs });
 }
+// ================= Bassfiguren (Backing Tracks, Teilstufe BT-1) =================
+// Entwurf Stile und Grooves (Chat, 27.12.2026): Einzeltöne im Raster der Begleitfigur, je Feld eine Stufe, durch
+// Leerzeichen bzw. „|“ getrennt; - Pause (der Ton davor klingt weiter), x gedämpft (kurz, mit der Stufe davor), dahinter
+// wahlweise > (betont). Ziffern ohne Vorzeichen folgen dem Akkord: 1 Grundton (bei Akkord/Bass der Basston), 3 Terz,
+// 5 Quinte, 7 Septime des Akkords (ohne Septime die kleine); 2, 4, 6, 8 (Oktave) sind fest (Dur-Tonleiter), ebenso jede
+// Stufe mit ♭ oder ♯ (b und # gehen auch). Angehängtes u: eine Oktave tiefer (5u Quinte unter dem Grundton).
+// Die Vorlagen sind Daten: nach dem Anhören hier ändern oder ergänzen (Walking Bass vorgesehen: weitere Einträge)
+const BASSMUSTER = [
+  { id: 'ohne', text: '' },
+  { id: 'grundton', text: '1 - 1 - 1 - 1 -' },
+  { id: 'wechsel', text: '1 - - - 5u - - -' },
+  { id: 'boogieA', text: '1 3 5 6 8 6 5 3' },
+  { id: 'boogieB', text: '1 3 5 6 ♭7 6 5 3' }
+];
+const BASS_TIEFSTER = 28;                          // E1, die leere E-Saite des Basses
+const DUR_STUFE = { 1: 0, 2: 2, 3: 4, 4: 5, 5: 7, 6: 9, 7: 11, 8: 12 };
+// Text → { zellen: [{ art 'B'|'x'|'-', bass, stufe (Text), ziffer, vz '♭'|'♯'|'', tief, betont }], jeKlick, felder, bass: true }
+function bassLesen(text, taktText) {
+  const F = TEXTE.folge, ta = taktart(taktText) || taktart(TAKTART_RUECKFALL), zellen = [];
+  for (const roh of String(text).split(/[\s|]+/).filter(Boolean)) {
+    const betont = roh.endsWith('>'), w = (betont ? roh.slice(0, -1) : roh).replace(/^b/, '♭').replace(/^#/, '♯');
+    if (w === '-' || w === '–' || w === '·') { if (betont) return { fehler: F.musterVorn('>') }; zellen.push({ art: '-', bass: true }); continue; }
+    if (w === 'x' || w === 'X') {
+      const vor = [...zellen].reverse().find(z => z.art === 'B') || { stufe: '1', ziffer: 1, vz: '', tief: false };
+      zellen.push({ ...vor, art: 'x', betont });
+      continue;
+    }
+    const m = w.match(/^([♭♯]?)([1-8])(u?)$/);
+    if (!m) return { fehler: F.bassStufe(roh) };
+    zellen.push({ art: 'B', bass: true, stufe: w, vz: m[1], ziffer: +m[2], tief: !!m[3], betont });
+  }
+  if (!zellen.some(z => z.art !== '-')) return { fehler: F.bassLeer };
+  const r = rasterFuellen(zellen, ta, { bass: true });
+  return r.fehler ? r : { ...r, bass: true };
+}
+// Halbtöne einer Stufe über dem Grundton des Akkords (pick: Akkord mit tones, tiefster: Basston oder null)
+function bassIv(z, pick, tiefster) {
+  const I = new Set(pick.tones.map(t => mod12(t.iv)));
+  let iv;
+  if (z.vz) iv = DUR_STUFE[z.ziffer] + (z.vz === '♭' ? -1 : 1);
+  else if (z.ziffer === 1) iv = tiefster !== null && tiefster !== undefined ? mod12(tiefster - pick.root) : 0;
+  else if (z.ziffer === 3) iv = I.has(4) ? 4 : I.has(3) ? 3 : I.has(5) ? 5 : I.has(2) ? 2 : 4;   // sus: der Ton statt der Terz
+  else if (z.ziffer === 5) iv = I.has(7) ? 7 : I.has(6) ? 6 : I.has(8) ? 8 : 7;
+  else if (z.ziffer === 7) iv = I.has(11) ? 11 : I.has(10) ? 10 : I.has(9) && I.has(6) && I.has(3) ? 9 : 10;   // °7 bei vermindert
+  else iv = DUR_STUFE[z.ziffer];
+  return iv - (z.tief ? 12 : 0);
+}
+// Ein Feld der Bassfigur zum Akkord der Folge (liedKlang, mit Kapo klingend): Lage so tief wie möglich, aber kein Ton
+// der Figur unter E1. Ein Ton zugleich: der neue beendet den vorigen; x kurz und leiser, > lauter
+let bassKlingt = null;
+const bassProtokoll = [];                          // die letzten Basstöne { midi, stufe, art, t } (für Tests)
+function bassSchlag(zelle, wann, zd, muster) {
+  const d = liedKlang;
+  if (!state.ton || !d || !d.pick || zelle.art === '-') return;
+  ladeSatz('bass');
+  const k = Akkordfolge.zustand.kapo || 0, grund = mod12(d.pick.root + k);
+  const ivs = (muster ? muster.zellen : [zelle]).filter(z => z.art !== '-').map(z => bassIv(z, d.pick, d.tiefster));
+  let basis = BASS_TIEFSTER + mod12(grund - BASS_TIEFSTER);
+  while (basis + Math.min(...ivs) < BASS_TIEFSTER) basis += 12;
+  const midi = basis + bassIv(zelle, d.pick, d.tiefster), ctx = audio();
+  if (bassKlingt) bassKlingt.stopp(wann, 0.02);
+  const q = INSTRUMENTE.bass.spiele(midi, wann, (zelle.art === 'x' ? 0.2 : 0.34) * (zelle.betont ? 1.4 : 1));
+  if (q && zelle.art === 'x') q.stopp(wann + Math.min(0.08, zd * 0.5), 0.01);
+  bassKlingt = q && zelle.art !== 'x' ? q : null;
+  bassProtokoll.push({ midi, stufe: zelle.stufe, art: zelle.art, t: ctx ? +(ctx.currentTime + 0.02 + wann).toFixed(4) : null, quelle: q ? q.quelle : null });
+  if (bassProtokoll.length > 300) bassProtokoll.shift();
+}
 // Felder je Klick in einem Takt der Taktart ta (ein Muster aus x/4 in einem x/8-Takt: halb so viele, mindestens 1)
 function jeKlickIn(m, ta) {
   const heim = taktart(m.taktart) || taktart(TAKTART_RUECKFALL);
@@ -7938,7 +8022,7 @@ function daempfGeraeusch(ctx, wann, betont) {
   q.start(ctx.currentTime + 0.02 + wann);
 }
 // alles Klingende eines Schlagmusters ausblenden (Ende der Folge)
-function daempfeAlle() { klingend.forEach(q => q.stopp(null, 0.05)); klingend.clear(); }
+function daempfeAlle() { klingend.forEach(q => q.stopp(null, 0.05)); klingend.clear(); if (bassKlingt) bassKlingt.stopp(null, 0.05); bassKlingt = null; }
 
 // ================= Metronom und Taktgeber =================
 // Klick des Metronoms (Weiche „Instrument“, wie die Klänge oben selbst erzeugt): kurzer Ton mit schnellem Abklingen,
@@ -8265,6 +8349,12 @@ const Akkordfolge = (() => {
   const musterOk = m => m && typeof m === 'object' && typeof m.id === 'string' && typeof m.text === 'string' && typeof m.taktart === 'string'
     ? { id: m.id, text: m.text, taktart: m.taktart } : OHNE_MUSTER;
   z.muster = musterOk(z.muster);
+  // Bassfigur (BT-1): { id, text, taktart } wie das Muster; ohne = kein Bass
+  const OHNE_BASS = { id: 'ohne', text: '', taktart: RUECKFALL };
+  const bassOk = b => b && typeof b === 'object' && typeof b.id === 'string' && typeof b.text === 'string' && typeof b.taktart === 'string'
+    ? { id: b.id, text: b.text, taktart: b.taktart } : OHNE_BASS;
+  z.bass = bassOk(z.bass);
+  let bassFeldJetzt = -1;
   const sichern = () => { try { localStorage.setItem(SPEICHER, JSON.stringify(z)); } catch (e) {} };
   let app = null, d = null, lauf = null, T = null;   // d: Bedienelemente; lauf: { soll, timer } während des Abspielens; T: Texte
   let pause = null;                                  // Tipppause im Feld „Akkorde“ (Befund 3 PR #17), von der App
@@ -8276,6 +8366,35 @@ const Akkordfolge = (() => {
 
   // Schlagmuster (Umbau Stufe 5b): gelesen mit der App (eine Stelle für die Regeln), null = ohne Muster
   const musterJetzt = () => z.muster.id === 'einzeln' ? null : (r => r.fehler ? null : r)(app.musterLesen(z.muster.text, z.muster.taktart));
+  const bassJetzt = () => z.bass.id === 'ohne' || !app ? null : (r => r.fehler ? null : r)(app.bassLesen(z.bass.text, z.bass.taktart));
+  function waehleBass(v) {
+    z.bass = { id: v.id, text: v.text, taktart: v.taktart || RUECKFALL };
+    sichern();
+    if (v.id !== 'ohne') app.ladeBass();
+    zeige();
+  }
+  function markiereBass(c) {
+    bassFeldJetzt = c;
+    if (d) d.bassRaster.querySelectorAll('.muster-zelle').forEach(e => e.classList.toggle('jetzt', +e.dataset.feld === c));
+  }
+  function zeigeBass() {
+    d.bassVorlagen.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.id === z.bass.id));
+    const m = bassJetzt(), ta = app.taktart(startTaktart()) || app.taktart(RUECKFALL);
+    d.bassRaster.innerHTML = '';
+    d.bassLegende.classList.toggle('hidden', !m);
+    if (!m) return;
+    const k = app.jeKlickIn(m, ta), namen = app.zaehlNamen(ta, k);
+    d.bassRaster.setAttribute('aria-label', T.bassRasterAria(z.bass.text));
+    let gruppe = null;
+    namen.forEach((name, c) => {
+      if (c % k === 0) { gruppe = document.createElement('div'); gruppe.className = 'muster-gruppe'; d.bassRaster.appendChild(gruppe); }
+      const x = m.zellen[c % m.zellen.length], e = document.createElement('span');
+      e.className = 'muster-zelle' + (x.art === '-' ? ' luft' : '') + (x.betont ? ' betont' : '') + (c === bassFeldJetzt ? ' jetzt' : '');
+      e.dataset.feld = c;
+      e.innerHTML = `<i>${x.betont ? '>' : ''}</i><b>${x.art === '-' ? '–' : x.art === 'x' ? 'x' : x.stufe}</b><small>${name}</small>`;
+      gruppe.appendChild(e);
+    });
+  }
   function waehleMuster(v) {
     z.muster = { id: v.id, text: v.text, taktart: v.taktart || RUECKFALL };   // Vorlagen stehen im 4/4-Takt, wenn nicht anders angegeben
     musterFehler = ''; sichern();
@@ -8430,7 +8549,7 @@ const Akkordfolge = (() => {
       return { name, griff: ok ? griffName(name) : name, takt, dauer: schlaege, start, ok }; }));
   const folge = () => ({ format: 'akkordfolge', version: 3, name: z.name.trim(), grundton: z.grundton,
                          taktart: z.taktart, tempo: app.tempo(), takte: takteDaten(), moll: z.moll, deutsch: z.deutsch, kapo: z.kapo,
-                         ...(z.klein ? { klein: z.klein } : {}), ...(z.muster.id !== 'einzeln' ? { muster: z.muster } : {}) });
+                         ...(z.klein ? { klein: z.klein } : {}), ...(z.muster.id !== 'einzeln' ? { muster: z.muster } : {}), ...(z.bass.id !== 'ohne' ? { bass: z.bass } : {}) });
   // klingender Akkord zu einem gegriffenen (für den großen Namen „C (klingt D)“)
   const klingt = griff => { const a = akkorde().find(a => a.griff === griff); return a ? a.name : null; };
 
@@ -8565,7 +8684,7 @@ const Akkordfolge = (() => {
   function stopp() {
     if (!lauf) return;
     app.stoppeTakte(lauf);
-    lauf = null; feldJetzt = -1;
+    lauf = null; feldJetzt = -1; bassFeldJetzt = -1;
     if (d) zeige();
     app.folgeLeiste();                                     // Fußleiste in den anderen Einstiegen
   }
@@ -8606,7 +8725,11 @@ const Akkordfolge = (() => {
       muster: () => musterJetzt(),
       schlag: (zelle, wann, zd) => { if (lauf === ich) app.schlage(zelle, wann(), zd); },
       feld: c => { if (lauf === ich) markiereFeld(c); },
-      ende: () => { if (lauf === ich) { lauf = null; feldJetzt = -1; zeige(); app.folgeLeiste(); } }
+      // Bassfigur (BT-1): ebenfalls bei jedem Takt neu gelesen
+      bass: () => bassJetzt(),
+      bassSchlag: (zelle, wann, zd) => { if (lauf === ich) app.bassSchlag(zelle, wann(), zd); },
+      bassFeld: c => { if (lauf === ich) markiereBass(c); },
+      ende: () => { if (lauf === ich) { lauf = null; feldJetzt = -1; bassFeldJetzt = -1; zeige(); app.folgeLeiste(); } }
     });
     lauf = ich;
     zeige();
@@ -8649,6 +8772,7 @@ const Akkordfolge = (() => {
     z.klein = kleinOk(f.klein); neueFolge();
     z.erster = akkordNamen(z.text)[0] || '';
     z.muster = musterOk(f.muster);                       // Folgen von vorher: ohne Muster
+    z.bass = bassOk(f.bass);                             // Folgen von vorher: ohne Bass
     musterFehler = '';
     sichern();
     if (d) { d.text.value = z.text; d.name.value = z.name; d.hinweis.textContent = ''; d.meldung.textContent = ''; }
@@ -8726,6 +8850,9 @@ const Akkordfolge = (() => {
           <div class="err muster-fehler hidden"></div>
           <div class="muted muster-hinweis" style="font-size:13px;"></div>
           <div class="muted muster-figur hidden" style="font-size:13px;">${e(T.figurHinweis)}<a href="#" data-datei="der-blues.md">${e(T.figurArtikel)}</a></div>
+          <div class="muster-kopf bass-kopf"><span class="titel">${e(T.bass)}</span><div class="muster-vorlagen muster-bass"></div></div>
+          <div class="muster-raster bass-raster" role="img"></div>
+          <div class="muted bass-legende hidden" style="font-size:13px;">${e(T.bassLegende)}</div>
         </div>
         <div class="folge-zeile">
           <div class="ctl"><span>${e(T.name)}</span><input type="text" class="folge-name" placeholder="${e(T.namePh)}" autocomplete="off" aria-label="${e(T.nameAria)}"></div>
@@ -8744,6 +8871,7 @@ const Akkordfolge = (() => {
           taktart: q('folge-taktart'), taktartFrei: q('folge-taktart-frei'), taktartTitel: q('folge-taktart-titel'),
           musterVorlagen: q('muster-schlag'), musterFiguren: q('muster-figuren'), musterFigur: q('muster-figur'), musterRaster: q('muster-raster'), musterText: q('muster-text'),
           musterFehler: q('muster-fehler'), musterHinweis: q('muster-hinweis'), musterLegende: q('muster-legende'),
+          bassVorlagen: q('muster-bass'), bassRaster: q('bass-raster'), bassLegende: q('bass-legende'),
           km: a.eingabe.korrektur('folge', { rueckgaengig, waehleKlein }) };
     d.meldung.before(d.km.korrektur, d.km.frage);
     // Hilfe „?“ am Feld (Baustein der App), Bereich unter der Zeile
@@ -8754,6 +8882,13 @@ const Akkordfolge = (() => {
       [b.textContent, b.title] = T.musterVorlagen[v.id];
       b.onclick = () => waehleMuster(v);
       (v.figur ? d.musterFiguren : d.musterVorlagen).appendChild(b);
+    });
+    // Bassfiguren (BT-1): Vorlagen
+    a.bassmuster.forEach(v => {
+      const b = document.createElement('button'); b.className = 'btn'; b.dataset.id = v.id;
+      [b.textContent, b.title] = T.bassVorlagen[v.id];
+      b.onclick = () => waehleBass(v);
+      d.bassVorlagen.appendChild(b);
     });
     // Begleitfigur: Link in den Artikel (Rücksprung über die App)
     d.musterFigur.querySelector('a').onclick = ev => { ev.preventDefault(); if (a.zuArtikel) a.zuArtikel('der-blues.md'); };
@@ -8924,10 +9059,11 @@ const Akkordfolge = (() => {
     d.speichern.disabled = !l.length;
     ['folge-laden', 'folge-umbenennen', 'folge-loeschen'].forEach(c => d.inhalt.querySelector('.' + c).disabled = !z.gespeichert.length);
     zeigeMuster();
+    zeigeBass();
   }
   return { einbauen, zeige, stopp, spiele, setze, uebernimmText, abgleichen, verschiebe, laeuft: () => !!lauf, jetztUndNaechster, folge, akkorde, klingt, zustand: z, VORLAGEN,
            analyse, setzeTaktart, startTaktart, wiederholen: () => z.wiederholen, setzeWiederholen: an => { z.wiederholen = !!an; sichern(); },
-           muster: () => musterJetzt(), waehleMuster: id => { const v = app.schlagmuster.find(v => v.id === id); if (v) waehleMuster(v); } };
+           muster: () => musterJetzt(), bass: () => bassJetzt(), waehleBass: id => { const v = app.bassmuster.find(v => v.id === id); if (v) waehleBass(v); }, waehleMuster: id => { const v = app.schlagmuster.find(v => v.id === id); if (v) waehleMuster(v); } };
 })();
 
 // ================= Nachschlagen =================
@@ -9522,15 +9658,20 @@ Akkordfolge.einbauen($('folge'), {
           const w = wann + (pos - u) * dauer;
           Uhr.zu(w - 0.1, () => p.akkord(a.i, () => bis(w), !!m));    // Bild kurz vorher (Zeit zum Zeichnen), Anschlag genau auf dem Schlag
         });
-        if (!m) return;
-        const k = jeKlickIn(m, ta), sw = swingAn(ta);
-        for (let j = 0; j < k; j++) {
-          const c = u * k + j, zelle = m.zellen[c % m.zellen.length], w = wann + zellAnteil(j, k, sw) * dauer;
-          // Pendelregel: x auf einem „und“ (ungerades Feld) ist ein Aufschlag
-          const z = zelle.art === 'x' && k > 1 && j % 2 ? { ...zelle, richtung: 'U' } : zelle;
-          if (zelle.art !== '-') Uhr.zu(w - 0.08, () => p.schlag(z, () => bis(w), dauer / k));
-          if (p.feld) Uhr.zu(w, () => p.feld(c));
-        }
+        // Schlagmuster bzw. Begleitfigur der Gitarre und Bassfigur (BT-1) im selben Raster: je Feld kurz vorher
+        // anschlagen, genau zur Zeit die Anzeige
+        const mb = p.bass ? p.bass() : null;
+        [[m, p.schlag, p.feld], [mb, p.bassSchlag, p.bassFeld]].forEach(([mu, schlag, feld]) => {
+          if (!mu) return;
+          const k = jeKlickIn(mu, ta), sw = swingAn(ta);
+          for (let j = 0; j < k; j++) {
+            const c = u * k + j, zelle = mu.zellen[c % mu.zellen.length], w = wann + zellAnteil(j, k, sw) * dauer;
+            // Pendelregel (Gitarre): x auf einem „und“ (ungerades Feld) ist ein Aufschlag
+            const z = !mu.bass && zelle.art === 'x' && k > 1 && j % 2 ? { ...zelle, richtung: 'U' } : zelle;
+            if (zelle.art !== '-') Uhr.zu(w - 0.08, () => schlag(z, () => bis(w), dauer / k));
+            if (feld) Uhr.zu(w, () => feld(c));
+          }
+        });
       },
       ende: () => p.ende()
     };
@@ -9544,6 +9685,11 @@ Akkordfolge.einbauen($('folge'), {
   jeKlickIn: (m, ta) => jeKlickIn(m, ta),
   zaehlNamen: (ta, k) => zaehlNamen(ta, k),
   schlage: (zelle, wann, zd) => schlage(zelle, wann, zd),
+  // Bassfiguren (BT-1): Vorlagen, lesen, ein Feld spielen, Töne laden
+  bassmuster: BASSMUSTER,
+  bassLesen: (text, ta) => bassLesen(text, ta),
+  bassSchlag: (zelle, wann, zd) => bassSchlag(zelle, wann, zd, Akkordfolge.bass()),
+  ladeBass: () => ladeSatz('bass'),
   setzeShuffle: an => { state.shuffle = !!an; render(); },
   tonAn: () => state.ton,
   aktuellerName: () => state.lied.cName,

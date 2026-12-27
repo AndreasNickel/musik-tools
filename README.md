@@ -464,6 +464,24 @@ aufklappbarer Bereich im Reiter „Akkorde“.
   hat, bleibt dessen Punkt) und leuchten beim Abspielen mit; darunter ein Hinweis mit Link auf den
   Artikel. Klavier: derselbe Zweiklang (linke Hand). Gespeichert wie ein Schlagmuster (`muster.id`
   `boogie56`, `boogie5676` oder `eigen`).
+- **Bass** (Backing Tracks, Teilstufe BT-1, in jeder Ansichtsstufe): eine eigene Zeile unter dem
+  Schlagmuster mit den Vorlagen „Ohne“ (Standard), „Grundton“ (`1 - 1 - 1 - 1 -`, Viertel),
+  „Wechselbass“ (`1 - - - 5u - - -`, Grundton und Quinte darunter als Halbe), „Boogie A“ (`1 3 5 6 8 6 5 3`,
+  über die Oktave) und „Boogie B“ (`1 3 5 6 ♭7 6 5 3`, bis zur Septime). Die Figur spielt der **E-Bass**
+  (eigener Klangsatz, kein Knopf in der Fußleiste) als Einzeltöne zusätzlich zu Schlagmuster bzw.
+  Begleitfigur der Gitarre, im selben Raster, gerade und Shuffle, und läuft wie die Folge in jedem
+  Einstieg weiter. **Schreibweise** (Entwurf Stile und Grooves, Chat 27.12.2026): je Feld eine Stufe;
+  Ziffern ohne Vorzeichen **folgen dem Akkord**: `1` Grundton (bei Akkord/Bass wie C/E der Basston),
+  `3` Terz (bei Am also C, bei A C♯; bei sus der 4. bzw. 2. Ton), `5` Quinte (bei vermindert ♭5, bei
+  übermäßig ♯5), `7` Septime des Akkords (maj7: große, °7: verminderte, ohne Septime die kleine);
+  `2`, `4`, `6`, `8` (Oktave) und jede Stufe mit `♭`/`♯` (auch `b`/`#`) sind fest; angehängtes `u`
+  eine Oktave tiefer (`5u`); `-` Pause (der Ton davor klingt weiter), `x` gedämpft (kurz), `>` betont.
+  **Lage:** so tief wie möglich, aber kein Ton der Figur unter E1 (leere E-Saite): A7 mit „Boogie A“
+  A1 C♯2 E2 F♯2 A2, E mit „Wechselbass“ E2 und H1. Bei Kapo klingend wie die Gitarre; ein neuer Ton
+  beendet den vorigen. Über der Zeile ein eigenes Raster mit den Stufen, das beim Abspielen mitläuft.
+  Die Vorlagen sind Daten (`BASSMUSTER`): nach dem Anhören dort ändern; Walking Bass ist vorgesehen
+  (weitere Einträge). Eine eigene Eingabe gibt es für den Bass noch nicht. Gespeichert mit der Folge
+  (`bass`).
 - **Speichern:** Name eingeben, „Speichern“ (gleicher Name: Rückfrage vor dem Überschreiben); mit
   Tonart, Schreibweise, Kapo, Taktart, Tempo und Schlagmuster. „Gespeichert“ wählt eine Folge: „Laden“ (setzt auch das Tempo),
   „Umbenennen“ (neuer Name ins Feld „Name“), „Löschen“ (mit Rückfrage).
@@ -495,7 +513,8 @@ aufklappbarer Bereich im Reiter „Akkorde“.
   was ein einzelner Kleinbuchstabe heißt; fehlt = noch nicht gefragt (Dur), `muster` (wahlweise, seit
   Stufe 5b): Schlagmuster der Folge mit Vorlage (`id`: `viertel`, `pop`, `rock`, `reggae`, `funk`,
   `walzer`, `shuffle`, die Begleitfiguren `boogie56`, `boogie5676` oder `eigen`), `text` in der Schreibweise der Eingabe und `taktart`, für die es
-  geschrieben ist; fehlt = „Ein Anschlag“ (auch bei Folgen von vorher). Folgen ohne `deutsch` (von
+  geschrieben ist; fehlt = „Ein Anschlag“ (auch bei Folgen von vorher), `bass` (wahlweise, seit BT-1):
+  Bassfigur mit `id` (`grundton`, `wechsel`, `boogieA`, `boogieB`), `text` und `taktart`; fehlt = ohne Bass. Folgen ohne `deutsch` (von
   vor dieser Version) gelten als in der Schreibweise der App und werden beim Laden einmal sauber
   geschrieben. Der Eintrag `akkordfolgen-v1` enthält dazu den Arbeitsstand (`text`, `grundton`,
   `moll`, `deutsch`, `kapo`, `taktart`, `klein`, `muster`, `erster` (erster Akkord, aus dem die Tonart zuletzt bestimmt wurde), `name`,
@@ -631,7 +650,8 @@ läuft über die Instrumente (siehe „Weichen“). Die Tonhöhe ergibt sich aus
     restrictions“, https://theremin.music.uiowa.edu/MIS.html); E-Gitarre **Karoryfer** (welche
     Bibliothek, nennt die Quelle nicht; die freien Karoryfer-Bibliotheken stehen unter CC0 bzw.
     CC BY 3.0, beide erlauben die Nutzung mit Namensnennung; **offen:** genaue Bibliothek, Frage an
-    Andreas im PR); Klavier **Versilian Studios**, VSCO 2 Community Edition.
+    Andreas im PR); Klavier **Versilian Studios**, VSCO 2 Community Edition; E-Bass (BT-1, Ordner
+    `bass-electric`, E1 … G3, geprüft am 27.12.2026) ebenfalls **Karoryfer**, wie die E-Gitarre.
   - Nicht genutzt: Salamander Grand Piano. Anders als im Block „Umbau Stufe 5“ notiert ist es
     nicht gemeinfrei, sondern steht unter CC BY 3.0 (https://sfzinstruments.github.io/pianos/salamander);
     die Klavier-Samples aus tonejs-instruments genügen für „sparsam“.
@@ -790,7 +810,7 @@ Neue Versionen lädt die App bei Internetverbindung im Hintergrund und übernimm
 | `../docs/anforderungen.md` | Personen, Anforderungen und Grundgerüst der Oberfläche (Umbau in Stufen) |
 | `../werkzeuge/akkordtypen_einbauen.py` | kopiert `docs/akkordtypen.md`, `docs/skalen.md`, `docs/griffe-gaengig.md` und `docs/wissen/*.md` unverändert in `index.html` (Blöcke `mdAkkordtypen`, `mdSkalen`, `mdGriffe`, `mdWissen`); prüft vorher die Artikel auf interne Verweise (`docs/`, `.py`, `STAND`, „Chat“, `.md`-Dateien, die kein Artikel sind; Adressen ausgenommen) und meldet sie mit Datei und Zeile (Exitcode 1, eingebettet wird trotzdem; Befund 4); ebenso ``` mitten in einer Zeile und Codeblöcke ohne schließendes ``` (Befund 1 zu PR #22); `--pruefen` prüft nur |
 | `../werkzeuge/hilfe_pruefen.py` | prüft die Beispiele der Hilfe „?“ (`TEXTE.hilfe`) gegen die App selbst: öffnet `index.html` unsichtbar in Edge, gibt jedes Beispiel in das echte Feld ein (Folge: ganze Zeile; Akkordname: jedes Beispiel einzeln; Schlagmuster: jedes Beispiel ganz, gelesen mit `musterLesen`), bestätigt mit Enter und meldet, was die App nicht lesen kann (Exitcode 1); stellt außerdem jeden Artikel dar wie die App und meldet ``` im Ergebnis bzw. Codeblöcke, die nicht als Block erscheinen (Befund 1 zu PR #22); nach jeder Änderung an der Hilfe oder an der Akkorderkennung ausführen (Antwort 6 des Chats, 21.12.2026) |
-| `../werkzeuge/abspielen_pruefen.py` | prüft die Abspielknöpfe mit echten Mausklicks: öffnet `index.html` unsichtbar in Edge und klickt je Klang (Gitarre, E-Gitarre, Klavier) „▶ Anschlag“, „▶ Ton für Ton“, „▶ Skala“, einen Punkt auf dem Griffbrett und „▶ Folge abspielen“ (Vorlage „12-Takt-Blues“, einmal mit „Ein Anschlag“, einmal mit dem Schlagmuster „Pop“: Ab- und Aufschläge, einmal mit der Begleitfigur „Boogie 5–6–♭7–6“: Zweiklänge A + E …, Töne der Figur im Griffbild) an; geprüft wird, dass Töne mit dem gewählten Klang im Protokoll der App landen und kein Skriptfehler auftritt (wie es klingt, prüft es nicht); Exitcode 1, wenn ein Knopf nicht spielt. Statt des Pfads geht eine Adresse (`http://localhost:8080/pentatonik/`): dann prüft es auch die eigenen Klänge der Fußleiste |
+| `../werkzeuge/abspielen_pruefen.py` | prüft die Abspielknöpfe mit echten Mausklicks: öffnet `index.html` unsichtbar in Edge und klickt je Klang (Gitarre, E-Gitarre, Klavier) „▶ Anschlag“, „▶ Ton für Ton“, „▶ Skala“, einen Punkt auf dem Griffbrett und „▶ Folge abspielen“ (Vorlage „12-Takt-Blues“, einmal mit „Ein Anschlag“, einmal mit dem Schlagmuster „Pop“: Ab- und Aufschläge, einmal mit der Begleitfigur „Boogie 5–6–♭7–6“: Zweiklänge A + E …, Töne der Figur im Griffbild, einmal mit der Bassfigur „Boogie A“: Basstöne A1 C♯2 E2 F♯2 A2, über einen Server als Sample) an; geprüft wird, dass Töne mit dem gewählten Klang im Protokoll der App landen und kein Skriptfehler auftritt (wie es klingt, prüft es nicht); Exitcode 1, wenn ein Knopf nicht spielt. Statt des Pfads geht eine Adresse (`http://localhost:8080/pentatonik/`): dann prüft es auch die eigenen Klänge der Fußleiste |
 | `../werkzeuge/eigene_klaenge.py` | baut eigene Aufnahmen aus `samples-roh/` als Klangsatz ein (Töne finden, Anzahl und Tonhöhe prüfen, schneiden, normalisieren, mit ffmpeg in MP3; Satz in `klangsaetze.json`); `--toene E2,E4,E5` für den Probeeinbau, `--name`, `--art`, `--notiz`, `--nur-pruefen` (nichts schreiben); löscht nichts; `--selbsttest` prüft das Werkzeug mit erzeugten Test-Aufnahmen (Tonnamen, drei und 16 Töne, falsche Anzahl, falsche Reihenfolge, Verstimmung, Tonhöhe nach MP3) |
 | `../werkzeuge/klang_holen.py` | holt die Samples von tonejs-instruments (fester Commit), ein Ton je kleiner Terz je Instrument, prüft MP3 und legt sie mit Prüfsumme im Namen in `pentatonik/klang/<Satz>/` ab; schreibt `klangsaetze.json` (eigene Sätze bleiben stehen); holt nur Fehlendes, löscht nichts (meldet überzählige Dateien); `--pruefen` prüft JSON und Dateien (Exitcode 1) |
 | `../werkzeuge/griffe_pruefen.py` | prüft `docs/griffe-gaengig.md` (jeder Griff ergibt die Töne seines Akkords, weggelassene reine Quinte erlaubt; Finger passen zu den Bünden, auch bei den anderen Fingersätzen im Hinweis; Barré ohne Leersaite darunter); läuft beim Einbauen mit, meldet statt still zu korrigieren (Exitcode 1) |
@@ -940,3 +960,13 @@ Lage); „▶ Skala“ und „▶ Anschlag“ halten sie an (Anschlag spielt dan
 draußen: Zweiklänge mit Saite und Bund; Ende ohne „Wiederholen“ draußen blendet „■ Stopp“ aus;
 Fußleiste bei 390 und 1280 px; keine Skriptfehler; `abspielen_pruefen.py` 21 von 21,
 `hilfe_pruefen.py` alle Beispiele lesbar.
+
+Bass BT-1 (27.12.2026, Edge automatisch, echte Mausklicks): fünf Knöpfe „Ohne … Boogie B“; 12-Takt-Blues
+in A bei Tempo 120: „Boogie A“ A1 C♯2 E2 F♯2 A2 F♯2 E2 C♯2 im Achtelabstand 0,25 s, „Boogie B“ mit G2 als
+♭7, „Grundton“ Viertel, „Wechselbass“ A1 und E1 als Halbe; Stufen nach dem Akkord (Am: 3 = C, A: 3 = C♯,
+H°: 5 = F, Amaj7: 7 = G♯, H°7: 7 = A♭, 6 fest); E-Wechselbass E2 und H1, C/E mit E als 1; Shuffle 2 : 1,
+Kapo 2 klingt wie die Folge; zusammen mit dem Schlagmuster „Pop“; läuft in „Griffbrett lernen“ weiter;
+bleibt nach Neuladen und wird mit der Folge gespeichert; Raster bei 390 und 1280 px, in „Einfach“;
+über den lokalen Server spielt der Bass als Sample (Klänge und Urheber: „E-Bass … geladen“);
+`abspielen_pruefen.py` 24 von 24 (Datei und Server), `klang_holen.py --pruefen` ohne Fehler,
+`hilfe_pruefen.py` alle Beispiele lesbar; keine Skriptfehler.
