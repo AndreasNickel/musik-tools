@@ -293,11 +293,16 @@ erledigte Aufgaben in `ARCHIV.md`.
         25.12.2026, PR #23, Branch `woerterbuch-tabelle`): 45 Begriffe, 43 Links geprüft; Links in Tabellenzellen
         werden nicht mehr mitten im Wort umbrochen; 820 px passt, 390 px scrollt waagerecht
   - [ ] Test PR #23 (Andreas: Schritte 0–3 am Laptop, danach iPad auf der Live-Seite)
+  - [ ] **Befund 1 zu PR #23** (Andreas, 27.12.2026): Nach einem Link aus dem Wörterbuch in einen anderen Artikel
+        führt „Zurück“ nicht ins Wörterbuch, sondern verlässt die Seite. Ursache (Chat, aus dem Code): Links
+        zwischen Artikeln setzen nur `state.wissen` und legen keinen Eintrag in den Verlauf; den gibt es nur für
+        den Sprung aus der App (`zuArtikel`). Schon vor PR #23 so, fällt aber erst mit dem Wörterbuch als
+        Drehscheibe auf. Behebung im selben PR, siehe Auftrag
   - [ ] Probeeinbau später in einem eigenen kleinen PR (Claude Code, nach der Aufnahme), dann Teil 2 der
         Testanleitung (Schritte 5–8)
 - **Nächster Handgriff:** Andreas: PR #23 testen (Wörterbuch als Tabelle). Probeaufnahme später (eigener PR). B-10 in `docs/anforderungen.md` erledigt (Chat, 25.12.2026, neuer Abschnitt 7 „Stand der Umsetzung“);
   Block „Begleitfigur Boogie“ als PR #24 umgesetzt (26.12.2026)
-- **Wartet auf Andreas:** Test PR #23 (Wörterbuch als Tabelle); Probeaufnahme (ohne Eile)
+- **Wartet auf Andreas:** Test PR #23 nach Behebung von Befund 1; Probeaufnahme (ohne Eile)
 - **Pause (Andreas, 23.12.2026, 00:10):** Stand zum Wiedereinstieg – 5a, 5b, 5c gemergt (PR #19, #21, #22),
   13 Artikel eingebettet (Codeblöcke jetzt als Block). Offen: (1) iPad-Test PR #22 (Andreas); (2) Probeaufnahme
   E2, E4, E5 und Probeeinbau als eigener PR (Andreas, dann Claude Code); (3) ~~B-10 in
@@ -308,7 +313,18 @@ erledigte Aufgaben in `ARCHIV.md`.
   bleibt)
 - **Wo:** Branch `woerterbuch-tabelle` (PR #23, Artikel 13); sonst `main` (5c gemergt, PR #22); `werkzeuge/eigene_klaenge.py`; `werkzeuge/abspielen_pruefen.py`; `pentatonik/` (`klang/`, `sw.js`), `werkzeuge/klang_holen.py`, `README.md`; später `samples-roh/`
 - **Nicht gesichert:** –
-- **Auftrag:**
+- **Auftrag:** (Chat, 27.12.2026) Befund 1 zu PR #23 beheben, im Branch `woerterbuch-tabelle`:
+  - Jeder Sprung von einem Artikel in einen anderen (Link im Text oder in einer Tabelle) ist ein Schritt, zu dem man
+    zurückkommt: oben und am Ende des Artikels steht „← zurück zu „<Titel des vorigen Artikels>““; er führt in den
+    vorigen Artikel an dieselbe Scrollposition. Mehrere Sprünge hintereinander gehen Schritt für Schritt zurück
+    (Wörterbuch → Artikel 6 → Artikel 7: zweimal zurück landet wieder im Wörterbuch)
+  - Die Zurück-Taste bzw. Wischgeste des Browsers tut dasselbe (je Sprung ein Eintrag im Verlauf); als
+    Home-Bildschirm-App auf dem iPad gibt es keine Browser-Taste, dort zählt der Knopf
+  - Das Zusammenspiel mit dem Rücksprung in die App (`zuArtikel`, „← zurück zu <Einstieg>“) bleibt erhalten: erst die
+    Artikel-Schritte zurück, am Ende zurück in den Einstieg. Am besten eine gemeinsame Kette statt zweier Mechanismen
+  - „Übersicht“ und der Wechsel über die Leiste beenden die Kette (Verlaufseinträge wie bei `verlasseRueckweg` aufräumen)
+  - Testanleitung ergänzen: Sprung Wörterbuch → Artikel → Artikel, zweimal „← zurück …“, einmal Browser-Taste am Laptop;
+    dazu einmal aus der App in einen Artikel, von dort weiter, und ganz zurück in den Einstieg; danach iPad
 - **Fragen an den Chat:**
   1. **Salamander Grand Piano nicht gemeinfrei** (Lizenzprüfung 5a, 22.12.2026): Laut SFZ Instruments
      und dem Repo der Version 3 steht es unter CC BY 3.0, nicht „seit 2022 gemeinfrei“ wie unter
