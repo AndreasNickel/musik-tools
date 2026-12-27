@@ -319,6 +319,9 @@
                  overflow-x: auto; white-space: pre; font-size: 13px; line-height: 1.4; }
   .artikel pre code { font-family: ui-monospace, Menlo, Consolas, monospace; }
   .artikel a { color: var(--blue); overflow-wrap: anywhere; }
+  /* In Tabellen keine Wörter zerschneiden (Wörterbuch, Spalte „Mehr dazu“): Spalte so breit wie das längste Wort,
+     die Tabelle scrollt bei Bedarf waagerecht */
+  .artikel td a { overflow-wrap: normal; }
   .zurueck { margin: 0 0 10px; min-height: 44px; touch-action: manipulation; }
   .artikel-knoepfe { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
   .artikel-knoepfe .zurueck { margin: 0; }
@@ -4778,140 +4781,57 @@ Stolpersteine in Abschnitt 4 und die Hinweise zur App.
 *Nachschlagewerk Musiktheorie · Artikel 13 · Stand: 23.12.2026 · mit Quellen*
 
 Die wichtigsten Fachwörter aus dem Nachschlagewerk, kurz und in Alltagssprache erklärt – wo es
-geht, mit Bezug zur Gitarre. Der Pfeil → nennt den Artikel, in dem das Wort ausführlich vorkommt.
+geht, mit Bezug zur Gitarre. Die rechte Spalte nennt den Artikel, in dem das Wort ausführlich vorkommt.
 
 ---
 
-**Akkord** – Drei oder mehr verschiedene Töne gleichzeitig. Auf der Gitarre: ein Griff, bei dem
-mehrere Saiten zusammen klingen. → [Wie ein Akkord gebaut ist](wie-ein-akkord-gebaut-ist.md)
-
-**Akkordsymbol** – Die Kurzschrift für einen Akkord, z. B. `Am7` oder `C/E`. Sie sagt, welche Töne
-dazugehören, aber nicht, wie man greift.
-
-**Arpeggio** – Ein Akkord, dessen Töne einzeln nacheinander gespielt werden statt gleichzeitig.
-In der App: „Ton für Ton“.
-
-**Backbeat** – Die Betonung auf den Schlägen 2 und 4 im 4/4-Takt, typisch für Rock und Pop (meist die
-Snare-Trommel). → [Rhythmus und Groove](rhythmus-und-groove.md)
-
-**Barré** – Ein Griff, bei dem der Zeigefinger quer über mehrere oder alle Saiten drückt, wie ein
-beweglicher Sattel. Beispiel: F-Dur im 1. Bund.
-
-**Basston** – Der tiefste Ton eines Akkords. In `C/E` steht er nach dem Schrägstrich.
-
-**Bund** – Ein Feld auf dem Gitarrenhals zwischen zwei Metallstäbchen. Ein Bund höher = ein Halbton
-höher.
-
-**Cent** – Maß für sehr kleine Tonabstände: ein Halbton (ein Bund) hat 100 Cent. Das Stimmgerät zeigt
-Abweichungen in Cent. → [Stimmung und Klang](stimmung-und-klang.md)
-
-**Dominante** – Der Akkord auf der 5. Stufe der Tonleiter (in C-Dur G bzw. G7). Er klingt nach
-Spannung und will zurück zur Tonika. → [Wie Akkorde zusammenspielen](wie-akkorde-zusammenspielen.md)
-
-**Dur und Moll** – Die zwei Tongeschlechter. Dur klingt meist hell, Moll weicher und dunkler. Der
-Unterschied liegt in der Terz: groß bei Dur, klein bei Moll.
-
-**Flageolett** – Ein Oberton, den man auf der Gitarre hört, wenn man die Saite nur leicht berührt
-(z. B. über dem 12. Bund) statt sie zu drücken. → [Stimmung und Klang](stimmung-und-klang.md)
-
-**Frequenz** – Wie oft eine Saite pro Sekunde schwingt, gemessen in Hertz (Hz). Höhere Frequenz =
-höherer Ton.
-
-**Ganzton / Halbton** – Ein Halbton ist der kleinste Schritt (auf der Gitarre ein Bund), ein Ganzton
-zwei Halbtöne (zwei Bünde). → [Intervalle](intervalle.md)
-
-**Groove** – Das Gefühl, bei einer Musik mitwippen zu wollen; entsteht, wenn Rhythmus und Betonung gut
-zusammenpassen. → [Rhythmus und Groove](rhythmus-und-groove.md)
-
-**Grundton** – Der Ton, nach dem ein Akkord oder eine Tonleiter benannt ist (bei Am das A). Bei einer
-Tonart: der Ton, auf dem die Musik zur Ruhe kommt.
-
-**Intervall** – Der Abstand zwischen zwei Tönen, z. B. Terz oder Quinte. → [Intervalle](intervalle.md)
-
-**Kadenz** – Eine kurze Akkordfolge, die eine Tonart deutlich macht und abschließt, z. B. C – F – G – C.
-→ [Wie Akkorde zusammenspielen](wie-akkorde-zusammenspielen.md)
-
-**Kapodaster (Kapo)** – Eine Klemme, die alle Saiten in einem Bund herunterdrückt; die Gitarre klingt
-dann höher, die Griffe bleiben gleich. → [Kapo und Transponieren](kapo-und-transponieren.md)
-
-**Konsonanz / Dissonanz** – Töne, die ruhig miteinander verschmelzen (Konsonanz), oder die sich
-reiben und nach Auflösung verlangen (Dissonanz). → [Stimmung und Klang](stimmung-und-klang.md)
-
-**Lage** – Ein Bereich des Griffbretts, z. B. „offene Lage“ (die ersten Bünde mit leeren Saiten) oder
-„5. Lage“ (die Hand liegt um den 5. Bund).
-
-**Leitereigen** – Ein Akkord ist leitereigen, wenn er nur Töne der Tonleiter enthält. In C-Dur sind
-das C, Dm, Em, F, G, Am und H°.
-
-**Leitton** – Der Ton einen Halbton unter dem Grundton (in C-Dur das H). Er „zieht“ hörbar nach oben
-zum Grundton.
-
-**Modulation** – Ein Lied wechselt dauerhaft in eine andere Tonart.
-→ [Geliehene Akkorde und Modulation](geliehene-akkorde-und-modulation.md)
-
-**Oberton (Teilton)** – Leise Töne, die über jedem gespielten Ton mitklingen und seine Klangfarbe
-bestimmen. → [Stimmung und Klang](stimmung-und-klang.md)
-
-**Oktave** – Der Abstand zu einem Ton mit gleichem Namen, aber höher oder tiefer (zwölf Bünde). Der
-obere Ton schwingt doppelt so schnell.
-
-**Parallele** – Die Moll-Tonart mit denselben Tönen wie eine Dur-Tonart (zu C-Dur: a-Moll) und
-umgekehrt. → [Tonleitern und Tonarten](tonleitern-und-tonarten.md)
-
-**Pentatonik** – Eine Tonleiter aus fünf Tönen; mit ihr klingt fast nichts falsch. Grundlage vieler
-Gitarrensoli. → [Tonleitern und Tonarten](tonleitern-und-tonarten.md)
-
-**Quinte** – Das Intervall von sieben Halbtönen (sieben Bünde), z. B. C – G. Nach der Oktave der am
-besten verschmelzende Zusammenklang. → [Intervalle](intervalle.md)
-
-**Quintenzirkel** – Die zwölf Tonarten im Kreis angeordnet, jeweils eine Quinte auseinander. Nachbarn
-im Kreis haben fast dieselben Töne. → [Tonleitern und Tonarten](tonleitern-und-tonarten.md)
-
-**Riff** – Eine kurze, einprägsame Tonfolge, die immer wieder gespielt wird.
-
-**Schlagmuster** – Die Folge von Ab- und Aufschlägen, mit der man einen Akkord rhythmisch anschlägt,
-z. B. `D DU UDU`. → [Rhythmus und Groove](rhythmus-und-groove.md)
-
-**Septime** – Das Intervall von zehn (kleine Septime) oder elf (große Septime) Halbtönen. Macht aus
-einem Dreiklang einen Septakkord, z. B. G7. → [Wie ein Akkord gebaut ist](wie-ein-akkord-gebaut-ist.md)
-
-**Shuffle** – Eine Spielweise, bei der von zwei Achteln das erste lang und das zweite kurz ist
-(„da—da, da—da“). Typisch für Blues. → [Der Blues](der-blues.md)
-
-**Stufe** – Die wievielte Note der Tonleiter ein Ton ist, als römische Zahl geschrieben (I, II, III …).
-In C-Dur: I = C, IV = F, V = G. Großer Vorteil: Akkordfolgen gelten so in jeder Tonart.
-→ [Typische Akkordfolgen](typische-akkordfolgen.md)
-
-**Subdominante** – Der Akkord auf der 4. Stufe (in C-Dur F). Klingt nach Bewegung weg vom Zuhause.
-
-**Synkope** – Eine Betonung an einer Stelle, an der man keine erwartet, meist auf einem „und“.
-→ [Rhythmus und Groove](rhythmus-und-groove.md)
-
-**Takt** – Eine Gruppe von Schlägen, die sich wiederholt, z. B. vier Schläge im 4/4-Takt.
-→ [Taktarten](taktarten.md)
-
-**Terz** – Das Intervall von drei (kleine Terz) oder vier (große Terz) Halbtönen. Entscheidet, ob
-ein Akkord Dur oder Moll ist. → [Intervalle](intervalle.md)
-
-**Tonart** – Eine Tonleiter mit festem Zuhause, z. B. G-Dur oder e-Moll. Sagt, welche Töne und
-Akkorde ein Lied vor allem benutzt. → [Tonleitern und Tonarten](tonleitern-und-tonarten.md)
-
-**Tonika** – Der Akkord auf dem Grundton der Tonart (in C-Dur C). Klingt nach Zuhause und Ruhe.
-
-**Transponieren** – Ein Lied in eine andere Tonart verschieben, indem man alle Akkorde um gleich viele
-Halbtöne höher oder tiefer setzt. → [Kapo und Transponieren](kapo-und-transponieren.md)
-
-**Triole** – Drei gleich lange Töne in der Zeit, in der sonst zwei stehen.
-→ [Rhythmus und Groove](rhythmus-und-groove.md)
-
-**Tritonus** – Das Intervall von sechs Halbtönen (drei Ganztöne), z. B. H – F. Klingt besonders
-unruhig und steckt in jedem Dominantseptakkord. → [Intervalle](intervalle.md)
-
-**Umkehrung** – Ein Akkord, bei dem nicht der Grundton, sondern ein anderer Akkordton unten liegt,
-z. B. C/E. → [Wie ein Akkord gebaut ist](wie-ein-akkord-gebaut-ist.md)
-
-**Vorzeichen** – Die ♯ oder ♭ am Anfang jeder Notenzeile. Sie sagen, welche Töne in der Tonart erhöht
-oder erniedrigt sind. → [Tonleitern und Tonarten](tonleitern-und-tonarten.md)
+| Begriff | Erklärung | Mehr dazu |
+|---|---|---|
+| **Akkord** | Drei oder mehr verschiedene Töne gleichzeitig. Auf der Gitarre: ein Griff, bei dem mehrere Saiten zusammen klingen. | [Wie ein Akkord gebaut ist](wie-ein-akkord-gebaut-ist.md) |
+| **Akkordsymbol** | Die Kurzschrift für einen Akkord, z. B. `Am7` oder `C/E`. Sie sagt, welche Töne dazugehören, aber nicht, wie man greift. | [Wie ein Akkord gebaut ist](wie-ein-akkord-gebaut-ist.md) |
+| **Arpeggio** | Ein Akkord, dessen Töne einzeln nacheinander gespielt werden statt gleichzeitig. In der App: „Ton für Ton“. | [Taktarten](taktarten.md) |
+| **Backbeat** | Die Betonung auf den Schlägen 2 und 4 im 4/4-Takt, typisch für Rock und Pop (meist die Snare-Trommel). | [Rhythmus und Groove](rhythmus-und-groove.md) |
+| **Barré** | Ein Griff, bei dem der Zeigefinger quer über mehrere oder alle Saiten drückt, wie ein beweglicher Sattel. Beispiel: F-Dur im 1. Bund. | [Kapo und Transponieren](kapo-und-transponieren.md) |
+| **Basston** | Der tiefste Ton eines Akkords. In `C/E` steht er nach dem Schrägstrich. | [Wie ein Akkord gebaut ist](wie-ein-akkord-gebaut-ist.md) |
+| **Bund** | Ein Feld auf dem Gitarrenhals zwischen zwei Metallstäbchen. Ein Bund höher = ein Halbton höher. | [Intervalle](intervalle.md) |
+| **Cent** | Maß für sehr kleine Tonabstände: ein Halbton (ein Bund) hat 100 Cent. Das Stimmgerät zeigt Abweichungen in Cent. | [Stimmung und Klang](stimmung-und-klang.md) |
+| **Dominante** | Der Akkord auf der 5. Stufe der Tonleiter (in C-Dur G bzw. G7). Er klingt nach Spannung und will zurück zur Tonika. | [Wie Akkorde zusammenspielen](wie-akkorde-zusammenspielen.md) |
+| **Dur und Moll** | Die zwei Tongeschlechter. Dur klingt meist hell, Moll weicher und dunkler. Der Unterschied liegt in der Terz: groß bei Dur, klein bei Moll. | [Tonleitern und Tonarten](tonleitern-und-tonarten.md) |
+| **Flageolett** | Ein Oberton, den man auf der Gitarre hört, wenn man die Saite nur leicht berührt (z. B. über dem 12. Bund) statt sie zu drücken. | [Stimmung und Klang](stimmung-und-klang.md) |
+| **Frequenz** | Wie oft eine Saite pro Sekunde schwingt, gemessen in Hertz (Hz). Höhere Frequenz = höherer Ton. | [Stimmung und Klang](stimmung-und-klang.md) |
+| **Ganzton / Halbton** | Ein Halbton ist der kleinste Schritt (auf der Gitarre ein Bund), ein Ganzton zwei Halbtöne (zwei Bünde). | [Intervalle](intervalle.md) |
+| **Groove** | Das Gefühl, bei einer Musik mitwippen zu wollen; entsteht, wenn Rhythmus und Betonung gut zusammenpassen. | [Rhythmus und Groove](rhythmus-und-groove.md) |
+| **Grundton** | Der Ton, nach dem ein Akkord oder eine Tonleiter benannt ist (bei Am das A). Bei einer Tonart: der Ton, auf dem die Musik zur Ruhe kommt. | [Tonleitern und Tonarten](tonleitern-und-tonarten.md) |
+| **Intervall** | Der Abstand zwischen zwei Tönen, z. B. Terz oder Quinte. | [Intervalle](intervalle.md) |
+| **Kadenz** | Eine kurze Akkordfolge, die eine Tonart deutlich macht und abschließt, z. B. C – F – G – C. | [Wie Akkorde zusammenspielen](wie-akkorde-zusammenspielen.md) |
+| **Kapodaster (Kapo)** | Eine Klemme, die alle Saiten in einem Bund herunterdrückt; die Gitarre klingt dann höher, die Griffe bleiben gleich. | [Kapo und Transponieren](kapo-und-transponieren.md) |
+| **Konsonanz / Dissonanz** | Töne, die ruhig miteinander verschmelzen (Konsonanz), oder die sich reiben und nach Auflösung verlangen (Dissonanz). | [Stimmung und Klang](stimmung-und-klang.md) |
+| **Lage** | Ein Bereich des Griffbretts, z. B. „offene Lage“ (die ersten Bünde mit leeren Saiten) oder „5. Lage“ (die Hand liegt um den 5. Bund). | – |
+| **Leitereigen** | Ein Akkord ist leitereigen, wenn er nur Töne der Tonleiter enthält. In C-Dur sind das C, Dm, Em, F, G, Am und H°. | [Melodie und Akkord](melodie-und-akkord.md) |
+| **Leitton** | Der Ton einen Halbton unter dem Grundton (in C-Dur das H). Er „zieht“ hörbar nach oben zum Grundton. | [Tonleitern und Tonarten](tonleitern-und-tonarten.md) |
+| **Modulation** | Ein Lied wechselt dauerhaft in eine andere Tonart. | [Geliehene Akkorde und Modulation](geliehene-akkorde-und-modulation.md) |
+| **Oberton (Teilton)** | Leise Töne, die über jedem gespielten Ton mitklingen und seine Klangfarbe bestimmen. | [Stimmung und Klang](stimmung-und-klang.md) |
+| **Oktave** | Der Abstand zu einem Ton mit gleichem Namen, aber höher oder tiefer (zwölf Bünde). Der obere Ton schwingt doppelt so schnell. | [Intervalle](intervalle.md) |
+| **Parallele** | Die Moll-Tonart mit denselben Tönen wie eine Dur-Tonart (zu C-Dur: a-Moll) und umgekehrt. | [Tonleitern und Tonarten](tonleitern-und-tonarten.md) |
+| **Pentatonik** | Eine Tonleiter aus fünf Tönen; mit ihr klingt fast nichts falsch. Grundlage vieler Gitarrensoli. | [Tonleitern und Tonarten](tonleitern-und-tonarten.md) |
+| **Quinte** | Das Intervall von sieben Halbtönen (sieben Bünde), z. B. C – G. Nach der Oktave der am besten verschmelzende Zusammenklang. | [Intervalle](intervalle.md) |
+| **Quintenzirkel** | Die zwölf Tonarten im Kreis angeordnet, jeweils eine Quinte auseinander. Nachbarn im Kreis haben fast dieselben Töne. | [Tonleitern und Tonarten](tonleitern-und-tonarten.md) |
+| **Riff** | Eine kurze, einprägsame Tonfolge, die immer wieder gespielt wird. | – |
+| **Schlagmuster** | Die Folge von Ab- und Aufschlägen, mit der man einen Akkord rhythmisch anschlägt, z. B. `D DU UDU`. | [Rhythmus und Groove](rhythmus-und-groove.md) |
+| **Septime** | Das Intervall von zehn (kleine Septime) oder elf (große Septime) Halbtönen. Macht aus einem Dreiklang einen Septakkord, z. B. G7. | [Wie ein Akkord gebaut ist](wie-ein-akkord-gebaut-ist.md) |
+| **Shuffle** | Eine Spielweise, bei der von zwei Achteln das erste lang und das zweite kurz ist („da—da, da—da“). Typisch für Blues. | [Der Blues](der-blues.md) |
+| **Stufe** | Die wievielte Note der Tonleiter ein Ton ist, als römische Zahl geschrieben (I, II, III …). In C-Dur: I = C, IV = F, V = G. Großer Vorteil: Akkordfolgen gelten so in jeder Tonart. | [Typische Akkordfolgen](typische-akkordfolgen.md) |
+| **Subdominante** | Der Akkord auf der 4. Stufe (in C-Dur F). Klingt nach Bewegung weg vom Zuhause. | [Wie Akkorde zusammenspielen](wie-akkorde-zusammenspielen.md) |
+| **Synkope** | Eine Betonung an einer Stelle, an der man keine erwartet, meist auf einem „und“. | [Rhythmus und Groove](rhythmus-und-groove.md) |
+| **Takt** | Eine Gruppe von Schlägen, die sich wiederholt, z. B. vier Schläge im 4/4-Takt. | [Taktarten](taktarten.md) |
+| **Terz** | Das Intervall von drei (kleine Terz) oder vier (große Terz) Halbtönen. Entscheidet, ob ein Akkord Dur oder Moll ist. | [Intervalle](intervalle.md) |
+| **Tonart** | Eine Tonleiter mit festem Zuhause, z. B. G-Dur oder e-Moll. Sagt, welche Töne und Akkorde ein Lied vor allem benutzt. | [Tonleitern und Tonarten](tonleitern-und-tonarten.md) |
+| **Tonika** | Der Akkord auf dem Grundton der Tonart (in C-Dur C). Klingt nach Zuhause und Ruhe. | [Wie Akkorde zusammenspielen](wie-akkorde-zusammenspielen.md) |
+| **Transponieren** | Ein Lied in eine andere Tonart verschieben, indem man alle Akkorde um gleich viele Halbtöne höher oder tiefer setzt. | [Kapo und Transponieren](kapo-und-transponieren.md) |
+| **Triole** | Drei gleich lange Töne in der Zeit, in der sonst zwei stehen. | [Rhythmus und Groove](rhythmus-und-groove.md) |
+| **Tritonus** | Das Intervall von sechs Halbtönen (drei Ganztöne), z. B. H – F. Klingt besonders unruhig und steckt in jedem Dominantseptakkord. | [Intervalle](intervalle.md) |
+| **Umkehrung** | Ein Akkord, bei dem nicht der Grundton, sondern ein anderer Akkordton unten liegt, z. B. C/E. | [Wie ein Akkord gebaut ist](wie-ein-akkord-gebaut-ist.md) |
+| **Vorzeichen** | Die ♯ oder ♭ am Anfang jeder Notenzeile. Sie sagen, welche Töne in der Tonart erhöht oder erniedrigt sind. | [Tonleitern und Tonarten](tonleitern-und-tonarten.md) |
 
 ---
 
@@ -5090,7 +5010,7 @@ const TEXTE = {
             swingTitel: 'Shuffle: Achtel lang – kurz wie in einer Triole (das „und“ kommt erst auf dem letzten Drittel des Schlags); gilt für Schlagmuster, Skala, Arpeggio und Metronom (bei x/4)',
             tonTitel: 'Töne abspielen: Punkte antippen, Abspielen' },
   wissen: { uebersicht: '← Übersicht', stand: 'Stand: ', leer: 'Noch keine Artikel eingebaut.',
-            zurueckZu: einstieg => `← zurück zu ${einstieg}` },
+            zurueckZu: einstieg => `← zurück zu ${einstieg}`, zurueckZuArtikel: titel => `← zurück zu „${titel}“` },
   // Hilfe „?“ an einem Bedienelement (Baustein hilfeBaustein): Knopf, Überschrift, Zeilen [Beispiel, Erklärung],
   // wahlweise Link in einen Artikel [Text, Datei]
   hilfe: {
@@ -8112,33 +8032,52 @@ function korrekturBaustein(art, { rueckgaengig, waehleKlein }) {
   return { korrektur, frage, zeige };
 }
 
-// ================= Rücksprung aus einem Artikel =================
-// (Befund 1, Block „Eingabe der Folge“; Muster für jeden Link aus der App in einen Artikel): zuArtikel() merkt sich
-// Einstieg, Scrollposition und den zuvor in „Nachschlagen“ geöffneten Artikel. Im Artikel steht dann oben und am Ende
-// „← zurück zu …“; zurück heißt derselbe Einstieg an derselben Stelle (sein Zustand und ein aufgeklappter
-// Hilfebereich bleiben ohnehin). Am Laptop tut die Zurück-Taste des Browsers dasselbe: nur für diesen Sprung legt die
-// App einen Eintrag in den Verlauf. Ein Wechsel des Einstiegs über die Leiste beendet den Rücksprung. Nicht gespeichert
-let rueckweg = null, verlaufLeeren = false;          // rueckweg: { tab, y, wissen }
-function zuArtikel(datei) {
-  if (!rueckweg) { rueckweg = { tab: state.tab, y: window.scrollY, wissen: state.wissen }; history.pushState({ rueckweg: true }, ''); }
+// ================= Rücksprung: eine Kette von Sprüngen =================
+// (Befund 1, Block „Eingabe der Folge“; Befund 1 zu PR #23: Links zwischen Artikeln) Jeder Sprung aus der App in einen
+// Artikel (zuArtikel) und jeder Link von einem Artikel in einen anderen (sprungZuArtikel) ist ein Schritt der Kette
+// rueckweg: [{ tab, y, wissen }] (woher, Scrollposition). Im Artikel steht oben und am Ende „← zurück zu …“ mit dem
+// letzten Schritt (Titel des vorigen Artikels bzw. Einstieg); zurück heißt dorthin an dieselbe Stelle, mehrere
+// Sprünge gehen Schritt für Schritt zurück. Je Schritt ein Eintrag im Verlauf ({ rueckweg: Länge der Kette }), damit die
+// Zurück-Taste bzw. Wischgeste des Browsers dasselbe tut. „← Übersicht“ und ein Wechsel über die Leiste beenden die
+// Kette und räumen die Einträge im Verlauf weg. Nicht gespeichert
+let rueckweg = [], verlaufLeeren = false;
+function schritt(datei) {
+  rueckweg.push({ tab: state.tab, y: window.scrollY, wissen: state.wissen });
+  history.pushState({ rueckweg: rueckweg.length }, '');
   state.tab = 'wissen'; state.wissen = datei; render(); window.scrollTo(0, 0);
 }
+function zuArtikel(datei) { schritt(datei); }
+// Link in einem Artikel auf einen anderen: ein Schritt; aus der Übersicht heraus öffnet er nur den Artikel
+function sprungZuArtikel(datei) {
+  if (state.wissen && state.wissen !== datei) return schritt(datei);
+  state.wissen = datei; render(); window.scrollTo(0, 0);
+}
 function zurueckSpringen() {
-  const w = rueckweg;
+  const w = rueckweg.pop();
   if (!w) return;
-  rueckweg = null;
   state.tab = w.tab; state.wissen = w.wissen; render();
   window.scrollTo(0, w.y); requestAnimationFrame(() => window.scrollTo(0, w.y));
 }
 // Knopf „← zurück zu …“: über den Verlauf, damit er stimmt (popstate springt zurück)
 function rueckKnopf() { if (history.state && history.state.rueckweg) history.back(); else zurueckSpringen(); }
-// Wechsel über die Leiste: Rücksprung verlassen, den eigenen Eintrag im Verlauf wieder entfernen
+// „← Übersicht“, Wechsel über die Leiste: Kette beenden, ihre Einträge im Verlauf wieder entfernen
 function verlasseRueckweg() {
-  if (!rueckweg) return;
-  rueckweg = null;
-  if (history.state && history.state.rueckweg) { verlaufLeeren = true; history.back(); }
+  if (!rueckweg.length) return;
+  const n = history.state && history.state.rueckweg ? Math.min(history.state.rueckweg, rueckweg.length) : 0;
+  rueckweg = [];
+  if (n) { verlaufLeeren = true; history.go(-n); }
 }
-window.addEventListener('popstate', () => { if (verlaufLeeren) { verlaufLeeren = false; return; } zurueckSpringen(); });
+// Zurück-Taste: so viele Schritte zurück, bis die Kette so lang ist wie der Eintrag sagt (vorwärts ändert nichts)
+window.addEventListener('popstate', () => {
+  if (verlaufLeeren) { verlaufLeeren = false; return; }
+  const ziel = history.state && history.state.rueckweg || 0;
+  while (rueckweg.length > ziel) zurueckSpringen();
+});
+// Text des Knopfs „← zurück zu …“ für den letzten Schritt der Kette
+function rueckText() {
+  const w = rueckweg[rueckweg.length - 1], a = w && w.tab === 'wissen' && WISSEN.find(x => x.datei === w.wissen);
+  return a ? TEXTE.wissen.zurueckZuArtikel(a.titel) : TEXTE.wissen.zurueckZu(TEXTE.einstieg[w.tab] || '');
+}
 
 // ================= Akkordfolge =================
 // Eigener Baustein (Stufe 1 der Idee „Backing Tracks“): Eingabe, Vorlagen, Durchschalten, Abspielen, Speichern.
@@ -8913,11 +8852,11 @@ function mdArtikel(text) {
 }
 function renderWissen() {
   const box = $('wissen'), a = WISSEN.find(x => x.datei === state.wissen);
-  const schluessel = (a ? a.datei : '') + (rueckweg ? '|' + rueckweg.tab : '');
+  const schluessel = (a ? a.datei : '') + (rueckweg.length ? '|' + rueckweg.length + '|' + rueckText() : '');
   if (a && box.dataset.gezeigt === schluessel) return;   // Artikel nicht bei jedem Zeichnen neu aufbauen
   box.dataset.gezeigt = schluessel;
-  // nach einem Sprung aus der App (zuArtikel): „← zurück zu …“ oben und am Ende des Artikels
-  const rk = rueckweg ? `<button class="btn rueck-artikel">${esc(TEXTE.wissen.zurueckZu(TEXTE.einstieg[rueckweg.tab] || ''))}</button>` : '';
+  // nach einem Sprung (Kette rueckweg): „← zurück zu …“ oben und am Ende des Artikels
+  const rk = rueckweg.length ? `<button class="btn rueck-artikel">${esc(rueckText())}</button>` : '';
   if (!a) {
     box.innerHTML = rk + (WISSEN.length ? '<div class="wissen-liste">' + WISSEN.map(x => `<button data-datei="${esc(x.datei)}"><b>${esc(x.titel)}</b>`
       + (x.stand ? `<small>${esc(T('wissen.stand') + x.stand)}</small>` : '') + '</button>').join('') + '</div>'
@@ -9334,7 +9273,9 @@ $('wissen').addEventListener('click', e => {
   const z = e.target.closest('.zurueck'), a = e.target.closest('[data-datei]');
   if (!z && !a) return;
   e.preventDefault();
-  state.wissen = z ? '' : a.dataset.datei;
+  if (a) return sprungZuArtikel(a.dataset.datei);
+  verlasseRueckweg();                                    // „← Übersicht“ beendet die Kette
+  state.wissen = '';
   render();
   window.scrollTo(0, 0);
 });
