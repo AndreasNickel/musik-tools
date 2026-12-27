@@ -11,50 +11,9 @@ erledigte Aufgaben in `ARCHIV.md`.
 
 | Tool | Status | Nächster Schritt | Wo |
 |---|---|---|---|
-| Skalen & Akkorde – Griffbrett | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz; Akkordname und Griffliste gemergt (PR #1), iPad getestet; Erklär-Knöpfe gemergt (PR #2, 07.12.2026); Positionen-Text und Funktionstexte gemergt (PR #3, 09.12.2026); Skala erklärt gemergt (PR #4, 09.12.2026), iPad getestet; Töne abspielen gemergt (PR #5, 09.12.2026), iPad getestet; Skala über Akkord nach Position gemergt (PR #6, 14.12.2026), iPad getestet; Doppel- und Zwischendominanten gemergt (PR #7, 14.12.2026), iPad getestet; Dur-Dominante in Moll und Moll-Skalennamen gemergt (PR #8, 14.12.2026), iPad getestet; Klavierklang und gemeinsames Tempo gemergt (PR #9, 14.12.2026), iPad getestet; Umbau Stufe 1 „Neuer Rahmen“ mit Akkordfolge, Tonart/Transponieren und Moll-Blues gemergt (PR #11, enthält PR #10, 15.12.2026), Laptop und iPad getestet; Nacharbeit Stufe 1 und Umbau Stufe 2 „Akkord Einfach“ (gängige Akkorde, senkrechtes Griffbild, Fingersatz, Ansichtsstufen) gemergt (PR #12, #13, 15.12.2026), Laptop und iPad getestet; Umbau Stufe 3 „Lied“ (Griffbilder, Kapo, Zieltöne, Tonart korrigieren) gemergt (PR #14, 17.12.2026), Laptop und iPad getestet; Umbau Stufe 4 „Metronom und Taktarten“ gemergt (PR #15, 17.12.2026), Laptop und iPad getestet; Eingabe der Folge (Vereinheitlichen, Kleinbuchstaben, Hilfe „?“, Rücksprung aus Artikeln) gemergt (PR #16, 17.12.2026), Laptop und iPad getestet (21.12.2026); Antworten 1, 3–6 der Durchsicht (Tonartnamen, Rückfall-Taktart, Tempo-Grenze, Prüfwerkzeug Hilfe) mit Befunden 1–3 (Folge im Feld „Akkordname“, Tonartnamen als Akkord, Auswertung beim Tippen) und Artikel 8 gemergt (PR #17, 22.12.2026), Laptop und iPad getestet; Artikel ohne interne Verweise, Prüfung im Einbau-Werkzeug gemergt (PR #18, 22.12.2026), Laptop und iPad getestet; Umbau Stufe 5a „Samples“ als PR #19 (22.12.2026); 5a–5c gemergt (PR #19–#22); Begleitfigur Boogie gemergt (PR #24, 27.12.2026), Laptop und iPad getestet; Kleines Wörterbuch als Tabelle gemergt (PR #23, 27.12.2026), Laptop und iPad getestet | Andreas: iPad-Test PR #25 (Folge läuft weiter, gemergt); Probeaufnahme (ohne Eile) | `pentatonik/` |
+| Skalen & Akkorde – Griffbrett | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz; Akkordname und Griffliste gemergt (PR #1), iPad getestet; Erklär-Knöpfe gemergt (PR #2, 07.12.2026); Positionen-Text und Funktionstexte gemergt (PR #3, 09.12.2026); Skala erklärt gemergt (PR #4, 09.12.2026), iPad getestet; Töne abspielen gemergt (PR #5, 09.12.2026), iPad getestet; Skala über Akkord nach Position gemergt (PR #6, 14.12.2026), iPad getestet; Doppel- und Zwischendominanten gemergt (PR #7, 14.12.2026), iPad getestet; Dur-Dominante in Moll und Moll-Skalennamen gemergt (PR #8, 14.12.2026), iPad getestet; Klavierklang und gemeinsames Tempo gemergt (PR #9, 14.12.2026), iPad getestet; Umbau Stufe 1 „Neuer Rahmen“ mit Akkordfolge, Tonart/Transponieren und Moll-Blues gemergt (PR #11, enthält PR #10, 15.12.2026), Laptop und iPad getestet; Nacharbeit Stufe 1 und Umbau Stufe 2 „Akkord Einfach“ (gängige Akkorde, senkrechtes Griffbild, Fingersatz, Ansichtsstufen) gemergt (PR #12, #13, 15.12.2026), Laptop und iPad getestet; Umbau Stufe 3 „Lied“ (Griffbilder, Kapo, Zieltöne, Tonart korrigieren) gemergt (PR #14, 17.12.2026), Laptop und iPad getestet; Umbau Stufe 4 „Metronom und Taktarten“ gemergt (PR #15, 17.12.2026), Laptop und iPad getestet; Eingabe der Folge (Vereinheitlichen, Kleinbuchstaben, Hilfe „?“, Rücksprung aus Artikeln) gemergt (PR #16, 17.12.2026), Laptop und iPad getestet (21.12.2026); Antworten 1, 3–6 der Durchsicht (Tonartnamen, Rückfall-Taktart, Tempo-Grenze, Prüfwerkzeug Hilfe) mit Befunden 1–3 (Folge im Feld „Akkordname“, Tonartnamen als Akkord, Auswertung beim Tippen) und Artikel 8 gemergt (PR #17, 22.12.2026), Laptop und iPad getestet; Artikel ohne interne Verweise, Prüfung im Einbau-Werkzeug gemergt (PR #18, 22.12.2026), Laptop und iPad getestet; Umbau Stufe 5a „Samples“ als PR #19 (22.12.2026); 5a–5c gemergt (PR #19–#22); Begleitfigur Boogie gemergt (PR #24, 27.12.2026), Laptop und iPad getestet; Folge läuft beim Wechsel des Einstiegs weiter gemergt (PR #25, 27.12.2026), Laptop und iPad getestet; Kleines Wörterbuch als Tabelle gemergt (PR #23, 27.12.2026), Laptop und iPad getestet | Andreas: Probeaufnahme (ohne Eile) | `pentatonik/` |
 
 ## Geplant
-
-### Skalen & Akkorde – Folge läuft beim Wechsel des Einstiegs weiter
-- **Zustand:** in Arbeit
-- **Tool:** Skalen & Akkorde – Griffbrett
-- **Seit:** 27.12.2026 · **Zuletzt:** 27.12.2026
-- **Schlagworte:** Akkordfolge, Wiedergabe, Einstieg wechseln, Skala, Improvisieren, Backing Track
-- **Ziel:** Eine laufende Akkordfolge (später der Backing Track) spielt weiter, wenn Andreas den Einstieg wechselt,
-  damit er sich z. B. in „Griffbrett lernen“ die passende Skala einblenden und dazu spielen kann (Andreas,
-  27.12.2026). Heute hält jeder Wechsel des Einstiegs die Wiedergabe an (`render`: „Wechsel des Einstiegs hält die
-  Wiedergabe an“, `stoppe(); Akkordfolge.stopp();`) – das war so gewollt und wird hiermit für die Folge geändert
-- **Fertig, wenn:**
-  - **Reihenfolge:** sofort, vor dem Block „Backing Tracks“ (dort gilt es dann genauso)
-  - Die Folge läuft beim Wechsel in jeden Einstieg weiter (Akkord, Griffbrett lernen, Nachschlagen) und bleibt im
-    Takt; zurück im Lied steht die Anzeige auf dem aktuellen Akkord
-  - **Steuerung überall:** Solange die Folge läuft, steht ihr Knopf „■ Stopp“ in jedem Einstieg in der Fußleiste;
-    daneben kurz, welcher Akkord gerade klingt und welcher als Nächstes kommt (z. B. „A7 → D7“), damit man ohne das
-    Lied weiß, wo man ist. Tempo, gerade/Shuffle, Instrument und Kapo wirken weiter sofort
-  - **Was die Folge weiterhin anhält:** ihr eigener Stopp, „Ton an“ aus, eine andere Folge laden oder die Folge ändern
-    (wie heute). „Skala abspielen“, „Arpeggio“ und „Anschlag“ in einem anderen Einstieg halten sie ebenfalls an (eine
-    Wiedergabe zugleich); Töne, die man auf dem Griffbrett antippt, klingen dagegen **dazu**, ohne zu stoppen (bitte
-    prüfen, ob das heute schon so ist)
-  - Skala, Arpeggio und Anschlag in den anderen Einstiegen verhalten sich ohne laufende Folge wie bisher
-  - Läuft auf dem iPad als Home-Bildschirm-App; eigener Branch und PR mit Testanleitung (Server startet Claude Code)
-- **Grenzen:** Die Skala in „Griffbrett lernen“ folgt nicht von selbst dem laufenden Akkord (wäre eine eigene Idee);
-  kein Weiterlaufen, wenn die App in den Hintergrund geht oder das iPad gesperrt wird
-- **Punkte:**
-  - [x] Umgesetzt (Claude Code, 27.12.2026, PR #25, Branch `folge-weiter`, `9e0edd9`): Die Folge klingt aus `liedKlang`
-        (eigener Akkord, Griff, Kapo) statt aus der Anzeige; in einem anderen Einstieg wählt `waehleAkkord` den Griff wie
-        das Lied (`liedGriff`), ohne den Einstieg zu wechseln; Fußleiste „■ Stopp“ und „A7 → D7“ (nächster Akkord mit
-        anderem Namen); Skala, Arpeggio und Anschlag halten die Folge an, „▶ Anschlag“ jetzt auch im Lied; getippte Töne
-        klangen schon vorher dazu (geprüft). Edge automatisch 20 von 20, `abspielen_pruefen.py` 21 von 21. Arbeitsordner
-        `D:\dev\musik-tools-folge` (git worktree)
-  - [x] Test PR #25 durch Andreas (Laptop mit Ton, Schritte 0–10; 27.12.2026, in Ordnung)
-  - [x] Merge PR #25 (Freigabe Andreas, 27.12.2026): gemergt als `180b9b7`, Pages geprüft, Server 8082 beendet
-  - [ ] iPad-Test PR #25 auf der Live-Seite (Schritte 1, 2, 3, 6, 9)
-- **Nächster Handgriff:** Andreas: iPad-Test PR #25 (gemergt 27.12.2026)
-- **Wartet auf Andreas:** iPad-Test PR #25 (Live-Seite); kein Testserver läuft
-- **Wo:** `main` (PR #25 gemergt, `180b9b7`); `pentatonik/index.html` (`render`, Fußleiste `lPlay`, `Akkordfolge`)
-- **Nicht gesichert:** –
-- **Auftrag:**
-- **Fragen an den Chat:**
 
 ### Skalen & Akkorde – Texte in akkordtypen.md durchsehen
 - **Zustand:** geplant
@@ -112,8 +71,8 @@ erledigte Aufgaben in `ARCHIV.md`.
   - [ ] BT-1 umsetzen (Claude Code), Test, mergen
   - [ ] BT-2 umsetzen (Claude Code), Test, mergen
   - [ ] BT-3 umsetzen (Claude Code), Test, mergen
-- **Nächster Handgriff:** Claude Code: BT-1 Bass beginnen (Auftrag), sobald der Block „Folge läuft beim Wechsel des
-  Einstiegs weiter“ abgeschlossen ist (iPad-Test PR #25)
+- **Nächster Handgriff:** Claude Code: BT-1 Bass beginnen (Auftrag), der Block „Folge läuft beim Wechsel des
+  Einstiegs weiter“ ist abgeschlossen (27.12.2026)
 - **Wartet auf Andreas:** –
 - **Wo:** `pentatonik/`, `werkzeuge/`
 - **Nicht gesichert:** –

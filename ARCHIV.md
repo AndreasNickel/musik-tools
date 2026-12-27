@@ -1700,3 +1700,44 @@ Erledigte, zurückgestellte und verworfene Aufgaben. Format wie die Blöcke unte
 - **Nicht gesichert:** –
 - **Auftrag:**
 - **Fragen an den Chat:** – (Frage 1 zu den Stufen am 27.12.2026 in den Block „Backing Tracks“ übernommen)
+
+### Skalen & Akkorde – Folge läuft beim Wechsel des Einstiegs weiter
+- **Zustand:** erledigt
+- **Tool:** Skalen & Akkorde – Griffbrett
+- **Seit:** 27.12.2026 · **Zuletzt:** 27.12.2026
+- **Schlagworte:** Akkordfolge, Wiedergabe, Einstieg wechseln, Skala, Improvisieren, Backing Track
+- **Ziel:** Eine laufende Akkordfolge (später der Backing Track) spielt weiter, wenn Andreas den Einstieg wechselt,
+  damit er sich z. B. in „Griffbrett lernen“ die passende Skala einblenden und dazu spielen kann (Andreas,
+  27.12.2026). Heute hält jeder Wechsel des Einstiegs die Wiedergabe an (`render`: „Wechsel des Einstiegs hält die
+  Wiedergabe an“, `stoppe(); Akkordfolge.stopp();`) – das war so gewollt und wird hiermit für die Folge geändert
+- **Fertig, wenn:**
+  - **Reihenfolge:** sofort, vor dem Block „Backing Tracks“ (dort gilt es dann genauso)
+  - Die Folge läuft beim Wechsel in jeden Einstieg weiter (Akkord, Griffbrett lernen, Nachschlagen) und bleibt im
+    Takt; zurück im Lied steht die Anzeige auf dem aktuellen Akkord
+  - **Steuerung überall:** Solange die Folge läuft, steht ihr Knopf „■ Stopp“ in jedem Einstieg in der Fußleiste;
+    daneben kurz, welcher Akkord gerade klingt und welcher als Nächstes kommt (z. B. „A7 → D7“), damit man ohne das
+    Lied weiß, wo man ist. Tempo, gerade/Shuffle, Instrument und Kapo wirken weiter sofort
+  - **Was die Folge weiterhin anhält:** ihr eigener Stopp, „Ton an“ aus, eine andere Folge laden oder die Folge ändern
+    (wie heute). „Skala abspielen“, „Arpeggio“ und „Anschlag“ in einem anderen Einstieg halten sie ebenfalls an (eine
+    Wiedergabe zugleich); Töne, die man auf dem Griffbrett antippt, klingen dagegen **dazu**, ohne zu stoppen (bitte
+    prüfen, ob das heute schon so ist)
+  - Skala, Arpeggio und Anschlag in den anderen Einstiegen verhalten sich ohne laufende Folge wie bisher
+  - Läuft auf dem iPad als Home-Bildschirm-App; eigener Branch und PR mit Testanleitung (Server startet Claude Code)
+- **Grenzen:** Die Skala in „Griffbrett lernen“ folgt nicht von selbst dem laufenden Akkord (wäre eine eigene Idee);
+  kein Weiterlaufen, wenn die App in den Hintergrund geht oder das iPad gesperrt wird
+- **Punkte:**
+  - [x] Umgesetzt (Claude Code, 27.12.2026, PR #25, Branch `folge-weiter`, `9e0edd9`): Die Folge klingt aus `liedKlang`
+        (eigener Akkord, Griff, Kapo) statt aus der Anzeige; in einem anderen Einstieg wählt `waehleAkkord` den Griff wie
+        das Lied (`liedGriff`), ohne den Einstieg zu wechseln; Fußleiste „■ Stopp“ und „A7 → D7“ (nächster Akkord mit
+        anderem Namen); Skala, Arpeggio und Anschlag halten die Folge an, „▶ Anschlag“ jetzt auch im Lied; getippte Töne
+        klangen schon vorher dazu (geprüft). Edge automatisch 20 von 20, `abspielen_pruefen.py` 21 von 21. Arbeitsordner
+        `D:\dev\musik-tools-folge` (git worktree)
+  - [x] Test PR #25 durch Andreas (Laptop mit Ton, Schritte 0–10; 27.12.2026, in Ordnung)
+  - [x] Merge PR #25 (Freigabe Andreas, 27.12.2026): gemergt als `180b9b7`, Pages geprüft, Server 8082 beendet
+  - [x] iPad-Test PR #25 auf der Live-Seite (Andreas, 27.12.2026, in Ordnung)
+- **Nächster Handgriff:** –
+- **Wartet auf Andreas:** –
+- **Wo:** `main` (PR #25 gemergt, `180b9b7`); `pentatonik/index.html` (`render`, Fußleiste `lPlay`, `Akkordfolge`)
+- **Nicht gesichert:** –
+- **Auftrag:**
+- **Fragen an den Chat:**
