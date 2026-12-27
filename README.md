@@ -554,15 +554,20 @@ Artikel öffnen diese in der App, Quellen-Links öffnen ein neues Fenster. Angez
 zwischen zwei Zeilen mit ``` (Tabulaturen; Befund 1 zu PR #22) erscheinen als Block in
 Festbreitenschrift, etwas kleiner, mit Zeilen und Leerzeichen wie in der Datei; auf schmalem
 Bildschirm waagerecht scrollbar statt umgebrochen. Der
-geöffnete Artikel wird gespeichert. **Rücksprung** (Befund 1, Block „Eingabe der Folge“, Muster für
-jeden Link aus der App in einen Artikel): Wer über einen Link der App (z. B. aus der Hilfe „?“) in
-einen Artikel springt, sieht oben und am Ende „← zurück zu Lied / Akkordfolge“ (bzw. dem Einstieg,
-aus dem er kam), neben „← Übersicht“; auch nach einem Umweg über die Übersicht oder andere Artikel.
-Zurück heißt: derselbe Einstieg an derselben Scrollposition, mit seinem Zustand (aufgeklappte Hilfe
-bleibt offen); „Nachschlagen“ zeigt danach wieder den Artikel von vorher. Am Laptop tut die
-Zurück-Taste des Browsers (Alt+←) dasselbe; nur dieser Sprung legt einen Eintrag in den Verlauf.
-Ein Wechsel des Einstiegs über die Leiste beendet den Rücksprung (der Knopf verschwindet). Nicht
-gespeichert; im Skript `zuArtikel(datei)`. Reihenfolge wie in der Tabelle „Inhalt“ in
+geöffnete Artikel wird gespeichert. **Rücksprung als Kette** (Befund 1, Block „Eingabe der Folge“;
+Befund 1 zu PR #23): Jeder Sprung über einen Link der App (z. B. aus der Hilfe „?“) in einen Artikel
+und jeder Link von einem Artikel in einen anderen (im Text oder in einer Tabelle, z. B. im
+Wörterbuch) ist ein Schritt. Oben und am Ende des Artikels steht dann neben „← Übersicht“ der Knopf
+„← zurück zu „Kleines Wörterbuch““ (Titel des vorigen Artikels) bzw. „← zurück zu Lied /
+Akkordfolge“ (Einstieg, aus dem der erste Sprung kam). Zurück heißt: dorthin an dieselbe
+Scrollposition, mehrere Sprünge Schritt für Schritt (Wörterbuch → Artikel → Artikel: zweimal zurück
+ist wieder das Wörterbuch; aus der App über zwei Artikel: am Ende derselbe Einstieg mit seinem
+Zustand, aufgeklappte Hilfe bleibt offen). Je Schritt ein Eintrag im Verlauf, die Zurück-Taste des
+Browsers (Alt+←, Wischgeste) tut dasselbe; als Home-Bildschirm-App auf dem iPad zählt der Knopf.
+Aus der Übersicht geöffnet ist ein Artikel kein Schritt. „← Übersicht“ und ein Wechsel des Einstiegs
+über die Leiste beenden die Kette und räumen ihre Einträge im Verlauf weg. Nicht gespeichert; im
+Skript `zuArtikel(datei)` (aus der App) und `sprungZuArtikel(datei)` (zwischen Artikeln), Kette
+`rueckweg`. Reihenfolge wie in der Tabelle „Inhalt“ in
 `docs/wissen/README.md`. Neue oder geänderte Artikel kommen mit
 `python werkzeuge/akkordtypen_einbauen.py` in die App.
 
@@ -834,7 +839,11 @@ Artikel, 820 und 390 px breit; Artikel 7 eingebettet; alle Einstiege ohne Skript
 (Andreas, 17.12.2026); Befund 1 Rücksprung aus dem Artikel (17.12.2026): Edge, automatisch (Knopf
 oben und unten, zurück an dieselbe Scrollposition mit offener Hilfe, Browser-Zurück, Umweg über
 Übersicht und anderen Artikel, Leiste beendet den Rücksprung); Nachtest Schritt 5 (Andreas,
-17.12.2026); Befund 2 Akkordname (17.12.2026): Edge, automatisch (acht Eingaben in beiden
+17.12.2026); Befund 1 zu PR #23, Rücksprung als Kette (27.12.2026): Edge, automatisch (Wörterbuch →
+Artikel → Artikel, Knopf nennt den vorigen Artikel, zweimal zurück an die Scrollposition, Browser-Zurück;
+aus dem Lied über zwei Artikel ganz zurück an dieselbe Scrollposition, auch zweimal Browser-Zurück;
+„← Übersicht“ beendet die Kette und räumt den Verlauf auf; `hilfe_pruefen.py` 63/63,
+`abspielen_pruefen.py` 18/18); Befund 2 Akkordname (17.12.2026): Edge, automatisch (acht Eingaben in beiden
 Schreibweisen ergeben in Folge und Akkordname dasselbe; Korrektur, rückgängig, Rückfrage, Verlassen
 bestätigt; gemeinsame Zerlegung in 22 680 Fällen gleich wie vorher; Saitennamen aller Stimmungen
 unverändert; alle Einstiege ohne Skriptfehler); Nachtest „Akkordname“ (Andreas, 17.12.2026);
