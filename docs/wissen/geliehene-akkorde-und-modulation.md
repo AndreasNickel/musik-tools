@@ -5,7 +5,7 @@
 **Fachwörter** erklärt das [Kleine Wörterbuch](kleines-woerterbuch.md).
 **Vorher hilfreich:** [Wie Akkorde zusammenspielen](wie-akkorde-zusammenspielen.md) (Stufen,
 Funktionen, Zwischendominanten) und [Typische Akkordfolgen](typische-akkordfolgen.md).
-**Danach passt:** [Tonleitern und Tonarten](tonleitern-und-tonarten.md), Kirchentonarten in der Praxis (geplant).
+**Danach passt:** [Tonleitern und Tonarten](tonleitern-und-tonarten.md), [Kirchentonarten in der Praxis](kirchentonarten-in-der-praxis.md).
 
 ---
 
@@ -98,8 +98,8 @@ Auch Moll leiht sich etwas – aus Dur.
 - **Die Dur-Dominante in Moll:** In a-Moll ist die leitereigene V eigentlich Em. Fast immer spielt
   man aber **E** oder **E7**, weil das Gis als Leitton viel stärker zum A zieht. Die App erklärt das
   im Eintrag „Moll, Dur-Dominante“ (der Akkord stammt aus dem harmonischen Moll).
-- **Die Dur-IV in Moll:** In a-Moll **D** statt Dm. Das klingt heller, fast „dorisch“ – mehr dazu im
-  geplanten Artikel über Kirchentonarten.
+- **Die Dur-IV in Moll:** In a-Moll **D** statt Dm. Das klingt heller, fast „dorisch“ – mehr dazu in
+  [Kirchentonarten in der Praxis](kirchentonarten-in-der-praxis.md).
 - **Die picardische Terz:** Ein Stück in Moll endet mit dem **Dur-Akkord** auf dem Grundton – a-Moll
   endet also auf A-Dur. Der Kniff stammt aus der Renaissance und war im 16. und 17. Jahrhundert eine
   gängige Art, ein Moll-Stück zu beenden; viele Choräle von Johann Sebastian Bach in Moll schließen

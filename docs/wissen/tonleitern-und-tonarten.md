@@ -4,8 +4,8 @@
 
 **Fachwörter** erklärt das [Kleine Wörterbuch](kleines-woerterbuch.md).
 **Vorher hilfreich:** [Intervalle](intervalle.md) (Halbtöne, Ganztöne, Terzen).
-**Danach passt:** [Wie Akkorde zusammenspielen](wie-akkorde-zusammenspielen.md), Kirchentonarten in
-der Praxis (geplant).
+**Danach passt:** [Wie Akkorde zusammenspielen](wie-akkorde-zusammenspielen.md), [Kirchentonarten in
+der Praxis](kirchentonarten-in-der-praxis.md).
 
 ---
 

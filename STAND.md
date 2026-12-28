@@ -73,15 +73,40 @@ erledigte Aufgaben in `ARCHIV.md`.
         (`bassIv`), Lage ab E1; E-Bass-Samples tonejs-instruments `bass-electric` (Karoryfer, CC BY 3.0), E1 … G3, 3,4 MB,
         in „Klänge und Urheber“; Edge automatisch 14 von 14, `abspielen_pruefen.py` 24 von 24 (Datei und Server).
         Arbeitsordner `D:\dev\musik-tools-bass` (git worktree)
+  - [ ] **Änderung 1 zu PR #26** (Andreas/Chat, 28.12.2026, 16:03): Bass aufteilen in **Töne × Rhythmus**, eigene
+        Figur speichern wie beim Schlagmuster; siehe Auftrag. Der Test der einzelnen Figuren nach Gehör folgt danach
   - [ ] Test PR #26 durch Andreas (Anhören je Figur, Schritte 0–10), danach iPad; Nachbesserung der Daten nach Gehör
   - [ ] BT-2 umsetzen (Claude Code), Test, mergen
   - [ ] BT-3 umsetzen (Claude Code), Test, mergen
-- **Nächster Handgriff:** Andreas: PR #26 anhören und je Figur „passt / passt nicht / anders“ sagen
+- **Nächster Handgriff:** Claude Code: Änderung 1 zu PR #26 umsetzen (Auftrag); danach Andreas: anhören
 - **Wartet auf Andreas:** Test PR #26 mit Ton unter `http://localhost:8083/pentatonik/` (Server läuft, Branch `bass`;
   einziger laufender Testserver)
 - **Wo:** Branch `bass` (PR #26), Ordner `D:\dev\musik-tools-bass`; `pentatonik/`, `werkzeuge/`
 - **Nicht gesichert:** –
-- **Auftrag:**
+- **Auftrag:** (Chat, 28.12.2026) **Änderung 1 zu PR #26 – Bass als Töne × Rhythmus**, im Branch `bass`:
+  - **Grund (Andreas):** Der Bass gibt derselben Folge ganz unterschiedliche Stimmungen; er muss flexibel sein, ohne
+    dass die Oberfläche überladen wird. Feste Figuren je Kombination reichen dafür nicht
+  - **Zwei unabhängige Teile:** (1) **Töne** = Tonfolge in der Bass-Schreibweise (Entwurf unten); die Töne werden
+    reihum auf die Anschläge verteilt und beginnen bei jedem Akkordwechsel von vorn; (2) **Rhythmus** = Raster in
+    Achteln (bei Sechzehntel-Stilen in Sechzehnteln), `x` Anschlag, `-` Pause, `>` betont
+  - **Vorlagen Töne:** Grundton `1` · Wechselbass `1 5u` · Quinte zuerst `5u 1 1` · Boogie A `1 3 5 6 8 6 5 3` ·
+    Boogie B `1 3 5 6 ♭7 6 5 3`
+  - **Vorlagen Rhythmus:** Ganze `x - - - - - - -` · Halbe `x - - - x - - -` · Viertel `x - x - x - x -` · Achtel
+    `x x x x x x x x` · 1, 3 doppelt `x - - - x x - -`
+  - Beispiele, die damit gehen müssen: Wechselbass + Halbe = Grundton auf 1, Quinte auf 3; Wechselbass + Viertel =
+    1 – 5u – 1 – 5u; Grundton + „1, 3 doppelt“; Quinte zuerst + „1, 3 doppelt“; Boogie + Achtel = heutige Figur;
+    Boogie + Viertel läuft über zwei Takte (die Tonfolge läuft über Taktgrenzen weiter, solange der Akkord bleibt)
+  - **Oberfläche:** im Lied eine Zeile „Bass: <Töne> · <Rhythmus>“; Tippen öffnet zwei Auswahllisten „Töne“ und
+    „Rhythmus“ („Ohne“ bleibt als Wahl). Letzter Eintrag beider Listen „Eigene …“: Eingabefeld wie beim Schlagmuster.
+    Dort entweder nur Töne bzw. nur Rhythmus, oder die volle Schreibweise mit Tönen im Raster (`1 - - - 5u 5u - 1`),
+    dann gilt sie als Töne und Rhythmus zugleich
+  - **Eigene Figuren speichern wie beim Schlagmuster** (Andreas): Name, Speichern, Laden, Umbenennen, Löschen;
+    Gespeichertes erscheint in der jeweiligen Liste; Knopf „?“ zur Schreibweise wie beim Schlagmuster
+  - Ein Stil (BT-3) setzt später beide Listen zugleich; jetzt nur die Daten so anlegen, dass das geht
+  - **Frage 2 beantwortet (Chat, 28.12.2026):** sus → sus-Ton und `1` = Basston bei `C/E` bestätigt; **bei Akkorden ohne
+    Terz (`A5`) spielt `3` den Grundton**, nicht die große Terz (Powerchords stehen oft in Moll-Riffs)
+  - Testanleitung neu: erst die Kombinationen oben, dann eine eigene Figur eingeben, speichern, laden, umbenennen,
+    löschen; danach je Vorlage anhören wie bisher geplant
 - **Entwurf Stile und Grooves** (Chat, 27.12.2026; Antwort auf Frage 1):
   - **Schreibweise Bass:** Einzeltöne, kein Zweiklang. Raster und Zeichen wie bei der Begleitfigur (je Feld eine Stufe,
     `-` Pause, `x` gedämpft, `>` betont). **Ziffern ohne Vorzeichen folgen dem Akkord:** `1` Grundton, `3` Terz des
@@ -313,7 +338,7 @@ erledigte Aufgaben in `ARCHIV.md`.
   bleibt)
 - **Wo:** `main` (PR #23 gemergt, `c21b907`) (5c gemergt, PR #22); `werkzeuge/eigene_klaenge.py`; `werkzeuge/abspielen_pruefen.py`; `pentatonik/` (`klang/`, `sw.js`), `werkzeuge/klang_holen.py`, `README.md`; später `samples-roh/`
 - **Nicht gesichert:** –
-- **Auftrag:**
+- **Auftrag:** (Chat, 28.12.2026) Neuer Artikel 14 „Kirchentonarten in der Praxis“ (`docs/wissen/kirchentonarten-in-der-praxis.md`) in die App einbetten, dazu die geänderten Artikel 7, 4 und 13 (Links statt „(geplant)“, drei neue Begriffe im Wörterbuch: Kennton, Kirchentonart (Modus), Pendel (Vamp)) und `docs/wissen/README.md`. Kleiner eigener PR wie bei Artikel 13, Testanleitung: Artikel 14 öffnen, Tabellen und Links prüfen (auch die neuen Wörterbuch-Zeilen und die Links in Artikel 4 und 7), Zurück-Knopf zwischen den Artikeln; nicht gleichzeitig mit dem Test von BT-1 auf demselben Port
 - **Fragen an den Chat:**
   1. **Salamander Grand Piano nicht gemeinfrei** (Lizenzprüfung 5a, 22.12.2026): Laut SFZ Instruments
      und dem Repo der Version 3 steht es unter CC BY 3.0, nicht „seit 2022 gemeinfrei“ wie unter

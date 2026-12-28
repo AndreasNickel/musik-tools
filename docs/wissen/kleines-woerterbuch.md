@@ -1,6 +1,6 @@
 # Kleines Wörterbuch
 
-*Nachschlagewerk Musiktheorie · Artikel 13 · Stand: 23.12.2026 · mit Quellen*
+*Nachschlagewerk Musiktheorie · Artikel 13 · Stand: 28.12.2026 · mit Quellen*
 
 Die wichtigsten Fachwörter aus dem Nachschlagewerk, kurz und in Alltagssprache erklärt – wo es
 geht, mit Bezug zur Gitarre. Die rechte Spalte nennt den Artikel, in dem das Wort ausführlich vorkommt.
@@ -27,6 +27,8 @@ geht, mit Bezug zur Gitarre. Die rechte Spalte nennt den Artikel, in dem das Wor
 | **Intervall** | Der Abstand zwischen zwei Tönen, z. B. Terz oder Quinte. | [Intervalle](intervalle.md) |
 | **Kadenz** | Eine kurze Akkordfolge, die eine Tonart deutlich macht und abschließt, z. B. C – F – G – C. | [Wie Akkorde zusammenspielen](wie-akkorde-zusammenspielen.md) |
 | **Kapodaster (Kapo)** | Eine Klemme, die alle Saiten in einem Bund herunterdrückt; die Gitarre klingt dann höher, die Griffe bleiben gleich. | [Kapo und Transponieren](kapo-und-transponieren.md) |
+| **Kennton** | Der Ton, der einen Modus von gewöhnlichem Dur oder Moll unterscheidet, z. B. die große Sexte in Dorisch (in A-Dorisch das F♯). Ohne ihn klingt der Modus wie normales Dur oder Moll. | [Kirchentonarten in der Praxis](kirchentonarten-in-der-praxis.md) |
+| **Kirchentonart (Modus)** | Eine von sieben Tonleitern, die dieselben Töne wie Dur benutzen, aber auf einem anderen Ton zu Hause sind: Ionisch (Dur), Dorisch, Phrygisch, Lydisch, Mixolydisch, Äolisch (Moll), Lokrisch. | [Kirchentonarten in der Praxis](kirchentonarten-in-der-praxis.md) |
 | **Konsonanz / Dissonanz** | Töne, die ruhig miteinander verschmelzen (Konsonanz), oder die sich reiben und nach Auflösung verlangen (Dissonanz). | [Stimmung und Klang](stimmung-und-klang.md) |
 | **Lage** | Ein Bereich des Griffbretts, z. B. „offene Lage“ (die ersten Bünde mit leeren Saiten) oder „5. Lage“ (die Hand liegt um den 5. Bund). | – |
 | **Leitereigen** | Ein Akkord ist leitereigen, wenn er nur Töne der Tonleiter enthält. In C-Dur sind das C, Dm, Em, F, G, Am und H°. | [Melodie und Akkord](melodie-und-akkord.md) |
@@ -35,6 +37,7 @@ geht, mit Bezug zur Gitarre. Die rechte Spalte nennt den Artikel, in dem das Wor
 | **Oberton (Teilton)** | Leise Töne, die über jedem gespielten Ton mitklingen und seine Klangfarbe bestimmen. | [Stimmung und Klang](stimmung-und-klang.md) |
 | **Oktave** | Der Abstand zu einem Ton mit gleichem Namen, aber höher oder tiefer (zwölf Bünde). Der obere Ton schwingt doppelt so schnell. | [Intervalle](intervalle.md) |
 | **Parallele** | Die Moll-Tonart mit denselben Tönen wie eine Dur-Tonart (zu C-Dur: a-Moll) und umgekehrt. | [Tonleitern und Tonarten](tonleitern-und-tonarten.md) |
+| **Pendel (Vamp)** | Zwei Akkorde, die immer wieder hin und her wechseln, z. B. Am7 – D7. Typisch für Lieder in einem Modus und zum Üben von Soli. | [Kirchentonarten in der Praxis](kirchentonarten-in-der-praxis.md) |
 | **Pentatonik** | Eine Tonleiter aus fünf Tönen; mit ihr klingt fast nichts falsch. Grundlage vieler Gitarrensoli. | [Tonleitern und Tonarten](tonleitern-und-tonarten.md) |
 | **Quinte** | Das Intervall von sieben Halbtönen (sieben Bünde), z. B. C – G. Nach der Oktave der am besten verschmelzende Zusammenklang. | [Intervalle](intervalle.md) |
 | **Quintenzirkel** | Die zwölf Tonarten im Kreis angeordnet, jeweils eine Quinte auseinander. Nachbarn im Kreis haben fast dieselben Töne. | [Tonleitern und Tonarten](tonleitern-und-tonarten.md) |
