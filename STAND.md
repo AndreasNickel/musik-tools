@@ -11,7 +11,7 @@ erledigte Aufgaben in `ARCHIV.md`.
 
 | Tool | Status | Nächster Schritt | Wo |
 |---|---|---|---|
-| Skalen & Akkorde – Griffbrett | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz; Akkordname und Griffliste gemergt (PR #1), iPad getestet; Erklär-Knöpfe gemergt (PR #2, 07.12.2026); Positionen-Text und Funktionstexte gemergt (PR #3, 09.12.2026); Skala erklärt gemergt (PR #4, 09.12.2026), iPad getestet; Töne abspielen gemergt (PR #5, 09.12.2026), iPad getestet; Skala über Akkord nach Position gemergt (PR #6, 14.12.2026), iPad getestet; Doppel- und Zwischendominanten gemergt (PR #7, 14.12.2026), iPad getestet; Dur-Dominante in Moll und Moll-Skalennamen gemergt (PR #8, 14.12.2026), iPad getestet; Klavierklang und gemeinsames Tempo gemergt (PR #9, 14.12.2026), iPad getestet; Umbau Stufe 1 „Neuer Rahmen“ mit Akkordfolge, Tonart/Transponieren und Moll-Blues gemergt (PR #11, enthält PR #10, 15.12.2026), Laptop und iPad getestet; Nacharbeit Stufe 1 und Umbau Stufe 2 „Akkord Einfach“ (gängige Akkorde, senkrechtes Griffbild, Fingersatz, Ansichtsstufen) gemergt (PR #12, #13, 15.12.2026), Laptop und iPad getestet; Umbau Stufe 3 „Lied“ (Griffbilder, Kapo, Zieltöne, Tonart korrigieren) gemergt (PR #14, 17.12.2026), Laptop und iPad getestet; Umbau Stufe 4 „Metronom und Taktarten“ gemergt (PR #15, 17.12.2026), Laptop und iPad getestet; Eingabe der Folge (Vereinheitlichen, Kleinbuchstaben, Hilfe „?“, Rücksprung aus Artikeln) gemergt (PR #16, 17.12.2026), Laptop und iPad getestet (21.12.2026); Antworten 1, 3–6 der Durchsicht (Tonartnamen, Rückfall-Taktart, Tempo-Grenze, Prüfwerkzeug Hilfe) mit Befunden 1–3 (Folge im Feld „Akkordname“, Tonartnamen als Akkord, Auswertung beim Tippen) und Artikel 8 gemergt (PR #17, 22.12.2026), Laptop und iPad getestet; Artikel ohne interne Verweise, Prüfung im Einbau-Werkzeug gemergt (PR #18, 22.12.2026), Laptop und iPad getestet; Umbau Stufe 5a „Samples“ als PR #19 (22.12.2026); 5a–5c gemergt (PR #19–#22); Begleitfigur Boogie gemergt (PR #24, 27.12.2026), Laptop und iPad getestet; Folge läuft beim Wechsel des Einstiegs weiter gemergt (PR #25, 27.12.2026), Laptop und iPad getestet; Kleines Wörterbuch als Tabelle gemergt (PR #23, 27.12.2026), Laptop und iPad getestet | Andreas: Test PR #26 (Bass BT-1 anhören; :8083); Probeaufnahme (ohne Eile) | `pentatonik/` |
+| Skalen & Akkorde – Griffbrett | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz; Akkordname und Griffliste gemergt (PR #1), iPad getestet; Erklär-Knöpfe gemergt (PR #2, 07.12.2026); Positionen-Text und Funktionstexte gemergt (PR #3, 09.12.2026); Skala erklärt gemergt (PR #4, 09.12.2026), iPad getestet; Töne abspielen gemergt (PR #5, 09.12.2026), iPad getestet; Skala über Akkord nach Position gemergt (PR #6, 14.12.2026), iPad getestet; Doppel- und Zwischendominanten gemergt (PR #7, 14.12.2026), iPad getestet; Dur-Dominante in Moll und Moll-Skalennamen gemergt (PR #8, 14.12.2026), iPad getestet; Klavierklang und gemeinsames Tempo gemergt (PR #9, 14.12.2026), iPad getestet; Umbau Stufe 1 „Neuer Rahmen“ mit Akkordfolge, Tonart/Transponieren und Moll-Blues gemergt (PR #11, enthält PR #10, 15.12.2026), Laptop und iPad getestet; Nacharbeit Stufe 1 und Umbau Stufe 2 „Akkord Einfach“ (gängige Akkorde, senkrechtes Griffbild, Fingersatz, Ansichtsstufen) gemergt (PR #12, #13, 15.12.2026), Laptop und iPad getestet; Umbau Stufe 3 „Lied“ (Griffbilder, Kapo, Zieltöne, Tonart korrigieren) gemergt (PR #14, 17.12.2026), Laptop und iPad getestet; Umbau Stufe 4 „Metronom und Taktarten“ gemergt (PR #15, 17.12.2026), Laptop und iPad getestet; Eingabe der Folge (Vereinheitlichen, Kleinbuchstaben, Hilfe „?“, Rücksprung aus Artikeln) gemergt (PR #16, 17.12.2026), Laptop und iPad getestet (21.12.2026); Antworten 1, 3–6 der Durchsicht (Tonartnamen, Rückfall-Taktart, Tempo-Grenze, Prüfwerkzeug Hilfe) mit Befunden 1–3 (Folge im Feld „Akkordname“, Tonartnamen als Akkord, Auswertung beim Tippen) und Artikel 8 gemergt (PR #17, 22.12.2026), Laptop und iPad getestet; Artikel ohne interne Verweise, Prüfung im Einbau-Werkzeug gemergt (PR #18, 22.12.2026), Laptop und iPad getestet; Umbau Stufe 5a „Samples“ als PR #19 (22.12.2026); 5a–5c gemergt (PR #19–#22); Begleitfigur Boogie gemergt (PR #24, 27.12.2026), Laptop und iPad getestet; Folge läuft beim Wechsel des Einstiegs weiter gemergt (PR #25, 27.12.2026), Laptop und iPad getestet; Kleines Wörterbuch als Tabelle gemergt (PR #23, 27.12.2026), Laptop und iPad getestet | Claude Code: Änderung 1 zu PR #26 (Bass Töne × Rhythmus), danach Andreas: anhören (:8083); Andreas: Test PR #27 (Artikel 14; :8084); Probeaufnahme (ohne Eile) | `pentatonik/` |
 
 ## Geplant
 
@@ -79,8 +79,8 @@ erledigte Aufgaben in `ARCHIV.md`.
   - [ ] BT-2 umsetzen (Claude Code), Test, mergen
   - [ ] BT-3 umsetzen (Claude Code), Test, mergen
 - **Nächster Handgriff:** Claude Code: Änderung 1 zu PR #26 umsetzen (Auftrag); danach Andreas: anhören
-- **Wartet auf Andreas:** Test PR #26 mit Ton unter `http://localhost:8083/pentatonik/` (Server läuft, Branch `bass`;
-  einziger laufender Testserver)
+- **Wartet auf Andreas:** Test PR #26 mit Ton unter `http://localhost:8083/pentatonik/` (Server läuft, Branch `bass`),
+  erst nach Änderung 1; daneben läuft `http://localhost:8084/pentatonik/` für PR #27 (Artikel 14, Block „Klang“)
 - **Wo:** Branch `bass` (PR #26), Ordner `D:\dev\musik-tools-bass`; `pentatonik/`, `werkzeuge/`
 - **Nicht gesichert:** –
 - **Auftrag:** (Chat, 28.12.2026) **Änderung 1 zu PR #26 – Bass als Töne × Rhythmus**, im Branch `bass`:
@@ -180,7 +180,7 @@ erledigte Aufgaben in `ARCHIV.md`.
 ### Skalen & Akkorde – Umbau Stufe 5 – Klang
 - **Zustand:** unterbrochen
 - **Tool:** Skalen & Akkorde – Griffbrett
-- **Seit:** 17.12.2026 · **Zuletzt:** 27.12.2026
+- **Seit:** 17.12.2026 · **Zuletzt:** 28.12.2026
 - **Schlagworte:** Umbau, Klang, Samples, Service Worker, mehrere Dateien, Schlagmuster, Shuffle, eigene Aufnahmen
 - **Ziel:** Gitarre und Klavier klingen natürlich (A-04), Schlagmuster (B-10) und Shuffle sind
   abspielbar, eigene Aufnahmen von Andreas lassen sich einbauen. Die App wird dafür auf mehrere
@@ -323,11 +323,16 @@ erledigte Aufgaben in `ARCHIV.md`.
         Drehscheibe auf. Behoben (Claude Code, 27.12.2026, PR #23, `ad01318`): eine Kette `rueckweg` für Sprünge aus der
         App (`zuArtikel`) und zwischen Artikeln (`sprungZuArtikel`), Knopf „← zurück zu „<voriger Artikel>““, je Schritt
         ein Eintrag im Verlauf, „← Übersicht“ und Leiste beenden die Kette; Edge automatisch; Testanleitung Schritte 4–8
+  - [x] Artikel 14 „Kirchentonarten in der Praxis“ eingebettet, dazu die geänderten Artikel 4, 7 und 13 (Auftrag Chat
+        28.12.2026; Claude Code, 28.12.2026, PR #27, Branch `artikel-14`, Ordner `D:\dev\musik-tools-artikel14`):
+        Edge automatisch 26 von 26 bei 390 und 1280 px (9 Tabellen, keine toten Links, Wörterbuch-Zeilen, Sprünge
+        und Zurück zwischen 14, 13, 4 und 7)
+  - [ ] Test PR #27 durch Andreas (Schritte 0–6, Server 8084), danach iPad (Schritte 1 und 2)
   - [ ] Probeeinbau später in einem eigenen kleinen PR (Claude Code, nach der Aufnahme), dann Teil 2 der
         Testanleitung (Schritte 5–8)
 - **Nächster Handgriff:** Andreas: Probeaufnahme (ohne Eile), danach Probeeinbau (Claude Code, eigener PR). B-10 in `docs/anforderungen.md` erledigt (Chat, 25.12.2026, neuer Abschnitt 7 „Stand der Umsetzung“);
   Block „Begleitfigur Boogie“ als PR #24 umgesetzt (26.12.2026)
-- **Wartet auf Andreas:** Probeaufnahme (ohne Eile)
+- **Wartet auf Andreas:** Test PR #27 (Artikel 14) unter `http://localhost:8084/pentatonik/` (Branch `artikel-14`); Probeaufnahme (ohne Eile)
 - **Pause (Andreas, 23.12.2026, 00:10):** Stand zum Wiedereinstieg – 5a, 5b, 5c gemergt (PR #19, #21, #22),
   13 Artikel eingebettet (Codeblöcke jetzt als Block). Offen: (1) iPad-Test PR #22 (Andreas); (2) Probeaufnahme
   E2, E4, E5 und Probeeinbau als eigener PR (Andreas, dann Claude Code); (3) ~~B-10 in
@@ -338,7 +343,7 @@ erledigte Aufgaben in `ARCHIV.md`.
   bleibt)
 - **Wo:** `main` (PR #23 gemergt, `c21b907`) (5c gemergt, PR #22); `werkzeuge/eigene_klaenge.py`; `werkzeuge/abspielen_pruefen.py`; `pentatonik/` (`klang/`, `sw.js`), `werkzeuge/klang_holen.py`, `README.md`; später `samples-roh/`
 - **Nicht gesichert:** –
-- **Auftrag:** (Chat, 28.12.2026) Neuer Artikel 14 „Kirchentonarten in der Praxis“ (`docs/wissen/kirchentonarten-in-der-praxis.md`) in die App einbetten, dazu die geänderten Artikel 7, 4 und 13 (Links statt „(geplant)“, drei neue Begriffe im Wörterbuch: Kennton, Kirchentonart (Modus), Pendel (Vamp)) und `docs/wissen/README.md`. Kleiner eigener PR wie bei Artikel 13, Testanleitung: Artikel 14 öffnen, Tabellen und Links prüfen (auch die neuen Wörterbuch-Zeilen und die Links in Artikel 4 und 7), Zurück-Knopf zwischen den Artikeln; nicht gleichzeitig mit dem Test von BT-1 auf demselben Port
+- **Auftrag:**
 - **Fragen an den Chat:**
   1. **Salamander Grand Piano nicht gemeinfrei** (Lizenzprüfung 5a, 22.12.2026): Laut SFZ Instruments
      und dem Repo der Version 3 steht es unter CC BY 3.0, nicht „seit 2022 gemeinfrei“ wie unter
