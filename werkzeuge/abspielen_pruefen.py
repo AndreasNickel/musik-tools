@@ -160,8 +160,8 @@ def main():
                     klick(ws, '.muster-vorlagen button[data-id="einzeln"]')
                     # Bass „Boogie A · Achtel“ (Backing Tracks BT-1, Töne × Rhythmus): Einzeltöne vom E-Bass, über A7
                     # A1 C♯2 E2 F♯2 A2; über einen Server als Sample (nach dem Laden), über die Datei als Rückfall.
-                    # Zeile „Bass“ aufklappen (Klick), die beiden Listen wie bei einer Wahl setzen
-                    if not klick(ws, '.bass-zeile'):
+                    # Listen „Töne“ und „Rhythmus“ stehen sichtbar in der Zeile „Bass“; wie bei einer Wahl setzen
+                    if not auswerten(ws, "!!(document.querySelector('.bass-toene') && document.querySelector('.bass-toene').offsetParent)"):
                         ergebnis.append((klang, 'Folge mit Bass „Boogie A“', ['Zeile „Bass“ nicht gefunden']))
                     else:
                         auswerten(ws, """(() => { for (const [k, v] of [['.bass-toene', 'v:boogieA'], ['.bass-rhythmus', 'v:achtel']]) {
@@ -175,7 +175,6 @@ def main():
                             probleme.append('Bass spielt nicht als Sample')
                         ergebnis.append((klang, name, probleme))
                         auswerten(ws, "(() => { const s = document.querySelector('.bass-toene'); s.value = 'ohne'; s.dispatchEvent(new Event('change')); return 1; })()")
-                        klick(ws, '.bass-zeile')
         finally:
             p.terminate()
             try:
