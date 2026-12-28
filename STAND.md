@@ -83,16 +83,36 @@ erledigte Aufgaben in `ARCHIV.md`.
         24, `hilfe_pruefen.py` 72 lesbar. **Speichern:** Das Schlagmuster hat nur ein Feld mit „?“, Name/Speichern/
         Umbenennen/Löschen gibt es nur bei der Folge; darum Feld wie beim Schlagmuster, Speichern wie bei der Folge,
         je Liste eine Zeile; „Laden“ ist das Wählen des gespeicherten Eintrags in der Liste (kein eigener Knopf)
+  - [ ] **Befunde zu PR #26** (Andreas, 28.12.2026, 17:53; Einordnung Chat):
+        1. **Bass ausschalten nicht gefunden.** „Ohne“ steht zwar in der Liste „Töne“, ist aber hinter dem Klappknopf
+           nicht zu finden. Der Klappknopf wirkte wie eine Auswahlliste (Andreas erwartete dort Stile)
+        2. **Speichern missverständlich.** Name/Speichern/Laden unter dem Bass gehört zur ganzen Folge (Lied), wirkt
+           aber wie das Speichern von Schlagmuster bzw. Bass. Das Schlagmuster hat keine eigene Speicherung (Fehler in
+           der Vorgabe des Chats: „speichern wie beim Schlagmuster“ setzte etwas voraus, das es nicht gibt)
+        3. Stile kommen wie geplant erst mit BT-3 (kein Fehler, Andreas erklärt)
   - [ ] Test PR #26 durch Andreas (Testanleitung neu im PR, Schritte 0–17: Kombinationen, eigene Figur, dann Anhören
         je Vorlage), danach iPad; Nachbesserung der Daten nach Gehör
   - [ ] BT-2 umsetzen (Claude Code), Test, mergen
   - [ ] BT-3 umsetzen (Claude Code), Test, mergen
-- **Nächster Handgriff:** Andreas: PR #26 testen und anhören (Schritte 0–17)
+- **Nächster Handgriff:** Claude Code: Befunde 1 und 2 zu PR #26 (Auftrag); danach Andreas: weiter testen und anhören
 - **Wartet auf Andreas:** Test PR #26 mit Ton unter `http://localhost:8083/pentatonik/` (Server läuft, Branch `bass`);
   daneben läuft `http://localhost:8084/pentatonik/` für PR #27 (Artikel 14, Block „Klang“)
 - **Wo:** Branch `bass` (PR #26), Ordner `D:\dev\musik-tools-bass`; `pentatonik/`, `werkzeuge/`
 - **Nicht gesichert:** –
-- **Auftrag:**
+- **Auftrag:** (Chat, 28.12.2026, 18:00) Befunde 1 und 2 zu PR #26 beheben, im Branch `bass`:
+  - **Bass ohne Klappknopf:** die Listen „Töne“ und „Rhythmus“ stehen immer sichtbar in der Zeile „Bass“ (wie die
+    Knöpfe beim Schlagmuster), der Knopf „<Töne> · <Rhythmus>“ entfällt. „Ohne“ bleibt erster Eintrag von „Töne“;
+    ist „Ohne“ gewählt, ist „Rhythmus“ ausgegraut und das Raster ausgeblendet
+  - **Speichern der Folge nach oben:** Name, Speichern, Gespeichert, Laden, Umbenennen, Löschen der Folge wandern direkt
+    unter das Feld „Akkorde“ (vor Tonart/Taktart/Kapo), Überschrift „Lied speichern“ bzw. „Gespeicherte Lieder“.
+    Gespeichert wird wie bisher alles (Akkorde, Tonart, Taktart, Kapo, Schlagmuster, Begleitfigur, Bass); das soll
+    die Überschrift oder ein Titel sagen
+  - **Schlagmuster bekommt eigene Speicherung wie der Bass:** eigenes Muster eingeben, mit Namen speichern,
+    umbenennen, löschen; gespeicherte Muster erscheinen als Knöpfe hinter den Vorlagen (oder in einer Liste
+    „Gespeichert“, je nachdem, was in der Zeile besser passt). Schlagmuster und Bass sind damit getrennt voneinander
+    speicherbar, unabhängig vom Lied
+  - Testanleitung ergänzen (Bass aus/an, Lied speichern oben, eigenes Schlagmuster speichern/laden/umbenennen/löschen);
+    danach weiter mit dem Anhören je Vorlage
 - **Entwurf Stile und Grooves** (Chat, 27.12.2026; Antwort auf Frage 1):
   - **Schreibweise Bass:** Einzeltöne, kein Zweiklang. Raster und Zeichen wie bei der Begleitfigur (je Feld eine Stufe,
     `-` Pause, `x` gedämpft, `>` betont). **Ziffern ohne Vorzeichen folgen dem Akkord:** `1` Grundton, `3` Terz des
