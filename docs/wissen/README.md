@@ -51,6 +51,7 @@ Strg+Umschalt+V).
 | 11 | [Stimmung und Klang](stimmung-und-klang.md) | mit Quellen |
 | 12 | [Kapo und Transponieren](kapo-und-transponieren.md) | mit Quellen |
 | 13 | [Kleines Wörterbuch](kleines-woerterbuch.md) | Kurzfassungen, verweist auf die Artikel |
+| 14 | [Kirchentonarten in der Praxis](kirchentonarten-in-der-praxis.md) | mit Quellen |
 
 ## Geplante Themen (logische Reihenfolge)
 
@@ -59,5 +60,4 @@ Einsteiger, dann Vertiefung.
 
 | Nr. | Thema | Warum jetzt |
 |---|---|---|
-| 8 | **Kirchentonarten in der Praxis** – wann Dorisch, Mixolydisch, Lydisch klingen | vertieft „Skala erklärt“ |
 | 11 | **Stile, Teil 1: Funk-Gitarre** – Sechzehntel-Anschlag mit Dämpfen, kleine Akkordformen (9, 7♯9, m7), Slides und Verzierungen in der Griffform, Einzeltonlinien; Beispiele „im Stil von“ als Tabulatur | Beginn einer Reihe zu Stilen (danach z. B. Blues, Rock, Country, Reggae, Bossa Nova); Wunsch von Andreas 15.12.2026 |
