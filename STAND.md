@@ -11,7 +11,7 @@ erledigte Aufgaben in `ARCHIV.md`.
 
 | Tool | Status | Nächster Schritt | Wo |
 |---|---|---|---|
-| Skalen & Akkorde – Griffbrett | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz; Akkordname und Griffliste gemergt (PR #1), iPad getestet; Erklär-Knöpfe gemergt (PR #2, 07.12.2026); Positionen-Text und Funktionstexte gemergt (PR #3, 09.12.2026); Skala erklärt gemergt (PR #4, 09.12.2026), iPad getestet; Töne abspielen gemergt (PR #5, 09.12.2026), iPad getestet; Skala über Akkord nach Position gemergt (PR #6, 14.12.2026), iPad getestet; Doppel- und Zwischendominanten gemergt (PR #7, 14.12.2026), iPad getestet; Dur-Dominante in Moll und Moll-Skalennamen gemergt (PR #8, 14.12.2026), iPad getestet; Klavierklang und gemeinsames Tempo gemergt (PR #9, 14.12.2026), iPad getestet; Umbau Stufe 1 „Neuer Rahmen“ mit Akkordfolge, Tonart/Transponieren und Moll-Blues gemergt (PR #11, enthält PR #10, 15.12.2026), Laptop und iPad getestet; Nacharbeit Stufe 1 und Umbau Stufe 2 „Akkord Einfach“ (gängige Akkorde, senkrechtes Griffbild, Fingersatz, Ansichtsstufen) gemergt (PR #12, #13, 15.12.2026), Laptop und iPad getestet; Umbau Stufe 3 „Lied“ (Griffbilder, Kapo, Zieltöne, Tonart korrigieren) gemergt (PR #14, 17.12.2026), Laptop und iPad getestet; Umbau Stufe 4 „Metronom und Taktarten“ gemergt (PR #15, 17.12.2026), Laptop und iPad getestet; Eingabe der Folge (Vereinheitlichen, Kleinbuchstaben, Hilfe „?“, Rücksprung aus Artikeln) gemergt (PR #16, 17.12.2026), Laptop und iPad getestet (21.12.2026); Antworten 1, 3–6 der Durchsicht (Tonartnamen, Rückfall-Taktart, Tempo-Grenze, Prüfwerkzeug Hilfe) mit Befunden 1–3 (Folge im Feld „Akkordname“, Tonartnamen als Akkord, Auswertung beim Tippen) und Artikel 8 gemergt (PR #17, 22.12.2026), Laptop und iPad getestet; Artikel ohne interne Verweise, Prüfung im Einbau-Werkzeug gemergt (PR #18, 22.12.2026), Laptop und iPad getestet; Umbau Stufe 5a „Samples“ als PR #19 (22.12.2026); 5a–5c gemergt (PR #19–#22); Begleitfigur Boogie gemergt (PR #24, 27.12.2026), Laptop und iPad getestet; Folge läuft beim Wechsel des Einstiegs weiter gemergt (PR #25, 27.12.2026), Laptop und iPad getestet; Kleines Wörterbuch als Tabelle gemergt (PR #23, 27.12.2026), Laptop und iPad getestet | Claude Code: Änderung 1 zu PR #26 (Bass Töne × Rhythmus), danach Andreas: anhören (:8083); Andreas: Test PR #27 (Artikel 14; :8084); Probeaufnahme (ohne Eile) | `pentatonik/` |
+| Skalen & Akkorde – Griffbrett | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz; Akkordname und Griffliste gemergt (PR #1), iPad getestet; Erklär-Knöpfe gemergt (PR #2, 07.12.2026); Positionen-Text und Funktionstexte gemergt (PR #3, 09.12.2026); Skala erklärt gemergt (PR #4, 09.12.2026), iPad getestet; Töne abspielen gemergt (PR #5, 09.12.2026), iPad getestet; Skala über Akkord nach Position gemergt (PR #6, 14.12.2026), iPad getestet; Doppel- und Zwischendominanten gemergt (PR #7, 14.12.2026), iPad getestet; Dur-Dominante in Moll und Moll-Skalennamen gemergt (PR #8, 14.12.2026), iPad getestet; Klavierklang und gemeinsames Tempo gemergt (PR #9, 14.12.2026), iPad getestet; Umbau Stufe 1 „Neuer Rahmen“ mit Akkordfolge, Tonart/Transponieren und Moll-Blues gemergt (PR #11, enthält PR #10, 15.12.2026), Laptop und iPad getestet; Nacharbeit Stufe 1 und Umbau Stufe 2 „Akkord Einfach“ (gängige Akkorde, senkrechtes Griffbild, Fingersatz, Ansichtsstufen) gemergt (PR #12, #13, 15.12.2026), Laptop und iPad getestet; Umbau Stufe 3 „Lied“ (Griffbilder, Kapo, Zieltöne, Tonart korrigieren) gemergt (PR #14, 17.12.2026), Laptop und iPad getestet; Umbau Stufe 4 „Metronom und Taktarten“ gemergt (PR #15, 17.12.2026), Laptop und iPad getestet; Eingabe der Folge (Vereinheitlichen, Kleinbuchstaben, Hilfe „?“, Rücksprung aus Artikeln) gemergt (PR #16, 17.12.2026), Laptop und iPad getestet (21.12.2026); Antworten 1, 3–6 der Durchsicht (Tonartnamen, Rückfall-Taktart, Tempo-Grenze, Prüfwerkzeug Hilfe) mit Befunden 1–3 (Folge im Feld „Akkordname“, Tonartnamen als Akkord, Auswertung beim Tippen) und Artikel 8 gemergt (PR #17, 22.12.2026), Laptop und iPad getestet; Artikel ohne interne Verweise, Prüfung im Einbau-Werkzeug gemergt (PR #18, 22.12.2026), Laptop und iPad getestet; Umbau Stufe 5a „Samples“ als PR #19 (22.12.2026); 5a–5c gemergt (PR #19–#22); Begleitfigur Boogie gemergt (PR #24, 27.12.2026), Laptop und iPad getestet; Folge läuft beim Wechsel des Einstiegs weiter gemergt (PR #25, 27.12.2026), Laptop und iPad getestet; Kleines Wörterbuch als Tabelle gemergt (PR #23, 27.12.2026), Laptop und iPad getestet | Andreas: Test PR #26 (Bass Töne × Rhythmus; :8083); Andreas: Test PR #27 (Artikel 14; :8084); Probeaufnahme (ohne Eile) | `pentatonik/` |
 
 ## Geplant
 
@@ -40,7 +40,7 @@ erledigte Aufgaben in `ARCHIV.md`.
 ### Skalen & Akkorde – Backing Tracks: Bass, Schlagzeug, Stil
 - **Zustand:** in Arbeit
 - **Tool:** Skalen & Akkorde – Griffbrett
-- **Seit:** 22.12.2026 · **Zuletzt:** 27.12.2026
+- **Seit:** 22.12.2026 · **Zuletzt:** 28.12.2026
 - **Schlagworte:** Backing Track, Bass, Schlagzeug, Stil, Mischpult, Üben, Teile, Wiederholung
 - **Ziel:** Zu einer Akkordfolge spielt die App eine einfache Band: Bass, Schlagzeug und Begleitung im
   gewählten Stil, jede Spur einzeln laut, leise oder stumm, damit Andreas dazu spielen und solieren kann
@@ -73,40 +73,26 @@ erledigte Aufgaben in `ARCHIV.md`.
         (`bassIv`), Lage ab E1; E-Bass-Samples tonejs-instruments `bass-electric` (Karoryfer, CC BY 3.0), E1 … G3, 3,4 MB,
         in „Klänge und Urheber“; Edge automatisch 14 von 14, `abspielen_pruefen.py` 24 von 24 (Datei und Server).
         Arbeitsordner `D:\dev\musik-tools-bass` (git worktree)
-  - [ ] **Änderung 1 zu PR #26** (Andreas/Chat, 28.12.2026, 16:03): Bass aufteilen in **Töne × Rhythmus**, eigene
-        Figur speichern wie beim Schlagmuster; siehe Auftrag. Der Test der einzelnen Figuren nach Gehör folgt danach
-  - [ ] Test PR #26 durch Andreas (Anhören je Figur, Schritte 0–10), danach iPad; Nachbesserung der Daten nach Gehör
+  - [x] **Änderung 1 zu PR #26** (Andreas/Chat, 28.12.2026, 16:03): Bass aufteilen in **Töne × Rhythmus**, eigene
+        Figur speichern. Umgesetzt (Claude Code, 28.12.2026, PR #26, `72ae8a7`): Knopf „<Töne> · <Rhythmus>“ klappt die
+        Listen „Töne“ (Ohne, Grundton `1`, Wechselbass `1 5u`, Quinte zuerst `5u 1 1`, Boogie A, Boogie B) und
+        „Rhythmus“ (Ganze, Halbe, Viertel, Achtel, „1, 3 doppelt“) auf, Daten `BASS_TOENE`, `BASS_RHYTHMEN`; Töne reihum
+        auf die Anschläge, bei jedem Akkordwechsel von vorn, über Taktgrenzen weiter; „Eigene …“ mit Feld wie beim
+        Schlagmuster; volle Schreibweise gilt als Töne und Rhythmus („aus der Figur“); Hilfe „?“; `Akkordfolge.setzeBass`
+        für BT-3; Frage 2 umgesetzt (`3` bei A5 = Grundton). Edge automatisch 49 von 49, `abspielen_pruefen.py` 24 von
+        24, `hilfe_pruefen.py` 72 lesbar. **Speichern:** Das Schlagmuster hat nur ein Feld mit „?“, Name/Speichern/
+        Umbenennen/Löschen gibt es nur bei der Folge; darum Feld wie beim Schlagmuster, Speichern wie bei der Folge,
+        je Liste eine Zeile; „Laden“ ist das Wählen des gespeicherten Eintrags in der Liste (kein eigener Knopf)
+  - [ ] Test PR #26 durch Andreas (Testanleitung neu im PR, Schritte 0–17: Kombinationen, eigene Figur, dann Anhören
+        je Vorlage), danach iPad; Nachbesserung der Daten nach Gehör
   - [ ] BT-2 umsetzen (Claude Code), Test, mergen
   - [ ] BT-3 umsetzen (Claude Code), Test, mergen
-- **Nächster Handgriff:** Claude Code: Änderung 1 zu PR #26 umsetzen (Auftrag); danach Andreas: anhören
-- **Wartet auf Andreas:** Test PR #26 mit Ton unter `http://localhost:8083/pentatonik/` (Server läuft, Branch `bass`),
-  erst nach Änderung 1; daneben läuft `http://localhost:8084/pentatonik/` für PR #27 (Artikel 14, Block „Klang“)
+- **Nächster Handgriff:** Andreas: PR #26 testen und anhören (Schritte 0–17)
+- **Wartet auf Andreas:** Test PR #26 mit Ton unter `http://localhost:8083/pentatonik/` (Server läuft, Branch `bass`);
+  daneben läuft `http://localhost:8084/pentatonik/` für PR #27 (Artikel 14, Block „Klang“)
 - **Wo:** Branch `bass` (PR #26), Ordner `D:\dev\musik-tools-bass`; `pentatonik/`, `werkzeuge/`
 - **Nicht gesichert:** –
-- **Auftrag:** (Chat, 28.12.2026) **Änderung 1 zu PR #26 – Bass als Töne × Rhythmus**, im Branch `bass`:
-  - **Grund (Andreas):** Der Bass gibt derselben Folge ganz unterschiedliche Stimmungen; er muss flexibel sein, ohne
-    dass die Oberfläche überladen wird. Feste Figuren je Kombination reichen dafür nicht
-  - **Zwei unabhängige Teile:** (1) **Töne** = Tonfolge in der Bass-Schreibweise (Entwurf unten); die Töne werden
-    reihum auf die Anschläge verteilt und beginnen bei jedem Akkordwechsel von vorn; (2) **Rhythmus** = Raster in
-    Achteln (bei Sechzehntel-Stilen in Sechzehnteln), `x` Anschlag, `-` Pause, `>` betont
-  - **Vorlagen Töne:** Grundton `1` · Wechselbass `1 5u` · Quinte zuerst `5u 1 1` · Boogie A `1 3 5 6 8 6 5 3` ·
-    Boogie B `1 3 5 6 ♭7 6 5 3`
-  - **Vorlagen Rhythmus:** Ganze `x - - - - - - -` · Halbe `x - - - x - - -` · Viertel `x - x - x - x -` · Achtel
-    `x x x x x x x x` · 1, 3 doppelt `x - - - x x - -`
-  - Beispiele, die damit gehen müssen: Wechselbass + Halbe = Grundton auf 1, Quinte auf 3; Wechselbass + Viertel =
-    1 – 5u – 1 – 5u; Grundton + „1, 3 doppelt“; Quinte zuerst + „1, 3 doppelt“; Boogie + Achtel = heutige Figur;
-    Boogie + Viertel läuft über zwei Takte (die Tonfolge läuft über Taktgrenzen weiter, solange der Akkord bleibt)
-  - **Oberfläche:** im Lied eine Zeile „Bass: <Töne> · <Rhythmus>“; Tippen öffnet zwei Auswahllisten „Töne“ und
-    „Rhythmus“ („Ohne“ bleibt als Wahl). Letzter Eintrag beider Listen „Eigene …“: Eingabefeld wie beim Schlagmuster.
-    Dort entweder nur Töne bzw. nur Rhythmus, oder die volle Schreibweise mit Tönen im Raster (`1 - - - 5u 5u - 1`),
-    dann gilt sie als Töne und Rhythmus zugleich
-  - **Eigene Figuren speichern wie beim Schlagmuster** (Andreas): Name, Speichern, Laden, Umbenennen, Löschen;
-    Gespeichertes erscheint in der jeweiligen Liste; Knopf „?“ zur Schreibweise wie beim Schlagmuster
-  - Ein Stil (BT-3) setzt später beide Listen zugleich; jetzt nur die Daten so anlegen, dass das geht
-  - **Frage 2 beantwortet (Chat, 28.12.2026):** sus → sus-Ton und `1` = Basston bei `C/E` bestätigt; **bei Akkorden ohne
-    Terz (`A5`) spielt `3` den Grundton**, nicht die große Terz (Powerchords stehen oft in Moll-Riffs)
-  - Testanleitung neu: erst die Kombinationen oben, dann eine eigene Figur eingeben, speichern, laden, umbenennen,
-    löschen; danach je Vorlage anhören wie bisher geplant
+- **Auftrag:**
 - **Entwurf Stile und Grooves** (Chat, 27.12.2026; Antwort auf Frage 1):
   - **Schreibweise Bass:** Einzeltöne, kein Zweiklang. Raster und Zeichen wie bei der Begleitfigur (je Feld eine Stufe,
     `-` Pause, `x` gedämpft, `>` betont). **Ziffern ohne Vorzeichen folgen dem Akkord:** `1` Grundton, `3` Terz des
@@ -143,6 +129,8 @@ erledigte Aufgaben in `ARCHIV.md`.
   2. **Bass, vorläufig entschieden (Claude Code, 27.12.2026, PR #26), bitte bestätigen oder ändern:** `3` bei sus-Akkorden
      der Ton statt der Terz (sus4 → 4, sus2 → 2), bei Akkorden ohne Terz (z. B. `A5`) die große Terz; `1` bei Akkord mit
      Basston (C/E) der Basston, die übrigen Stufen über dem Grundton; noch keine eigene Eingabe für den Bass (nur Vorlagen)
+     **Beantwortet (Chat, 28.12.2026):** sus und C/E bestätigt; ohne Terz (A5) spielt `3` den Grundton; eigene Eingabe
+     mit Änderung 1 (umgesetzt 28.12.2026)
 
 ### Skalen & Akkorde – Akkordtypen: eine Tabelle der Grundformen
 - **Zustand:** geplant
