@@ -940,3 +940,10 @@ Lage); „▶ Skala“ und „▶ Anschlag“ halten sie an (Anschlag spielt dan
 draußen: Zweiklänge mit Saite und Bund; Ende ohne „Wiederholen“ draußen blendet „■ Stopp“ aus;
 Fußleiste bei 390 und 1280 px; keine Skriptfehler; `abspielen_pruefen.py` 21 von 21,
 `hilfe_pruefen.py` alle Beispiele lesbar.
+
+Artikel 14 „Kirchentonarten in der Praxis“ (28.12.2026, Edge automatisch, echte Mausklicks, 390 und
+1280 px): Übersicht mit 14 Artikeln, Artikel 14 zuletzt mit Stand; alle 9 Tabellen mit gleich vielen
+Zellen je Zeile, kein rohes Markdown, Kästen; keine toten Links in allen Artikeln, kein „(geplant)“ mehr;
+Wörterbuch mit den drei neuen Begriffen in alphabetischer Reihenfolge; Artikel 14 → Wörterbuch →
+Artikel 14 und zweimal zurück, Sprung aus Artikel 4 und 7 und zurück; `hilfe_pruefen.py` alle
+Beispiele lesbar.
