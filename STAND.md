@@ -116,16 +116,24 @@ erledigte Aufgaben in `ARCHIV.md`.
         und ohne Enter) keine Kopie erzeugbar, im Nachtest Schritt 9 beobachten; 7 Auswahlliste „Gespeichert“.
         Edge 84/84 (390/1280, Datei und Server), `abspielen_pruefen.py` 24/24, `hilfe_pruefen.py` 72 lesbar
   - [x] Test PR #26 durch Andreas, Schritte 0–24 (29.12.2026): passt bis auf Befunde 3–7
+  - [ ] **Befund 8 zu PR #26** (Andreas, Nachtest 29.12.2026, 18:37; sonst funktioniert alles): Schritt 4, Töne
+        `1 3 5 3` mit Rhythmus „1, 2+ und 3“ – im Raster fehlt die zweite 3. Einordnung Chat: kein Rechenfehler, so
+        vorgegeben (die Tonfolge läuft über die Taktgrenze weiter), aber das Raster zeigt nur einen Takt und damit nicht,
+        was man hört. Siehe Auftrag
   - [ ] Nachtest PR #26 durch Andreas (im PR, Schritte 0–11, nur Befunde 3–7), danach Merge und iPad; weitere feste
         Figuren und Daten nach Gehör
   - [ ] BT-2 umsetzen (Claude Code), Test, mergen
   - [ ] BT-3 umsetzen (Claude Code), Test, mergen
-- **Nächster Handgriff:** Andreas: Nachtest PR #26 (Schritte 0–11), dann Merge-Freigabe
+- **Nächster Handgriff:** Claude Code: Befund 8 zu PR #26 (Auftrag); danach Andreas: Nachtest dieses Punkts, Merge-Freigabe
 - **Wartet auf Andreas:** Nachtest PR #26 mit Ton unter `http://localhost:8083/pentatonik/` (Server läuft, Branch `bass`);
   daneben läuft `http://localhost:8084/pentatonik/` für PR #27 (Artikel 14, Block „Klang“)
 - **Wo:** Branch `bass` (PR #26), Ordner `D:\dev\musik-tools-bass`; `pentatonik/`, `werkzeuge/`
 - **Nicht gesichert:** –
-- **Auftrag:**
+- **Auftrag:** (Chat, 29.12.2026, 18:45) Befund 8 zu PR #26, im Branch `bass`: Passen die Zahl der Töne und die Zahl
+  der Anschläge je Takt nicht zusammen, zeigt das Raster so viele Takte, bis beide wieder gemeinsam am Anfang stehen
+  (bei 4 Tönen und 3 Anschlägen 4 Takte), höchstens 4 Takte; darunter ein kurzer Satz wie „Die Töne laufen über
+  4 Takte; bei jedem Akkordwechsel beginnen sie von vorn.“ Reicht es nach 4 Takten nicht, Hinweis statt weiterer Takte.
+  Danach Nachtest nur dieses Punkts, Merge, iPad
 - **Entwurf Stile und Grooves** (Chat, 27.12.2026; Antwort auf Frage 1):
   - **Schreibweise Bass:** Einzeltöne, kein Zweiklang. Raster und Zeichen wie bei der Begleitfigur (je Feld eine Stufe,
     `-` Pause, `x` gedämpft, `>` betont). **Ziffern ohne Vorzeichen folgen dem Akkord:** `1` Grundton, `3` Terz des
