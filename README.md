@@ -519,9 +519,9 @@ aufklappbarer Bereich im Reiter „Akkorde“.
   Zählzeiten unter der untersten); auf schmalen Bildschirmen bricht ein Block als Ganzes um, die Spuren bleiben
   übereinander. Beim Abspielen ist das laufende Feld in allen Spuren markiert. Steht der Groove in einer anderen
   Taktart als das Lied (Walzer im 4/4-Lied), sagt ein Satz das. **Gerade/Shuffle** folgt dem Schalter in der
-  Fußleiste, **Vorzähler** bleibt das Metronom. **Lautstärke** (Entwurf, `SCHLAGZEUG_LAUT`, gesamt 1,5
-  nach dem ersten Anhören angehoben), Bassdrum > Snare/Rimclick > Hi-Hat, betont ×1,4, leise ×0,35; `laut` einer Vorlage gilt nur
-  für die Vorlage selbst, nicht für eine eigene Kopie. Regler erst mit BT-3 (Mischpult). Keine Fills, kein Becken,
+  Fußleiste, **Vorzähler** bleibt das Metronom. **Lautstärke** (Entwurf, `SCHLAGZEUG_LAUT`; nach dem
+  ersten Anhören angehoben): Bassdrum deutlich vor Snare/Rimclick vor Hi-Hat, betont ×1,4, leise ×0,35; `laut`
+  einer Vorlage gilt nur für die Vorlage selbst, nicht für eine eigene Kopie. Regler erst mit BT-3 (Mischpult). Keine Fills, kein Becken,
   keine Zufallsschwankungen. Die Vorlagen sind Daten (`GROOVES`). Gespeichert mit der Folge (`groove`), eigene
   Grooves im Arbeitsstand (`grooveEigen`); ein Stil (BT-3) setzt den Groove über `Akkordfolge.setzeGroove`.
 - **Lied speichern** (Befund 2 zu PR #26: direkt unter dem Feld „Akkorde“, vor Tonart, Taktart und Kapo;
@@ -714,7 +714,7 @@ läuft über die Instrumente (siehe „Weichen“). Die Tonhöhe ergibt sich aus
     (gemessen: Schwerpunkt um 87 Hz, nach 0,18 s um 20 dB leiser, also ein Schlagzeug und keine
     Konzerttrommel), „Snare Drum, Modern 2“ mit Teppich und als Cross-Stick (Rimclick), „Hi-Hat Cymbal“ zu und
     offen. `klang_holen.py` holt die WAV-Dateien und macht mit **ffmpeg** Mono-MP3 daraus (auf 1,6 s gekürzt,
-    am Ende ausgeblendet, 96 kbit/s); die App spielt sie ohne Tonhöhenänderung (Schlüssel: General-MIDI-Nummern
+    am Ende ausgeblendet, Spitze auf −3 dB wie die Bass-Samples, 96 kbit/s); die App spielt sie ohne Tonhöhenänderung (Schlüssel: General-MIDI-Nummern
     36, 37, 38, 42, 46). Bis sie geladen sind bzw. über `file://` spielt ein selbst erzeugter Ersatzklang.
   - Nicht genutzt: Salamander Grand Piano. Anders als im Block „Umbau Stufe 5“ notiert ist es
     nicht gemeinfrei, sondern steht unter CC BY 3.0 (https://sfzinstruments.github.io/pianos/salamander);

@@ -35,6 +35,7 @@ unverändert stehen (hinter den mitgelieferten).
 import hashlib
 import json
 import pathlib
+import re
 import shutil
 import subprocess
 import sys
@@ -101,6 +102,7 @@ LIZENZ_VCSL = {
     "commit": VCSL_COMMIT,
 }
 SCHLAGZEUG_DAUER = 1.6                             # Sekunden; die offene Hi-Hat klingt sonst fast 6 s
+SCHLAGZEUG_SPITZE = -3.0                           # dB; wie die Bass-Samples (die VCSL-Aufnahmen liegen bei -11 bis -25 dB)
 SCHLAGZEUG = {
     "id": "schlagzeug-sparsam", "instrument": "schlagzeug", "stufe": "sparsam", "ordner": "schlagzeug",
     "dateien": {
@@ -116,7 +118,8 @@ SCHLAGZEUG = {
 
 
 def als_mp3(wav: bytes) -> bytes:
-    """WAV -> Mono-MP3, gekürzt auf SCHLAGZEUG_DAUER, am Ende 0,5 s ausgeblendet, ohne Metadaten."""
+    """WAV -> Mono-MP3, gekürzt auf SCHLAGZEUG_DAUER, am Ende 0,5 s ausgeblendet, Spitze auf SCHLAGZEUG_SPITZE,
+    ohne Metadaten."""
     ffmpeg = shutil.which("ffmpeg")
     if not ffmpeg:
         raise RuntimeError("ffmpeg fehlt (nötig für die Schlagzeug-Klänge)")
@@ -124,8 +127,12 @@ def als_mp3(wav: bytes) -> bytes:
         ein, aus = pathlib.Path(tmp) / "ein.wav", pathlib.Path(tmp) / "aus.mp3"
         ein.write_bytes(wav)
         ende = SCHLAGZEUG_DAUER - 0.5
+        messung = subprocess.run([ffmpeg, "-hide_banner", "-nostats", "-i", str(ein), "-t", str(SCHLAGZEUG_DAUER),
+                                  "-ac", "1", "-af", "volumedetect", "-f", "null", "-"],
+                                 check=True, capture_output=True, text=True).stderr
+        spitze = float(re.search(r"max_volume: (-?[0-9.]+) dB", messung).group(1))
         subprocess.run([ffmpeg, "-v", "error", "-y", "-i", str(ein), "-t", str(SCHLAGZEUG_DAUER), "-ac", "1",
-                        "-af", f"afade=t=out:st={ende}:d=0.5", "-map_metadata", "-1", "-id3v2_version", "0",
+                        "-af", f"volume={SCHLAGZEUG_SPITZE - spitze:.2f}dB,afade=t=out:st={ende}:d=0.5", "-map_metadata", "-1", "-id3v2_version", "0",
                         "-write_xing", "0", "-fflags", "+bitexact", "-flags:a", "+bitexact", "-b:a", "96k", str(aus)],
                        check=True)
         return aus.read_bytes()
@@ -138,7 +145,8 @@ def schlagzeug(alt: dict):
     ordner.mkdir(parents=True, exist_ok=True)
     toene, groesse = {}, 0
     for midi, (name, pfad) in s["dateien"].items():
-        vorher = alt.get(s["id"], {}).get("toene", {}).get(str(midi))
+        alter_satz = alt.get(s["id"], {})
+        vorher = alter_satz.get("toene", {}).get(str(midi)) if alter_satz.get("spitzeDb") == SCHLAGZEUG_SPITZE else None
         if vorher and (ordner / vorher).exists():
             datei, b = vorher, (ordner / vorher).read_bytes()
         else:
@@ -155,7 +163,7 @@ def schlagzeug(alt: dict):
         print(f"Hinweis: {s['ordner']}/ enthält Dateien, die nicht mehr zum Satz gehören: {', '.join(uebrig)}")
     print(f"{s['id']}: {len(toene)} Klänge, {groesse / 1e6:.2f} MB")
     return {"id": s["id"], "instrument": s["instrument"], "stufe": s["stufe"], "ordner": s["ordner"],
-            "toene": toene, "bytes": groesse,
+            "toene": toene, "bytes": groesse, "spitzeDb": SCHLAGZEUG_SPITZE,
             "quelle": {**LIZENZ_VCSL, "dateien": {str(m): p for m, (_, p) in s["dateien"].items()},
                        "herkunft": s["herkunft"], "herkunftAdresse": s["herkunftAdresse"]}}
 

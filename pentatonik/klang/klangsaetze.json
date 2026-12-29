@@ -143,13 +143,14 @@
    "stufe": "sparsam",
    "ordner": "schlagzeug",
    "toene": {
-    "36": "BD-e54ccc5b.mp3",
-    "37": "RS-9ae2df77.mp3",
-    "38": "SD-850fdc1a.mp3",
-    "42": "HH-60ceda5f.mp3",
-    "46": "HHo-8bc40811.mp3"
+    "36": "BD-6af21745.mp3",
+    "37": "RS-e9c94a46.mp3",
+    "38": "SD-f582d9e7.mp3",
+    "42": "HH-67886583.mp3",
+    "46": "HHo-73dbebb2.mp3"
    },
    "bytes": 80562,
+   "spitzeDb": -3.0,
    "quelle": {
     "name": "Versilian Community Sample Library (VCSL), Versilian Studios",
     "adresse": "https://github.com/sgossner/VCSL",
