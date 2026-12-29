@@ -4,7 +4,7 @@ Quelle: tonejs-instruments von Nicholaus P. Brosowsky, https://github.com/nbroso
 fest auf einen Commit (QUELLE_COMMIT), damit jeder Lauf dieselben Dateien liefert. Samples dort unter
 CC-BY 3.0 (README des Repos, Abschnitt „LICENSE“); Herkunft laut sample-source-info.txt: Akustikgitarre
 University of Iowa (Musical Instrument Samples, frei ohne Einschränkung), E-Gitarre Karoryfer, Klavier VSO2
-(Versilian Studios). Lizenzen und Namensnennung: README.md, Abschnitt „Klänge und Urheber“.
+(Versilian Studios), E-Bass Karoryfer. Lizenzen und Namensnennung: README.md, Abschnitt „Klänge und Urheber“.
 
 „Sparsam“ (Entscheidung Chat und Andreas, 17.12.2026): ein Ton je kleiner Terz, eine Lautstärkestufe,
 komprimiert. Die MP3-Dateien der Quelle bleiben unverändert (iPad-Safari und Edge spielen MP3); die App
@@ -68,6 +68,11 @@ SAETZE = [
      "quelleOrdner": "piano", "toene": list(range(33, 97, 3)),                    # A1 … C7
      "herkunft": "Versilian Studios, VSCO 2 Community Edition",
      "herkunftAdresse": "https://vis.versilstudios.net/vsco-community.html"},
+    # E-Bass für die Bassfiguren (Backing Tracks, Teilstufe BT-1): kein Knopf in der Fußleiste, spielt nur die Basslinie
+    {"id": "bass-sparsam", "instrument": "bass", "stufe": "sparsam", "ordner": "bass",
+     "quelleOrdner": "bass-electric", "toene": list(range(28, 56, 3)),            # E1 … G3
+     "herkunft": "Karoryfer Samples (freie Bibliothek; genaue Bibliothek in der Quelle nicht genannt)",
+     "herkunftAdresse": "https://shop.karoryfer.com/"},
 ]
 
 
