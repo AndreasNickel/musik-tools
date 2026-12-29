@@ -284,6 +284,13 @@
   .bass-raster .muster-zelle b { font-size: 18px; }
   .bass-raster { flex-direction: column; gap: 8px; }
   .bass-takt { display: flex; flex-wrap: wrap; gap: 6px 10px; }
+  /* Schlagzeug (BT-2): je Schlag ein Block mit allen Spuren untereinander (bricht als Ganzes um, die Spuren bleiben
+     übereinander), vorn die Kürzel; Zählzeiten nur unter der untersten Spur */
+  .groove-raster { gap: 8px 10px; }
+  .groove-namen, .groove-schlag { display: flex; flex-direction: column; gap: 2px; }
+  .groove-namen span { height: 40px; display: flex; align-items: flex-end; padding-bottom: 4px; font-size: 12px; font-weight: 650; color: var(--muted); }
+  .groove-raster .muster-zelle b { font-size: 18px; }
+  .muster-zelle.leise b { color: var(--muted); font-weight: 400; }
   .bass-kopf { margin-top: 6px; }
   .muster-kopf .ctl { flex-direction: row; align-items: center; gap: 6px; }
   .bass-kopf select:disabled { opacity: .45; }
@@ -5340,9 +5347,10 @@ const TEXTE = {
            // Klänge und Urheber (Teilstufe 5a): Namensnennung der Samples, Stand des Ladens
            klaenge: 'Klänge und Urheber',
            klaengeEinleitung: 'Gitarre, E-Gitarre und Klavier klingen nach Aufnahmen echter Instrumente (Samples). Bis sie geladen sind oder wenn sie fehlen, spielt die App einen selbst erzeugten Klang.',
-           instrument: { gitarre: 'Gitarre (Akustik, Stahlsaiten)', egitarre: 'E-Gitarre', klavier: 'Klavier', bass: 'E-Bass (Bassfiguren im Lied)' },
+           instrument: { gitarre: 'Gitarre (Akustik, Stahlsaiten)', egitarre: 'E-Gitarre', klavier: 'Klavier', bass: 'E-Bass (Bassfiguren im Lied)', schlagzeug: 'Schlagzeug (Grooves im Lied)' },
            klangStand: { geladen: 'geladen', laedt: 'wird geladen …', geholt: 'heruntergeladen, bereit ab der ersten Berührung', aus: 'noch nicht geladen (selbst erzeugter Klang)', fehlt: 'nicht verfügbar (selbst erzeugter Klang)' },
            klangZeile: (toene, mb) => `${toene} Töne, ${mb} MB`,
+           klangZeileKlaenge: (n, mb) => `${n} Klänge, ${mb} MB`,
            klangQuelle: 'Samples', klangHerkunft: 'Aufnahmen', klangLizenz: 'Lizenz',
            klangOhne: 'Die Liste der Klänge ließ sich nicht laden; es spielt der selbst erzeugte Klang.',
            // eigene Aufnahmen (Teilstufe 5c)
@@ -5453,6 +5461,13 @@ const TEXTE = {
                ['x> - - x x - - -', '„>“ hinter x betont den Anschlag (lauter). Hier auf 1, dem „und“ nach 2 und auf 3.'],
                ['x-xx x-xx x-xx x-xx', 'Mehr Felder ergeben Sechzehntel; ohne Leerzeichen geht auch.'],
                ['1 - - 1 1 - 5u -', 'Feste Figur: Stufen im Raster, gilt als Töne und Rhythmus zugleich (die Liste „Rhythmus“ ruht). Hier Grundton auf 1, 2+ und 3, Quinte darunter auf 4; „x“ wäre ein gedämpfter Ton.']] },
+    groove: { knopf: 'Hilfe zum Schlagzeug', titel: 'So schreibt man einen Groove',
+      zeilen: [['HH x x x x x x x x | SD - - x - - - x - | BD x - - - x - - -', 'Je Spur ihr Kürzel, dann die Felder: HH Hi-Hat, SD Snare, RS Rimclick (Rand der Snare), BD Bassdrum. Je Zeichen eine Achtel, x ist ein Schlag, - eine Pause; „|“ gliedert nur. Hier Pop.'],
+               ['SD - - > - - - > -', '„>“ ist ein betonter Schlag (x> geht auch), hier der Backbeat auf 2 und 4. Fehlt eine Spur, spielt sie nicht mit.'],
+               ['SD - - - - > - - g - g - - > - - -', '„g“ ist ein leiser Schlag (Ghostnote). Mehr Felder ergeben Sechzehntel (1 e + a), wie hier beim Funk.'],
+               ['HH x x x o x x x o', '„o“ öffnet die Hi-Hat: Sie klingt länger, bis der nächste Schlag auf die Hi-Hat sie schließt.'],
+               ['RS - - - - x - - - | BD - - - - x - - -', 'Reggae (One Drop): Rimclick und Bassdrum zusammen auf 3, auf 1 nichts.'],
+               ['HH --x-x- | BD x-----', 'Ohne Leerzeichen geht auch. Sechs Felder: Walzer im 3/4-Takt (Bassdrum auf 1, Hi-Hat auf 2 und 3).']] },
     akkordname: { knopf: 'Hilfe zur Eingabe des Akkordnamens', titel: 'So schreibt man einen Akkordnamen',
       zeilen: [['C  Am', 'Dur ohne Zusatz, Moll mit m (auch min oder -).'],
                ['G7  Cmaj7  CΔ', '7 = kleine Septime, maj7 bzw. Δ = große Septime.'],
@@ -5553,6 +5568,32 @@ const TEXTE = {
            bassRasterAria: text => `Bassfigur: ${text}`,
            bassStufe: w => `„${w}“ ist keine Stufe der Bassfigur (möglich: 1 bis 8, davor ♭ oder ♯, dahinter u für eine Oktave tiefer, dazu - Pause, x gedämpft, dahinter >).`,
            bassLeer: 'Bitte mindestens eine Stufe eingeben (z. B. 1 - 5u -).',
+           // Schlagzeug (BT-2, Auftrag Chat 29.12.2026)
+           schlagzeug: 'Schlagzeug', groove: 'Groove', grooveAria: 'Groove des Schlagzeugs',
+           grooveVorlagen: { ohne: ['Ohne', 'Kein Schlagzeug'],
+             pop: ['Pop', 'Hi-Hat in Achteln, Snare auf 2 und 4, Bassdrum auf 1 und 3'],
+             rock: ['Rock', 'Hi-Hat in Achteln, Snare betont auf 2 und 4, Bassdrum auf 1, 3 und dem „und“ nach 3'],
+             rocknroll: ["Rock'n'Roll / Shuffle", 'Wie Rock mit Bassdrum auf 1 und 3, im Shuffle (schaltet „Shuffle“ ein)'],
+             reggae: ['Reggae (One Drop)', 'Hi-Hat in Achteln, Rimclick und Bassdrum nur auf 3'],
+             funk: ['Funk (Sechzehntel)', 'Hi-Hat in Sechzehnteln, Snare betont auf 2 und 4 mit leisen Ghostnotes'],
+             walzer: ['Walzer (3/4)', 'Bassdrum auf 1, Hi-Hat auf 2 und 3'],
+             country: ['Country (Two-Beat)', 'Bassdrum auf 1 und 3, Snare leiser auf 2 und 4'],
+             ballade: ['Ballade', 'Leise Hi-Hat in Achteln, Bassdrum auf 1, Rimclick auf 3'] },
+           grooveEigenTitel: 'Eigener Groove',
+           grooveTextPh: 'z. B. HH x x x x x x x x | SD - - x - - - x - | BD x - - - x - - -',
+           grooveTextAria: 'Eigener Groove als Text', grooveNameAria: 'Name des eigenen Grooves',
+           grooveLoeschenFrage: n => `Eigenen Groove „${n}“ löschen?`,
+           grooveSpuren: { HH: 'Hi-Hat', SD: 'Snare', RS: 'Rimclick (Rand der Snare)', BD: 'Bassdrum' },
+           grooveLegende: 'HH Hi-Hat · SD Snare · RS Rimclick (Rand der Snare) · BD Bassdrum · x Schlag · > betont · g leise (Ghostnote) · o Hi-Hat offen · – Pause · gerade oder Shuffle wie in der Fußleiste',
+           grooveRasterAria: name => `Groove: ${name}`,
+           grooveTaktart: (groove, lied) => `Der Groove steht im ${groove}-Takt, das Lied im ${lied}-Takt.`,
+           grooveLeer: 'Bitte mindestens eine Spur mit einem Schlag eingeben, z. B. BD x - x -.',
+           grooveSpurFehlt: w => `Vor „${w}“ fehlt das Kürzel der Spur: HH (Hi-Hat), SD (Snare), RS (Rimclick) oder BD (Bassdrum).`,
+           grooveZeichen: (w, spur) => `„${w}“ versteht die App in der Spur ${spur} nicht (möglich: x Schlag, > betont, g leise, - Pause${spur === 'HH' ? ', o offen' : ''}).`,
+           grooveOffen: spur => `„o“ (offen) gibt es nur bei der Hi-Hat (HH), nicht bei ${spur}.`,
+           grooveLeiseBetont: '„g“ ist ein leiser Schlag und kann nicht zugleich betont sein.',
+           grooveDoppelt: spur => `Die Spur ${spur} steht zweimal da.`,
+           grooveLaenge: liste => `Alle Spuren brauchen gleich viele Felder (${liste}).`,
            figurLegende: 'Zahl: Stufe über dem Grundton, zusammen mit dem Grundton gespielt (Zweiklang) · – Pause · x gedämpft · > betont',
            figurHinweis: 'Die Figur wandert mit jedem Akkord mit: Grundton als leere Saite (A, D, E), sonst gegriffen auf der E- oder A-Saite, die Stufen auf der Saite darüber. Die Töne leuchten beim Abspielen mit. Mehr dazu: ',
            figurArtikel: 'Artikel „Der Blues“, Abschnitt 6',
@@ -7943,7 +7984,7 @@ function pufferTon(ctx, { buf, rate, ab = 0 }, wann, laut, quelle = 'synth') {
 // Liste bekommen sie einen Eintrag in INSTRUMENTE und einen Knopf in der Fußleiste hinter den mitgelieferten.
 const KLANG_DATEN = 'klang/klangsaetze.json';
 const KLANG_STUFE = 'sparsam';                    // später Einstellung „Klangqualität: sparsam | hoch“
-const KLANG_DAUER = { gitarre: 3.2, egitarre: 3.2, klavier: 4, bass: 2.6 };
+const KLANG_DAUER = { gitarre: 3.2, egitarre: 3.2, klavier: 4, bass: 2.6, schlagzeug: 1.6 };
 const samples = { saetze: null, fehler: false, toene: {} };   // toene[satzId][midi] = { buf, rate: 1, ab } | 'laedt' | 'geholt' | 'fehlt'
 async function ladeKlangsaetze() {
   try {
@@ -7956,6 +7997,7 @@ async function ladeKlangsaetze() {
   zeigeKlaenge();
   ladeSatz(state.klang);
   if (Akkordfolge.bass()) ladeSatz('bass');      // Bassfigur gewählt: Bass-Töne gleich mitladen
+  if (Akkordfolge.groove()) ladeSatz('schlagzeug');   // Groove gewählt (BT-2): Schlagzeug gleich mitladen
 }
 // eigene Klangsätze: Instrument anlegen, Knopf in die Fußleiste; gespeicherter Klang ohne Satz -> Gitarre
 const KLAENGE_FEST = ['gitarre', 'egitarre', 'klavier'];
@@ -8046,7 +8088,7 @@ function zeigeKlaenge() {
   if (samples.fehler) { box.innerHTML = `<p>${esc(E.klaengeEinleitung)}</p><p class="muted">${esc(E.klangOhne)}</p>`; return; }
   const eigene = eigeneSaetze();
   box.innerHTML = `<p>${esc(E.klaengeEinleitung)}${eigene.length ? ' ' + esc(E.klaengeEigen) : ''}</p>`
-    + [...KLAENGE_FEST, 'bass', ...eigene.map(x => x.instrument)].map(instr => {
+    + [...KLAENGE_FEST, 'bass', 'schlagzeug', ...eigene.map(x => x.instrument)].map(instr => {
     const satz = satzFuer(instr);
     if (!satz) return '';
     const t = Object.values(samples.toene[satz.id] || {});
@@ -8054,7 +8096,7 @@ function zeigeKlaenge() {
     const stand = !t.length ? 'aus' : t.includes('laedt') ? 'laedt' : t.includes('geholt') ? 'geholt'
       : t.some(x => typeof x === 'object') ? 'geladen' : 'fehlt';
     const q = satz.quelle || {};
-    const kopf = `<p><b>${esc(E.instrument[instr] || satz.name || instr)}</b> – ${esc(E.klangZeile(Object.keys(satz.toene).length, (satz.bytes / 1e6).toFixed(1).replace('.', ',')))}`
+    const kopf = `<p><b>${esc(E.instrument[instr] || satz.name || instr)}</b> – ${esc((instr === 'schlagzeug' ? E.klangZeileKlaenge : E.klangZeile)(Object.keys(satz.toene).length, (satz.bytes / 1e6).toFixed(1).replace('.', ',')))}`
       + ` · <span class="klang-stand" data-instr="${instr}" data-stand="${stand}">${esc(E.klangStand[stand])}</span></p><ul>`;
     if (satz.eigen) return kopf + `<li>${esc(E.klangEigen)}${q.herkunft ? ': ' + esc(q.herkunft) : ''}</li>`
       + `<li>${esc(E.klangGespielt)}: ${esc(E.klangArt[satz.art])}</li></ul>`;
@@ -8437,6 +8479,102 @@ function bassSchlag(zelle, wann, zd, muster, zaehler) {
   bassKlingt = q && zelle.art !== 'x' ? q : null;
   bassProtokoll.push({ midi, stufe: zelle.stufe, art: zelle.art, t: ctx ? +(ctx.currentTime + 0.02 + wann).toFixed(4) : null, quelle: q ? q.quelle : null });
   if (bassProtokoll.length > 300) bassProtokoll.shift();
+}
+// ================= Schlagzeug (Backing Tracks, Teilstufe BT-2) =================
+// Auftrag Chat 29.12.2026, Grooves als Entwurf (nach Gehör hier nachbessern). Je Spur ein Kürzel und ihre Felder:
+// HH Hi-Hat, SD Snare, RS Rimclick (Rand der Snare), BD Bassdrum; Zeichen x Schlag, > bzw. x> betont, g leise
+// (Ghostnote), o Hi-Hat offen (nur HH, o> betont), - Pause; Leerzeichen und „|“ gliedern nur. Raster wie beim
+// Schlagmuster (Achtel, mehr Felder Sechzehntel, 3/4 mit 6 Feldern); alle Spuren gleich lang. Gerade/Shuffle folgt dem
+// Schalter in der Fußleiste. Keine Fills, kein Becken, keine Zufallsschwankungen (Grenzen des Auftrags).
+// laut: Lautstärke einzelner Spuren einer Vorlage (Country: Snare leiser, Ballade: Hi-Hat leise); gilt nur für die
+// Vorlage selbst, nicht für eine eigene Kopie (die Schreibweise hat dafür nur g)
+const GROOVE_SPUREN = ['HH', 'RS', 'SD', 'BD'];      // Reihenfolge im Raster: oben die Hi-Hat, unten die Bassdrum
+const GROOVES = [
+  { id: 'pop', text: 'HH x x x x x x x x | SD - - x - - - x - | BD x - - - x - - -' },
+  { id: 'rock', text: 'HH x x x x x x x x | SD - - > - - - > - | BD x - - - x x - -' },
+  { id: 'rocknroll', text: 'HH x x x x x x x x | SD - - > - - - > - | BD x - - - x - - -', shuffle: true },
+  { id: 'reggae', text: 'HH x x x x x x x x | RS - - - - x - - - | BD - - - - x - - -' },
+  { id: 'funk', text: 'HH x x x x x x x x x x x x x x x x | SD - - - - > - - g - g - - > - - - | BD x - - - - - - - - - x - - - - -' },
+  { id: 'walzer', text: 'HH - - x - x - | BD x - - - - -', taktart: '3/4' },
+  { id: 'country', text: 'HH x x x x x x x x | SD - - x - - - x - | BD x - - - x - - -', laut: { SD: 0.6 } },
+  { id: 'ballade', text: 'HH x x x x x x x x | RS - - - - x - - - | BD x - - - - - - -', laut: { HH: 0.55 } }
+];
+// Text → { zellen: [{ art 'S' (mindestens ein Schlag) | '-', spuren: { HH: { art 'x'|'g'|'o', betont } … } }], jeKlick,
+// felder, taktart, groove: true, spuren: [benutzte Spuren in Rasterfolge] } oder { fehler }
+function grooveLesen(text, taktText) {
+  const F = TEXTE.folge, ta = taktart(taktText) || taktart(TAKTART_RUECKFALL), spuren = {};
+  let jetzt = null;
+  for (const w of String(text).split(/[\s|;]+/).filter(Boolean)) {
+    const k = w.replace(/:$/, '').toUpperCase();
+    if (GROOVE_SPUREN.includes(k)) { if (spuren[k]) return { fehler: F.grooveDoppelt(k) }; jetzt = k; spuren[k] = []; continue; }
+    if (!jetzt) return { fehler: F.grooveSpurFehlt(w) };
+    for (const z of w.match(/[xXgGoO]>?|[>\-–·]|[^\s]/g)) {
+      if (/^[\-–·]$/.test(z)) { spuren[jetzt].push(null); continue; }
+      if (!/^([xXgGoO]>?|>)$/.test(z)) return { fehler: F.grooveZeichen(z, jetzt) };
+      const art = z === '>' ? 'x' : z[0].toLowerCase(), betont = z.endsWith('>');
+      if (art === 'o' && jetzt !== 'HH') return { fehler: F.grooveOffen(jetzt) };
+      if (art === 'g' && betont) return { fehler: F.grooveLeiseBetont };
+      spuren[jetzt].push({ art, betont });
+    }
+  }
+  const namen = GROOVE_SPUREN.filter(k => spuren[k]);
+  if (!namen.some(k => spuren[k].some(Boolean))) return { fehler: F.grooveLeer };
+  const laengen = namen.map(k => spuren[k].length);
+  if (new Set(laengen).size > 1) return { fehler: F.grooveLaenge(namen.map(k => `${k} ${spuren[k].length}`).join(', ')) };
+  const zellen = [];
+  for (let i = 0; i < laengen[0]; i++) {
+    const hier = {};
+    namen.forEach(k => { if (spuren[k][i]) hier[k] = spuren[k][i]; });
+    zellen.push(Object.keys(hier).length ? { art: 'S', betont: false, saiten: '', groove: true, spuren: hier } : { art: '-', betont: false, saiten: '', groove: true });
+  }
+  const r = rasterFuellen(zellen, ta, { groove: true });
+  return r.fehler ? r : { ...r, groove: true, spuren: namen };
+}
+// Klänge: Samples (Satz „schlagzeug“, General-MIDI-Nummern), bis sie geladen sind bzw. ohne sie selbst erzeugt.
+// Lautstärke je Spur (Entwurf, nach Gehör): etwas leiser als Gitarre und Bass; betont ×1,4, leise (g) ×0,35.
+// Ein Schlag auf die Hi-Hat schließt eine offene. Regler erst mit BT-3 (Mischpult)
+const SCHLAGZEUG_NOTE = { BD: 36, RS: 37, SD: 38, HH: 42, HHo: 46 };
+const SCHLAGZEUG_LAUT = { BD: 0.42, SD: 0.3, RS: 0.3, HH: 0.13, gesamt: 0.85 };
+const trommelPuffer = {};
+function trommelSynth(ctx, art) {
+  if (trommelPuffer[art]) return trommelPuffer[art];
+  const sr = ctx.sampleRate, dauer = { BD: 0.4, SD: 0.25, RS: 0.08, HH: 0.07, HHo: 0.5 }[art];
+  const len = Math.floor(sr * dauer), y = new Float32Array(len);
+  let ph = 0, vorR = 0, vorY = 0, spitze = 0;
+  for (let i = 0; i < len; i++) {
+    const t = i / sr, r = Math.random() * 2 - 1;
+    if (art === 'BD') { ph += 2 * Math.PI * (50 + 100 * Math.exp(-t * 30)) / sr; y[i] = Math.sin(ph) * Math.exp(-t * 9); }
+    else if (art === 'SD') { ph += 2 * Math.PI * 185 / sr; y[i] = 0.5 * Math.sin(ph) * Math.exp(-t * 25) + 0.6 * r * Math.exp(-t * 14); }
+    else if (art === 'RS') { ph += 2 * Math.PI * 1700 / sr; y[i] = (0.7 * Math.sin(ph) + 0.4 * r) * Math.exp(-t * 60); }
+    else { const hp = r - vorR + 0.3 * vorY; vorR = r; vorY = hp; y[i] = hp * Math.exp(-t * (art === 'HH' ? 70 : 6)); }
+    spitze = Math.max(spitze, Math.abs(y[i]));
+  }
+  const an = Math.floor(sr * 0.001);
+  for (let i = 0; i < len; i++) y[i] *= (spitze ? 0.9 / spitze : 0) * (i < an ? i / an : 1) * (i > len - 200 ? (len - i) / 200 : 1);
+  const buf = ctx.createBuffer(1, len, sr);
+  buf.copyToChannel ? buf.copyToChannel(y, 0) : buf.getChannelData(0).set(y);
+  return (trommelPuffer[art] = { buf, rate: 1 });
+}
+let hhOffen = null;
+const schlagzeugProtokoll = [];                    // die letzten Schläge { spur, art, betont, laut, t, quelle } (für Tests)
+function grooveSchlag(zelle, wann, zd, groove) {
+  if (!state.ton || !zelle || !zelle.spuren) return;
+  ladeSatz('schlagzeug');
+  const ctx = audio();
+  if (!ctx) return;
+  // Zeitpunkt einmal festhalten: das erste Erzeugen eines Ersatzklangs dauert einige Millisekunden
+  const ziel = ctx.currentTime + wann;
+  GROOVE_SPUREN.filter(k => zelle.spuren[k]).forEach(spur => {
+    const x = zelle.spuren[spur], offen = spur === 'HH' && x.art === 'o', synth = samplePuffer('schlagzeug', SCHLAGZEUG_NOTE[offen ? 'HHo' : spur]) ? null : trommelSynth(ctx, offen ? 'HHo' : spur);
+    wann = Math.max(0, ziel - ctx.currentTime);
+    const laut = SCHLAGZEUG_LAUT[spur] * SCHLAGZEUG_LAUT.gesamt * (x.betont ? 1.4 : 1) * (x.art === 'g' ? 0.35 : 1)
+      * ((groove && groove.laut && groove.laut[spur]) || 1);
+    if (spur === 'HH' && hhOffen) { hhOffen.stopp(wann, 0.02); hhOffen = null; }
+    const q = synth ? pufferTon(ctx, synth, wann, laut) : pufferTon(ctx, samplePuffer('schlagzeug', SCHLAGZEUG_NOTE[offen ? 'HHo' : spur]), wann, laut, 'sample');
+    if (offen) hhOffen = q;
+    schlagzeugProtokoll.push({ spur, art: x.art, betont: x.betont, laut: +laut.toFixed(3), t: +(ctx.currentTime + 0.02 + wann).toFixed(4), quelle: q.quelle });
+  });
+  if (schlagzeugProtokoll.length > 400) schlagzeugProtokoll.splice(0, schlagzeugProtokoll.length - 400);
 }
 // Felder je Klick in einem Takt der Taktart ta (ein Muster aus x/4 in einem x/8-Takt: halb so viele, mindestens 1)
 function jeKlickIn(m, ta) {
@@ -8905,6 +9043,16 @@ const Akkordfolge = (() => {
   z.bass = bassOk(z.bass);
   const eigenOk = l => Array.isArray(l) ? l.filter(x => x && typeof x.name === 'string' && x.name && typeof x.text === 'string').map(x => ({ name: x.name, text: x.text })) : [];
   z.bassEigen = { toene: eigenOk(z.bassEigen && z.bassEigen.toene), rhythmus: eigenOk(z.bassEigen && z.bassEigen.rhythmus) };
+  // Schlagzeug (BT-2): { id, text, taktart, name? }: id eine Vorlage, 'ohne' (Standard) oder 'eigen' (eigene Eingabe;
+  // mit name gespeichert). grooveEigen: gespeicherte eigene Grooves [{ name, text, taktart }], unabhängig vom Lied
+  const OHNE_GROOVE = { id: 'ohne', text: '', taktart: RUECKFALL };
+  const grooveOk = g => g && typeof g === 'object' && typeof g.id === 'string' && typeof g.text === 'string'
+    ? { id: g.id, text: g.text, taktart: typeof g.taktart === 'string' ? g.taktart : RUECKFALL,
+        ...(g.id === 'eigen' && typeof g.name === 'string' && g.name ? { name: g.name } : {}) } : { ...OHNE_GROOVE };
+  z.groove = grooveOk(z.groove);
+  z.grooveEigen = Array.isArray(z.grooveEigen) ? z.grooveEigen.filter(x => x && typeof x.name === 'string' && x.name && typeof x.text === 'string' && x.text.trim())
+    .map(x => ({ name: x.name, text: x.text, taktart: typeof x.taktart === 'string' ? x.taktart : RUECKFALL })) : [];
+  let grooveFeldJetzt = -1, grooveFehler = '', grooveHinweis = '';
   // beim Abspielen: Feld des Basses (Takt im Raster × Felder je Takt + Feld) und gespielte Stufen je Feld; bassTakt
   // { name, n }: Akkord am Anfang des laufenden Takts und dessen Nummer seit dem letzten Akkordwechsel
   let bassFeldJetzt = -1, bassStufen = {}, bassTakt = { name: null, n: 0 }, bassAkkord = null;
@@ -8939,6 +9087,91 @@ const Akkordfolge = (() => {
       if (t.id !== 'ohne' && t.id !== 'eigen' && !bassListe(art).some(v => v.id === t.id)) z.bass[art] = { id: 'eigen', text: t.text }; });
   }
   const bassGeaendert = () => { sichern(); if (z.bass.toene.id !== 'ohne') app.ladeBass(); zeige(); };
+  // Schlagzeug (BT-2): gelesen mit der App; laut einer Vorlage (Country, Ballade) kommt dazu
+  const grooveVorlage = () => app && z.groove.id !== 'ohne' && z.groove.id !== 'eigen' ? app.grooves.find(v => v.id === z.groove.id) || null : null;
+  const grooveJetzt = () => {
+    if (z.groove.id === 'ohne' || !app) return null;
+    const r = app.grooveLesen(z.groove.text, z.groove.taktart), v = grooveVorlage();
+    return r.fehler ? null : v && v.laut ? { ...r, laut: v.laut } : r;
+  };
+  // Vorlagen, die es nicht mehr gibt: ihr Text bleibt als eigene Eingabe (wie beim Bass)
+  function grooveVorlagenPruefen() {
+    if (!app) return;
+    const g = z.groove;
+    if (g.id !== 'ohne' && g.id !== 'eigen' && !app.grooves.some(v => v.id === g.id)) z.groove = { id: 'eigen', text: g.text, taktart: g.taktart };
+  }
+  const grooveWert = () => z.groove.id === 'ohne' ? 'ohne' : z.groove.id !== 'eigen' ? 'v:' + z.groove.id
+    : z.groove.name && z.grooveEigen.some(x => x.name === z.groove.name) ? 'g:' + z.groove.name : 'eigen';
+  const grooveName = () => z.groove.id === 'ohne' ? T.grooveVorlagen.ohne[0] : z.groove.id !== 'eigen'
+    ? (T.grooveVorlagen[z.groove.id] || [z.groove.id])[0] : z.groove.name || T.bassEigenName;
+  const grooveGeaendert = () => { sichern(); if (z.groove.id !== 'ohne') app.ladeSchlagzeug(); zeige(); };
+  // Wahl in der Liste „Groove“: 'ohne', 'v:<Vorlage>' (Rock'n'Roll schaltet Shuffle ein), 'g:<Name>', 'eigen'
+  function waehleGroove(wert) {
+    if (wert === 'ohne') z.groove = { ...OHNE_GROOVE };
+    else if (wert.startsWith('v:')) {
+      const v = app.grooves.find(v => v.id === wert.slice(2));
+      if (!v) return;
+      z.groove = { id: v.id, text: v.text, taktart: v.taktart || RUECKFALL };   // Vorlagen im 4/4-Takt, wenn nicht anders angegeben
+      if (v.shuffle) app.setzeShuffle(true);
+    } else if (wert.startsWith('g:')) {
+      const g = z.grooveEigen.find(x => x.name === wert.slice(2));
+      if (!g) return;
+      z.groove = { id: 'eigen', text: g.text, taktart: g.taktart, name: g.name };
+    } else if (wert === 'eigen') z.groove = { id: 'eigen', text: z.groove.text, taktart: z.groove.taktart };
+    else return;
+    grooveFehler = ''; grooveHinweis = '';
+    grooveGeaendert();
+    if (wert === 'eigen' && d) d.grooveText.focus();
+  }
+  // Eigene Eingabe (Enter, Verlassen des Felds, „Übernehmen“); leeres Feld: kein Schlagzeug. Bei einem Fehler bleibt
+  // die Eingabe stehen und das Schlagzeug spielt wie vorher
+  function grooveUebernehmen() {
+    const text = d.grooveText.value.trim();
+    if (text === z.groove.text && !grooveFehler) return;
+    if (!text) return waehleGroove('ohne');
+    const ta = startTaktart(), r = app.grooveLesen(text, ta);
+    if (r.fehler) { grooveFehler = r.fehler; grooveHinweis = ''; zeige(); return; }
+    const alt = z.groove;
+    z.groove = { id: 'eigen', text, taktart: ta, ...(alt.name && alt.text === text ? { name: alt.name } : {}) };
+    grooveFehler = ''; grooveHinweis = '';
+    grooveGeaendert();
+  }
+  function grooveSpeichern() {
+    grooveUebernehmen();
+    const g0 = z.groove, name = d.grooveName.value.trim(), liste = z.grooveEigen;
+    if (grooveFehler || g0.id !== 'eigen') return;
+    if (!name) { d.grooveName.focus(); grooveHinweis = T.bassNameFehlt; zeige(); return; }
+    const g = liste.find(x => x.name === name);
+    if (g && (g.text !== g0.text || g.taktart !== g0.taktart) && !confirm(T.bassUeberschreiben(name))) return;
+    if (g) { g.text = g0.text; g.taktart = g0.taktart; } else liste.push({ name, text: g0.text, taktart: g0.taktart });
+    liste.sort((a, b) => a.name.localeCompare(b.name, 'de'));
+    z.groove = { id: 'eigen', text: g0.text, taktart: g0.taktart, name };
+    grooveHinweis = T.bassGespeichertMeldung(name);
+    sichern(); zeige();
+  }
+  const grooveGewaehlt = () => z.groove.id === 'eigen' && z.groove.name ? z.grooveEigen.find(x => x.name === z.groove.name) : null;
+  function grooveUmbenennen() {
+    const g = grooveGewaehlt(), neu = d.grooveName.value.trim();
+    if (!g || !neu || neu === g.name) { d.grooveName.focus(); grooveHinweis = T.bassUmbenennenHinweis; zeige(); return; }
+    if (z.grooveEigen.some(x => x.name === neu)) { grooveHinweis = T.bassGibtEs(neu); zeige(); return; }
+    grooveHinweis = T.bassHeisstJetzt(g.name, neu);
+    g.name = neu; z.groove.name = neu;
+    z.grooveEigen.sort((a, b) => a.name.localeCompare(b.name, 'de'));
+    sichern(); zeige();
+  }
+  function grooveLoeschen() {
+    const g = grooveGewaehlt();
+    if (!g) { grooveHinweis = T.bassLoeschenHinweis; zeige(); return; }
+    if (!confirm(T.grooveLoeschenFrage(g.name))) return;
+    z.grooveEigen = z.grooveEigen.filter(x => x !== g);
+    delete z.groove.name;                                  // der Text bleibt als eigene Eingabe gewählt
+    grooveHinweis = T.bassGeloescht(g.name);
+    sichern(); zeige();
+  }
+  function markiereGroove(c) {
+    grooveFeldJetzt = c;
+    if (d) d.grooveRaster.querySelectorAll('.muster-zelle').forEach(e => e.classList.toggle('jetzt', +e.dataset.feld === c));
+  }
   // Wahl in einer der beiden Listen; „Eigene …“ übernimmt den bisherigen Text zum Bearbeiten
   function waehleBassTeil(art, wert) {
     const t = z.bass[art];
@@ -9085,6 +9318,47 @@ const Akkordfolge = (() => {
         e.dataset.feld = c;
         e.innerHTML = `<i>${x.betont ? '>' : ''}</i><b>${htmlText(zeichen)}</b><small>${name}</small>`;
         gruppe.appendChild(e);
+      });
+    }
+  }
+  function zeigeGroove() {
+    const opt = (wert, [text, titel]) => `<option value="${htmlText(wert)}"${titel ? ` title="${htmlText(titel)}"` : ''}>${htmlText(text)}</option>`;
+    d.grooveWahl.innerHTML = opt('ohne', T.grooveVorlagen.ohne) + app.grooves.map(v => opt('v:' + v.id, T.grooveVorlagen[v.id] || [v.id])).join('')
+      + (z.grooveEigen.length ? `<optgroup label="${htmlText(T.bassGespeichert)}">${z.grooveEigen.map(g => opt('g:' + g.name, [g.name])).join('')}</optgroup>` : '')
+      + opt('eigen', [T.bassEigen]);
+    d.grooveWahl.value = grooveWert();
+    d.grooveEigen.classList.toggle('hidden', z.groove.id !== 'eigen');
+    if (document.activeElement !== d.grooveText && !grooveFehler) d.grooveText.value = z.groove.text;
+    if (document.activeElement !== d.grooveName) d.grooveName.value = z.groove.name || '';
+    d.grooveFehler.textContent = grooveFehler;
+    d.grooveFehler.classList.toggle('hidden', !grooveFehler);
+    d.grooveHinweis.textContent = grooveHinweis;
+    // Raster: je Spur eine Zeile (oben Hi-Hat, unten Bassdrum), Zählzeiten unter der untersten
+    const m = grooveJetzt(), ta = app.taktart(startTaktart()) || app.taktart(RUECKFALL);
+    d.grooveRaster.innerHTML = '';
+    d.grooveLegende.classList.toggle('hidden', !m);
+    const andereTaktart = !!m && (app.taktart(m.taktart) || {}).text !== ta.text;
+    d.grooveTakt.textContent = andereTaktart ? T.grooveTaktart(m.taktart, ta.text) : '';
+    d.grooveTakt.classList.toggle('hidden', !andereTaktart);
+    if (!m) return;
+    const k = app.jeKlickIn(m, ta), namen = app.zaehlNamen(ta, k);
+    d.grooveRaster.setAttribute('aria-label', T.grooveRasterAria(grooveName()));
+    d.grooveRaster.innerHTML = `<div class="groove-namen">${m.spuren.map(spur => `<span title="${htmlText(T.grooveSpuren[spur])}">${spur}</span>`).join('')}</div>`;
+    for (let u = 0; u * k < namen.length; u++) {
+      const block = document.createElement('div');
+      block.className = 'groove-schlag';
+      d.grooveRaster.appendChild(block);
+      m.spuren.forEach((spur, si) => {
+        const gruppe = document.createElement('div');
+        gruppe.className = 'muster-gruppe'; gruppe.dataset.spur = spur;
+        block.appendChild(gruppe);
+        for (let j = u * k; j < (u + 1) * k; j++) {
+          const x = m.zellen[j % m.zellen.length], s = x.spuren && x.spuren[spur], e = document.createElement('span');
+          e.className = 'muster-zelle' + (!s ? ' luft' : '') + (s && s.betont ? ' betont' : '') + (s && s.art === 'g' ? ' leise' : '') + (j === grooveFeldJetzt ? ' jetzt' : '');
+          e.dataset.feld = j;
+          e.innerHTML = `<i>${s && s.betont ? '>' : ''}</i><b>${s ? s.art : '–'}</b>${si === m.spuren.length - 1 ? `<small>${namen[j]}</small>` : ''}`;
+          gruppe.appendChild(e);
+        }
       });
     }
   }
@@ -9294,7 +9568,8 @@ const Akkordfolge = (() => {
                          taktart: z.taktart, tempo: app.tempo(), takte: takteDaten(), moll: z.moll, deutsch: z.deutsch, kapo: z.kapo,
                          // Muster und Bass als Kopie: eine spätere Wahl ändert sonst das gespeicherte Lied mit
                          ...(z.klein ? { klein: z.klein } : {}), ...(z.muster.id !== 'einzeln' ? { muster: { ...z.muster } } : {}),
-                         ...(z.bass.toene.id !== 'ohne' ? { bass: JSON.parse(JSON.stringify(z.bass)) } : {}) });
+                         ...(z.bass.toene.id !== 'ohne' ? { bass: JSON.parse(JSON.stringify(z.bass)) } : {}),
+                         ...(z.groove.id !== 'ohne' ? { groove: { ...z.groove } } : {}) });
   // klingender Akkord zu einem gegriffenen (für den großen Namen „C (klingt D)“)
   const klingt = griff => { const a = akkorde().find(a => a.griff === griff); return a ? a.name : null; };
 
@@ -9429,7 +9704,7 @@ const Akkordfolge = (() => {
   function stopp() {
     if (!lauf) return;
     app.stoppeTakte(lauf);
-    lauf = null; feldJetzt = -1; bassFeldJetzt = -1; bassStufen = {}; bassTakt = { name: null, n: 0 };
+    lauf = null; feldJetzt = -1; bassFeldJetzt = -1; grooveFeldJetzt = -1; bassStufen = {}; bassTakt = { name: null, n: 0 };
     if (d) zeige();
     app.folgeLeiste();                                     // Fußleiste in den anderen Einstiegen
   }
@@ -9477,7 +9752,11 @@ const Akkordfolge = (() => {
       bass: () => bassJetzt(),
       bassSchlag: (zelle, wann, zd) => { if (lauf === ich) app.bassSchlag(zelle, wann(), zd, bz); },
       bassFeld: c => { if (lauf === ich) markiereBass(c, bz.stufe); },
-      ende: () => { if (lauf === ich) { lauf = null; feldJetzt = -1; bassFeldJetzt = -1; bassStufen = {}; bassTakt = { name: null, n: 0 }; zeige(); app.folgeLeiste(); } }
+      // Schlagzeug (BT-2): ebenfalls bei jedem Takt neu gelesen
+      groove: () => grooveJetzt(),
+      grooveSchlag: (zelle, wann, zd) => { if (lauf === ich) app.grooveSchlag(zelle, wann(), zd); },
+      grooveFeld: c => { if (lauf === ich) markiereGroove(c); },
+      ende: () => { if (lauf === ich) { lauf = null; feldJetzt = -1; bassFeldJetzt = -1; grooveFeldJetzt = -1; bassStufen = {}; bassTakt = { name: null, n: 0 }; zeige(); app.folgeLeiste(); } }
     });
     lauf = ich;
     zeige();
@@ -9522,6 +9801,8 @@ const Akkordfolge = (() => {
     z.muster = musterOk(f.muster);                       // Folgen von vorher: ohne Muster
     z.bass = bassOk(f.bass); bassVorlagenPruefen();      // Folgen von vorher: ohne Bass
     BASS_TEILE.forEach(art => { bassFehler[art] = ''; bassHinweis[art] = ''; });
+    z.groove = grooveOk(f.groove); grooveVorlagenPruefen();   // Folgen von vorher: ohne Schlagzeug
+    grooveFehler = ''; grooveHinweis = '';
     musterFehler = '';
     sichern();
     if (d) { d.text.value = z.text; d.name.value = z.name; d.hinweis.textContent = ''; d.meldung.textContent = ''; }
@@ -9557,7 +9838,7 @@ const Akkordfolge = (() => {
   // sonst legt der Baustein einen eigenen an
   function einbauen(behaelter, a) {
     app = a; T = a.texte;
-    bassVorlagenPruefen();
+    bassVorlagenPruefen(); grooveVorlagenPruefen();
     pause = a.tipppause(() => zeige());
     abgleichen();
     tonartBestimmen();
@@ -9631,6 +9912,20 @@ const Akkordfolge = (() => {
           <div class="muster-raster bass-raster" role="img"></div>
           <div class="muted bass-takte-hinweis hidden" style="font-size:13px;"></div>
           <div class="muted bass-legende hidden" style="font-size:13px;">${e(T.bassLegende)}</div>
+          <div class="muster-kopf groove-kopf"><span class="titel">${e(T.schlagzeug)}</span>
+            <div class="ctl"><span>${e(T.groove)}</span><select class="groove-wahl" aria-label="${e(T.grooveAria)}" title="${e(T.grooveAria)}"></select></div>
+          </div>
+          <div class="groove-eigen hidden">
+            <div class="muster-eingabe"><span class="muted">${e(T.grooveEigenTitel)}</span><input type="text" class="muster-text groove-text" placeholder="${e(T.grooveTextPh)}" aria-label="${e(T.grooveTextAria)}" autocomplete="off" spellcheck="false" autocapitalize="off">
+              <button class="btn groove-uebernehmen">${e(T.musterUebernehmen)}</button></div>
+            <div class="err groove-fehler hidden"></div>
+            <div class="folge-zeile"><div class="ctl"><span>${e(T.name)}</span><input type="text" class="groove-name" placeholder="${e(T.bassNamePh)}" aria-label="${e(T.grooveNameAria)}" autocomplete="off"></div>
+              <button class="btn groove-speichern">${e(T.speichern)}</button><button class="btn groove-umbenennen">${e(T.umbenennen)}</button><button class="btn groove-loeschen">${e(T.loeschen)}</button></div>
+            <div class="muted groove-hinweis" style="font-size:13px;"></div>
+          </div>
+          <div class="muted groove-takt hidden" style="font-size:13px;"></div>
+          <div class="muster-raster groove-raster" role="img"></div>
+          <div class="muted groove-legende hidden" style="font-size:13px;">${e(T.grooveLegende)}</div>
         </div>
       </div>`;
     const q = c => behaelter.querySelector('.' + c);
@@ -9650,6 +9945,9 @@ const Akkordfolge = (() => {
           bassName: { toene: q('bass-name-toene'), rhythmus: q('bass-name-rhythmus') },
           bassFehler: { toene: q('bass-fehler-toene'), rhythmus: q('bass-fehler-rhythmus') },
           bassHinweis: { toene: q('bass-hinweis-toene'), rhythmus: q('bass-hinweis-rhythmus') },
+          grooveWahl: q('groove-wahl'), grooveEigen: q('groove-eigen'), grooveText: q('groove-text'), grooveName: q('groove-name'),
+          grooveFehler: q('groove-fehler'), grooveHinweis: q('groove-hinweis'), grooveTakt: q('groove-takt'),
+          grooveRaster: q('groove-raster'), grooveLegende: q('groove-legende'),
           km: a.eingabe.korrektur('folge', { rueckgaengig, waehleKlein }) };
     d.meldung.before(d.km.korrektur, d.km.frage);
     // Hilfe „?“ am Feld (Baustein der App), Bereich unter der Zeile
@@ -9679,6 +9977,15 @@ const Akkordfolge = (() => {
       q('bass-loeschen-' + art).onclick = () => bassLoeschen(art);
     });
     if (a.hilfe) { const h = a.hilfe('bass'); d.bassWahl.rhythmus.closest('.ctl').after(h.knopf); q('bass-kopf').after(h.bereich); }
+    // Schlagzeug (BT-2): Liste „Groove“, eigene Eingabe wie beim Bass, Hilfe „?“
+    d.grooveWahl.onchange = () => waehleGroove(d.grooveWahl.value);
+    d.grooveText.addEventListener('change', grooveUebernehmen);
+    d.grooveText.addEventListener('keydown', ev => { if (ev.key === 'Enter' && !ev.isComposing) { ev.preventDefault(); grooveUebernehmen(); } });
+    q('groove-uebernehmen').onclick = grooveUebernehmen;
+    q('groove-speichern').onclick = grooveSpeichern;
+    q('groove-umbenennen').onclick = grooveUmbenennen;
+    q('groove-loeschen').onclick = grooveLoeschen;
+    if (a.hilfe) { const h = a.hilfe('groove'); d.grooveWahl.closest('.ctl').after(h.knopf); q('groove-kopf').after(h.bereich); }
     // Begleitfigur: Link in den Artikel (Rücksprung über die App)
     d.musterFigur.querySelector('a').onclick = ev => { ev.preventDefault(); if (a.zuArtikel) a.zuArtikel('der-blues.md'); };
     d.musterText.addEventListener('change', musterEingabe);
@@ -9849,10 +10156,14 @@ const Akkordfolge = (() => {
     ['folge-laden', 'folge-umbenennen', 'folge-loeschen'].forEach(c => d.inhalt.querySelector('.' + c).disabled = !z.gespeichert.length);
     zeigeMuster();
     zeigeBass();
+    zeigeGroove();
   }
   return { einbauen, zeige, stopp, spiele, setze, uebernimmText, abgleichen, verschiebe, laeuft: () => !!lauf, jetztUndNaechster, folge, akkorde, klingt, zustand: z, VORLAGEN,
            analyse, setzeTaktart, startTaktart, wiederholen: () => z.wiederholen, setzeWiederholen: an => { z.wiederholen = !!an; sichern(); },
-           muster: () => musterJetzt(), bass: () => bassJetzt(),
+           muster: () => musterJetzt(), bass: () => bassJetzt(), groove: () => grooveJetzt(),
+           // Schlagzeug (BT-2): Vorlage wählen ('ohne' oder id), alles setzen (Stil, BT-3)
+           waehleGroove: id => waehleGroove(id === 'ohne' ? 'ohne' : 'v:' + id),
+           setzeGroove: g => { z.groove = grooveOk(g); grooveVorlagenPruefen(); grooveFehler = ''; grooveHinweis = ''; grooveGeaendert(); },
            // Bass: Vorlagen wählen (Töne, Rhythmus; je null = bleibt), alles auf einmal setzen (Stil, BT-3)
            waehleBass: (toene, rhythmus) => { if (toene) waehleBassTeil('toene', toene === 'ohne' ? 'ohne' : 'v:' + toene); if (rhythmus) waehleBassTeil('rhythmus', 'v:' + rhythmus); },
            setzeBass: b => { z.bass = bassOk(b); bassVorlagenPruefen(); BASS_TEILE.forEach(art => { bassFehler[art] = ''; bassHinweis[art] = ''; }); bassGeaendert(); }, waehleMuster: id => { const v = app.schlagmuster.find(v => v.id === id); if (v) waehleMuster(v); } };
@@ -10452,8 +10763,8 @@ Akkordfolge.einbauen($('folge'), {
         });
         // Schlagmuster bzw. Begleitfigur der Gitarre und Bassfigur (BT-1) im selben Raster: je Feld kurz vorher
         // anschlagen, genau zur Zeit die Anzeige
-        const mb = p.bass ? p.bass() : null;
-        [[m, p.schlag, p.feld], [mb, p.bassSchlag, p.bassFeld]].forEach(([mu, schlag, feld]) => {
+        const mb = p.bass ? p.bass() : null, mg = p.groove ? p.groove() : null;   // Schlagzeug (BT-2) ebenso
+        [[m, p.schlag, p.feld], [mb, p.bassSchlag, p.bassFeld], [mg, p.grooveSchlag, p.grooveFeld]].forEach(([mu, schlag, feld]) => {
           if (!mu) return;
           const k = jeKlickIn(mu, ta), sw = swingAn(ta);
           for (let j = 0; j < k; j++) {
@@ -10484,6 +10795,11 @@ Akkordfolge.einbauen($('folge'), {
   bassFigur: (toene, rhythmus, ta) => bassFigur(toene, rhythmus, ta),
   bassSchlag: (zelle, wann, zd, zaehler) => bassSchlag(zelle, wann, zd, Akkordfolge.bass(), zaehler),
   ladeBass: () => ladeSatz('bass'),
+  // Schlagzeug (BT-2): Vorlagen, Eingabe lesen, ein Feld spielen, Klänge laden
+  grooves: GROOVES,
+  grooveLesen: (text, ta) => grooveLesen(text, ta),
+  grooveSchlag: (zelle, wann, zd) => grooveSchlag(zelle, wann, zd, Akkordfolge.groove()),
+  ladeSchlagzeug: () => ladeSatz('schlagzeug'),
   setzeShuffle: an => { state.shuffle = !!an; render(); },
   tonAn: () => state.ton,
   aktuellerName: () => state.lied.cName,
