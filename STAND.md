@@ -11,7 +11,7 @@ erledigte Aufgaben in `ARCHIV.md`.
 
 | Tool | Status | Nächster Schritt | Wo |
 |---|---|---|---|
-| Skalen & Akkorde – Griffbrett | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz; Akkordname und Griffliste gemergt (PR #1), iPad getestet; Erklär-Knöpfe gemergt (PR #2, 07.12.2026); Positionen-Text und Funktionstexte gemergt (PR #3, 09.12.2026); Skala erklärt gemergt (PR #4, 09.12.2026), iPad getestet; Töne abspielen gemergt (PR #5, 09.12.2026), iPad getestet; Skala über Akkord nach Position gemergt (PR #6, 14.12.2026), iPad getestet; Doppel- und Zwischendominanten gemergt (PR #7, 14.12.2026), iPad getestet; Dur-Dominante in Moll und Moll-Skalennamen gemergt (PR #8, 14.12.2026), iPad getestet; Klavierklang und gemeinsames Tempo gemergt (PR #9, 14.12.2026), iPad getestet; Umbau Stufe 1 „Neuer Rahmen“ mit Akkordfolge, Tonart/Transponieren und Moll-Blues gemergt (PR #11, enthält PR #10, 15.12.2026), Laptop und iPad getestet; Nacharbeit Stufe 1 und Umbau Stufe 2 „Akkord Einfach“ (gängige Akkorde, senkrechtes Griffbild, Fingersatz, Ansichtsstufen) gemergt (PR #12, #13, 15.12.2026), Laptop und iPad getestet; Umbau Stufe 3 „Lied“ (Griffbilder, Kapo, Zieltöne, Tonart korrigieren) gemergt (PR #14, 17.12.2026), Laptop und iPad getestet; Umbau Stufe 4 „Metronom und Taktarten“ gemergt (PR #15, 17.12.2026), Laptop und iPad getestet; Eingabe der Folge (Vereinheitlichen, Kleinbuchstaben, Hilfe „?“, Rücksprung aus Artikeln) gemergt (PR #16, 17.12.2026), Laptop und iPad getestet (21.12.2026); Antworten 1, 3–6 der Durchsicht (Tonartnamen, Rückfall-Taktart, Tempo-Grenze, Prüfwerkzeug Hilfe) mit Befunden 1–3 (Folge im Feld „Akkordname“, Tonartnamen als Akkord, Auswertung beim Tippen) und Artikel 8 gemergt (PR #17, 22.12.2026), Laptop und iPad getestet; Artikel ohne interne Verweise, Prüfung im Einbau-Werkzeug gemergt (PR #18, 22.12.2026), Laptop und iPad getestet; Umbau Stufe 5a „Samples“ als PR #19 (22.12.2026); 5a–5c gemergt (PR #19–#22); Begleitfigur Boogie gemergt (PR #24, 27.12.2026), Laptop und iPad getestet; Folge läuft beim Wechsel des Einstiegs weiter gemergt (PR #25, 27.12.2026), Laptop und iPad getestet; Kleines Wörterbuch als Tabelle gemergt (PR #23, 27.12.2026), Laptop und iPad getestet; Bass BT-1 gemergt (PR #26, 29.12.2026), Laptop getestet; Artikel 14 gemergt (PR #27, 29.12.2026), Laptop getestet | Claude Code: BT-2 Schlagzeug (Branch `schlagzeug`); Andreas: iPad-Test PR #26 und #27; Probeaufnahme (ohne Eile) | `pentatonik/` |
+| Skalen & Akkorde – Griffbrett | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz; Akkordname und Griffliste gemergt (PR #1), iPad getestet; Erklär-Knöpfe gemergt (PR #2, 07.12.2026); Positionen-Text und Funktionstexte gemergt (PR #3, 09.12.2026); Skala erklärt gemergt (PR #4, 09.12.2026), iPad getestet; Töne abspielen gemergt (PR #5, 09.12.2026), iPad getestet; Skala über Akkord nach Position gemergt (PR #6, 14.12.2026), iPad getestet; Doppel- und Zwischendominanten gemergt (PR #7, 14.12.2026), iPad getestet; Dur-Dominante in Moll und Moll-Skalennamen gemergt (PR #8, 14.12.2026), iPad getestet; Klavierklang und gemeinsames Tempo gemergt (PR #9, 14.12.2026), iPad getestet; Umbau Stufe 1 „Neuer Rahmen“ mit Akkordfolge, Tonart/Transponieren und Moll-Blues gemergt (PR #11, enthält PR #10, 15.12.2026), Laptop und iPad getestet; Nacharbeit Stufe 1 und Umbau Stufe 2 „Akkord Einfach“ (gängige Akkorde, senkrechtes Griffbild, Fingersatz, Ansichtsstufen) gemergt (PR #12, #13, 15.12.2026), Laptop und iPad getestet; Umbau Stufe 3 „Lied“ (Griffbilder, Kapo, Zieltöne, Tonart korrigieren) gemergt (PR #14, 17.12.2026), Laptop und iPad getestet; Umbau Stufe 4 „Metronom und Taktarten“ gemergt (PR #15, 17.12.2026), Laptop und iPad getestet; Eingabe der Folge (Vereinheitlichen, Kleinbuchstaben, Hilfe „?“, Rücksprung aus Artikeln) gemergt (PR #16, 17.12.2026), Laptop und iPad getestet (21.12.2026); Antworten 1, 3–6 der Durchsicht (Tonartnamen, Rückfall-Taktart, Tempo-Grenze, Prüfwerkzeug Hilfe) mit Befunden 1–3 (Folge im Feld „Akkordname“, Tonartnamen als Akkord, Auswertung beim Tippen) und Artikel 8 gemergt (PR #17, 22.12.2026), Laptop und iPad getestet; Artikel ohne interne Verweise, Prüfung im Einbau-Werkzeug gemergt (PR #18, 22.12.2026), Laptop und iPad getestet; Umbau Stufe 5a „Samples“ als PR #19 (22.12.2026); 5a–5c gemergt (PR #19–#22); Begleitfigur Boogie gemergt (PR #24, 27.12.2026), Laptop und iPad getestet; Folge läuft beim Wechsel des Einstiegs weiter gemergt (PR #25, 27.12.2026), Laptop und iPad getestet; Kleines Wörterbuch als Tabelle gemergt (PR #23, 27.12.2026), Laptop und iPad getestet; Bass BT-1 gemergt (PR #26, 29.12.2026), Laptop getestet; Artikel 14 gemergt (PR #27, 29.12.2026), Laptop getestet | Andreas: Test PR #28 (Schlagzeug BT-2; :8085); iPad-Test PR #26 und #27; Probeaufnahme (ohne Eile) | `pentatonik/` |
 
 ## Geplant
 
@@ -130,46 +130,22 @@ erledigte Aufgaben in `ARCHIV.md`.
   - [ ] iPad-Test PR #26 auf der Live-Seite (Schritt 5 im PR) durch Andreas
   - [ ] Weitere feste
         Figuren und Daten nach Gehör
-  - [ ] BT-2 umsetzen (Claude Code), Test, mergen
+  - [x] BT-2 Schlagzeug umgesetzt (Auftrag Chat 29.12.2026; Claude Code, 29.12.2026, PR #28, Branch `schlagzeug`,
+        `f7d0841`): Liste „Groove“ unter „Bass“ (Ohne, 8 Vorlagen, Gespeichert, Eigene …), Schreibweise je Spur
+        (HH/SD/RS/BD; x, >, g, o, -), Raster mit Schlag-Blöcken (Spuren übereinander, auch bei 390 px), eigene Grooves
+        speichern/umbenennen/löschen, mit dem Lied gespeichert; Samples VCSL (CC0 1.0, 5 Klänge, 80 KB, ffmpeg in
+        `klang_holen.py`), Ersatzklang ohne Samples. Edge 57/57 (390/1280, Datei und Server), Bass 84 + 15,
+        `abspielen_pruefen.py` 27/27, `hilfe_pruefen.py` 79 lesbar, `klang_holen.py --pruefen` 0 Fehler
+  - [ ] Test PR #28 durch Andreas (Teil 1 Bedienung, Schritte 0–12; Teil 2 Anhören je Vorlage, Schritte 13–14),
+        danach Merge und iPad (Schritt 15); Grooves, Klänge und Lautstärken nach Gehör nachbessern
   - [ ] BT-3 umsetzen (Claude Code), Test, mergen
-- **Nächster Handgriff:** Claude Code: BT-2 Schlagzeug nach Auftrag (bestätigt 29.12.2026, in Arbeit); Andreas: iPad-Test PR #26
-- **Wartet auf Andreas:** iPad-Test PR #26 auf der Live-Seite (Schritt 5 im PR)
+- **Nächster Handgriff:** Andreas: Test PR #28 (Schritte 0–14) und iPad-Test PR #26
+- **Wartet auf Andreas:** Test PR #28 (Schlagzeug) mit Ton unter `http://localhost:8085/pentatonik/` (Server läuft,
+  Branch `schlagzeug`); iPad-Test PR #26 auf der Live-Seite (Schritt 5 im PR)
 - **Wo:** BT-1: gemergt (PR #26; Branch `bass` und Ordner `D:\dev\musik-tools-bass` bleiben); BT-2: Branch `schlagzeug`,
   Ordner `D:\dev\musik-tools-schlagzeug`; `pentatonik/`, `werkzeuge/`
 - **Nicht gesichert:** –
-- **Auftrag:** (Chat, 29.12.2026, 19:15) Nach dem Merge von PR #26 und #27: **BT-2 Schlagzeug** beginnen (eigener
-  Branch, PR, Testanleitung, Server startet Claude Code). Vorschlag des Chats, von Andreas zum Start freigegeben (29.12.2026, „Lass uns anfangen“); Grooves bleiben Entwurf
-  und werden nach Gehör nachgebessert:
-  - **Aufbau wie beim Bass:** Zeile „Schlagzeug“ im Lied unter „Bass“, Auswahlliste „Groove“ mit „Ohne“ (erster
-    Eintrag, voreingestellt), den Vorlagen, „Gespeichert“ und „Eigene …“; eigene Grooves speichern, umbenennen, löschen
-    wie beim Bass; Knopf „?“ zur Schreibweise; Raster zeigt die Spuren untereinander
-  - **Schreibweise:** je Spur eine Zeile, Raster in Achteln (Funk in Sechzehnteln, 3/4 mit 6 Feldern): `x` Schlag,
-    `>` betont, `g` leise (Ghostnote), `-` Pause; Hi-Hat zusätzlich `o` offen. Spuren: **BD** Bassdrum, **SD** Snare,
-    **RS** Rimclick (Rand der Snare), **HH** Hi-Hat. Eingabe als Text z. B. `HH x x x x x x x x | SD - - x - - - x - |
-    BD x - - - x - - -` (genaue Eingabeform entscheidet Claude Code, Hauptsache wie beim Bass lesbar)
-  - **gerade/Shuffle** folgt dem Schalter in der Fußleiste wie Schlagmuster und Bass (kein eigener Schalter)
-  - **Vorlagen** (Achtel, 4/4, wenn nicht anders angegeben):
-
-    | Groove | HH | SD / RS | BD |
-    |---|---|---|---|
-    | Pop | `x x x x x x x x` | SD `- - x - - - x -` | `x - - - x - - -` |
-    | Rock | `x x x x x x x x` | SD `- - > - - - > -` | `x - - - x x - -` |
-    | Rock'n'Roll / Shuffle | `x x x x x x x x` (mit Shuffle-Schalter) | SD `- - > - - - > -` | `x - - - x - - -` |
-    | Reggae (One Drop) | `x x x x x x x x` | RS `- - - - x - - -` | `- - - - x - - -` |
-    | Funk (Sechzehntel) | `x x x x x x x x x x x x x x x x` | SD `- - - - > - - g - g - - > - - -` | `x - - - - - - - - - x - - - - -` |
-    | Walzer (3/4) | `- - x - x -` | – | `x - - - - -` |
-    | Country (Two-Beat) | `x x x x x x x x` | SD `- - x - - - x -` (leiser) | `x - - - x - - -` |
-    | Ballade | `x x x x x x x x` (leise) | RS `- - - - x - - -` | `x - - - - - - -` |
-
-  - **Lautstärke:** Schlagzeug etwas leiser als Gitarre und Bass voreingestellt; Regler erst mit BT-3 (Mischpult)
-  - **Vorzähler:** bleibt das Metronom (kein Einzähler mit Sticks in BT-2)
-  - **Samples:** Bassdrum, Snare, Rimclick, Hi-Hat zu und offen aus freier Quelle, am liebsten CC0; Lizenz vor dem
-    Einbau prüfen und in „Klänge und Urheber“; ohne passende freie Quelle als Frage an den Chat statt Ersatzklang
-  - **Grenzen:** keine Fills, kein Becken, keine Zufallsschwankungen (Humanize); Ride, Crash und Fills gegebenenfalls
-    später
-  - **Testanleitung:** erst Bedienung (Ohne, Vorlagen, eigener Groove, Speichern/Umbenennen/Löschen, Shuffle-Schalter),
-    dann je Vorlage anhören mit „passt / passt nicht / anders“, zusammen mit Bass und Schlagmuster über den 12-Takt-Blues
-    in A (Walzer über eine eigene Folge in 3/4)
+- **Auftrag:**
 - **Entwurf Stile und Grooves** (Chat, 27.12.2026; Antwort auf Frage 1):
   - **Schreibweise Bass:** Einzeltöne, kein Zweiklang. Raster und Zeichen wie bei der Begleitfigur (je Feld eine Stufe,
     `-` Pause, `x` gedämpft, `>` betont). **Ziffern ohne Vorzeichen folgen dem Akkord:** `1` Grundton, `3` Terz des
