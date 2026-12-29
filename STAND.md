@@ -131,8 +131,7 @@ erledigte Aufgaben in `ARCHIV.md`.
   - [ ] BT-2 umsetzen (Claude Code), Test, mergen
   - [ ] BT-3 umsetzen (Claude Code), Test, mergen
 - **Nächster Handgriff:** Claude Code: PR #26 mergen (Nachtest bestanden, Freigabe Andreas 29.12.2026), Server 8083 beenden; dann Andreas: iPad
-- **Wartet auf Andreas:** nach dem Merge: iPad-Test PR #26 auf der Live-Seite (Schritt 5); daneben läuft
-  `http://localhost:8084/pentatonik/` für PR #27 (Artikel 14, Block „Klang“)
+- **Wartet auf Andreas:** nach dem Merge: iPad-Test PR #26 auf der Live-Seite (Schritt 5)
 - **Wo:** Branch `bass` (PR #26), Ordner `D:\dev\musik-tools-bass`; `pentatonik/`, `werkzeuge/`
 - **Nicht gesichert:** –
 - **Auftrag:**
@@ -358,12 +357,13 @@ erledigte Aufgaben in `ARCHIV.md`.
         28.12.2026; Claude Code, 28.12.2026, PR #27, Branch `artikel-14`, Ordner `D:\dev\musik-tools-artikel14`):
         Edge automatisch 26 von 26 bei 390 und 1280 px (9 Tabellen, keine toten Links, Wörterbuch-Zeilen, Sprünge
         und Zurück zwischen 14, 13, 4 und 7)
-  - [ ] Test PR #27 durch Andreas (Schritte 0–6, Server 8084), danach iPad (Schritte 1 und 2)
+  - [x] Test PR #27 durch Andreas am Laptop (29.12.2026, 19:06): in Ordnung; **Merge freigegeben**
+  - [ ] Merge PR #27 (Claude Code), Server 8084 beenden; dann iPad auf der Live-Seite (Schritte 1 und 2) durch Andreas
   - [ ] Probeeinbau später in einem eigenen kleinen PR (Claude Code, nach der Aufnahme), dann Teil 2 der
         Testanleitung (Schritte 5–8)
-- **Nächster Handgriff:** Andreas: Probeaufnahme (ohne Eile), danach Probeeinbau (Claude Code, eigener PR). B-10 in `docs/anforderungen.md` erledigt (Chat, 25.12.2026, neuer Abschnitt 7 „Stand der Umsetzung“);
+- **Nächster Handgriff:** Claude Code: PR #27 mergen (Freigabe Andreas 29.12.2026). Andreas: Probeaufnahme (ohne Eile), danach Probeeinbau (Claude Code, eigener PR). B-10 in `docs/anforderungen.md` erledigt (Chat, 25.12.2026, neuer Abschnitt 7 „Stand der Umsetzung“);
   Block „Begleitfigur Boogie“ als PR #24 umgesetzt (26.12.2026)
-- **Wartet auf Andreas:** Test PR #27 (Artikel 14) unter `http://localhost:8084/pentatonik/` (Branch `artikel-14`); Probeaufnahme (ohne Eile)
+- **Wartet auf Andreas:** nach dem Merge: iPad-Test PR #27 (Schritte 1 und 2); Probeaufnahme (ohne Eile)
 - **Pause (Andreas, 23.12.2026, 00:10):** Stand zum Wiedereinstieg – 5a, 5b, 5c gemergt (PR #19, #21, #22),
   13 Artikel eingebettet (Codeblöcke jetzt als Block). Offen: (1) iPad-Test PR #22 (Andreas); (2) Probeaufnahme
   E2, E4, E5 und Probeeinbau als eigener PR (Andreas, dann Claude Code); (3) ~~B-10 in
