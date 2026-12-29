@@ -467,14 +467,19 @@ aufklappbarer Bereich im Reiter „Akkorde“.
 - **Bass** (Backing Tracks, Teilstufe BT-1, in jeder Ansichtsstufe; Änderung 1: **Töne × Rhythmus**): unter
   dem Schlagmuster die Zeile „Bass“ mit zwei Auswahllisten, immer sichtbar (Befund 1 zu PR #26: kein
   Klappknopf; bei „Ohne“ ist „Rhythmus“ ausgegraut und das Raster weg): **Töne** „Ohne“ (Standard), „Grundton“ (`1`),
-  „Wechselbass“ (`1 5u`), „Quinte zuerst“ (`5u 1 1`), „Boogie A“ (`1 3 5 6 8 6 5 3`), „Boogie B“
-  (`1 3 5 6 ♭7 6 5 3`); **Rhythmus** „Ganze“ (`x - - - - - - -`), „Halbe“ (`x - - - x - - -`), „Viertel“
-  (`x - x - x - x -`), „Achtel“ (`x x x x x x x x`), „1, 3 doppelt“ (`x - - - x x - -`). Die Töne kommen der
+  „Wechselbass“ (`1 5u`), „Boogie A“ (`1 3 5 6 8 6 5 3`), „Boogie B“ (`1 3 5 6 ♭7 6 5 3`), dazu unter der
+  Überschrift **„Feste Figuren“** Töne und Rhythmus zusammen in der vollen Schreibweise („Rhythmus“ zeigt
+  „aus der Figur“, ausgegraut): „Grundton, Quinte auf 4“ (`1 - - 1 1 - 5u -`; Befund 4 zu PR #26, ersetzt
+  „Quinte zuerst“: reihum verteilt war sie nur der umgedrehte Wechselbass; weitere feste Figuren nach Gehör
+  in diese Gruppe); **Rhythmus** „Ganze“ (`x - - - - - - -`), „Halbe“ (`x - - - x - - -`), „Viertel“
+  (`x - x - x - x -`), „Achtel“ (`x x x x x x x x`), „1, 2+ und 3“ (`x - - x x - - -`; Befund 3). Vorlagen, die es nicht
+  mehr gibt, werden beim Laden eigene Eingabe mit ihrem Text (der Bass klingt weiter gleich). Die Töne kommen der
   Reihe nach auf die Anschläge des Rhythmus und beginnen bei jedem **Akkordwechsel** von vorn; bleibt der
   Akkord über die Taktgrenze, läuft die Tonfolge weiter (Boogie + Viertel dauert zwei Takte). Beispiele:
   Wechselbass + Halbe = Grundton auf 1, Quinte darunter auf 3; Wechselbass + Viertel = 1 – 5u – 1 – 5u;
   Boogie + Achtel = die Figur aus BT-1. Letzter Eintrag beider Listen „Eigene …“: ein Feld wie beim
-  Schlagmuster (Enter, Verlassen des Felds oder „Übernehmen“), dazu „Name“, „Speichern“ (gleicher Name:
+  Schlagmuster (Enter, Verlassen des Felds oder „Übernehmen“, alle gleich: bei einem Fehler bleibt die Eingabe
+  mit der Meldung stehen; Befund 5), dazu „Name“, „Speichern“ (gleicher Name:
   Rückfrage vor dem Überschreiben), „Umbenennen“, „Löschen“; Gespeichertes steht in der jeweiligen Liste
   unter „Gespeichert“ und wird durch Wählen geladen. Im Feld stehen nur Töne bzw. nur ein Rhythmus (`x`
   Anschlag, `-` Pause, `>` betont, je Zeichen eine Achtel, mehr Felder Sechzehntel, ohne Leerzeichen geht
@@ -501,9 +506,10 @@ aufklappbarer Bereich im Reiter „Akkorde“.
   „Laden“ (setzt auch das Tempo), „Umbenennen“ (neuer Name ins Feld „Name“), „Löschen“ (mit Rückfrage).
 - **Eigene Schlagmuster speichern** (Auftrag zu Befund 2, PR #26; ab Ansicht „Mehr“, wie das Feld): unter dem
   Feld des Schlagmusters „Name“, „Speichern“ (gleicher Name: Rückfrage vor dem Überschreiben; Enter im Namen
-  speichert auch), „Umbenennen“, „Löschen“ (mit Rückfrage; das Muster bleibt als eigene Eingabe gewählt). Das
-  gilt für Schlagmuster und Begleitfiguren. Gespeicherte stehen als Knöpfe bei „Gespeichert“ hinter den
-  Vorlagen (Titel: der Text), Antippen wählt sie. Unabhängig vom Lied im Arbeitsstand (`musterEigen`:
+  speichert nicht, Befund 6: das legte beim Umbenennen eine Kopie an), „Umbenennen“, „Löschen“ (mit Rückfrage;
+  das Muster bleibt als eigene Eingabe gewählt). Das gilt für Schlagmuster und Begleitfiguren. Gespeicherte
+  stehen in der Auswahlliste „Gespeichert“ hinter den Vorlagen (Befund 7; die Vorlagen bleiben Knöpfe; „– wählen
+  –“, solange kein gespeichertes gewählt ist), Wählen lädt sie. Unabhängig vom Lied im Arbeitsstand (`musterEigen`:
   `[{ name, text, taktart }]`); ein Lied speichert sein Muster weiterhin selbst (`muster`, mit `name`).
 - **Datenformat** (für Backing Tracks, Export oder Teilen), getrennt vom übrigen Zustand im
   Speicher des Browsers unter `akkordfolgen-v1`:
@@ -1008,7 +1014,16 @@ Befunde 1 und 2 zu PR #26 (28.12.2026, Edge automatisch, 390 und 1280 px, Datei 
 kein Klappknopf, „Töne“ und „Rhythmus“ sichtbar in der Zeile „Bass“, bei „Ohne“ Rhythmus ausgegraut und kein
 Raster; alle Prüfungen von Änderung 1 weiter grün; „Lied speichern“ zwischen „Akkorde“ und „Tonart“, Lied
 speichern, laden (Akkorde, Bass, Muster zurück), umbenennen, löschen; eigenes Schlagmuster eingeben,
-speichern (Hinweis ohne Namen und bei „Ein Anschlag“), als Knopf wählen, Begleitfigur mit Enter im Namen
-speichern, umbenennen, löschen, nach Neuladen da; gespeichertes Lied behält sein Muster, auch wenn das
+speichern (Hinweis ohne Namen und bei „Ein Anschlag“), als Knopf wählen, Begleitfigur speichern, umbenennen, löschen, nach Neuladen da; gespeichertes Lied behält sein Muster, auch wenn das
 gespeicherte Muster gelöscht wird; `abspielen_pruefen.py` 24 von 24 (Datei und Server),
 `hilfe_pruefen.py` 72 lesbar; keine Skriptfehler.
+
+Befunde 3–7 zu PR #26 (29.12.2026, Edge automatisch, 390 und 1280 px, Datei und Server, 84 Prüfungen; für
+Befunde 5 und 6 echtes Tippen und Mausklicks): „1, 2+ und 3“ auf 1, 2+ und 3; „Feste Figuren“ als eigene
+Gruppe in „Töne“, „Grundton, Quinte auf 4“ klingt 1 auf 1, 2+ und 3, 5u auf 4, „Rhythmus“ „aus der Figur“;
+alte Vorlagen „Quinte zuerst“/„1, 3 doppelt“ werden eigene Eingabe; „Übernehmen“ mit Fehler (Bass und
+Schlagmuster): Meldung, Eingabe bleibt, nichts geändert; ohne Fehler übernommen mit Raster; Enter gleich;
+Umbenennen bei Lied, Schlagmuster und Bass (Tippen, Enter, Klick) ohne Kopie; Enter im Namen des Musters
+speichert nicht; eigene Muster in der Liste „Gespeichert“; alle früheren Prüfungen weiter grün (Zeitprüfungen
+mit 20 ms Spielraum, über den Server weichen einzelne Zeitpunkte beim Laden der Samples um wenige ms ab);
+`abspielen_pruefen.py` 24 von 24 (Datei und Server), `hilfe_pruefen.py` 72 lesbar; keine Skriptfehler.

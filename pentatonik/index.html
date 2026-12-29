@@ -283,7 +283,7 @@
   .muster-raster:empty { display: none; }
   .bass-raster .muster-zelle b { font-size: 18px; }
   .bass-kopf { margin-top: 6px; }
-  .bass-kopf .ctl { flex-direction: row; align-items: center; gap: 6px; }
+  .muster-kopf .ctl { flex-direction: row; align-items: center; gap: 6px; }
   .bass-kopf select:disabled { opacity: .45; }
   .bass-eigen { margin-top: 4px; }
   .muster-eigen-zeile, .bass-eigen .folge-zeile { margin-top: 4px; }
@@ -5054,9 +5054,9 @@ const TEXTE = {
                ['1 3 5 6 8 6 5 3', '3, 5 und 7 folgen dem Akkord (Terz, Quinte, Septime; in Moll die kleine Terz), 2, 4, 6 und 8 (Oktave) sind fest. Bleibt der Akkord, läuft die Tonfolge über den Takt hinaus weiter.'],
                ['1 3 5 6 ♭7 6 5 3', 'Mit ♭ oder ♯ davor ist die Stufe fest (b und # gehen auch).'],
                ['x - x - x - x -', 'Rhythmus: x ist ein Anschlag, - eine Pause, je Zeichen eine Achtel. Hier Viertel.'],
-               ['x> - - - x x - -', '„>“ hinter x betont den Anschlag (lauter).'],
+               ['x> - - x x - - -', '„>“ hinter x betont den Anschlag (lauter). Hier auf 1, dem „und“ nach 2 und auf 3.'],
                ['x-xx x-xx x-xx x-xx', 'Mehr Felder ergeben Sechzehntel; ohne Leerzeichen geht auch.'],
-               ['1 - - - 5u 5u - 1', 'Volle Figur: Stufen im Raster, gilt als Töne und Rhythmus zugleich. Hier ist x ein gedämpfter Ton.']] },
+               ['1 - - 1 1 - 5u -', 'Feste Figur: Stufen im Raster, gilt als Töne und Rhythmus zugleich (die Liste „Rhythmus“ ruht). Hier Grundton auf 1, 2+ und 3, Quinte darunter auf 4; „x“ wäre ein gedämpfter Ton.']] },
     akkordname: { knopf: 'Hilfe zur Eingabe des Akkordnamens', titel: 'So schreibt man einen Akkordnamen',
       zeilen: [['C  Am', 'Dur ohne Zusatz, Moll mit m (auch min oder -).'],
                ['G7  Cmaj7  CΔ', '7 = kleine Septime, maj7 bzw. Δ = große Septime.'],
@@ -5123,14 +5123,16 @@ const TEXTE = {
            bassToeneVorlagen: { ohne: ['Ohne', 'Kein Bass'],
                                 grundton: ['Grundton', 'Nur der Grundton: 1'],
                                 wechsel: ['Wechselbass', 'Grundton und Quinte darunter im Wechsel: 1 5u'],
-                                quinte: ['Quinte zuerst', 'Quinte darunter, dann zweimal der Grundton: 5u 1 1'],
                                 boogieA: ['Boogie A', 'Boogie über die Oktave: 1 3 5 6 8 6 5 3'],
-                                boogieB: ['Boogie B', 'Boogie bis zur Septime und zurück: 1 3 5 6 ♭7 6 5 3'] },
+                                boogieB: ['Boogie B', 'Boogie bis zur Septime und zurück: 1 3 5 6 ♭7 6 5 3'],
+                                // feste Figuren (Befund 4 zu PR #26): Töne und Rhythmus zusammen
+                                grundQuinte4: ['Grundton, Quinte auf 4', 'Grundton auf 1, 2+ und 3, Quinte darunter auf 4: 1 - - 1 1 - 5u -'] },
+           bassFest: 'Feste Figuren',
            bassRhythmen: { ganze: ['Ganze', 'Ein Ton je Takt, auf 1'],
                            halbe: ['Halbe', 'Auf 1 und 3'],
                            viertel: ['Viertel', 'Auf jedem Schlag'],
                            achtel: ['Achtel', 'Durchgehende Achtel'],
-                           eins3doppelt: ['1, 3 doppelt', 'Auf 1, dann auf 3 und dem „und“ danach'] },
+                           eins2und3: ['1, 2+ und 3', 'Auf 1, dem „und“ nach 2 und auf 3'] },
            bassEigen: 'Eigene …', bassEigenName: 'eigene', bassGespeichert: 'Gespeichert', bassAusFigur: 'aus der Figur',
            bassEigenTitel: { toene: 'Eigene Töne', rhythmus: 'Eigener Rhythmus' },
            bassTextPh: { toene: 'z. B. 1 3 5 6 oder 1 - - - 5u 5u - 1', rhythmus: 'z. B. x - x x - - x -' },
@@ -5162,9 +5164,10 @@ const TEXTE = {
            musterGespeichert: 'Gespeichert', musterNamePh: 'Name des Musters', musterNameAria: 'Name des eigenen Schlagmusters bzw. der Begleitfigur',
            musterNameFehlt: 'Bitte zuerst einen Namen für das Muster eingeben.',
            musterUeberschreiben: n => `Muster „${n}“ gibt es schon. Überschreiben?`,
-           musterGespeichertMeldung: n => `Gespeichert: „${n}“ (steht jetzt als Knopf bei „Gespeichert“)`,
-           musterUmbenennenHinweis: 'Zum Umbenennen ein gespeichertes Muster antippen und hier einen neuen Namen eingeben.',
-           musterLoeschenHinweis: 'Zum Löschen ein gespeichertes Muster antippen.',
+           musterGespeichertMeldung: n => `Gespeichert: „${n}“ (steht jetzt in der Liste „Gespeichert“)`,
+           musterWaehlen: '– wählen –', musterListeAria: 'gespeicherte eigene Schlagmuster und Begleitfiguren',
+           musterUmbenennenHinweis: 'Zum Umbenennen ein Muster in der Liste „Gespeichert“ wählen, hier einen neuen Namen eingeben, dann „Umbenennen“.',
+           musterLoeschenHinweis: 'Zum Löschen ein Muster in der Liste „Gespeichert“ wählen.',
            musterNichtSpeichern: 'Ohne Muster gibt es nichts zu speichern: zuerst ein Muster eintippen oder wählen.',
            musterLoeschenFrage: n => `Gespeichertes Muster „${n}“ löschen?`,
            musterEigen: 'eigenes', musterTextAria: 'Schlagmuster oder Begleitfigur als Text, z. B. D DU UDU oder 5 5 6 6',
@@ -7916,16 +7919,18 @@ function figurLesen(text, ta) {
 const BASS_TOENE = [
   { id: 'grundton', text: '1' },
   { id: 'wechsel', text: '1 5u' },
-  { id: 'quinte', text: '5u 1 1' },
   { id: 'boogieA', text: '1 3 5 6 8 6 5 3' },
-  { id: 'boogieB', text: '1 3 5 6 ♭7 6 5 3' }
+  { id: 'boogieB', text: '1 3 5 6 ♭7 6 5 3' },
+  // feste Figuren (Befund 4 zu PR #26): volle Schreibweise, Töne an fester Stelle im Takt; stehen in der Liste
+  // „Töne“ unter „Feste Figuren“, der Rhythmus ruht. Weitere nach Gehör hier ergänzen
+  { id: 'grundQuinte4', text: '1 - - 1 1 - 5u -', fest: true }
 ];
 const BASS_RHYTHMEN = [
   { id: 'ganze', text: 'x - - - - - - -' },
   { id: 'halbe', text: 'x - - - x - - -' },
   { id: 'viertel', text: 'x - x - x - x -' },
   { id: 'achtel', text: 'x x x x x x x x' },
-  { id: 'eins3doppelt', text: 'x - - - x x - -' }
+  { id: 'eins2und3', text: 'x - - x x - - -' }        // Befund 3 zu PR #26: 1, 2+ und 3
 ];
 const BASS_TIEFSTER = 28;                          // E1, die leere E-Saite des Basses
 const DUR_STUFE = { 1: 0, 2: 2, 3: 4, 4: 5, 5: 7, 6: 9, 7: 11, 8: 12 };
@@ -8526,6 +8531,13 @@ const Akkordfolge = (() => {
     return t.id === 'ohne' ? 'ohne' : t.id !== 'eigen' ? 'v:' + t.id : t.name && z.bassEigen[art].some(x => x.name === t.name) ? 'g:' + t.name : 'eigen'; };
   const bassName = art => { const t = z.bass[art];
     return t.id === 'ohne' ? T.bassOhne : t.id !== 'eigen' ? (bassNamen(art)[t.id] || [t.id])[0] : t.name || T.bassEigenName; };
+  // Vorlagen, die es nicht mehr gibt (Befunde 3, 4 zu PR #26: „Quinte zuerst“, „1, 3 doppelt“): ihr Text bleibt als
+  // eigene Eingabe, damit der Bass weiter so klingt (beim Einbauen und beim Laden eines Lieds)
+  function bassVorlagenPruefen() {
+    if (!app) return;
+    BASS_TEILE.forEach(art => { const t = z.bass[art];
+      if (t.id !== 'ohne' && t.id !== 'eigen' && !bassListe(art).some(v => v.id === t.id)) z.bass[art] = { id: 'eigen', text: t.text }; });
+  }
   const bassGeaendert = () => { sichern(); if (z.bass.toene.id !== 'ohne') app.ladeBass(); zeige(); };
   // Wahl in einer der beiden Listen; „Eigene …“ übernimmt den bisherigen Text zum Bearbeiten
   function waehleBassTeil(art, wert) {
@@ -8613,7 +8625,8 @@ const Akkordfolge = (() => {
       const sel = d.bassWahl[art], namen = bassNamen(art), aus = art === 'rhythmus' && voll;
       const opt = (wert, [text, titel]) => `<option value="${htmlText(wert)}"${titel ? ` title="${htmlText(titel)}"` : ''}>${htmlText(text)}</option>`;
       sel.innerHTML = aus ? opt('voll', [T.bassAusFigur])
-        : (art === 'toene' ? opt('ohne', namen.ohne) : '') + bassListe(art).map(v => opt('v:' + v.id, namen[v.id])).join('')
+        : (art === 'toene' ? opt('ohne', namen.ohne) : '') + bassListe(art).filter(v => !v.fest).map(v => opt('v:' + v.id, namen[v.id])).join('')
+          + (bassListe(art).some(v => v.fest) ? `<optgroup label="${htmlText(T.bassFest)}">${bassListe(art).filter(v => v.fest).map(v => opt('v:' + v.id, namen[v.id])).join('')}</optgroup>` : '')
           + (z.bassEigen[art].length ? `<optgroup label="${htmlText(T.bassGespeichert)}">${z.bassEigen[art].map(g => opt('g:' + g.name, [g.name])).join('')}</optgroup>` : '')
           + opt('eigen', [T.bassEigen]);
       sel.value = aus ? 'voll' : bassWert(art);
@@ -8622,7 +8635,9 @@ const Akkordfolge = (() => {
       sel.title = grau ? T.bassAusTitel : art === 'toene' ? T.bassToeneAria : T.bassRhythmusAria;
       const t = z.bass[art];
       d.bassEigen[art].classList.toggle('hidden', !(t.id === 'eigen' && !aus && !grau));
-      if (document.activeElement !== d.bassText[art]) d.bassText[art].value = t.text;
+      // Befund 5 zu PR #26: nach einem Fehler bleibt die Eingabe stehen (sonst stellte „Übernehmen“ – erst Verlassen
+      // des Felds, dann Klick – den vorigen Text wieder her und die Meldung verschwand)
+      if (document.activeElement !== d.bassText[art] && !bassFehler[art]) d.bassText[art].value = t.text;
       if (document.activeElement !== d.bassName[art]) d.bassName[art].value = t.name || '';
       d.bassFehler[art].textContent = bassFehler[art];
       d.bassFehler[art].classList.toggle('hidden', !bassFehler[art]);
@@ -8665,7 +8680,7 @@ const Akkordfolge = (() => {
     musterFehler = ''; sichern(); app.neuZeichnen();
   }
   // Eigene Schlagmuster bzw. Begleitfiguren speichern, umbenennen, löschen (Auftrag zu Befund 2 PR #26), unabhängig
-  // vom Lied; Gespeichertes steht als Knopf bei „Gespeichert“ hinter den Vorlagen, Antippen wählt es
+  // vom Lied; Gespeichertes steht in der Liste „Gespeichert“ hinter den Vorlagen, Wählen lädt es
   const musterGewaehlt = () => z.muster.id === 'eigen' && z.muster.name ? z.musterEigen.find(x => x.name === z.muster.name) : null;
   function waehleGespeichertesMuster(g) {
     z.muster = { id: 'eigen', text: g.text, taktart: g.taktart, name: g.name };
@@ -8706,19 +8721,16 @@ const Akkordfolge = (() => {
   // Raster wie in Artikel 9: über dem Zeichen Betonung bzw. tief/hoch, darunter die Zählzeit; je Klick eine Gruppe
   function zeigeMuster() {
     [d.musterVorlagen, d.musterFiguren].forEach(g => g.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.id === z.muster.id)));
-    // gespeicherte eigene Muster als Knöpfe hinter den Vorlagen (Titel: der Text des Musters)
+    // gespeicherte eigene Muster in der Liste „Gespeichert“ hinter den Vorlagen (Befund 7 zu PR #26; Titel: der Text)
     const gew = musterGewaehlt();
-    d.musterEigene.innerHTML = '';
-    z.musterEigen.forEach(g => {
-      const b = document.createElement('button'); b.className = 'btn' + (g === gew ? ' on' : '');
-      b.textContent = g.name; b.title = g.text; b.dataset.name = g.name;
-      b.onclick = () => waehleGespeichertesMuster(g);
-      d.musterEigene.appendChild(b);
-    });
-    [d.musterEigene, d.musterEigeneTitel].forEach(x => x.classList.toggle('hidden', !z.musterEigen.length));
+    d.musterEigene.innerHTML = (gew ? '' : `<option value="">${htmlText(T.musterWaehlen)}</option>`)
+      + z.musterEigen.map(g => `<option value="${htmlText(g.name)}" title="${htmlText(g.text)}">${htmlText(g.name)}</option>`).join('');
+    d.musterEigene.value = gew ? gew.name : '';
+    d.musterEigene.classList.toggle('on', !!gew);
+    d.musterEigeneWahl.classList.toggle('hidden', !z.musterEigen.length);
     if (document.activeElement !== d.musterName) d.musterName.value = z.muster.name || '';
     d.musterSpeicherHinweis.textContent = musterHinweisText;
-    if (document.activeElement !== d.musterText) d.musterText.value = z.muster.text;
+    if (document.activeElement !== d.musterText && !musterFehler) d.musterText.value = z.muster.text;   // Befund 5: Eingabe mit Fehler bleibt
     d.musterFehler.textContent = musterFehler;
     d.musterFehler.classList.toggle('hidden', !musterFehler);
     const m = musterJetzt(), ta = app.taktart(startTaktart()) || app.taktart(RUECKFALL);
@@ -9081,7 +9093,7 @@ const Akkordfolge = (() => {
     z.klein = kleinOk(f.klein); neueFolge();
     z.erster = akkordNamen(z.text)[0] || '';
     z.muster = musterOk(f.muster);                       // Folgen von vorher: ohne Muster
-    z.bass = bassOk(f.bass);                             // Folgen von vorher: ohne Bass
+    z.bass = bassOk(f.bass); bassVorlagenPruefen();      // Folgen von vorher: ohne Bass
     BASS_TEILE.forEach(art => { bassFehler[art] = ''; bassHinweis[art] = ''; });
     musterFehler = '';
     sichern();
@@ -9118,6 +9130,7 @@ const Akkordfolge = (() => {
   // sonst legt der Baustein einen eigenen an
   function einbauen(behaelter, a) {
     app = a; T = a.texte;
+    bassVorlagenPruefen();
     pause = a.tipppause(() => zeige());
     abgleichen();
     tonartBestimmen();
@@ -9163,7 +9176,7 @@ const Akkordfolge = (() => {
         <div class="folge-muster">
           <div class="muster-kopf"><span class="titel">${e(T.muster)}</span><div class="muster-vorlagen muster-schlag"></div>
             <span class="titel">${e(T.figur)}</span><div class="muster-vorlagen muster-figuren"></div>
-            <span class="titel muster-eigene-titel hidden">${e(T.musterGespeichert)}</span><div class="muster-vorlagen muster-eigene hidden"></div></div>
+            <div class="ctl muster-eigene-wahl hidden"><span>${e(T.musterGespeichert)}</span><select class="muster-eigene" aria-label="${e(T.musterListeAria)}" title="${e(T.musterListeAria)}"></select></div></div>
           <div class="muster-raster" role="img"></div>
           <div class="muted muster-legende" style="font-size:13px;">${e(T.musterLegende)}</div>
           <div class="muster-eingabe" data-ab="mehr"><input type="text" class="muster-text" placeholder="${e(T.musterPh)}" aria-label="${e(T.musterTextAria)}" autocomplete="off" spellcheck="false" autocapitalize="off">
@@ -9201,7 +9214,7 @@ const Akkordfolge = (() => {
           taktart: q('folge-taktart'), taktartFrei: q('folge-taktart-frei'), taktartTitel: q('folge-taktart-titel'),
           musterVorlagen: q('muster-schlag'), musterFiguren: q('muster-figuren'), musterFigur: q('muster-figur'), musterRaster: q('muster-raster'), musterText: q('muster-text'),
           musterFehler: q('muster-fehler'), musterHinweis: q('muster-hinweis'), musterLegende: q('muster-legende'),
-          musterEigene: q('muster-eigene'), musterEigeneTitel: q('muster-eigene-titel'), musterName: q('muster-name'), musterSpeicherHinweis: q('muster-speicher-hinweis'),
+          musterEigene: q('muster-eigene'), musterEigeneWahl: q('muster-eigene-wahl'), musterName: q('muster-name'), musterSpeicherHinweis: q('muster-speicher-hinweis'),
           bassRaster: q('bass-raster'), bassLegende: q('bass-legende'),
           bassWahl: { toene: q('bass-toene'), rhythmus: q('bass-rhythmus') },
           bassEigen: { toene: q('bass-eigen-toene'), rhythmus: q('bass-eigen-rhythmus') },
@@ -9224,7 +9237,8 @@ const Akkordfolge = (() => {
     q('muster-speichern').onclick = musterSpeichern;
     q('muster-umbenennen').onclick = musterUmbenennen;
     q('muster-loeschen').onclick = musterLoeschen;
-    d.musterName.addEventListener('keydown', ev => { if (ev.key === 'Enter' && !ev.isComposing) { ev.preventDefault(); musterSpeichern(); } });
+    // Befund 6 zu PR #26: Enter im Namen speichert nicht (legte beim Umbenennen eine Kopie an)
+    d.musterEigene.onchange = () => { const g = z.musterEigen.find(x => x.name === d.musterEigene.value); if (g) waehleGespeichertesMuster(g); };
     // Bass (BT-1, Änderung 1, Befund 1): Listen „Töne“ und „Rhythmus“ stehen in der Zeile „Bass“; eigene Eingabe
     // (Enter, Verlassen des Felds oder „Übernehmen“), Speichern, Umbenennen, Löschen; Hilfe „?“
     BASS_TEILE.forEach(art => {
@@ -9413,7 +9427,7 @@ const Akkordfolge = (() => {
            muster: () => musterJetzt(), bass: () => bassJetzt(),
            // Bass: Vorlagen wählen (Töne, Rhythmus; je null = bleibt), alles auf einmal setzen (Stil, BT-3)
            waehleBass: (toene, rhythmus) => { if (toene) waehleBassTeil('toene', toene === 'ohne' ? 'ohne' : 'v:' + toene); if (rhythmus) waehleBassTeil('rhythmus', 'v:' + rhythmus); },
-           setzeBass: b => { z.bass = bassOk(b); BASS_TEILE.forEach(art => { bassFehler[art] = ''; bassHinweis[art] = ''; }); bassGeaendert(); }, waehleMuster: id => { const v = app.schlagmuster.find(v => v.id === id); if (v) waehleMuster(v); } };
+           setzeBass: b => { z.bass = bassOk(b); bassVorlagenPruefen(); BASS_TEILE.forEach(art => { bassFehler[art] = ''; bassHinweis[art] = ''; }); bassGeaendert(); }, waehleMuster: id => { const v = app.schlagmuster.find(v => v.id === id); if (v) waehleMuster(v); } };
 })();
 
 // ================= Nachschlagen =================
