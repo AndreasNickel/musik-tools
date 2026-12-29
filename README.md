@@ -1040,3 +1040,10 @@ Wechselbass mit „1, 2+ und 3“ 2 Takte; Grundton + Viertel, Wechselbass + Hal
 5 Töne auf 4 Vierteln: 4 Takte und Hinweis „über 5 Takte; das Raster zeigt die ersten 4“; die 84 Prüfungen
 der Befunde 1–7 weiter grün (Erwartung „Boogie · Viertel“ jetzt 2 Takte); `abspielen_pruefen.py` 24 von 24,
 `hilfe_pruefen.py` 72 lesbar; keine Skriptfehler.
+
+Artikel 14 „Kirchentonarten in der Praxis“ (28.12.2026, Edge automatisch, echte Mausklicks, 390 und
+1280 px): Übersicht mit 14 Artikeln, Artikel 14 zuletzt mit Stand; alle 9 Tabellen mit gleich vielen
+Zellen je Zeile, kein rohes Markdown, Kästen; keine toten Links in allen Artikeln, kein „(geplant)“ mehr;
+Wörterbuch mit den drei neuen Begriffen in alphabetischer Reihenfolge; Artikel 14 → Wörterbuch →
+Artikel 14 und zweimal zurück, Sprung aus Artikel 4 und 7 und zurück; `hilfe_pruefen.py` alle
+Beispiele lesbar.
