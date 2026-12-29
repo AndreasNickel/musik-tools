@@ -282,6 +282,8 @@
   .muster-raster { display: flex; flex-wrap: wrap; gap: 6px 10px; }
   .muster-raster:empty { display: none; }
   .bass-raster .muster-zelle b { font-size: 18px; }
+  .bass-raster { flex-direction: column; gap: 8px; }
+  .bass-takt { display: flex; flex-wrap: wrap; gap: 6px 10px; }
   .bass-kopf { margin-top: 6px; }
   .muster-kopf .ctl { flex-direction: row; align-items: center; gap: 6px; }
   .bass-kopf select:disabled { opacity: .45; }
@@ -5151,6 +5153,8 @@ const TEXTE = {
            bassNurRhythmus: 'Im Feld „Rhythmus“ nur x (Anschlag), - (Pause) und > (betont), oder die volle Figur mit Stufen im Raster (z. B. 1 - - - 5u 5u - 1).',
            bassRhythmusLeer: 'Bitte mindestens ein x (Anschlag) eingeben, z. B. x - x -.',
            bassLegende: 'Die Töne kommen der Reihe nach auf die Anschläge und beginnen bei jedem Akkordwechsel von vorn · 1 Grundton · 3, 5, 7 Terz, Quinte, Septime des Akkords · 6, 8 (Oktave) und Stufen mit ♭ oder ♯ fest · u eine Oktave tiefer · – Pause (der Ton klingt weiter) · > betont',
+           bassTakte: n => `Die Töne laufen über ${n} Takte; bei jedem Akkordwechsel beginnen sie von vorn.`,
+           bassTakteMehr: (n, zeig) => `Die Töne laufen über ${n} Takte; das Raster zeigt die ersten ${zeig}. Bei jedem Akkordwechsel beginnen sie von vorn.`,
            bassLegendeVoll: 'Volle Figur, je Feld eine Stufe: 1 Grundton · 3, 5, 7 Terz, Quinte, Septime des Akkords · 6, 8 (Oktave) und Stufen mit ♭ oder ♯ fest · u eine Oktave tiefer · – Pause (der Ton klingt weiter) · x gedämpft · > betont',
            bassRasterAria: text => `Bassfigur: ${text}`,
            bassStufe: w => `„${w}“ ist keine Stufe der Bassfigur (möglich: 1 bis 8, davor ♭ oder ♯, dahinter u für eine Oktave tiefer, dazu - Pause, x gedämpft, dahinter >).`,
@@ -8507,7 +8511,9 @@ const Akkordfolge = (() => {
   z.bass = bassOk(z.bass);
   const eigenOk = l => Array.isArray(l) ? l.filter(x => x && typeof x.name === 'string' && x.name && typeof x.text === 'string').map(x => ({ name: x.name, text: x.text })) : [];
   z.bassEigen = { toene: eigenOk(z.bassEigen && z.bassEigen.toene), rhythmus: eigenOk(z.bassEigen && z.bassEigen.rhythmus) };
-  let bassFeldJetzt = -1, bassStufen = {};               // beim Abspielen: Feld des Basses und gespielte Stufen je Feld
+  // beim Abspielen: Feld des Basses (Takt im Raster × Felder je Takt + Feld) und gespielte Stufen je Feld; bassTakt
+  // { name, n }: Akkord am Anfang des laufenden Takts und dessen Nummer seit dem letzten Akkordwechsel
+  let bassFeldJetzt = -1, bassStufen = {}, bassTakt = { name: null, n: 0 }, bassAkkord = null;
   const bassFehler = { toene: '', rhythmus: '' }, bassHinweis = { toene: '', rhythmus: '' };
   const BASS_TEILE = ['toene', 'rhythmus'];
   const sichern = () => { try { localStorage.setItem(SPEICHER, JSON.stringify(z)); } catch (e) {} };
@@ -8607,7 +8613,24 @@ const Akkordfolge = (() => {
     bassHinweis[art] = T.bassGeloescht(g.name);
     sichern(); zeige();
   }
+  // Befund 8 zu PR #26: Passen Töne und Anschläge je Takt nicht zusammen, zeigt das Raster so viele Takte, bis beide
+  // wieder gemeinsam am Anfang stehen (höchstens BASS_TAKTE_MAX); { felder, anschlaege, noetig, takte }
+  const BASS_TAKTE_MAX = 4;
+  function bassTakte(m, ta) {
+    const felder = app.zaehlNamen(ta, app.jeKlickIn(m, ta)).length;
+    let anschlaege = 0;
+    for (let c = 0; c < felder; c++) if (m.zellen[c % m.zellen.length].art !== '-') anschlaege++;
+    const ggt = (a, b) => b ? ggt(b, a % b) : a;
+    const noetig = m.toene && anschlaege ? m.toene.length / ggt(m.toene.length, anschlaege) : 1;
+    return { felder, anschlaege, noetig, takte: Math.min(noetig, BASS_TAKTE_MAX) };
+  }
+  // c: Feld im Takt; am Anfang eines Takts zählt der Takt weiter, nach einem Akkordwechsel von vorn (wie die Töne)
   function markiereBass(c, stufe) {
+    const m = bassJetzt(), ta = app.taktart(startTaktart()) || app.taktart(RUECKFALL);
+    if (!m) return;
+    const b = bassTakte(m, ta);
+    if (c === 0) bassTakt = bassTakt.name === bassAkkord ? { name: bassAkkord, n: bassTakt.n + 1 } : { name: bassAkkord, n: 0 };
+    c += (bassTakt.n % b.takte) * b.felder;
     bassFeldJetzt = c;
     if (stufe) bassStufen[c] = stufe;
     if (d) d.bassRaster.querySelectorAll('.muster-zelle').forEach(e => {
@@ -8647,20 +8670,29 @@ const Akkordfolge = (() => {
     const m = bassJetzt(), ta = app.taktart(startTaktart()) || app.taktart(RUECKFALL);
     d.bassRaster.innerHTML = '';
     d.bassLegende.classList.toggle('hidden', !m);
+    if (!m) d.bassTakteHinweis.classList.add('hidden');
     d.bassLegende.textContent = m && m.toene ? T.bassLegende : T.bassLegendeVoll;
     if (!m) return;
-    const k = app.jeKlickIn(m, ta), namen = app.zaehlNamen(ta, k);
+    const k = app.jeKlickIn(m, ta), namen = app.zaehlNamen(ta, k), b = bassTakte(m, ta);
     d.bassRaster.setAttribute('aria-label', T.bassRasterAria(zeile));
-    let gruppe = null, ti = 0;
-    namen.forEach((name, c) => {
-      if (c % k === 0) { gruppe = document.createElement('div'); gruppe.className = 'muster-gruppe'; d.bassRaster.appendChild(gruppe); }
-      const x = m.zellen[c % m.zellen.length], e = document.createElement('span');
-      const zeichen = x.art === '-' ? '–' : m.toene ? bassStufen[c] || m.toene[ti++ % m.toene.length].stufe : x.art === 'x' ? 'x' : x.stufe;
-      e.className = 'muster-zelle' + (x.art === '-' ? ' luft' : '') + (x.betont ? ' betont' : '') + (c === bassFeldJetzt ? ' jetzt' : '');
-      e.dataset.feld = c;
-      e.innerHTML = `<i>${x.betont ? '>' : ''}</i><b>${htmlText(zeichen)}</b><small>${name}</small>`;
-      gruppe.appendChild(e);
-    });
+    d.bassTakteHinweis.textContent = b.noetig > b.takte ? T.bassTakteMehr(b.noetig, b.takte) : b.takte > 1 ? T.bassTakte(b.takte) : '';
+    d.bassTakteHinweis.classList.toggle('hidden', b.takte < 2);
+    let ti = 0;
+    for (let t = 0; t < b.takte; t++) {
+      const takt = document.createElement('div');
+      takt.className = 'bass-takt';
+      d.bassRaster.appendChild(takt);
+      let gruppe = null;
+      namen.forEach((name, j) => {
+        if (j % k === 0) { gruppe = document.createElement('div'); gruppe.className = 'muster-gruppe'; takt.appendChild(gruppe); }
+        const c = t * b.felder + j, x = m.zellen[j % m.zellen.length], e = document.createElement('span');
+        const zeichen = x.art === '-' ? '–' : m.toene ? bassStufen[c] || m.toene[ti++ % m.toene.length].stufe : x.art === 'x' ? 'x' : x.stufe;
+        e.className = 'muster-zelle' + (x.art === '-' ? ' luft' : '') + (x.betont ? ' betont' : '') + (c === bassFeldJetzt ? ' jetzt' : '');
+        e.dataset.feld = c;
+        e.innerHTML = `<i>${x.betont ? '>' : ''}</i><b>${htmlText(zeichen)}</b><small>${name}</small>`;
+        gruppe.appendChild(e);
+      });
+    }
   }
   function waehleMuster(v) {
     z.muster = { id: v.id, text: v.text, taktart: v.taktart || RUECKFALL };   // Vorlagen stehen im 4/4-Takt, wenn nicht anders angegeben
@@ -9003,7 +9035,7 @@ const Akkordfolge = (() => {
   function stopp() {
     if (!lauf) return;
     app.stoppeTakte(lauf);
-    lauf = null; feldJetzt = -1; bassFeldJetzt = -1; bassStufen = {};
+    lauf = null; feldJetzt = -1; bassFeldJetzt = -1; bassStufen = {}; bassTakt = { name: null, n: 0 };
     if (d) zeige();
     app.folgeLeiste();                                     // Fußleiste in den anderen Einstiegen
   }
@@ -9037,11 +9069,12 @@ const Akkordfolge = (() => {
     app.stoppeAndere();
     let i = 0;
     const bz = { name: null, i: 0, stufe: '' };            // Bass: Zähler der Töne (bei jedem Akkordwechsel von vorn)
-    bassStufen = {};
-    const takte = a.takte.map(t => ({ taktart: t.taktart.text, akkorde: t.akkorde.map(x => ({ i: i++, start: x.start })) }));
+    bassStufen = {}; bassTakt = { name: null, n: 0 }; bassAkkord = null;
+    const namen = [];                                     // Akkordnamen der Reihe nach (Takt im Bassraster, Befund 8)
+    const takte = a.takte.map(t => ({ taktart: t.taktart.text, akkorde: t.akkorde.map(x => (namen.push(x.akkord), { i: i++, start: x.start })) }));
     const ich = app.spieleTakte({
       takte, wiederholen: () => z.wiederholen,
-      akkord: (k, wann, mitMuster) => { if (lauf !== ich) return; waehle(k); if (!mitMuster) app.anschlag(wann()); },
+      akkord: (k, wann, mitMuster) => { if (lauf !== ich) return; bassAkkord = namen[k]; waehle(k); if (!mitMuster) app.anschlag(wann()); },
       // Schlagmuster: wird bei jedem Takt neu gelesen (eine Änderung wirkt ab dem nächsten Takt)
       muster: () => musterJetzt(),
       schlag: (zelle, wann, zd) => { if (lauf === ich) app.schlage(zelle, wann(), zd); },
@@ -9050,7 +9083,7 @@ const Akkordfolge = (() => {
       bass: () => bassJetzt(),
       bassSchlag: (zelle, wann, zd) => { if (lauf === ich) app.bassSchlag(zelle, wann(), zd, bz); },
       bassFeld: c => { if (lauf === ich) markiereBass(c, bz.stufe); },
-      ende: () => { if (lauf === ich) { lauf = null; feldJetzt = -1; bassFeldJetzt = -1; bassStufen = {}; zeige(); app.folgeLeiste(); } }
+      ende: () => { if (lauf === ich) { lauf = null; feldJetzt = -1; bassFeldJetzt = -1; bassStufen = {}; bassTakt = { name: null, n: 0 }; zeige(); app.folgeLeiste(); } }
     });
     lauf = ich;
     zeige();
@@ -9202,6 +9235,7 @@ const Akkordfolge = (() => {
             </div>`).join('')}
           </div>
           <div class="muster-raster bass-raster" role="img"></div>
+          <div class="muted bass-takte-hinweis hidden" style="font-size:13px;"></div>
           <div class="muted bass-legende hidden" style="font-size:13px;">${e(T.bassLegende)}</div>
         </div>
       </div>`;
@@ -9215,7 +9249,7 @@ const Akkordfolge = (() => {
           musterVorlagen: q('muster-schlag'), musterFiguren: q('muster-figuren'), musterFigur: q('muster-figur'), musterRaster: q('muster-raster'), musterText: q('muster-text'),
           musterFehler: q('muster-fehler'), musterHinweis: q('muster-hinweis'), musterLegende: q('muster-legende'),
           musterEigene: q('muster-eigene'), musterEigeneWahl: q('muster-eigene-wahl'), musterName: q('muster-name'), musterSpeicherHinweis: q('muster-speicher-hinweis'),
-          bassRaster: q('bass-raster'), bassLegende: q('bass-legende'),
+          bassRaster: q('bass-raster'), bassLegende: q('bass-legende'), bassTakteHinweis: q('bass-takte-hinweis'),
           bassWahl: { toene: q('bass-toene'), rhythmus: q('bass-rhythmus') },
           bassEigen: { toene: q('bass-eigen-toene'), rhythmus: q('bass-eigen-rhythmus') },
           bassText: { toene: q('bass-text-toene'), rhythmus: q('bass-text-rhythmus') },

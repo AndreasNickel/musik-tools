@@ -495,7 +495,11 @@ aufklappbarer Bereich im Reiter „Akkorde“.
   (auch `b`/`#`) sind fest; angehängtes `u` eine Oktave tiefer (`5u`). **Lage:** so tief wie möglich, aber
   kein Ton der Tonfolge unter E1 (leere E-Saite): A7 mit „Boogie A“ A1 C♯2 E2 F♯2 A2, E mit „Wechselbass“
   E2 und H1. Bei Kapo klingend wie die Gitarre; ein neuer Ton beendet den vorigen. Darunter ein eigenes
-  Raster mit den Tönen der Reihe nach, beim Abspielen die gespielten. Die Vorlagen sind Daten
+  Raster mit den Tönen der Reihe nach, beim Abspielen die gespielten. Passen die Zahl der Töne und die Zahl der
+  Anschläge je Takt nicht zusammen, zeigt es so viele Takte, bis beide wieder gemeinsam am Anfang stehen (Befund 8
+  zu PR #26: `1 3 5 3` mit „1, 2+ und 3“ 4 Takte; höchstens 4, sonst die ersten 4 und ein Hinweis), darunter
+  „Die Töne laufen über 4 Takte; bei jedem Akkordwechsel beginnen sie von vorn.“; beim Abspielen ist der
+  laufende Takt markiert, nach einem Akkordwechsel wieder der erste. Die Vorlagen sind Daten
   (`BASS_TOENE`, `BASS_RHYTHMEN`): nach dem Anhören dort ändern; Walking Bass ist vorgesehen (weitere
   Einträge). Ein Stil (BT-3) setzt später beide Listen zugleich (`Akkordfolge.setzeBass`). Gespeichert mit
   der Folge (`bass`), eigene Töne und Rhythmen im Arbeitsstand (`bassEigen`).
@@ -1027,3 +1031,12 @@ Umbenennen bei Lied, Schlagmuster und Bass (Tippen, Enter, Klick) ohne Kopie; En
 speichert nicht; eigene Muster in der Liste „Gespeichert“; alle früheren Prüfungen weiter grün (Zeitprüfungen
 mit 20 ms Spielraum, über den Server weichen einzelne Zeitpunkte beim Laden der Samples um wenige ms ab);
 `abspielen_pruefen.py` 24 von 24 (Datei und Server), `hilfe_pruefen.py` 72 lesbar; keine Skriptfehler.
+
+Befund 8 zu PR #26 (29.12.2026, Edge automatisch, 390 und 1280 px, Datei und Server, 15 Prüfungen):
+`1 3 5 3` mit „1, 2+ und 3“ 4 Takte `1 – – 3 5` · `3 – – 1 3` · `5 – – 3 1` · `3 – – 5 3` und der Satz darunter;
+beim Abspielen gespielt 1 3 5 3 …, die Markierung wandert durch alle 4 Takte und wieder an den Anfang, die
+markierten Felder zeigen die gespielten Töne; bei A7 | A7 | D7 | E7 nach dem Wechsel wieder Takt 1;
+Wechselbass mit „1, 2+ und 3“ 2 Takte; Grundton + Viertel, Wechselbass + Halbe, feste Figur 1 Takt ohne Satz;
+5 Töne auf 4 Vierteln: 4 Takte und Hinweis „über 5 Takte; das Raster zeigt die ersten 4“; die 84 Prüfungen
+der Befunde 1–7 weiter grün (Erwartung „Boogie · Viertel“ jetzt 2 Takte); `abspielen_pruefen.py` 24 von 24,
+`hilfe_pruefen.py` 72 lesbar; keine Skriptfehler.
