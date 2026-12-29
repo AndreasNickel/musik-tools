@@ -521,9 +521,16 @@ aufklappbarer Bereich im Reiter „Akkorde“.
   Taktart als das Lied (Walzer im 4/4-Lied), sagt ein Satz das. **Gerade/Shuffle** folgt dem Schalter in der
   Fußleiste, **Vorzähler** bleibt das Metronom. **Lautstärke** (Entwurf, `SCHLAGZEUG_LAUT`; nach dem
   ersten Anhören angehoben): Bassdrum deutlich vor Snare/Rimclick vor Hi-Hat, betont ×1,4, leise ×0,35; `laut`
-  einer Vorlage gilt nur für die Vorlage selbst, nicht für eine eigene Kopie. Regler erst mit BT-3 (Mischpult). Keine Fills, kein Becken,
+  einer Vorlage gilt nur für die Vorlage selbst, nicht für eine eigene Kopie. Keine Fills, kein Becken,
   keine Zufallsschwankungen. Die Vorlagen sind Daten (`GROOVES`). Gespeichert mit der Folge (`groove`), eigene
   Grooves im Arbeitsstand (`grooveEigen`); ein Stil (BT-3) setzt den Groove über `Akkordfolge.setzeGroove`.
+- **Mischpult (Ausgang, Grundlage für BT-3):** Jeder Klang läuft über einen Kanal: `begleitung` (Gitarre,
+  E-Gitarre, Klavier, eigener Klang), `bass`, `schlagzeug` (darin `BD`, `SD`, `RS`, `HH`) und `metronom`, alle in
+  `gesamt`, dann über einen Begrenzer und eine weiche Kappe (bis 0,9 unverändert, höchstens 1) an den Ausgang.
+  Je Kanal zwei Stufen: der feste Abgleich `MISCHPULT_ABGLEICH` (Schlagzeug kurz vor dem Übersteuern, Begleitung,
+  Bass und Metronom 6 dB darunter; gemessen bei voller Besetzung −0,5 dB Spitze am Ausgang) und der Regler
+  `mischpult.pegel` (Start 1 für alle, `setzePegel(name, faktor)`), den das Mischpult in BT-3 verstellt, etwa
+  von 0 bis 2 (+6 dB). Mit allen Reglern auf 2 bleibt der Ausgang unter 1 (gemessen 0,994).
 - **Lied speichern** (Befund 2 zu PR #26: direkt unter dem Feld „Akkorde“, vor Tonart, Taktart und Kapo;
   die Überschrift nennt, was gespeichert wird): Name eingeben, „Speichern“ (gleicher Name: Rückfrage vor dem
   Überschreiben); mit Tonart, Schreibweise, Kapo, Taktart, Tempo, Schlagmuster bzw. Begleitfigur, Bass und Schlagzeug

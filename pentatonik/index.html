@@ -7948,6 +7948,48 @@ function klavierPufferFuer(ctx, midi) {
   buf.copyToChannel ? buf.copyToChannel(y, 0) : buf.getChannelData(0).set(y);
   return (klavierPuffer[midi] = { buf, rate: 1 });
 }
+// ================= Mischpult (Ausgang; Grundlage für BT-3) =================
+// Jeder Klang läuft über einen Kanal: begleitung (Gitarre, E-Gitarre, Klavier, eigener Klang, Dämpfgeräusch), bass,
+// schlagzeug (darin je Spur BD, SD, RS, HH; die offene Hi-Hat über HH), metronom. Alle Kanäle gehen in gesamt, das in
+// einen Begrenzer (kein Übersteuern, wenn viel zusammenfällt), danach eine weiche Kappe (bis 0,9 unverändert, darüber
+// sanft auf höchstens 1: fängt die kurzen Spitzen ab, die der Begrenzer durchlässt) und dann an den Ausgang.
+// Zwei Stufen je Kanal: der feste Abgleich (MISCHPULT_ABGLEICH, die Instrumente gegeneinander und der Ausgang knapp
+// unter 1 bei voller Besetzung: Begleitung, Bass, Schlagzeug) und der Regler (mischpult.pegel, Start 1 für alle,
+// später im Mischpult von BT-3 verstellbar, etwa 0 bis 2, also bis +6 dB; was dann zu laut wird, fängt der
+// Begrenzer ab). Abgleich nach Andreas 29.12.2026: das Schlagzeug kurz vor dem Übersteuern, Begleitung, Bass und
+// Metronom 6 dB darunter. Regler ändern: setzePegel(name, faktor).
+const MISCHPULT_KANAELE = { begleitung: 'gesamt', bass: 'gesamt', schlagzeug: 'gesamt', metronom: 'gesamt',
+                            BD: 'schlagzeug', SD: 'schlagzeug', RS: 'schlagzeug', HH: 'schlagzeug' };
+const MISCHPULT_ABGLEICH = { gesamt: 0.8, begleitung: 0.5, bass: 0.5, metronom: 0.5, schlagzeug: 1, BD: 1, SD: 1, RS: 1, HH: 1 };
+const mischpult = { pegel: Object.fromEntries(Object.keys(MISCHPULT_ABGLEICH).map(n => [n, 1])), ctx: null, knoten: null };
+const kanalVerstaerkung = n => MISCHPULT_ABGLEICH[n] * mischpult.pegel[n];
+function kanal(ctx, name) {
+  if (mischpult.ctx !== ctx) {
+    const k = {}, b = ctx.createDynamicsCompressor();
+    b.threshold.value = -2; b.knee.value = 0; b.ratio.value = 20; b.attack.value = 0.001; b.release.value = 0.15;
+    const kappe = ctx.createWaveShaper(), n = 2048, kurve = new Float32Array(n);
+    for (let i = 0; i < n; i++) {
+      const x = (i / (n - 1)) * 2 - 1, a = Math.abs(x);
+      kurve[i] = Math.sign(x) * (a <= 0.9 ? a : 0.9 + 0.1 * Math.tanh((a - 0.9) / 0.1));
+    }
+    kappe.curve = kurve; kappe.oversample = '2x';
+    b.connect(kappe); kappe.connect(ctx.destination);
+    k.begrenzer = b; k.kappe = kappe;
+    k.gesamt = ctx.createGain(); k.gesamt.gain.value = kanalVerstaerkung('gesamt'); k.gesamt.connect(b);
+    Object.entries(MISCHPULT_KANAELE).forEach(([n, ziel]) => {
+      k[n] = ctx.createGain(); k[n].gain.value = kanalVerstaerkung(n); k[n].connect(k[ziel]);
+    });
+    mischpult.ctx = ctx; mischpult.knoten = k;
+  }
+  return mischpult.knoten[name] || mischpult.knoten.gesamt;
+}
+function setzePegel(name, faktor) {
+  if (!(name in MISCHPULT_ABGLEICH) || !(faktor >= 0)) return false;
+  mischpult.pegel[name] = faktor;
+  const k = mischpult.knoten && mischpult.knoten[name];
+  if (k) k.gain.setTargetAtTime(kanalVerstaerkung(name), mischpult.ctx.currentTime, 0.02);
+  return true;
+}
 // ================= Instrument (Weiche „Klang“) =================
 // Ein Instrument hat:
 //   spiele(midi, wann, laut, dauer) – einen Ton spielen: wann in Sekunden ab jetzt, laut als Verstärkung (0–1,
@@ -7958,10 +8000,10 @@ function klavierPufferFuer(ctx, midi) {
 // Ein Ton aus einem Puffer; ab: Startpunkt im Puffer (Sekunden, Stille am Anfang übersprungen). stopp() blendet
 // in wenigen Millisekunden aus (kein Knacken), stopp(wann) erst zu diesem Zeitpunkt (Sekunden ab jetzt wie beim
 // Start; Dämpfen beim Schlagmuster), weich: Zeitkonstante des Ausblendens. quelle: 'sample' oder 'synth' (für Tests)
-function pufferTon(ctx, { buf, rate, ab = 0 }, wann, laut, quelle = 'synth') {
+function pufferTon(ctx, { buf, rate, ab = 0 }, wann, laut, quelle = 'synth', weg = 'begleitung') {
   const q = ctx.createBufferSource(), g = ctx.createGain();
   q.buffer = buf; q.playbackRate.value = rate; g.gain.value = laut;
-  q.connect(g); g.connect(ctx.destination);
+  q.connect(g); g.connect(kanal(ctx, weg));
   const start = ctx.currentTime + 0.02 + wann;
   q.start(start, ab);
   return { quelle, start, stopp(wann = null, weich = 0.012) {
@@ -8113,7 +8155,8 @@ function mitSamples(instr, rueckfall, lautSample, lautSynth) {
     const ctx = audio();
     if (!ctx) return null;
     const s = samplePuffer(instr, midi);
-    return s ? pufferTon(ctx, s, wann, laut * lautSample, 'sample') : pufferTon(ctx, rueckfall(ctx, midi), wann, laut * lautSynth);
+    const weg = instr === 'bass' ? 'bass' : 'begleitung';
+    return s ? pufferTon(ctx, s, wann, laut * lautSample, 'sample', weg) : pufferTon(ctx, rueckfall(ctx, midi), wann, laut * lautSynth, 'synth', weg);
   };
 }
 const gitarrenAnschlag = n => Array.from({ length: n }, (_, i) => ({ wann: i * 0.035, laut: 0.26 }));
@@ -8532,10 +8575,10 @@ function grooveLesen(text, taktText) {
 }
 // Klänge: Samples (Satz „schlagzeug“, General-MIDI-Nummern), bis sie geladen sind bzw. ohne sie selbst erzeugt.
 // Lautstärke je Spur (Entwurf, nach Gehör; Samples auf -3 dB Spitze, Bassdrum vorn nach Andreas 29.12.2026);
-// betont ×1,4, leise (g) ×0,35.
+// betont ×1,4, leise (g) ×0,35. Darüber die Kanäle des Mischpults (schlagzeug, BD, SD, RS, HH)
 // Ein Schlag auf die Hi-Hat schließt eine offene. Regler erst mit BT-3 (Mischpult)
 const SCHLAGZEUG_NOTE = { BD: 36, RS: 37, SD: 38, HH: 42, HHo: 46 };
-const SCHLAGZEUG_LAUT = { BD: 0.75, SD: 0.3, RS: 0.25, HH: 0.12, gesamt: 1 };
+const SCHLAGZEUG_LAUT = { BD: 1, SD: 0.6, RS: 0.5, HH: 0.28 };
 const trommelPuffer = {};
 function trommelSynth(ctx, art) {
   if (trommelPuffer[art]) return trommelPuffer[art];
@@ -8568,10 +8611,10 @@ function grooveSchlag(zelle, wann, zd, groove) {
   GROOVE_SPUREN.filter(k => zelle.spuren[k]).forEach(spur => {
     const x = zelle.spuren[spur], offen = spur === 'HH' && x.art === 'o', synth = samplePuffer('schlagzeug', SCHLAGZEUG_NOTE[offen ? 'HHo' : spur]) ? null : trommelSynth(ctx, offen ? 'HHo' : spur);
     wann = Math.max(0, ziel - ctx.currentTime);
-    const laut = SCHLAGZEUG_LAUT[spur] * SCHLAGZEUG_LAUT.gesamt * (x.betont ? 1.4 : 1) * (x.art === 'g' ? 0.35 : 1)
+    const laut = SCHLAGZEUG_LAUT[spur] * (x.betont ? 1.4 : 1) * (x.art === 'g' ? 0.35 : 1)
       * ((groove && groove.laut && groove.laut[spur]) || 1);
     if (spur === 'HH' && hhOffen) { hhOffen.stopp(wann, 0.02); hhOffen = null; }
-    const q = synth ? pufferTon(ctx, synth, wann, laut) : pufferTon(ctx, samplePuffer('schlagzeug', SCHLAGZEUG_NOTE[offen ? 'HHo' : spur]), wann, laut, 'sample');
+    const q = synth ? pufferTon(ctx, synth, wann, laut, 'synth', spur) : pufferTon(ctx, samplePuffer('schlagzeug', SCHLAGZEUG_NOTE[offen ? 'HHo' : spur]), wann, laut, 'sample', spur);
     if (offen) hhOffen = q;
     schlagzeugProtokoll.push({ spur, art: x.art, betont: x.betont, laut: +laut.toFixed(3), t: +(ctx.currentTime + 0.02 + wann).toFixed(4), quelle: q.quelle });
   });
@@ -8685,7 +8728,7 @@ function daempfGeraeusch(ctx, wann, betont) {
   }
   const q = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
   q.buffer = rauschPuffer; f.type = 'bandpass'; f.frequency.value = 2500; f.Q.value = 0.8; g.gain.value = betont ? 0.22 : 0.14;
-  q.connect(f); f.connect(g); g.connect(ctx.destination);
+  q.connect(f); f.connect(g); g.connect(kanal(ctx, 'begleitung'));
   q.start(ctx.currentTime + 0.02 + wann);
 }
 // alles Klingende eines Schlagmusters ausblenden (Ende der Folge)
@@ -8708,7 +8751,7 @@ function klickPufferFuer(ctx, stufe) {
 }
 INSTRUMENTE.klick = {
   // Stufe 3: leiser Klick auf dem „a“ der Triole (Shuffle)
-  spiele(stufe, wann) { const ctx = audio(); return ctx && pufferTon(ctx, klickPufferFuer(ctx, stufe), wann, [0.55, 0.34, 0.18, 0.09][stufe]); }
+  spiele(stufe, wann) { const ctx = audio(); return ctx && pufferTon(ctx, klickPufferFuer(ctx, stufe), wann, [0.55, 0.34, 0.18, 0.09][stufe], 'synth', 'metronom'); }
 };
 let metronomAn = false;                     // Metronom läuft (wird nicht gespeichert: Ton erst nach einer Berührung)
 const klickProtokoll = [];                  // die letzten Klicks { stufe, t (Audiozeit) } (für Tests)
@@ -10801,6 +10844,7 @@ Akkordfolge.einbauen($('folge'), {
   grooveLesen: (text, ta) => grooveLesen(text, ta),
   grooveSchlag: (zelle, wann, zd) => grooveSchlag(zelle, wann, zd, Akkordfolge.groove()),
   ladeSchlagzeug: () => ladeSatz('schlagzeug'),
+  mischpult, setzePegel,
   setzeShuffle: an => { state.shuffle = !!an; render(); },
   tonAn: () => state.ton,
   aktuellerName: () => state.lied.cName,
