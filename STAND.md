@@ -11,7 +11,7 @@ erledigte Aufgaben in `ARCHIV.md`.
 
 | Tool | Status | Nächster Schritt | Wo |
 |---|---|---|---|
-| Skalen & Akkorde – Griffbrett | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz; Akkordname und Griffliste gemergt (PR #1), iPad getestet; Erklär-Knöpfe gemergt (PR #2, 07.12.2026); Positionen-Text und Funktionstexte gemergt (PR #3, 09.12.2026); Skala erklärt gemergt (PR #4, 09.12.2026), iPad getestet; Töne abspielen gemergt (PR #5, 09.12.2026), iPad getestet; Skala über Akkord nach Position gemergt (PR #6, 14.12.2026), iPad getestet; Doppel- und Zwischendominanten gemergt (PR #7, 14.12.2026), iPad getestet; Dur-Dominante in Moll und Moll-Skalennamen gemergt (PR #8, 14.12.2026), iPad getestet; Klavierklang und gemeinsames Tempo gemergt (PR #9, 14.12.2026), iPad getestet; Umbau Stufe 1 „Neuer Rahmen“ mit Akkordfolge, Tonart/Transponieren und Moll-Blues gemergt (PR #11, enthält PR #10, 15.12.2026), Laptop und iPad getestet; Nacharbeit Stufe 1 und Umbau Stufe 2 „Akkord Einfach“ (gängige Akkorde, senkrechtes Griffbild, Fingersatz, Ansichtsstufen) gemergt (PR #12, #13, 15.12.2026), Laptop und iPad getestet; Umbau Stufe 3 „Lied“ (Griffbilder, Kapo, Zieltöne, Tonart korrigieren) gemergt (PR #14, 17.12.2026), Laptop und iPad getestet; Umbau Stufe 4 „Metronom und Taktarten“ gemergt (PR #15, 17.12.2026), Laptop und iPad getestet; Eingabe der Folge (Vereinheitlichen, Kleinbuchstaben, Hilfe „?“, Rücksprung aus Artikeln) gemergt (PR #16, 17.12.2026), Laptop und iPad getestet (21.12.2026); Antworten 1, 3–6 der Durchsicht (Tonartnamen, Rückfall-Taktart, Tempo-Grenze, Prüfwerkzeug Hilfe) mit Befunden 1–3 (Folge im Feld „Akkordname“, Tonartnamen als Akkord, Auswertung beim Tippen) und Artikel 8 gemergt (PR #17, 22.12.2026), Laptop und iPad getestet; Artikel ohne interne Verweise, Prüfung im Einbau-Werkzeug gemergt (PR #18, 22.12.2026), Laptop und iPad getestet; Umbau Stufe 5a „Samples“ als PR #19 (22.12.2026); 5a–5c gemergt (PR #19–#22); Begleitfigur Boogie gemergt (PR #24, 27.12.2026), Laptop und iPad getestet; Folge läuft beim Wechsel des Einstiegs weiter gemergt (PR #25, 27.12.2026), Laptop und iPad getestet; Kleines Wörterbuch als Tabelle gemergt (PR #23, 27.12.2026), Laptop und iPad getestet | Andreas: Nachtest PR #26 (Bass, Befunde 3–7; :8083); Andreas: Test PR #27 (Artikel 14; :8084); Probeaufnahme (ohne Eile) | `pentatonik/` |
+| Skalen & Akkorde – Griffbrett | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz; Akkordname und Griffliste gemergt (PR #1), iPad getestet; Erklär-Knöpfe gemergt (PR #2, 07.12.2026); Positionen-Text und Funktionstexte gemergt (PR #3, 09.12.2026); Skala erklärt gemergt (PR #4, 09.12.2026), iPad getestet; Töne abspielen gemergt (PR #5, 09.12.2026), iPad getestet; Skala über Akkord nach Position gemergt (PR #6, 14.12.2026), iPad getestet; Doppel- und Zwischendominanten gemergt (PR #7, 14.12.2026), iPad getestet; Dur-Dominante in Moll und Moll-Skalennamen gemergt (PR #8, 14.12.2026), iPad getestet; Klavierklang und gemeinsames Tempo gemergt (PR #9, 14.12.2026), iPad getestet; Umbau Stufe 1 „Neuer Rahmen“ mit Akkordfolge, Tonart/Transponieren und Moll-Blues gemergt (PR #11, enthält PR #10, 15.12.2026), Laptop und iPad getestet; Nacharbeit Stufe 1 und Umbau Stufe 2 „Akkord Einfach“ (gängige Akkorde, senkrechtes Griffbild, Fingersatz, Ansichtsstufen) gemergt (PR #12, #13, 15.12.2026), Laptop und iPad getestet; Umbau Stufe 3 „Lied“ (Griffbilder, Kapo, Zieltöne, Tonart korrigieren) gemergt (PR #14, 17.12.2026), Laptop und iPad getestet; Umbau Stufe 4 „Metronom und Taktarten“ gemergt (PR #15, 17.12.2026), Laptop und iPad getestet; Eingabe der Folge (Vereinheitlichen, Kleinbuchstaben, Hilfe „?“, Rücksprung aus Artikeln) gemergt (PR #16, 17.12.2026), Laptop und iPad getestet (21.12.2026); Antworten 1, 3–6 der Durchsicht (Tonartnamen, Rückfall-Taktart, Tempo-Grenze, Prüfwerkzeug Hilfe) mit Befunden 1–3 (Folge im Feld „Akkordname“, Tonartnamen als Akkord, Auswertung beim Tippen) und Artikel 8 gemergt (PR #17, 22.12.2026), Laptop und iPad getestet; Artikel ohne interne Verweise, Prüfung im Einbau-Werkzeug gemergt (PR #18, 22.12.2026), Laptop und iPad getestet; Umbau Stufe 5a „Samples“ als PR #19 (22.12.2026); 5a–5c gemergt (PR #19–#22); Begleitfigur Boogie gemergt (PR #24, 27.12.2026), Laptop und iPad getestet; Folge läuft beim Wechsel des Einstiegs weiter gemergt (PR #25, 27.12.2026), Laptop und iPad getestet; Kleines Wörterbuch als Tabelle gemergt (PR #23, 27.12.2026), Laptop und iPad getestet | Andreas: Nachtest PR #26 (Bass, Befund 8; :8083); Andreas: Test PR #27 (Artikel 14; :8084); Probeaufnahme (ohne Eile) | `pentatonik/` |
 
 ## Geplant
 
@@ -116,24 +116,24 @@ erledigte Aufgaben in `ARCHIV.md`.
         und ohne Enter) keine Kopie erzeugbar, im Nachtest Schritt 9 beobachten; 7 Auswahlliste „Gespeichert“.
         Edge 84/84 (390/1280, Datei und Server), `abspielen_pruefen.py` 24/24, `hilfe_pruefen.py` 72 lesbar
   - [x] Test PR #26 durch Andreas, Schritte 0–24 (29.12.2026): passt bis auf Befunde 3–7
-  - [ ] **Befund 8 zu PR #26** (Andreas, Nachtest 29.12.2026, 18:37; sonst funktioniert alles): Schritt 4, Töne
+  - [x] Nachtest PR #26 durch Andreas, Befunde 3–7 (29.12.2026): passt bis auf Befund 8
+  - [x] **Befund 8 zu PR #26** (Andreas, Nachtest 29.12.2026, 18:37; sonst funktioniert alles): Schritt 4, Töne
         `1 3 5 3` mit Rhythmus „1, 2+ und 3“ – im Raster fehlt die zweite 3. Einordnung Chat: kein Rechenfehler, so
         vorgegeben (die Tonfolge läuft über die Taktgrenze weiter), aber das Raster zeigt nur einen Takt und damit nicht,
-        was man hört. Siehe Auftrag
-  - [ ] Nachtest PR #26 durch Andreas (im PR, Schritte 0–11, nur Befunde 3–7), danach Merge und iPad; weitere feste
+        was man hört. Umgesetzt (Claude Code, 29.12.2026, `5bcdaa2`): Raster mit so vielen Takten, bis Töne und
+        Anschläge wieder gemeinsam vorn stehen (höchstens 4, sonst die ersten 4 und Hinweis), Satz darunter, beim
+        Abspielen der laufende Takt markiert (nach Akkordwechsel wieder der erste). Edge 15 neue + 84 alte Prüfungen
+        (390/1280, Datei und Server), `abspielen_pruefen.py` 24/24, `hilfe_pruefen.py` 72 lesbar
+  - [ ] Nachtest Befund 8 durch Andreas (im PR, Schritte 0–4), danach Merge und iPad (Schritt 5); weitere feste
         Figuren und Daten nach Gehör
   - [ ] BT-2 umsetzen (Claude Code), Test, mergen
   - [ ] BT-3 umsetzen (Claude Code), Test, mergen
-- **Nächster Handgriff:** Claude Code: Befund 8 zu PR #26 (Auftrag); danach Andreas: Nachtest dieses Punkts, Merge-Freigabe
-- **Wartet auf Andreas:** Nachtest PR #26 mit Ton unter `http://localhost:8083/pentatonik/` (Server läuft, Branch `bass`);
+- **Nächster Handgriff:** Andreas: Nachtest Befund 8 zu PR #26 (Schritte 0–4), dann Merge-Freigabe
+- **Wartet auf Andreas:** Nachtest Befund 8 zu PR #26 mit Ton unter `http://localhost:8083/pentatonik/` (Server läuft, Branch `bass`);
   daneben läuft `http://localhost:8084/pentatonik/` für PR #27 (Artikel 14, Block „Klang“)
 - **Wo:** Branch `bass` (PR #26), Ordner `D:\dev\musik-tools-bass`; `pentatonik/`, `werkzeuge/`
 - **Nicht gesichert:** –
-- **Auftrag:** (Chat, 29.12.2026, 18:45) Befund 8 zu PR #26, im Branch `bass`: Passen die Zahl der Töne und die Zahl
-  der Anschläge je Takt nicht zusammen, zeigt das Raster so viele Takte, bis beide wieder gemeinsam am Anfang stehen
-  (bei 4 Tönen und 3 Anschlägen 4 Takte), höchstens 4 Takte; darunter ein kurzer Satz wie „Die Töne laufen über
-  4 Takte; bei jedem Akkordwechsel beginnen sie von vorn.“ Reicht es nach 4 Takten nicht, Hinweis statt weiterer Takte.
-  Danach Nachtest nur dieses Punkts, Merge, iPad
+- **Auftrag:**
 - **Entwurf Stile und Grooves** (Chat, 27.12.2026; Antwort auf Frage 1):
   - **Schreibweise Bass:** Einzeltöne, kein Zweiklang. Raster und Zeichen wie bei der Begleitfigur (je Feld eine Stufe,
     `-` Pause, `x` gedämpft, `>` betont). **Ziffern ohne Vorzeichen folgen dem Akkord:** `1` Grundton, `3` Terz des
