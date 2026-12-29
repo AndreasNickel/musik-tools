@@ -124,13 +124,15 @@ erledigte Aufgaben in `ARCHIV.md`.
         Anschläge wieder gemeinsam vorn stehen (höchstens 4, sonst die ersten 4 und Hinweis), Satz darunter, beim
         Abspielen der laufende Takt markiert (nach Akkordwechsel wieder der erste). Edge 15 neue + 84 alte Prüfungen
         (390/1280, Datei und Server), `abspielen_pruefen.py` 24/24, `hilfe_pruefen.py` 72 lesbar
-  - [ ] Nachtest Befund 8 durch Andreas (im PR, Schritte 0–4), danach Merge und iPad (Schritt 5); weitere feste
+  - [x] Nachtest Befund 8 durch Andreas (29.12.2026, 19:03): passt; **Merge freigegeben** (Andreas)
+  - [ ] Merge PR #26 (Claude Code), dann iPad-Test auf der Live-Seite (Schritt 5) durch Andreas
+  - [ ] Weitere feste
         Figuren und Daten nach Gehör
   - [ ] BT-2 umsetzen (Claude Code), Test, mergen
   - [ ] BT-3 umsetzen (Claude Code), Test, mergen
-- **Nächster Handgriff:** Andreas: Nachtest Befund 8 zu PR #26 (Schritte 0–4), dann Merge-Freigabe
-- **Wartet auf Andreas:** Nachtest Befund 8 zu PR #26 mit Ton unter `http://localhost:8083/pentatonik/` (Server läuft, Branch `bass`);
-  daneben läuft `http://localhost:8084/pentatonik/` für PR #27 (Artikel 14, Block „Klang“)
+- **Nächster Handgriff:** Claude Code: PR #26 mergen (Nachtest bestanden, Freigabe Andreas 29.12.2026), Server 8083 beenden; dann Andreas: iPad
+- **Wartet auf Andreas:** nach dem Merge: iPad-Test PR #26 auf der Live-Seite (Schritt 5); daneben läuft
+  `http://localhost:8084/pentatonik/` für PR #27 (Artikel 14, Block „Klang“)
 - **Wo:** Branch `bass` (PR #26), Ordner `D:\dev\musik-tools-bass`; `pentatonik/`, `werkzeuge/`
 - **Nicht gesichert:** –
 - **Auftrag:**
