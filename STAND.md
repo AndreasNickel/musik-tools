@@ -11,7 +11,7 @@ erledigte Aufgaben in `ARCHIV.md`.
 
 | Tool | Status | Nächster Schritt | Wo |
 |---|---|---|---|
-| Skalen & Akkorde – Griffbrett | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz; Akkordname und Griffliste gemergt (PR #1), iPad getestet; Erklär-Knöpfe gemergt (PR #2, 07.12.2026); Positionen-Text und Funktionstexte gemergt (PR #3, 09.12.2026); Skala erklärt gemergt (PR #4, 09.12.2026), iPad getestet; Töne abspielen gemergt (PR #5, 09.12.2026), iPad getestet; Skala über Akkord nach Position gemergt (PR #6, 14.12.2026), iPad getestet; Doppel- und Zwischendominanten gemergt (PR #7, 14.12.2026), iPad getestet; Dur-Dominante in Moll und Moll-Skalennamen gemergt (PR #8, 14.12.2026), iPad getestet; Klavierklang und gemeinsames Tempo gemergt (PR #9, 14.12.2026), iPad getestet; Umbau Stufe 1 „Neuer Rahmen“ mit Akkordfolge, Tonart/Transponieren und Moll-Blues gemergt (PR #11, enthält PR #10, 15.12.2026), Laptop und iPad getestet; Nacharbeit Stufe 1 und Umbau Stufe 2 „Akkord Einfach“ (gängige Akkorde, senkrechtes Griffbild, Fingersatz, Ansichtsstufen) gemergt (PR #12, #13, 15.12.2026), Laptop und iPad getestet; Umbau Stufe 3 „Lied“ (Griffbilder, Kapo, Zieltöne, Tonart korrigieren) gemergt (PR #14, 17.12.2026), Laptop und iPad getestet; Umbau Stufe 4 „Metronom und Taktarten“ gemergt (PR #15, 17.12.2026), Laptop und iPad getestet; Eingabe der Folge (Vereinheitlichen, Kleinbuchstaben, Hilfe „?“, Rücksprung aus Artikeln) gemergt (PR #16, 17.12.2026), Laptop und iPad getestet (21.12.2026); Antworten 1, 3–6 der Durchsicht (Tonartnamen, Rückfall-Taktart, Tempo-Grenze, Prüfwerkzeug Hilfe) mit Befunden 1–3 (Folge im Feld „Akkordname“, Tonartnamen als Akkord, Auswertung beim Tippen) und Artikel 8 gemergt (PR #17, 22.12.2026), Laptop und iPad getestet; Artikel ohne interne Verweise, Prüfung im Einbau-Werkzeug gemergt (PR #18, 22.12.2026), Laptop und iPad getestet; Umbau Stufe 5a „Samples“ als PR #19 (22.12.2026); 5a–5c gemergt (PR #19–#22); Begleitfigur Boogie gemergt (PR #24, 27.12.2026), Laptop und iPad getestet; Folge läuft beim Wechsel des Einstiegs weiter gemergt (PR #25, 27.12.2026), Laptop und iPad getestet; Kleines Wörterbuch als Tabelle gemergt (PR #23, 27.12.2026), Laptop und iPad getestet | Andreas: Nachtest PR #26 (Bass, Befund 8; :8083); Andreas: Test PR #27 (Artikel 14; :8084); Probeaufnahme (ohne Eile) | `pentatonik/` |
+| Skalen & Akkorde – Griffbrett | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz; Akkordname und Griffliste gemergt (PR #1), iPad getestet; Erklär-Knöpfe gemergt (PR #2, 07.12.2026); Positionen-Text und Funktionstexte gemergt (PR #3, 09.12.2026); Skala erklärt gemergt (PR #4, 09.12.2026), iPad getestet; Töne abspielen gemergt (PR #5, 09.12.2026), iPad getestet; Skala über Akkord nach Position gemergt (PR #6, 14.12.2026), iPad getestet; Doppel- und Zwischendominanten gemergt (PR #7, 14.12.2026), iPad getestet; Dur-Dominante in Moll und Moll-Skalennamen gemergt (PR #8, 14.12.2026), iPad getestet; Klavierklang und gemeinsames Tempo gemergt (PR #9, 14.12.2026), iPad getestet; Umbau Stufe 1 „Neuer Rahmen“ mit Akkordfolge, Tonart/Transponieren und Moll-Blues gemergt (PR #11, enthält PR #10, 15.12.2026), Laptop und iPad getestet; Nacharbeit Stufe 1 und Umbau Stufe 2 „Akkord Einfach“ (gängige Akkorde, senkrechtes Griffbild, Fingersatz, Ansichtsstufen) gemergt (PR #12, #13, 15.12.2026), Laptop und iPad getestet; Umbau Stufe 3 „Lied“ (Griffbilder, Kapo, Zieltöne, Tonart korrigieren) gemergt (PR #14, 17.12.2026), Laptop und iPad getestet; Umbau Stufe 4 „Metronom und Taktarten“ gemergt (PR #15, 17.12.2026), Laptop und iPad getestet; Eingabe der Folge (Vereinheitlichen, Kleinbuchstaben, Hilfe „?“, Rücksprung aus Artikeln) gemergt (PR #16, 17.12.2026), Laptop und iPad getestet (21.12.2026); Antworten 1, 3–6 der Durchsicht (Tonartnamen, Rückfall-Taktart, Tempo-Grenze, Prüfwerkzeug Hilfe) mit Befunden 1–3 (Folge im Feld „Akkordname“, Tonartnamen als Akkord, Auswertung beim Tippen) und Artikel 8 gemergt (PR #17, 22.12.2026), Laptop und iPad getestet; Artikel ohne interne Verweise, Prüfung im Einbau-Werkzeug gemergt (PR #18, 22.12.2026), Laptop und iPad getestet; Umbau Stufe 5a „Samples“ als PR #19 (22.12.2026); 5a–5c gemergt (PR #19–#22); Begleitfigur Boogie gemergt (PR #24, 27.12.2026), Laptop und iPad getestet; Folge läuft beim Wechsel des Einstiegs weiter gemergt (PR #25, 27.12.2026), Laptop und iPad getestet; Kleines Wörterbuch als Tabelle gemergt (PR #23, 27.12.2026), Laptop und iPad getestet; Bass BT-1 gemergt (PR #26, 29.12.2026), Laptop getestet; Artikel 14 gemergt (PR #27, 29.12.2026), Laptop getestet | Claude Code: BT-2 Schlagzeug (Branch `schlagzeug`); Andreas: iPad-Test PR #26 und #27; Probeaufnahme (ohne Eile) | `pentatonik/` |
 
 ## Geplant
 
@@ -125,14 +125,17 @@ erledigte Aufgaben in `ARCHIV.md`.
         Abspielen der laufende Takt markiert (nach Akkordwechsel wieder der erste). Edge 15 neue + 84 alte Prüfungen
         (390/1280, Datei und Server), `abspielen_pruefen.py` 24/24, `hilfe_pruefen.py` 72 lesbar
   - [x] Nachtest Befund 8 durch Andreas (29.12.2026, 19:03): passt; **Merge freigegeben** (Andreas)
-  - [ ] Merge PR #26 (Claude Code), dann iPad-Test auf der Live-Seite (Schritt 5) durch Andreas
+  - [x] Merge PR #26 (Claude Code, 29.12.2026, `f66a31f`), Server 8083 beendet, Live-Seite geprüft (Bassraster,
+        Bass-Samples)
+  - [ ] iPad-Test PR #26 auf der Live-Seite (Schritt 5 im PR) durch Andreas
   - [ ] Weitere feste
         Figuren und Daten nach Gehör
   - [ ] BT-2 umsetzen (Claude Code), Test, mergen
   - [ ] BT-3 umsetzen (Claude Code), Test, mergen
-- **Nächster Handgriff:** Claude Code: PR #26 mergen (Nachtest bestanden, Freigabe Andreas 29.12.2026), Server 8083 beenden; dann Andreas: iPad
-- **Wartet auf Andreas:** nach dem Merge: iPad-Test PR #26 auf der Live-Seite (Schritt 5)
-- **Wo:** Branch `bass` (PR #26), Ordner `D:\dev\musik-tools-bass`; `pentatonik/`, `werkzeuge/`
+- **Nächster Handgriff:** Claude Code: BT-2 Schlagzeug nach Auftrag (bestätigt 29.12.2026, in Arbeit); Andreas: iPad-Test PR #26
+- **Wartet auf Andreas:** iPad-Test PR #26 auf der Live-Seite (Schritt 5 im PR)
+- **Wo:** BT-1: gemergt (PR #26; Branch `bass` und Ordner `D:\dev\musik-tools-bass` bleiben); BT-2: Branch `schlagzeug`,
+  Ordner `D:\dev\musik-tools-schlagzeug`; `pentatonik/`, `werkzeuge/`
 - **Nicht gesichert:** –
 - **Auftrag:** (Chat, 29.12.2026, 19:15) Nach dem Merge von PR #26 und #27: **BT-2 Schlagzeug** beginnen (eigener
   Branch, PR, Testanleitung, Server startet Claude Code). Vorschlag des Chats, von Andreas zum Start freigegeben (29.12.2026, „Lass uns anfangen“); Grooves bleiben Entwurf
@@ -390,12 +393,14 @@ erledigte Aufgaben in `ARCHIV.md`.
         Edge automatisch 26 von 26 bei 390 und 1280 px (9 Tabellen, keine toten Links, Wörterbuch-Zeilen, Sprünge
         und Zurück zwischen 14, 13, 4 und 7)
   - [x] Test PR #27 durch Andreas am Laptop (29.12.2026, 19:06): in Ordnung; **Merge freigegeben**
-  - [ ] Merge PR #27 (Claude Code), Server 8084 beenden; dann iPad auf der Live-Seite (Schritte 1 und 2) durch Andreas
+  - [x] Merge PR #27 (Claude Code, 29.12.2026, `d7fd6fa`; Konflikt in `README.md` mit PR #26 gelöst, beide Abschnitte
+        behalten, Artikeltest danach 26/26), Server 8084 beendet, Live-Seite geprüft (Artikel 14)
+  - [ ] iPad-Test PR #27 auf der Live-Seite (Schritte 1 und 2) durch Andreas
   - [ ] Probeeinbau später in einem eigenen kleinen PR (Claude Code, nach der Aufnahme), dann Teil 2 der
         Testanleitung (Schritte 5–8)
-- **Nächster Handgriff:** Claude Code: PR #27 mergen (Freigabe Andreas 29.12.2026). Andreas: Probeaufnahme (ohne Eile), danach Probeeinbau (Claude Code, eigener PR). B-10 in `docs/anforderungen.md` erledigt (Chat, 25.12.2026, neuer Abschnitt 7 „Stand der Umsetzung“);
+- **Nächster Handgriff:** Andreas: iPad-Test PR #27; Probeaufnahme (ohne Eile), danach Probeeinbau (Claude Code, eigener PR). B-10 in `docs/anforderungen.md` erledigt (Chat, 25.12.2026, neuer Abschnitt 7 „Stand der Umsetzung“);
   Block „Begleitfigur Boogie“ als PR #24 umgesetzt (26.12.2026)
-- **Wartet auf Andreas:** nach dem Merge: iPad-Test PR #27 (Schritte 1 und 2); Probeaufnahme (ohne Eile)
+- **Wartet auf Andreas:** iPad-Test PR #27 auf der Live-Seite (Schritte 1 und 2); Probeaufnahme (ohne Eile)
 - **Pause (Andreas, 23.12.2026, 00:10):** Stand zum Wiedereinstieg – 5a, 5b, 5c gemergt (PR #19, #21, #22),
   13 Artikel eingebettet (Codeblöcke jetzt als Block). Offen: (1) iPad-Test PR #22 (Andreas); (2) Probeaufnahme
   E2, E4, E5 und Probeeinbau als eigener PR (Andreas, dann Claude Code); (3) ~~B-10 in
