@@ -10,6 +10,8 @@ Beispiel in das echte Eingabefeld, bestätigt es wie mit Enter und prüft das Er
   danach lesbar (parseChordName ohne Fehler)
 - Hilfe „muster“ (Schlagmuster im Lied, Umbau Stufe 5b): jedes Beispiel ganz, gelesen mit musterLesen im 4/4-Takt
   (Leerzeichen sind Luftschläge); keine Meldung
+- Hilfe „bass“ (Bass im Lied, Töne × Rhythmus): jedes Beispiel ganz, gelesen mit bassEingabe im 4/4-Takt (Töne,
+  Rhythmus oder volle Figur); keine Meldung
 - Artikel im Einstieg „Nachschlagen“ (Befund 1 zu PR #22): jeder Artikel so dargestellt, wie die App ihn zeigt;
   kein ``` im Ergebnis, je Codeblock (Paar von ```-Zeilen) ein <pre>
 
@@ -96,6 +98,12 @@ PRUEFUNG = r"""(() => {
   for (const [beispiel] of TEXTE.hilfe.muster.zeilen) {
     const m = musterLesen(beispiel, '4/4');
     ergebnis.push({ hilfe: 'muster', beispiel, fehler: m.fehler ? [m.fehler] : [], ergebnis: m.fehler ? '' : m.zellen.length + ' Felder' });
+  }
+  // Bass (BT-1, Änderung 1 zu PR #26): jedes Beispiel ganz, gelesen wie im Feld „Töne“ bzw. „Rhythmus“ (bassEingabe)
+  for (const [beispiel] of TEXTE.hilfe.bass.zeilen) {
+    const b = bassEingabe(beispiel, '4/4');
+    ergebnis.push({ hilfe: 'bass', beispiel, fehler: b.fehler ? [b.fehler] : [],
+                    ergebnis: b.fehler ? '' : b.art === 'toene' ? b.toene.length + ' Töne' : b.zellen.length + ' Felder (' + b.art + ')' });
   }
   const name = $('cNameIn');
   for (const [zeile] of TEXTE.hilfe.akkordname.zeilen)

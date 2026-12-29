@@ -10,7 +10,8 @@ E-Gitarre, Klavier):
 - Einstieg „Griffbrett lernen“: „▶ Skala“, ein Punkt auf dem Griffbrett (ein Ton)
 - Einstieg „Lied / Akkordfolge“: Vorlage „12-Takt-Blues“, „▶ Folge abspielen“ mit „Ein Anschlag“ und mit dem
   Schlagmuster „Pop“ (Umbau Stufe 5b: Ab- und Aufschläge im Protokoll schlagProtokoll) und mit der Begleitfigur
-  „Boogie 5–6–♭7–6“ (Zweiklänge Grundton + Stufe, Töne der Figur im Griffbild)
+  „Boogie 5–6–♭7–6“ (Zweiklänge Grundton + Stufe, Töne der Figur im Griffbild) und mit dem Bass „Boogie A · Achtel“
+  (Einzeltöne vom E-Bass, über einen Server als Sample)
 - Umschalten des Klangs über die Knöpfe der Fußleiste
 
 Geprüft wird, dass Töne im Protokoll der App landen (tonProtokoll, mit Zeit als Zahl und Klang) und kein
@@ -157,6 +158,23 @@ def main():
                             probleme.append('Töne der Figur fehlen im Griffbild')
                         ergebnis.append((klang, name, probleme))
                     klick(ws, '.muster-vorlagen button[data-id="einzeln"]')
+                    # Bass „Boogie A · Achtel“ (Backing Tracks BT-1, Töne × Rhythmus): Einzeltöne vom E-Bass, über A7
+                    # A1 C♯2 E2 F♯2 A2; über einen Server als Sample (nach dem Laden), über die Datei als Rückfall.
+                    # Listen „Töne“ und „Rhythmus“ stehen sichtbar in der Zeile „Bass“; wie bei einer Wahl setzen
+                    if not auswerten(ws, "!!(document.querySelector('.bass-toene') && document.querySelector('.bass-toene').offsetParent)"):
+                        ergebnis.append((klang, 'Folge mit Bass „Boogie A“', ['Zeile „Bass“ nicht gefunden']))
+                    else:
+                        auswerten(ws, """(() => { for (const [k, v] of [['.bass-toene', 'v:boogieA'], ['.bass-rhythmus', 'v:achtel']]) {
+                          const s = document.querySelector(k); s.value = v; s.dispatchEvent(new Event('change')); } return 1; })()""")
+                        auswerten(ws, "bassProtokoll.length = 0; 1")
+                        name, probleme = pruefe_knopf(ws, 'Folge mit Bass „Boogie A“', '#lPlay', 1.6, 1, klang, danach_stopp=True)
+                        b = auswerten(ws, "bassProtokoll.map(b => ({ midi: b.midi, quelle: b.quelle }))")
+                        if [x['midi'] for x in b[:5]] != [33, 37, 40, 42, 45]:
+                            probleme.append(f"Basstöne {[x['midi'] for x in b[:5]]} statt A1 C♯2 E2 F♯2 A2")
+                        if adresse.startswith('http') and not any(x['quelle'] == 'sample' for x in b):
+                            probleme.append('Bass spielt nicht als Sample')
+                        ergebnis.append((klang, name, probleme))
+                        auswerten(ws, "(() => { const s = document.querySelector('.bass-toene'); s.value = 'ohne'; s.dispatchEvent(new Event('change')); return 1; })()")
         finally:
             p.terminate()
             try:
