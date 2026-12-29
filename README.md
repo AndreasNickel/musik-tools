@@ -519,8 +519,8 @@ aufklappbarer Bereich im Reiter „Akkorde“.
   Zählzeiten unter der untersten); auf schmalen Bildschirmen bricht ein Block als Ganzes um, die Spuren bleiben
   übereinander. Beim Abspielen ist das laufende Feld in allen Spuren markiert. Steht der Groove in einer anderen
   Taktart als das Lied (Walzer im 4/4-Lied), sagt ein Satz das. **Gerade/Shuffle** folgt dem Schalter in der
-  Fußleiste, **Vorzähler** bleibt das Metronom. **Lautstärke** (Entwurf, `SCHLAGZEUG_LAUT`): etwas leiser als
-  Gitarre und Bass, Bassdrum > Snare/Rimclick > Hi-Hat, betont ×1,4, leise ×0,35; `laut` einer Vorlage gilt nur
+  Fußleiste, **Vorzähler** bleibt das Metronom. **Lautstärke** (Entwurf, `SCHLAGZEUG_LAUT`, gesamt 1,5
+  nach dem ersten Anhören angehoben), Bassdrum > Snare/Rimclick > Hi-Hat, betont ×1,4, leise ×0,35; `laut` einer Vorlage gilt nur
   für die Vorlage selbst, nicht für eine eigene Kopie. Regler erst mit BT-3 (Mischpult). Keine Fills, kein Becken,
   keine Zufallsschwankungen. Die Vorlagen sind Daten (`GROOVES`). Gespeichert mit der Folge (`groove`), eigene
   Grooves im Arbeitsstand (`grooveEigen`); ein Stil (BT-3) setzt den Groove über `Akkordfolge.setzeGroove`.
