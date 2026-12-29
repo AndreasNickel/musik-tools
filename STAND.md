@@ -96,16 +96,40 @@ erledigte Aufgaben in `ARCHIV.md`.
         das Feld), Gespeicherte als Knöpfe bei „Gespeichert“ hinter den Vorlagen. Nebenbei behoben: ein gespeichertes
         Lied hielt den Bass als Verweis, eine spätere Wahl änderte es mit; jetzt Kopie. Edge 72/72 (390/1280, Datei
         und Server), `abspielen_pruefen.py` 24/24, `hilfe_pruefen.py` 72 lesbar
+  - [ ] **Befunde 3–7 zu PR #26** (Andreas, Test 29.12.2026, 07:35–08:11; Einordnung Chat). Sonst passt alles:
+        3. **Rhythmus „1, 3 doppelt“ falsch vorgegeben** (Fehler in der Vorgabe des Chats): gemeint war 1, 2+ und 3,
+           also `x - - x x - - -`, nicht `x - - - x x - -`. Name „1, 2+ und 3“
+        4. **„Quinte zuerst“ taugt nicht:** reihum verteilt ist es nur der umgedrehte Wechselbass und landet je nach
+           Rhythmus an seltsamen Stellen (`5u 1 1 5u`). Figuren mit einem Ton an fester Stelle brauchen Töne und
+           Rhythmus zusammen. Beispiel Andreas: Grundton auf 1, 2+ und 3, Quinte auf 4
+        5. **Schritt 14, eigene Eingabe:** „Übernehmen“ stellt das vorherige Muster wieder her, statt die Eingabe zu
+           übernehmen; die Meldung erscheint nur nach Enter. Enter und „Übernehmen“ verhalten sich nicht gleich
+        6. **Schritte 18 und 21, Umbenennen** legt eine Kopie an (beim Lied und beim eigenen Schlagmuster); vermutlich
+           dieselbe Ursache, auch beim Bass prüfen
+        7. **Eigene Schlagmuster** stehen als einzelne Knöpfe in der Zeile; sie gehören in eine Auswahlliste
+           „Gespeichert“ wie beim Bass und bei den Liedern (Vorlagen bleiben Knöpfe)
+        – Wunsch „Bass unabhängig vom Schlagmuster gerade/Shuffle“ von Andreas zurückgenommen (08:11), nicht umsetzen
   - [ ] Test PR #26 durch Andreas (Testanleitung neu im PR, Schritte 0–24: Bass an/aus, Kombinationen, eigene Figur,
         Lied speichern oben, eigenes Schlagmuster, dann Anhören je Vorlage), danach iPad; Nachbesserung der Daten nach Gehör
   - [ ] BT-2 umsetzen (Claude Code), Test, mergen
   - [ ] BT-3 umsetzen (Claude Code), Test, mergen
-- **Nächster Handgriff:** Andreas: PR #26 testen und anhören (Schritte 0–24)
+- **Nächster Handgriff:** Claude Code: Befunde 3–7 zu PR #26 (Auftrag); danach Andreas: Nachtest, dann iPad
 - **Wartet auf Andreas:** Test PR #26 mit Ton unter `http://localhost:8083/pentatonik/` (Server läuft, Branch `bass`);
   daneben läuft `http://localhost:8084/pentatonik/` für PR #27 (Artikel 14, Block „Klang“)
 - **Wo:** Branch `bass` (PR #26), Ordner `D:\dev\musik-tools-bass`; `pentatonik/`, `werkzeuge/`
 - **Nicht gesichert:** –
-- **Auftrag:**
+- **Auftrag:** (Chat, 29.12.2026, 08:15) Befunde 3–7 zu PR #26 beheben, im Branch `bass`:
+  - **3:** Rhythmus-Vorlage „1, 3 doppelt“ ersetzen durch „1, 2+ und 3“ `x - - x x - - -`
+  - **4:** Töne-Vorlage „Quinte zuerst“ entfällt. Neu in der Liste „Töne“ unter einer eigenen Überschrift
+    **„Feste Figuren“** (Töne und Rhythmus zusammen, in der vollen Schreibweise; „Rhythmus“ zeigt dann „aus der Figur“
+    und ist ausgegraut): „Grundton, Quinte auf 4“ `1 - - 1 1 - 5u -`. Weitere feste Figuren folgen nach Gehör; der
+    Platz dafür ist die Gruppe in der Liste, nicht neue Knöpfe
+  - **5:** „Übernehmen“ und Enter tun dasselbe: Eingabe übernehmen, Raster zeigen, Meldung zeigen (bei Fehlern die
+    Fehlermeldung). Gilt für Schlagmuster und Bass
+  - **6:** „Umbenennen“ ändert den Namen des gewählten Eintrags und legt keinen neuen an – bei Lied, Schlagmuster und
+    Bass prüfen und beheben
+  - **7:** Eigene Schlagmuster in eine Auswahlliste „Gespeichert“ (wie beim Bass), Vorlagen bleiben Knöpfe
+  - Testanleitung nur für diese Punkte, dann iPad
 - **Entwurf Stile und Grooves** (Chat, 27.12.2026; Antwort auf Frage 1):
   - **Schreibweise Bass:** Einzeltöne, kein Zweiklang. Raster und Zeichen wie bei der Begleitfigur (je Feld eine Stufe,
     `-` Pause, `x` gedämpft, `>` betont). **Ziffern ohne Vorzeichen folgen dem Akkord:** `1` Grundton, `3` Terz des
