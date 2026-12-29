@@ -134,7 +134,39 @@ erledigte Aufgaben in `ARCHIV.md`.
 - **Wartet auf Andreas:** nach dem Merge: iPad-Test PR #26 auf der Live-Seite (Schritt 5)
 - **Wo:** Branch `bass` (PR #26), Ordner `D:\dev\musik-tools-bass`; `pentatonik/`, `werkzeuge/`
 - **Nicht gesichert:** –
-- **Auftrag:**
+- **Auftrag:** (Chat, 29.12.2026, 19:15) Nach dem Merge von PR #26 und #27: **BT-2 Schlagzeug** beginnen (eigener
+  Branch, PR, Testanleitung, Server startet Claude Code). Vorschlag des Chats, von Andreas zum Start freigegeben (29.12.2026, „Lass uns anfangen“); Grooves bleiben Entwurf
+  und werden nach Gehör nachgebessert:
+  - **Aufbau wie beim Bass:** Zeile „Schlagzeug“ im Lied unter „Bass“, Auswahlliste „Groove“ mit „Ohne“ (erster
+    Eintrag, voreingestellt), den Vorlagen, „Gespeichert“ und „Eigene …“; eigene Grooves speichern, umbenennen, löschen
+    wie beim Bass; Knopf „?“ zur Schreibweise; Raster zeigt die Spuren untereinander
+  - **Schreibweise:** je Spur eine Zeile, Raster in Achteln (Funk in Sechzehnteln, 3/4 mit 6 Feldern): `x` Schlag,
+    `>` betont, `g` leise (Ghostnote), `-` Pause; Hi-Hat zusätzlich `o` offen. Spuren: **BD** Bassdrum, **SD** Snare,
+    **RS** Rimclick (Rand der Snare), **HH** Hi-Hat. Eingabe als Text z. B. `HH x x x x x x x x | SD - - x - - - x - |
+    BD x - - - x - - -` (genaue Eingabeform entscheidet Claude Code, Hauptsache wie beim Bass lesbar)
+  - **gerade/Shuffle** folgt dem Schalter in der Fußleiste wie Schlagmuster und Bass (kein eigener Schalter)
+  - **Vorlagen** (Achtel, 4/4, wenn nicht anders angegeben):
+
+    | Groove | HH | SD / RS | BD |
+    |---|---|---|---|
+    | Pop | `x x x x x x x x` | SD `- - x - - - x -` | `x - - - x - - -` |
+    | Rock | `x x x x x x x x` | SD `- - > - - - > -` | `x - - - x x - -` |
+    | Rock'n'Roll / Shuffle | `x x x x x x x x` (mit Shuffle-Schalter) | SD `- - > - - - > -` | `x - - - x - - -` |
+    | Reggae (One Drop) | `x x x x x x x x` | RS `- - - - x - - -` | `- - - - x - - -` |
+    | Funk (Sechzehntel) | `x x x x x x x x x x x x x x x x` | SD `- - - - > - - g - g - - > - - -` | `x - - - - - - - - - x - - - - -` |
+    | Walzer (3/4) | `- - x - x -` | – | `x - - - - -` |
+    | Country (Two-Beat) | `x x x x x x x x` | SD `- - x - - - x -` (leiser) | `x - - - x - - -` |
+    | Ballade | `x x x x x x x x` (leise) | RS `- - - - x - - -` | `x - - - - - - -` |
+
+  - **Lautstärke:** Schlagzeug etwas leiser als Gitarre und Bass voreingestellt; Regler erst mit BT-3 (Mischpult)
+  - **Vorzähler:** bleibt das Metronom (kein Einzähler mit Sticks in BT-2)
+  - **Samples:** Bassdrum, Snare, Rimclick, Hi-Hat zu und offen aus freier Quelle, am liebsten CC0; Lizenz vor dem
+    Einbau prüfen und in „Klänge und Urheber“; ohne passende freie Quelle als Frage an den Chat statt Ersatzklang
+  - **Grenzen:** keine Fills, kein Becken, keine Zufallsschwankungen (Humanize); Ride, Crash und Fills gegebenenfalls
+    später
+  - **Testanleitung:** erst Bedienung (Ohne, Vorlagen, eigener Groove, Speichern/Umbenennen/Löschen, Shuffle-Schalter),
+    dann je Vorlage anhören mit „passt / passt nicht / anders“, zusammen mit Bass und Schlagmuster über den 12-Takt-Blues
+    in A (Walzer über eine eigene Folge in 3/4)
 - **Entwurf Stile und Grooves** (Chat, 27.12.2026; Antwort auf Frage 1):
   - **Schreibweise Bass:** Einzeltöne, kein Zweiklang. Raster und Zeichen wie bei der Begleitfigur (je Feld eine Stufe,
     `-` Pause, `x` gedämpft, `>` betont). **Ziffern ohne Vorzeichen folgen dem Akkord:** `1` Grundton, `3` Terz des
