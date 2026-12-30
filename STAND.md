@@ -11,7 +11,7 @@ erledigte Aufgaben in `ARCHIV.md`.
 
 | Tool | Status | Nächster Schritt | Wo |
 |---|---|---|---|
-| Skalen & Akkorde – Griffbrett | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz; Akkordname und Griffliste gemergt (PR #1), iPad getestet; Erklär-Knöpfe gemergt (PR #2, 07.12.2026); Positionen-Text und Funktionstexte gemergt (PR #3, 09.12.2026); Skala erklärt gemergt (PR #4, 09.12.2026), iPad getestet; Töne abspielen gemergt (PR #5, 09.12.2026), iPad getestet; Skala über Akkord nach Position gemergt (PR #6, 14.12.2026), iPad getestet; Doppel- und Zwischendominanten gemergt (PR #7, 14.12.2026), iPad getestet; Dur-Dominante in Moll und Moll-Skalennamen gemergt (PR #8, 14.12.2026), iPad getestet; Klavierklang und gemeinsames Tempo gemergt (PR #9, 14.12.2026), iPad getestet; Umbau Stufe 1 „Neuer Rahmen“ mit Akkordfolge, Tonart/Transponieren und Moll-Blues gemergt (PR #11, enthält PR #10, 15.12.2026), Laptop und iPad getestet; Nacharbeit Stufe 1 und Umbau Stufe 2 „Akkord Einfach“ (gängige Akkorde, senkrechtes Griffbild, Fingersatz, Ansichtsstufen) gemergt (PR #12, #13, 15.12.2026), Laptop und iPad getestet; Umbau Stufe 3 „Lied“ (Griffbilder, Kapo, Zieltöne, Tonart korrigieren) gemergt (PR #14, 17.12.2026), Laptop und iPad getestet; Umbau Stufe 4 „Metronom und Taktarten“ gemergt (PR #15, 17.12.2026), Laptop und iPad getestet; Eingabe der Folge (Vereinheitlichen, Kleinbuchstaben, Hilfe „?“, Rücksprung aus Artikeln) gemergt (PR #16, 17.12.2026), Laptop und iPad getestet (21.12.2026); Antworten 1, 3–6 der Durchsicht (Tonartnamen, Rückfall-Taktart, Tempo-Grenze, Prüfwerkzeug Hilfe) mit Befunden 1–3 (Folge im Feld „Akkordname“, Tonartnamen als Akkord, Auswertung beim Tippen) und Artikel 8 gemergt (PR #17, 22.12.2026), Laptop und iPad getestet; Artikel ohne interne Verweise, Prüfung im Einbau-Werkzeug gemergt (PR #18, 22.12.2026), Laptop und iPad getestet; Umbau Stufe 5a „Samples“ als PR #19 (22.12.2026); 5a–5c gemergt (PR #19–#22); Begleitfigur Boogie gemergt (PR #24, 27.12.2026), Laptop und iPad getestet; Folge läuft beim Wechsel des Einstiegs weiter gemergt (PR #25, 27.12.2026), Laptop und iPad getestet; Kleines Wörterbuch als Tabelle gemergt (PR #23, 27.12.2026), Laptop und iPad getestet; Bass BT-1 gemergt (PR #26, 29.12.2026), Laptop getestet; Artikel 14 gemergt (PR #27, 29.12.2026), Laptop getestet | Andreas: Test PR #28 (Schlagzeug BT-2; :8085); iPad-Test PR #26 und #27; Probeaufnahme (ohne Eile) | `pentatonik/` |
+| Skalen & Akkorde – Griffbrett | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz; Akkordname und Griffliste gemergt (PR #1), iPad getestet; Erklär-Knöpfe gemergt (PR #2, 07.12.2026); Positionen-Text und Funktionstexte gemergt (PR #3, 09.12.2026); Skala erklärt gemergt (PR #4, 09.12.2026), iPad getestet; Töne abspielen gemergt (PR #5, 09.12.2026), iPad getestet; Skala über Akkord nach Position gemergt (PR #6, 14.12.2026), iPad getestet; Doppel- und Zwischendominanten gemergt (PR #7, 14.12.2026), iPad getestet; Dur-Dominante in Moll und Moll-Skalennamen gemergt (PR #8, 14.12.2026), iPad getestet; Klavierklang und gemeinsames Tempo gemergt (PR #9, 14.12.2026), iPad getestet; Umbau Stufe 1 „Neuer Rahmen“ mit Akkordfolge, Tonart/Transponieren und Moll-Blues gemergt (PR #11, enthält PR #10, 15.12.2026), Laptop und iPad getestet; Nacharbeit Stufe 1 und Umbau Stufe 2 „Akkord Einfach“ (gängige Akkorde, senkrechtes Griffbild, Fingersatz, Ansichtsstufen) gemergt (PR #12, #13, 15.12.2026), Laptop und iPad getestet; Umbau Stufe 3 „Lied“ (Griffbilder, Kapo, Zieltöne, Tonart korrigieren) gemergt (PR #14, 17.12.2026), Laptop und iPad getestet; Umbau Stufe 4 „Metronom und Taktarten“ gemergt (PR #15, 17.12.2026), Laptop und iPad getestet; Eingabe der Folge (Vereinheitlichen, Kleinbuchstaben, Hilfe „?“, Rücksprung aus Artikeln) gemergt (PR #16, 17.12.2026), Laptop und iPad getestet (21.12.2026); Antworten 1, 3–6 der Durchsicht (Tonartnamen, Rückfall-Taktart, Tempo-Grenze, Prüfwerkzeug Hilfe) mit Befunden 1–3 (Folge im Feld „Akkordname“, Tonartnamen als Akkord, Auswertung beim Tippen) und Artikel 8 gemergt (PR #17, 22.12.2026), Laptop und iPad getestet; Artikel ohne interne Verweise, Prüfung im Einbau-Werkzeug gemergt (PR #18, 22.12.2026), Laptop und iPad getestet; Umbau Stufe 5a „Samples“ als PR #19 (22.12.2026); 5a–5c gemergt (PR #19–#22); Begleitfigur Boogie gemergt (PR #24, 27.12.2026), Laptop und iPad getestet; Folge läuft beim Wechsel des Einstiegs weiter gemergt (PR #25, 27.12.2026), Laptop und iPad getestet; Kleines Wörterbuch als Tabelle gemergt (PR #23, 27.12.2026), Laptop und iPad getestet; Bass BT-1 gemergt (PR #26, 29.12.2026), Laptop getestet; Artikel 14 gemergt (PR #27, 29.12.2026), Laptop getestet; Schlagzeug BT-2 gemergt (PR #28, 30.12.2026), Laptop getestet | Claude Code: BT-3a Stil und Mischpult (Auftrag wartet auf Bestätigung); Andreas: iPad-Test PR #26, #27 und #28; Probeaufnahme (ohne Eile) | `pentatonik/` |
 
 ## Geplant
 
@@ -40,7 +40,7 @@ erledigte Aufgaben in `ARCHIV.md`.
 ### Skalen & Akkorde – Backing Tracks: Bass, Schlagzeug, Stil
 - **Zustand:** in Arbeit
 - **Tool:** Skalen & Akkorde – Griffbrett
-- **Seit:** 22.12.2026 · **Zuletzt:** 29.12.2026
+- **Seit:** 22.12.2026 · **Zuletzt:** 30.12.2026
 - **Schlagworte:** Backing Track, Bass, Schlagzeug, Stil, Mischpult, Üben, Teile, Wiederholung
 - **Ziel:** Zu einer Akkordfolge spielt die App eine einfache Band: Bass, Schlagzeug und Begleitung im
   gewählten Stil, jede Spur einzeln laut, leise oder stumm, damit Andreas dazu spielen und solieren kann
@@ -139,8 +139,12 @@ erledigte Aufgaben in `ARCHIV.md`.
   - [x] Test PR #28 durch Andreas (30.12.2026, 17:15): Bedienung und Anhören in Ordnung, nichts gefunden, was nicht
         geht; Klang in Ordnung (Kopfhörer besser als Laptop-Lautsprecher; beim Üben läuft der Laptop über ein Mischpult).
         **Merge freigegeben**
-  - [ ] Merge PR #28 (Claude Code), Server 8085 beenden; dann iPad (Schritt 15) durch Andreas; Grooves, Klänge und
-        Lautstärken bei Bedarf später nach Gehör nachbessern
+  - [x] Merge PR #28 (Claude Code, 30.12.2026, `a2916ca`), Server 8085 beendet. Im PR nach dem ersten Anhören
+        (29.12.2026): Samples auf −3 dB Spitze, Mischpult-Kette als Grundlage für BT-3a (Kanäle begleitung, bass,
+        schlagzeug mit BD/SD/RS/HH, metronom, gesamt; fester Abgleich `MISCHPULT_ABGLEICH` + Regler
+        `mischpult.pegel` ab 1; Begrenzer und weiche Kappe; voll besetzt −0,5 dB Spitze, alle Regler auf 2: 0,994)
+  - [ ] iPad-Test PR #28 auf der Live-Seite (Schritt 17 im PR) durch Andreas; Grooves, Klänge und Lautstärken bei
+        Bedarf später nach Gehör nachbessern
   - [x] **Vor BT-3: Mischpult im Chat genauer festlegen** (Andreas, 29.12.2026, 23:42; festgelegt 30.12.2026, siehe Auftrag). Zum reinen Üben wäre ein
         Mischpult überdimensioniert, aber Andreas hat einen möglichen **kommerziellen Ansatz** im Hinterkopf; das gilt
         für die ganze App und ist bei allen Entscheidungen mitzudenken (u. a. Lizenzen der Samples nur ohne
@@ -153,10 +157,11 @@ erledigte Aufgaben in `ARCHIV.md`.
         wir etwas ganz Neues bauen
   - [ ] BT-3a Stil und Mischpult umsetzen (Claude Code), Test, mergen
   - [ ] BT-3b Teile, Wiederholungen und Stopps (Inhalt vorher im Chat festlegen), Test, mergen
-- **Nächster Handgriff:** Claude Code: PR #28 mergen (Freigabe Andreas 30.12.2026), dann BT-3a (Auftrag)
-- **Wartet auf Andreas:** iPad-Tests auf der Live-Seite: PR #26 (Schritt 5), nach dem Merge PR #28 (Schritt 15)
-- **Wo:** BT-1: gemergt (PR #26; Branch `bass` und Ordner `D:\dev\musik-tools-bass` bleiben); BT-2: Branch `schlagzeug`,
-  Ordner `D:\dev\musik-tools-schlagzeug`; `pentatonik/`, `werkzeuge/`
+- **Nächster Handgriff:** Claude Code: BT-3a Stil und Mischpult (Auftrag, Bestätigung durch Andreas steht aus);
+  Andreas: iPad-Tests PR #26 und #28
+- **Wartet auf Andreas:** iPad-Tests auf der Live-Seite: PR #26 (Schritt 5), PR #28 (Schritt 17)
+- **Wo:** BT-1: gemergt (PR #26; Branch `bass` und Ordner `D:\dev\musik-tools-bass` bleiben); BT-2: gemergt (PR #28; Branch
+  `schlagzeug` und Ordner `D:\dev\musik-tools-schlagzeug` bleiben); `pentatonik/`, `werkzeuge/`
 - **Nicht gesichert:** –
 - **Auftrag:** (Chat, 30.12.2026, 17:35) Nach dem Merge von PR #28: **BT-3a Stil und Mischpult** (eigener Branch, PR,
   Testanleitung, Server startet Claude Code). Festgelegt mit Andreas (30.12.2026), Vorbild: übliche Mischpulte (iReal Pro,
