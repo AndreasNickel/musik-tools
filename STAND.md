@@ -136,12 +136,24 @@ erledigte Aufgaben in `ARCHIV.md`.
         speichern/umbenennen/löschen, mit dem Lied gespeichert; Samples VCSL (CC0 1.0, 5 Klänge, 80 KB, ffmpeg in
         `klang_holen.py`), Ersatzklang ohne Samples. Edge 57/57 (390/1280, Datei und Server), Bass 84 + 15,
         `abspielen_pruefen.py` 27/27, `hilfe_pruefen.py` 79 lesbar, `klang_holen.py --pruefen` 0 Fehler
-  - [ ] Test PR #28 durch Andreas (Teil 1 Bedienung, Schritte 0–12; Teil 2 Anhören je Vorlage, Schritte 13–14),
-        danach Merge und iPad (Schritt 15); Grooves, Klänge und Lautstärken nach Gehör nachbessern
+  - [x] Test PR #28 durch Andreas (30.12.2026, 17:15): Bedienung und Anhören in Ordnung, nichts gefunden, was nicht
+        geht; Klang in Ordnung (Kopfhörer besser als Laptop-Lautsprecher; beim Üben läuft der Laptop über ein Mischpult).
+        **Merge freigegeben**
+  - [ ] Merge PR #28 (Claude Code), Server 8085 beenden; dann iPad (Schritt 15) durch Andreas; Grooves, Klänge und
+        Lautstärken bei Bedarf später nach Gehör nachbessern
+  - [ ] **Vor BT-3: Mischpult im Chat genauer festlegen** (Andreas, 29.12.2026, 23:42). Zum reinen Üben wäre ein
+        Mischpult überdimensioniert, aber Andreas hat einen möglichen **kommerziellen Ansatz** im Hinterkopf; das gilt
+        für die ganze App und ist bei allen Entscheidungen mitzudenken (u. a. Lizenzen der Samples nur ohne
+        „nicht kommerziell“, Bedienung und Aufbau so, dass sie später ausgebaut werden können). Lautstärken in BT-2:
+        Schlagzeug lauter voreingestellt, Werte je Spur so anlegen, dass das Mischpult darauf aufbaut (Andreas an
+        Claude Code); das Mischpult selbst (Regler, Stumm, Solo) gehört nicht in BT-2
+        **Grundsatz (Andreas, 30.12.2026):** Wir bauen Andreas' eigenes Tool, mit dem er Spaß hat; eine spätere
+        Kommerzialisierung wird nur nicht verbaut, es gibt keine Marktausrichtung. Der Chat schaut zwischendurch nach,
+        was es auf dem Markt schon gibt, und weist darauf hin, wenn ein bestehendes Konzept etwas erleichtert oder wenn
+        wir etwas ganz Neues bauen
   - [ ] BT-3 umsetzen (Claude Code), Test, mergen
-- **Nächster Handgriff:** Andreas: Test PR #28 (Schritte 0–14) und iPad-Test PR #26
-- **Wartet auf Andreas:** Test PR #28 (Schlagzeug) mit Ton unter `http://localhost:8085/pentatonik/` (Server läuft,
-  Branch `schlagzeug`); iPad-Test PR #26 auf der Live-Seite (Schritt 5 im PR)
+- **Nächster Handgriff:** Claude Code: PR #28 mergen (Freigabe Andreas 30.12.2026). Chat: Mischpult für BT-3 festlegen
+- **Wartet auf Andreas:** iPad-Tests auf der Live-Seite: PR #26 (Schritt 5), nach dem Merge PR #28 (Schritt 15)
 - **Wo:** BT-1: gemergt (PR #26; Branch `bass` und Ordner `D:\dev\musik-tools-bass` bleiben); BT-2: Branch `schlagzeug`,
   Ordner `D:\dev\musik-tools-schlagzeug`; `pentatonik/`, `werkzeuge/`
 - **Nicht gesichert:** –
