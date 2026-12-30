@@ -56,9 +56,9 @@ erledigte Aufgaben in `ARCHIV.md`.
     - **BT-2 Schlagzeug:** ein Groove je Stil, passend zu den Schlagmuster-Vorlagen (Pop, Rock mit
       Backbeat, Shuffle, Reggae One Drop, Funk, Walzer; siehe Artikel 9); Bassdrum, Snare, Hi-Hat;
       Schlagzeug-Samples aus freier Quelle, Lizenz prüfen
-    - **BT-3 Stil und Mischpult:** Ein Stil wählt Schlagmuster, Begleitfigur, Bass und Schlagzeug zusammen;
-      Lautstärke und Stumm je Spur (Gitarre, Bass, Schlagzeug); Teile, Wiederholungen und Stopps in der
-      Folge (Rest von A-05)
+    - **BT-3 geteilt (Andreas, 30.12.2026):** **BT-3a Stil und Mischpult** – ein Stil wählt Schlagmuster,
+      Begleitfigur, Bass und Schlagzeug zusammen; Mischpult siehe Auftrag. **BT-3b Teile, Wiederholungen und
+      Stopps** in der Folge (Rest von A-05), danach
   - Läuft mit Metronom-Tempo, Taktart, Vorzähler, gerade/Shuffle, Kapo und Transponieren; Griffbild und
     Zieltöne wechseln mit; offline; README ergänzt
 - **Grenzen:** klingt wie eine Begleitautomatik, nicht wie eine Band; keine Fills und Variationen außer
@@ -141,7 +141,7 @@ erledigte Aufgaben in `ARCHIV.md`.
         **Merge freigegeben**
   - [ ] Merge PR #28 (Claude Code), Server 8085 beenden; dann iPad (Schritt 15) durch Andreas; Grooves, Klänge und
         Lautstärken bei Bedarf später nach Gehör nachbessern
-  - [ ] **Vor BT-3: Mischpult im Chat genauer festlegen** (Andreas, 29.12.2026, 23:42). Zum reinen Üben wäre ein
+  - [x] **Vor BT-3: Mischpult im Chat genauer festlegen** (Andreas, 29.12.2026, 23:42; festgelegt 30.12.2026, siehe Auftrag). Zum reinen Üben wäre ein
         Mischpult überdimensioniert, aber Andreas hat einen möglichen **kommerziellen Ansatz** im Hinterkopf; das gilt
         für die ganze App und ist bei allen Entscheidungen mitzudenken (u. a. Lizenzen der Samples nur ohne
         „nicht kommerziell“, Bedienung und Aufbau so, dass sie später ausgebaut werden können). Lautstärken in BT-2:
@@ -151,13 +151,47 @@ erledigte Aufgaben in `ARCHIV.md`.
         Kommerzialisierung wird nur nicht verbaut, es gibt keine Marktausrichtung. Der Chat schaut zwischendurch nach,
         was es auf dem Markt schon gibt, und weist darauf hin, wenn ein bestehendes Konzept etwas erleichtert oder wenn
         wir etwas ganz Neues bauen
-  - [ ] BT-3 umsetzen (Claude Code), Test, mergen
-- **Nächster Handgriff:** Claude Code: PR #28 mergen (Freigabe Andreas 30.12.2026). Chat: Mischpult für BT-3 festlegen
+  - [ ] BT-3a Stil und Mischpult umsetzen (Claude Code), Test, mergen
+  - [ ] BT-3b Teile, Wiederholungen und Stopps (Inhalt vorher im Chat festlegen), Test, mergen
+- **Nächster Handgriff:** Claude Code: PR #28 mergen (Freigabe Andreas 30.12.2026), dann BT-3a (Auftrag)
 - **Wartet auf Andreas:** iPad-Tests auf der Live-Seite: PR #26 (Schritt 5), nach dem Merge PR #28 (Schritt 15)
 - **Wo:** BT-1: gemergt (PR #26; Branch `bass` und Ordner `D:\dev\musik-tools-bass` bleiben); BT-2: Branch `schlagzeug`,
   Ordner `D:\dev\musik-tools-schlagzeug`; `pentatonik/`, `werkzeuge/`
 - **Nicht gesichert:** –
-- **Auftrag:**
+- **Auftrag:** (Chat, 30.12.2026, 17:35) Nach dem Merge von PR #28: **BT-3a Stil und Mischpult** (eigener Branch, PR,
+  Testanleitung, Server startet Claude Code). Festgelegt mit Andreas (30.12.2026), Vorbild: übliche Mischpulte (iReal Pro,
+  Band-in-a-Box, Moises, Guitar Pro 8: Lautstärke, M, S je Spur):
+  - **Mischpult:** Knopf „Mischpult“ in der Fußleiste öffnet eine Tafel (im Lied nicht ständig sichtbar). Je Spur eine
+    **Zeile** (passt auch auf das iPad im Hochformat): Name · **M** (stumm) · **S** (solo) · Regler **Lautstärke** ·
+    Regler **Hall**. Spuren: Begleitung (Gitarre bzw. Klavier, je nach Instrument in der Fußleiste), Bass, Schlagzeug;
+    später Streicher (Idee). Metronom bleibt eigenständig
+  - **Schlagzeug einzeln regelbar** (Wunsch Andreas): Die Zeile „Schlagzeug“ lässt sich aufklappen (▸); darunter je
+    Instrument Bassdrum, Snare, Rimclick, Hi-Hat eine vollständige Zeile wie die Spuren: M, S, Lautstärke, Hall
+    (Andreas, 30.12.2026, 17:34: stört nicht, weil normalerweise zugeklappt); Vorbild Guitar Pro 8 („Drum Mixing“ je
+    Element). Die Regler der Schlagzeug-Zeile wirken auf alle vier zusammen, die Einzelzeilen darunter zusätzlich
+  - **Solo:** wie üblich: S lässt nur die gesoloten Spuren hören, mehrere S zugleich möglich; M und S wirken sofort
+    während der Wiedergabe
+  - **Voreinstellung rund 75 %** je Spur, damit nach oben und unten Platz ist (Andreas: leiser drehen ist leichter als
+    lauter stellen); die in BT-2 abgestimmten Verhältnisse bleiben erhalten
+  - **Hall:** ein gemeinsamer Raum für alle Spuren, je Spur der Anteil (0 = trocken); Voreinstellung wenig Hall.
+    Hallerzeugung ohne neue Samples mit fremder Lizenz (eigene Impulsantwort berechnen oder Web-Audio-Mittel)
+  - **Regelung für den Hall selbst** (Frage Andreas, festgelegt Chat 30.12.2026): unten im Mischpult eine eigene Zeile
+    „Hall“ mit M, Lautstärke (wie viel Hall insgesamt zurückkommt) und **Raum** als Auswahl „Zimmer / Studio / Saal“
+    (kurze, mittlere, lange Nachhallzeit); dazu für Feineinstellung ein Regler **Nachhall** in Sekunden (etwa 0,3–4 s),
+    der beim Wählen eines Raums mitgesetzt wird. Weitere Hall-Einstellungen (Vorverzögerung, Höhendämpfung) später
+    vorsehen, nicht bauen. Hall-Einstellungen werden mit der Mischung gespeichert
+  - **Später vorsehen, nicht bauen:** Klangregelung (EQ) je Spur und Panorama. Die Zeile soll so angelegt sein, dass sie
+    dafür z. B. einen Knopf „⋯“ für Einzelheiten bekommen kann. Das Layout der Klangregelung legen wir im Chat fest,
+    wenn sie ansteht (Andreas: Solo wird mit EQ besonders wichtig)
+  - **Speichern:** Die Mischung gehört zum Lied und wird mit ihm gespeichert; dazu „Als Standard speichern“ für neue
+    Lieder und „Zurücksetzen“
+  - **Stil:** Auswahlliste „Stil“ oben im Bereich Begleitung (Vorlagen aus „Entwurf Stile und Grooves“: Pop, Rock,
+    Rock'n'Roll, Blues-Shuffle, Reggae, Funk, Walzer, Country, Ballade). Ein Stil setzt Schlagmuster, Begleitfigur, Bass
+    (Töne und Rhythmus) und Groove zugleich; danach kann man jedes einzeln ändern (die Liste zeigt dann „eigene
+    Auswahl“). Ein Stil ändert die Mischung nicht (anders als bei iReal Pro, wo Nutzer genau das bemängeln)
+  - **Fehlende Vorlagen** für Stile anlegen, wo nötig (z. B. Schlagmuster „Country (Boom-Chick)“ `t - h - t - h -`)
+  - **Testanleitung:** Bedienung des Mischpults (M, S, mehrere S, Regler, Hall, Schlagzeug aufgeklappt, Speichern mit dem
+    Lied, Standard, Zurücksetzen), dann je Stil anhören mit „passt / passt nicht / anders“; dann iPad
 - **Entwurf Stile und Grooves** (Chat, 27.12.2026; Antwort auf Frage 1):
   - **Schreibweise Bass:** Einzeltöne, kein Zweiklang. Raster und Zeichen wie bei der Begleitfigur (je Feld eine Stufe,
     `-` Pause, `x` gedämpft, `>` betont). **Ziffern ohne Vorzeichen folgen dem Akkord:** `1` Grundton, `3` Terz des
