@@ -11,7 +11,8 @@ E-Gitarre, Klavier):
 - Einstieg „Lied / Akkordfolge“: Vorlage „12-Takt-Blues“, „▶ Folge abspielen“ mit „Ein Anschlag“ und mit dem
   Schlagmuster „Pop“ (Umbau Stufe 5b: Ab- und Aufschläge im Protokoll schlagProtokoll) und mit der Begleitfigur
   „Boogie 5–6–♭7–6“ (Zweiklänge Grundton + Stufe, Töne der Figur im Griffbild) und mit dem Bass „Boogie A · Achtel“
-  (Einzeltöne vom E-Bass, über einen Server als Sample)
+  (Einzeltöne vom E-Bass, über einen Server als Sample) und mit dem Schlagzeug „Pop“ (BT-2: Hi-Hat, Snare, Bassdrum im
+  Protokoll schlagzeugProtokoll, über einen Server als Sample)
 - Umschalten des Klangs über die Knöpfe der Fußleiste
 
 Geprüft wird, dass Töne im Protokoll der App landen (tonProtokoll, mit Zeit als Zahl und Klang) und kein
@@ -175,6 +176,22 @@ def main():
                             probleme.append('Bass spielt nicht als Sample')
                         ergebnis.append((klang, name, probleme))
                         auswerten(ws, "(() => { const s = document.querySelector('.bass-toene'); s.value = 'ohne'; s.dispatchEvent(new Event('change')); return 1; })()")
+                    # Schlagzeug „Pop“ (Backing Tracks BT-2): im ersten Takt Hi-Hat in Achteln, Snare auf 2 und 4,
+                    # Bassdrum auf 1 und 3; über einen Server als Sample, über die Datei selbst erzeugt
+                    if not auswerten(ws, "!!(document.querySelector('.groove-wahl') && document.querySelector('.groove-wahl').offsetParent)"):
+                        ergebnis.append((klang, 'Folge mit Schlagzeug „Pop“', ['Zeile „Schlagzeug“ nicht gefunden']))
+                    else:
+                        auswerten(ws, "(() => { const s = document.querySelector('.groove-wahl'); s.value = 'v:pop'; s.dispatchEvent(new Event('change')); return 1; })()")
+                        auswerten(ws, "schlagzeugProtokoll.length = 0; 1")
+                        name, probleme = pruefe_knopf(ws, 'Folge mit Schlagzeug „Pop“', '#lPlay', 2.2, 1, klang, danach_stopp=True)
+                        g = auswerten(ws, "schlagzeugProtokoll.map(b => ({ spur: b.spur, quelle: b.quelle }))")
+                        zahl = {k: sum(1 for x in g[:12] if x['spur'] == k) for k in ('HH', 'SD', 'BD')}
+                        if zahl != {'HH': 8, 'SD': 2, 'BD': 2}:
+                            probleme.append(f"erster Takt {zahl} statt 8 Hi-Hat, 2 Snare, 2 Bassdrum")
+                        if adresse.startswith('http') and not any(x['quelle'] == 'sample' for x in g):
+                            probleme.append('Schlagzeug spielt nicht als Sample')
+                        ergebnis.append((klang, name, probleme))
+                        auswerten(ws, "(() => { const s = document.querySelector('.groove-wahl'); s.value = 'ohne'; s.dispatchEvent(new Event('change')); return 1; })()")
         finally:
             p.terminate()
             try:

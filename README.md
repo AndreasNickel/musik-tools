@@ -503,9 +503,37 @@ aufklappbarer Bereich im Reiter „Akkorde“.
   (`BASS_TOENE`, `BASS_RHYTHMEN`): nach dem Anhören dort ändern; Walking Bass ist vorgesehen (weitere
   Einträge). Ein Stil (BT-3) setzt später beide Listen zugleich (`Akkordfolge.setzeBass`). Gespeichert mit
   der Folge (`bass`), eigene Töne und Rhythmen im Arbeitsstand (`bassEigen`).
+- **Schlagzeug** (Backing Tracks, Teilstufe BT-2, Auftrag Chat 29.12.2026; Grooves als Entwurf, nach Gehör
+  nachbessern): Zeile „Schlagzeug“ unter „Bass“ mit der Liste **„Groove“**: „Ohne“ (erster Eintrag, Standard),
+  die Vorlagen „Pop“, „Rock“, „Rock'n'Roll / Shuffle“ (schaltet „Shuffle“ ein), „Reggae (One Drop)“, „Funk
+  (Sechzehntel)“, „Walzer (3/4)“, „Country (Two-Beat)“ (Snare leiser) und „Ballade“ (Hi-Hat leise), darunter
+  „Gespeichert“ und „Eigene …“ (Feld, „Übernehmen“, Name, Speichern, Umbenennen, Löschen wie beim Bass; bei einem
+  Fehler bleibt die Eingabe stehen und das Schlagzeug spielt wie vorher), Hilfe „?“. **Schreibweise:** je Spur
+  ihr Kürzel und ihre Felder, `HH x x x x x x x x | SD - - x - - - x - | BD x - - - x - - -` (Kleinbuchstaben
+  und ohne Leerzeichen geht auch); Spuren **HH** Hi-Hat, **SD** Snare, **RS** Rimclick (Rand der Snare), **BD**
+  Bassdrum; Zeichen `x` Schlag, `>` bzw. `x>` betont, `g` leise (Ghostnote), `o` Hi-Hat offen (nur HH; der
+  nächste Schlag auf die Hi-Hat schließt sie), `-` Pause; „|“ gliedert nur. Raster wie beim Schlagmuster (Achtel,
+  mehr Felder Sechzehntel, 3/4 mit 6 Feldern); alle Spuren gleich lang. Meldungen bei fehlendem Kürzel,
+  unbekanntem Zeichen, `o` außerhalb der Hi-Hat, `g>`, doppelter Spur, ungleich langen Spuren, keinem Schlag.
+  **Raster:** je Schlag ein Block mit allen Spuren untereinander (oben Hi-Hat, unten Bassdrum, vorn die Kürzel,
+  Zählzeiten unter der untersten); auf schmalen Bildschirmen bricht ein Block als Ganzes um, die Spuren bleiben
+  übereinander. Beim Abspielen ist das laufende Feld in allen Spuren markiert. Steht der Groove in einer anderen
+  Taktart als das Lied (Walzer im 4/4-Lied), sagt ein Satz das. **Gerade/Shuffle** folgt dem Schalter in der
+  Fußleiste, **Vorzähler** bleibt das Metronom. **Lautstärke** (Entwurf, `SCHLAGZEUG_LAUT`; nach dem
+  ersten Anhören angehoben): Bassdrum deutlich vor Snare/Rimclick vor Hi-Hat, betont ×1,4, leise ×0,35; `laut`
+  einer Vorlage gilt nur für die Vorlage selbst, nicht für eine eigene Kopie. Keine Fills, kein Becken,
+  keine Zufallsschwankungen. Die Vorlagen sind Daten (`GROOVES`). Gespeichert mit der Folge (`groove`), eigene
+  Grooves im Arbeitsstand (`grooveEigen`); ein Stil (BT-3) setzt den Groove über `Akkordfolge.setzeGroove`.
+- **Mischpult (Ausgang, Grundlage für BT-3):** Jeder Klang läuft über einen Kanal: `begleitung` (Gitarre,
+  E-Gitarre, Klavier, eigener Klang), `bass`, `schlagzeug` (darin `BD`, `SD`, `RS`, `HH`) und `metronom`, alle in
+  `gesamt`, dann über einen Begrenzer und eine weiche Kappe (bis 0,9 unverändert, höchstens 1) an den Ausgang.
+  Je Kanal zwei Stufen: der feste Abgleich `MISCHPULT_ABGLEICH` (Schlagzeug kurz vor dem Übersteuern, Begleitung,
+  Bass und Metronom 6 dB darunter; gemessen bei voller Besetzung −0,5 dB Spitze am Ausgang) und der Regler
+  `mischpult.pegel` (Start 1 für alle, `setzePegel(name, faktor)`), den das Mischpult in BT-3 verstellt, etwa
+  von 0 bis 2 (+6 dB). Mit allen Reglern auf 2 bleibt der Ausgang unter 1 (gemessen 0,994).
 - **Lied speichern** (Befund 2 zu PR #26: direkt unter dem Feld „Akkorde“, vor Tonart, Taktart und Kapo;
   die Überschrift nennt, was gespeichert wird): Name eingeben, „Speichern“ (gleicher Name: Rückfrage vor dem
-  Überschreiben); mit Tonart, Schreibweise, Kapo, Taktart, Tempo, Schlagmuster bzw. Begleitfigur und Bass
+  Überschreiben); mit Tonart, Schreibweise, Kapo, Taktart, Tempo, Schlagmuster bzw. Begleitfigur, Bass und Schlagzeug
   (als Kopie: eine spätere Wahl ändert das gespeicherte Lied nicht). „Gespeicherte Lieder“ wählt ein Lied:
   „Laden“ (setzt auch das Tempo), „Umbenennen“ (neuer Name ins Feld „Name“), „Löschen“ (mit Rückfrage).
 - **Eigene Schlagmuster speichern** (Auftrag zu Befund 2, PR #26; ab Ansicht „Mehr“, wie das Feld): unter dem
@@ -546,7 +574,9 @@ aufklappbarer Bereich im Reiter „Akkorde“.
   geschrieben ist; fehlt = „Ein Anschlag“ (auch bei Folgen von vorher), `bass` (wahlweise, seit BT-1):
   Bass `{ toene: { id, text, name? }, rhythmus: { id, text, name? }, taktart }` (`id` eine Vorlage, bei den Tönen
   auch `ohne`, oder `eigen`, mit `name` gespeichert; `taktart`, für die die Texte geschrieben sind); fehlt = ohne Bass;
-  die Form aus dem ersten Test von PR #26 (`{ id, text, taktart }`) wird als eigene Töne mit einem Anschlag je Feld gelesen. Folgen ohne `deutsch` (von
+  die Form aus dem ersten Test von PR #26 (`{ id, text, taktart }`) wird als eigene Töne mit einem Anschlag je Feld gelesen;
+  `groove` (wahlweise, seit BT-2): Schlagzeug `{ id, text, taktart, name? }` (`id` eine Vorlage oder `eigen`, mit
+  `name` gespeichert); fehlt = ohne Schlagzeug; eine Vorlage, die es nicht mehr gibt, wird eigene Eingabe. Folgen ohne `deutsch` (von
   vor dieser Version) gelten als in der Schreibweise der App und werden beim Laden einmal sauber
   geschrieben. Der Eintrag `akkordfolgen-v1` enthält dazu den Arbeitsstand (`text`, `grundton`,
   `moll`, `deutsch`, `kapo`, `taktart`, `klein`, `muster`, `erster` (erster Akkord, aus dem die Tonart zuletzt bestimmt wurde), `name`,
@@ -669,6 +699,7 @@ läuft über die Instrumente (siehe „Weichen“). Die Tonhöhe ergibt sich aus
   | Gitarre (Akustik, Stahlsaiten) | 12, E2 … Cis5 | 2,15 MB | tonejs-instruments | University of Iowa |
   | E-Gitarre | 15, Fis2 … C6 | 1,54 MB | tonejs-instruments | Karoryfer |
   | Klavier | 22, A1 … C7 | 4,38 MB | tonejs-instruments | Versilian Studios (VSCO 2 CE) |
+  | Schlagzeug (BT-2) | 5 Klänge: Bassdrum, Rimclick, Snare, Hi-Hat zu und offen | 0,08 MB | VCSL | Versilian Studios |
 
 - **Klänge und Urheber** (Einstellungen, aufklappbar): je Instrument Zahl der Töne, Größe, Stand
   des Ladens („geladen“, „wird geladen …“, „noch nicht geladen“, „nicht verfügbar“) und die
@@ -684,6 +715,14 @@ läuft über die Instrumente (siehe „Weichen“). Die Tonhöhe ergibt sich aus
     CC BY 3.0, beide erlauben die Nutzung mit Namensnennung; **offen:** genaue Bibliothek, Frage an
     Andreas im PR); Klavier **Versilian Studios**, VSCO 2 Community Edition; E-Bass (BT-1, Ordner
     `bass-electric`, E1 … G3, geprüft am 27.12.2026) ebenfalls **Karoryfer**, wie die E-Gitarre.
+  - **Schlagzeug** (BT-2, geprüft am 29.12.2026): **Versilian Community Sample Library (VCSL)** von Versilian
+    Studios (https://github.com/sgossner/VCSL, Commit `7f9e4b5`), **CC0 1.0** (README und LICENSE des Repos:
+    gemeinfrei, keine Namensnennung nötig; die App nennt sie trotzdem). Je Klang eine Aufnahme: „Bass Drum 1“
+    (gemessen: Schwerpunkt um 87 Hz, nach 0,18 s um 20 dB leiser, also ein Schlagzeug und keine
+    Konzerttrommel), „Snare Drum, Modern 2“ mit Teppich und als Cross-Stick (Rimclick), „Hi-Hat Cymbal“ zu und
+    offen. `klang_holen.py` holt die WAV-Dateien und macht mit **ffmpeg** Mono-MP3 daraus (auf 1,6 s gekürzt,
+    am Ende ausgeblendet, Spitze auf −3 dB wie die Bass-Samples, 96 kbit/s); die App spielt sie ohne Tonhöhenänderung (Schlüssel: General-MIDI-Nummern
+    36, 37, 38, 42, 46). Bis sie geladen sind bzw. über `file://` spielt ein selbst erzeugter Ersatzklang.
   - Nicht genutzt: Salamander Grand Piano. Anders als im Block „Umbau Stufe 5“ notiert ist es
     nicht gemeinfrei, sondern steht unter CC BY 3.0 (https://sfzinstruments.github.io/pianos/salamander);
     die Klavier-Samples aus tonejs-instruments genügen für „sparsam“.
@@ -1047,3 +1086,19 @@ Zellen je Zeile, kein rohes Markdown, Kästen; keine toten Links in allen Artike
 Wörterbuch mit den drei neuen Begriffen in alphabetischer Reihenfolge; Artikel 14 → Wörterbuch →
 Artikel 14 und zweimal zurück, Sprung aus Artikel 4 und 7 und zurück; `hilfe_pruefen.py` alle
 Beispiele lesbar.
+
+Schlagzeug BT-2 (29.12.2026, Edge automatisch, echte Mausklicks und echtes Tippen, 390 und 1280 px, Datei und
+Server, 57 Prüfungen): Liste „Groove“ mit „Ohne“ voreingestellt (kein Raster, kein Schlag) und den acht Vorlagen;
+Zeile unter „Bass“, Hilfe „?“; gespielt bei Tempo 120: Pop HH in Achteln, SD auf 2 und 4, BD auf 1 und 3; Rock SD
+betont (×1,4), BD auf 1, 3 und 3+; Rock'n'Roll schaltet Shuffle ein, Hi-Hat-Achtel im Verhältnis 2 : 1; Reggae RS
+und BD nur auf 3; Funk HH in Sechzehnteln, SD betont auf 2 und 4 und leise (×0,35) auf 2a und 3e, BD auf 1 und 3+;
+Walzer im 4/4-Lied mit Satz zur Taktart, im 3/4-Lied BD auf 1 und HH auf 2 und 3; Country Snare ×0,6, Ballade
+Hi-Hat ×0,55; Schlagzeug, Bass und Gitarre beginnen zusammen; Markierung wandert durch alle Felder, in allen
+Spuren zugleich; sieben Fehleingaben mit Meldung, die Eingabe bleibt; eigener Groove mit offener Hi-Hat, Enter
+übernimmt; speichern, wieder wählen, umbenennen (Enter im Namen, keine Kopie), löschen; Lied speichert und lädt den
+Groove, Lieder von vorher ohne Schlagzeug, unbekannte Vorlage wird eigene Eingabe; nach Neuladen alles da; über
+den Server als Sample, „Klänge und Urheber“ mit VCSL und CC0; Raster bei 390 px mit umbrechenden Blöcken, Spuren
+übereinander. Erster Schlag über die Datei lag zunächst 11 ms zu spät (Ersatzklang wird beim ersten Mal erzeugt),
+behoben. Alte Prüfungen weiter grün: Bass 84 + 15, `abspielen_pruefen.py` 27 von 27 (neu: Folge mit Schlagzeug
+„Pop“, Datei und Server), `hilfe_pruefen.py` 79 lesbar (neu: 6 Beispiele zum Groove), `klang_holen.py --pruefen`
+5 Klangsätze; keine Skriptfehler.

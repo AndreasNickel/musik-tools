@@ -12,6 +12,7 @@ Beispiel in das echte Eingabefeld, bestätigt es wie mit Enter und prüft das Er
   (Leerzeichen sind Luftschläge); keine Meldung
 - Hilfe „bass“ (Bass im Lied, Töne × Rhythmus): jedes Beispiel ganz, gelesen mit bassEingabe im 4/4-Takt (Töne,
   Rhythmus oder volle Figur); keine Meldung
+- Hilfe „groove“ (Schlagzeug im Lied, BT-2): jedes Beispiel ganz, gelesen mit grooveLesen im 4/4-Takt; keine Meldung
 - Artikel im Einstieg „Nachschlagen“ (Befund 1 zu PR #22): jeder Artikel so dargestellt, wie die App ihn zeigt;
   kein ``` im Ergebnis, je Codeblock (Paar von ```-Zeilen) ein <pre>
 
@@ -104,6 +105,12 @@ PRUEFUNG = r"""(() => {
     const b = bassEingabe(beispiel, '4/4');
     ergebnis.push({ hilfe: 'bass', beispiel, fehler: b.fehler ? [b.fehler] : [],
                     ergebnis: b.fehler ? '' : b.art === 'toene' ? b.toene.length + ' Töne' : b.zellen.length + ' Felder (' + b.art + ')' });
+  }
+  // Schlagzeug (BT-2): jedes Beispiel ganz, gelesen wie im Feld „Eigener Groove“ (grooveLesen)
+  for (const [beispiel] of TEXTE.hilfe.groove.zeilen) {
+    const g = grooveLesen(beispiel, '4/4');
+    ergebnis.push({ hilfe: 'groove', beispiel, fehler: g.fehler ? [g.fehler] : [],
+                    ergebnis: g.fehler ? '' : g.spuren.join('+') + ', ' + g.felder + ' Felder' });
   }
   const name = $('cNameIn');
   for (const [zeile] of TEXTE.hilfe.akkordname.zeilen)

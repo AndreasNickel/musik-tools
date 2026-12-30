@@ -136,6 +136,37 @@
     "herkunft": "Karoryfer Samples (freie Bibliothek; genaue Bibliothek in der Quelle nicht genannt)",
     "herkunftAdresse": "https://shop.karoryfer.com/"
    }
+  },
+  {
+   "id": "schlagzeug-sparsam",
+   "instrument": "schlagzeug",
+   "stufe": "sparsam",
+   "ordner": "schlagzeug",
+   "toene": {
+    "36": "BD-6af21745.mp3",
+    "37": "RS-e9c94a46.mp3",
+    "38": "SD-f582d9e7.mp3",
+    "42": "HH-67886583.mp3",
+    "46": "HHo-73dbebb2.mp3"
+   },
+   "bytes": 80562,
+   "spitzeDb": -3.0,
+   "quelle": {
+    "name": "Versilian Community Sample Library (VCSL), Versilian Studios",
+    "adresse": "https://github.com/sgossner/VCSL",
+    "lizenz": "CC0 1.0 (gemeinfrei)",
+    "lizenzAdresse": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "commit": "7f9e4b50cf48d03092cbcb8091c77bc67cd81409",
+    "dateien": {
+     "36": "Membranophones/Struck Membranophones/Bass Drum 1/BDrumNew_hit_v5_rr1_Sum.wav",
+     "37": "Membranophones/Struck Membranophones/Snare Drum, Modern 2/Snare3M_Xstick_v2_rr1_Mid.wav",
+     "38": "Membranophones/Struck Membranophones/Snare Drum, Modern 2/Snare3M_HitSN_v4_rr1_Mid.wav",
+     "42": "Idiophones/Struck Idiophones/Hi-Hat Cymbal/HiHat_HitC_v3_rr1_Mid.wav",
+     "46": "Idiophones/Struck Idiophones/Hi-Hat Cymbal/HiHat_HitO_rr1_Mid.wav"
+    },
+    "herkunft": "Versilian Studios: Bass Drum 1, Snare Drum Modern 2 (mit Teppich und Cross-Stick), Hi-Hat Cymbal",
+    "herkunftAdresse": "https://github.com/sgossner/VCSL"
+   }
   }
  ]
 }

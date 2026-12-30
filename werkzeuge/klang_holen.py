@@ -21,6 +21,13 @@ Aufruf aus dem Repo oder von überall:
     python werkzeuge/klang_holen.py            # Dateien holen (fehlende bzw. geänderte), JSON schreiben
     python werkzeuge/klang_holen.py --pruefen  # nur prüfen: JSON und Dateien stimmen überein (Exitcode 1, wenn nicht)
 
+Schlagzeug (Backing Tracks, Teilstufe BT-2, Auftrag Chat 29.12.2026): zweite Quelle, die Versilian Community Sample
+Library (VCSL) von Versilian Studios, https://github.com/sgossner/VCSL, ebenfalls fest auf einen Commit (VCSL_COMMIT),
+Lizenz CC0 1.0 (README und LICENSE des Repos: gemeinfrei, keine Namensnennung nötig; die App nennt sie trotzdem).
+Je Klang eine WAV-Datei (SCHLAGZEUG): ffmpeg macht daraus Mono-MP3, auf SCHLAGZEUG_DAUER Sekunden gekürzt und am Ende
+ausgeblendet (ffmpeg muss dafür installiert sein; schon geholte Dateien werden nicht neu erzeugt). Schlüssel sind die
+General-MIDI-Nummern des Schlagzeugs: 36 Bassdrum, 37 Rimclick, 38 Snare, 42 Hi-Hat zu, 46 Hi-Hat offen.
+
 Weitere Stufen („hoch“) kommen als weitere Einträge in SAETZE. Eigene Aufnahmen (Teilstufe 5c) trägt
 werkzeuge/eigene_klaenge.py in dieselbe JSON-Datei ein; dieses Werkzeug lässt Sätze, die nicht in SAETZE stehen,
 unverändert stehen (hinter den mitgelieferten).
@@ -28,7 +35,12 @@ unverändert stehen (hinter den mitgelieferten).
 import hashlib
 import json
 import pathlib
+import re
+import shutil
+import subprocess
 import sys
+import tempfile
+import urllib.parse
 import urllib.request
 
 sys.dont_write_bytecode = True
@@ -76,6 +88,86 @@ SAETZE = [
 ]
 
 
+# Schlagzeug (BT-2): VCSL, CC0. Bassdrum „Bass Drum 1“ (Schwerpunkt um 87 Hz, nach 0,18 s um 20 dB leiser: ein
+# Schlagzeug, keine Konzerttrommel), Snare „Snare Drum, Modern 2“ mit Teppich, Rimclick als Cross-Stick derselben
+# Snare, Hi-Hat zu und offen. Eine Lautstärkestufe je Klang; leise und betont macht die App über die Lautstärke.
+VCSL_REPO = "https://github.com/sgossner/VCSL"
+VCSL_COMMIT = "7f9e4b50cf48d03092cbcb8091c77bc67cd81409"   # master vom 28.12.2026
+VCSL_ROH = f"https://raw.githubusercontent.com/sgossner/VCSL/{VCSL_COMMIT}/"
+LIZENZ_VCSL = {
+    "name": "Versilian Community Sample Library (VCSL), Versilian Studios",
+    "adresse": VCSL_REPO,
+    "lizenz": "CC0 1.0 (gemeinfrei)",
+    "lizenzAdresse": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "commit": VCSL_COMMIT,
+}
+SCHLAGZEUG_DAUER = 1.6                             # Sekunden; die offene Hi-Hat klingt sonst fast 6 s
+SCHLAGZEUG_SPITZE = -3.0                           # dB; wie die Bass-Samples (die VCSL-Aufnahmen liegen bei -11 bis -25 dB)
+SCHLAGZEUG = {
+    "id": "schlagzeug-sparsam", "instrument": "schlagzeug", "stufe": "sparsam", "ordner": "schlagzeug",
+    "dateien": {
+        36: ("BD", "Membranophones/Struck Membranophones/Bass Drum 1/BDrumNew_hit_v5_rr1_Sum.wav"),
+        37: ("RS", "Membranophones/Struck Membranophones/Snare Drum, Modern 2/Snare3M_Xstick_v2_rr1_Mid.wav"),
+        38: ("SD", "Membranophones/Struck Membranophones/Snare Drum, Modern 2/Snare3M_HitSN_v4_rr1_Mid.wav"),
+        42: ("HH", "Idiophones/Struck Idiophones/Hi-Hat Cymbal/HiHat_HitC_v3_rr1_Mid.wav"),
+        46: ("HHo", "Idiophones/Struck Idiophones/Hi-Hat Cymbal/HiHat_HitO_rr1_Mid.wav"),
+    },
+    "herkunft": "Versilian Studios: Bass Drum 1, Snare Drum Modern 2 (mit Teppich und Cross-Stick), Hi-Hat Cymbal",
+    "herkunftAdresse": VCSL_REPO,
+}
+
+
+def als_mp3(wav: bytes) -> bytes:
+    """WAV -> Mono-MP3, gekürzt auf SCHLAGZEUG_DAUER, am Ende 0,5 s ausgeblendet, Spitze auf SCHLAGZEUG_SPITZE,
+    ohne Metadaten."""
+    ffmpeg = shutil.which("ffmpeg")
+    if not ffmpeg:
+        raise RuntimeError("ffmpeg fehlt (nötig für die Schlagzeug-Klänge)")
+    with tempfile.TemporaryDirectory() as tmp:
+        ein, aus = pathlib.Path(tmp) / "ein.wav", pathlib.Path(tmp) / "aus.mp3"
+        ein.write_bytes(wav)
+        ende = SCHLAGZEUG_DAUER - 0.5
+        messung = subprocess.run([ffmpeg, "-hide_banner", "-nostats", "-i", str(ein), "-t", str(SCHLAGZEUG_DAUER),
+                                  "-ac", "1", "-af", "volumedetect", "-f", "null", "-"],
+                                 check=True, capture_output=True, text=True).stderr
+        spitze = float(re.search(r"max_volume: (-?[0-9.]+) dB", messung).group(1))
+        subprocess.run([ffmpeg, "-v", "error", "-y", "-i", str(ein), "-t", str(SCHLAGZEUG_DAUER), "-ac", "1",
+                        "-af", f"volume={SCHLAGZEUG_SPITZE - spitze:.2f}dB,afade=t=out:st={ende}:d=0.5", "-map_metadata", "-1", "-id3v2_version", "0",
+                        "-write_xing", "0", "-fflags", "+bitexact", "-flags:a", "+bitexact", "-b:a", "96k", str(aus)],
+                       check=True)
+        return aus.read_bytes()
+
+
+def schlagzeug(alt: dict):
+    """Satz Schlagzeug aus VCSL; schon vorhandene Dateien bleiben (kein neues Umwandeln)."""
+    s = SCHLAGZEUG
+    ordner = KLANG / s["ordner"]
+    ordner.mkdir(parents=True, exist_ok=True)
+    toene, groesse = {}, 0
+    for midi, (name, pfad) in s["dateien"].items():
+        alter_satz = alt.get(s["id"], {})
+        vorher = alter_satz.get("toene", {}).get(str(midi)) if alter_satz.get("spitzeDb") == SCHLAGZEUG_SPITZE else None
+        if vorher and (ordner / vorher).exists():
+            datei, b = vorher, (ordner / vorher).read_bytes()
+        else:
+            b = als_mp3(hole(VCSL_ROH + urllib.parse.quote(pfad)))
+            if not ist_mp3(b):
+                print(f"Fehler: {pfad} ergab keine MP3-Datei")
+                return None
+            datei = f"{name}-{hashlib.sha256(b).hexdigest()[:8]}.mp3"
+            (ordner / datei).write_bytes(b)
+        toene[str(midi)] = datei
+        groesse += len(b)
+    uebrig = sorted(p.name for p in ordner.glob("*.mp3") if p.name not in toene.values())
+    if uebrig:
+        print(f"Hinweis: {s['ordner']}/ enthält Dateien, die nicht mehr zum Satz gehören: {', '.join(uebrig)}")
+    print(f"{s['id']}: {len(toene)} Klänge, {groesse / 1e6:.2f} MB")
+    return {"id": s["id"], "instrument": s["instrument"], "stufe": s["stufe"], "ordner": s["ordner"],
+            "toene": toene, "bytes": groesse, "spitzeDb": SCHLAGZEUG_SPITZE,
+            "quelle": {**LIZENZ_VCSL, "dateien": {str(m): p for m, (_, p) in s["dateien"].items()},
+                       "herkunft": s["herkunft"], "herkunftAdresse": s["herkunftAdresse"]}}
+
+
 def ist_mp3(daten: bytes) -> bool:
     return daten[:3] == b"ID3" or (len(daten) > 1 and daten[0] == 0xFF and daten[1] & 0xE0 == 0xE0)
 
@@ -97,7 +189,7 @@ def pruefen() -> int:
         print("Fehler: pentatonik/klang/klangsaetze.json fehlt")
         return 1
     ids = [s["id"] for s in daten.get("saetze", [])]
-    for soll in SAETZE:
+    for soll in SAETZE + [SCHLAGZEUG]:
         if soll["id"] not in ids:
             fehler.append(f"Klangsatz {soll['id']} fehlt in klangsaetze.json")
     for satz in daten.get("saetze", []):
@@ -148,8 +240,12 @@ def main() -> int:
                                   "herkunftAdresse": s["herkunftAdresse"]}})
         print(f"{s['id']}: {len(toene)} Töne ({tonname(s['toene'][0])} … {tonname(s['toene'][-1])}), "
               f"{groesse / 1e6:.2f} MB")
+    sz = schlagzeug(alt)
+    if not sz:
+        return 1
+    saetze.append(sz)
     # Sätze aus anderen Werkzeugen (eigene Aufnahmen) unverändert behalten
-    eigene = [s for sid, s in alt.items() if sid not in {x["id"] for x in SAETZE}]
+    eigene = [s for sid, s in alt.items() if sid not in {x["id"] for x in SAETZE + [SCHLAGZEUG]}]
     for s in eigene:
         print(f"{s['id']}: behalten (nicht aus dieser Quelle)")
     saetze += eigene
