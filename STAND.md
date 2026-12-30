@@ -11,7 +11,7 @@ erledigte Aufgaben in `ARCHIV.md`.
 
 | Tool | Status | Nächster Schritt | Wo |
 |---|---|---|---|
-| Skalen & Akkorde – Griffbrett | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz; Akkordname und Griffliste gemergt (PR #1), iPad getestet; Erklär-Knöpfe gemergt (PR #2, 07.12.2026); Positionen-Text und Funktionstexte gemergt (PR #3, 09.12.2026); Skala erklärt gemergt (PR #4, 09.12.2026), iPad getestet; Töne abspielen gemergt (PR #5, 09.12.2026), iPad getestet; Skala über Akkord nach Position gemergt (PR #6, 14.12.2026), iPad getestet; Doppel- und Zwischendominanten gemergt (PR #7, 14.12.2026), iPad getestet; Dur-Dominante in Moll und Moll-Skalennamen gemergt (PR #8, 14.12.2026), iPad getestet; Klavierklang und gemeinsames Tempo gemergt (PR #9, 14.12.2026), iPad getestet; Umbau Stufe 1 „Neuer Rahmen“ mit Akkordfolge, Tonart/Transponieren und Moll-Blues gemergt (PR #11, enthält PR #10, 15.12.2026), Laptop und iPad getestet; Nacharbeit Stufe 1 und Umbau Stufe 2 „Akkord Einfach“ (gängige Akkorde, senkrechtes Griffbild, Fingersatz, Ansichtsstufen) gemergt (PR #12, #13, 15.12.2026), Laptop und iPad getestet; Umbau Stufe 3 „Lied“ (Griffbilder, Kapo, Zieltöne, Tonart korrigieren) gemergt (PR #14, 17.12.2026), Laptop und iPad getestet; Umbau Stufe 4 „Metronom und Taktarten“ gemergt (PR #15, 17.12.2026), Laptop und iPad getestet; Eingabe der Folge (Vereinheitlichen, Kleinbuchstaben, Hilfe „?“, Rücksprung aus Artikeln) gemergt (PR #16, 17.12.2026), Laptop und iPad getestet (21.12.2026); Antworten 1, 3–6 der Durchsicht (Tonartnamen, Rückfall-Taktart, Tempo-Grenze, Prüfwerkzeug Hilfe) mit Befunden 1–3 (Folge im Feld „Akkordname“, Tonartnamen als Akkord, Auswertung beim Tippen) und Artikel 8 gemergt (PR #17, 22.12.2026), Laptop und iPad getestet; Artikel ohne interne Verweise, Prüfung im Einbau-Werkzeug gemergt (PR #18, 22.12.2026), Laptop und iPad getestet; Umbau Stufe 5a „Samples“ als PR #19 (22.12.2026); 5a–5c gemergt (PR #19–#22); Begleitfigur Boogie gemergt (PR #24, 27.12.2026), Laptop und iPad getestet; Folge läuft beim Wechsel des Einstiegs weiter gemergt (PR #25, 27.12.2026), Laptop und iPad getestet; Kleines Wörterbuch als Tabelle gemergt (PR #23, 27.12.2026), Laptop und iPad getestet; Bass BT-1 gemergt (PR #26, 29.12.2026), Laptop getestet; Artikel 14 gemergt (PR #27, 29.12.2026), Laptop getestet; Schlagzeug BT-2 gemergt (PR #28, 30.12.2026), Laptop getestet | Claude Code: BT-3a Stil und Mischpult (Auftrag wartet auf Bestätigung); Andreas: iPad-Test PR #26, #27 und #28; Probeaufnahme (ohne Eile) | `pentatonik/` |
+| Skalen & Akkorde – Griffbrett | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz; Akkordname und Griffliste gemergt (PR #1), iPad getestet; Erklär-Knöpfe gemergt (PR #2, 07.12.2026); Positionen-Text und Funktionstexte gemergt (PR #3, 09.12.2026); Skala erklärt gemergt (PR #4, 09.12.2026), iPad getestet; Töne abspielen gemergt (PR #5, 09.12.2026), iPad getestet; Skala über Akkord nach Position gemergt (PR #6, 14.12.2026), iPad getestet; Doppel- und Zwischendominanten gemergt (PR #7, 14.12.2026), iPad getestet; Dur-Dominante in Moll und Moll-Skalennamen gemergt (PR #8, 14.12.2026), iPad getestet; Klavierklang und gemeinsames Tempo gemergt (PR #9, 14.12.2026), iPad getestet; Umbau Stufe 1 „Neuer Rahmen“ mit Akkordfolge, Tonart/Transponieren und Moll-Blues gemergt (PR #11, enthält PR #10, 15.12.2026), Laptop und iPad getestet; Nacharbeit Stufe 1 und Umbau Stufe 2 „Akkord Einfach“ (gängige Akkorde, senkrechtes Griffbild, Fingersatz, Ansichtsstufen) gemergt (PR #12, #13, 15.12.2026), Laptop und iPad getestet; Umbau Stufe 3 „Lied“ (Griffbilder, Kapo, Zieltöne, Tonart korrigieren) gemergt (PR #14, 17.12.2026), Laptop und iPad getestet; Umbau Stufe 4 „Metronom und Taktarten“ gemergt (PR #15, 17.12.2026), Laptop und iPad getestet; Eingabe der Folge (Vereinheitlichen, Kleinbuchstaben, Hilfe „?“, Rücksprung aus Artikeln) gemergt (PR #16, 17.12.2026), Laptop und iPad getestet (21.12.2026); Antworten 1, 3–6 der Durchsicht (Tonartnamen, Rückfall-Taktart, Tempo-Grenze, Prüfwerkzeug Hilfe) mit Befunden 1–3 (Folge im Feld „Akkordname“, Tonartnamen als Akkord, Auswertung beim Tippen) und Artikel 8 gemergt (PR #17, 22.12.2026), Laptop und iPad getestet; Artikel ohne interne Verweise, Prüfung im Einbau-Werkzeug gemergt (PR #18, 22.12.2026), Laptop und iPad getestet; Umbau Stufe 5a „Samples“ als PR #19 (22.12.2026); 5a–5c gemergt (PR #19–#22); Begleitfigur Boogie gemergt (PR #24, 27.12.2026), Laptop und iPad getestet; Folge läuft beim Wechsel des Einstiegs weiter gemergt (PR #25, 27.12.2026), Laptop und iPad getestet; Kleines Wörterbuch als Tabelle gemergt (PR #23, 27.12.2026), Laptop und iPad getestet; Bass BT-1 gemergt (PR #26, 29.12.2026), Laptop getestet; Artikel 14 gemergt (PR #27, 29.12.2026), Laptop getestet; Schlagzeug BT-2 gemergt (PR #28, 30.12.2026), Laptop getestet | Andreas: Test PR #29 (Stil und Mischpult BT-3a; :8086); iPad-Test PR #26, #27 und #28; Probeaufnahme (ohne Eile) | `pentatonik/` |
 
 ## Geplant
 
@@ -155,48 +155,27 @@ erledigte Aufgaben in `ARCHIV.md`.
         Kommerzialisierung wird nur nicht verbaut, es gibt keine Marktausrichtung. Der Chat schaut zwischendurch nach,
         was es auf dem Markt schon gibt, und weist darauf hin, wenn ein bestehendes Konzept etwas erleichtert oder wenn
         wir etwas ganz Neues bauen
-  - [ ] BT-3a Stil und Mischpult umsetzen (Claude Code), Test, mergen
+  - [x] BT-3a Stil und Mischpult umgesetzt (Auftrag Chat 30.12.2026; Claude Code, 30.12.2026, PR #29, Branch
+        `mischpult`, `a19cf2a`): Liste „Stil“ (neun Stile, setzt Schlagmuster bzw. Begleitfigur, Bass, Groove und
+        gerade/Shuffle, Mischung bleibt; „eigene Auswahl“ aus dem Zustand bestimmt), neue feste Bassfiguren Pop,
+        Reggae, Funk, Walzer (3/4), Ballade und Schlagmuster „Country“ (Boom-Chick); Mischpult in der Fußleiste
+        (M, S, Lautstärke, Hall je Spur, Schlagzeug aufklappbar mit vier Trommeln, Zeile „Hall“ mit Raum und
+        Nachhall, selbst berechnete Impulsantwort), Regler 75 % = Abgleich BT-2, Mischung mit dem Lied gespeichert,
+        Standard, Zurücksetzen. Entscheidung Claude Code: M und S wirken nur, solange das Lied spielt (sonst bliebe
+        z. B. die Skala im Griffbrett stumm). Edge 52/52 (390/1280, Datei und Server), Schlagzeug 57, Bass 84 + 15,
+        `abspielen_pruefen.py` 27/27, `hilfe_pruefen.py` 79 lesbar; Ausgang mit Hall höchstens 0,94
+  - [ ] Test PR #29 durch Andreas (Teil 1 Mischpult, Schritte 0–10; Teil 2 Stile anhören, Schritte 11–14), danach
+        Merge und iPad (Schritt 15); offen zum Entscheiden: „Zurücksetzen“ geht auf den eigenen Standard, die
+        Grundeinstellung ist danach nur über Regler auf 75 % und erneutes „Als Standard speichern“ zu erreichen
   - [ ] BT-3b Teile, Wiederholungen und Stopps (Inhalt vorher im Chat festlegen), Test, mergen
-- **Nächster Handgriff:** Claude Code: BT-3a Stil und Mischpult (Auftrag, Bestätigung durch Andreas steht aus);
-  Andreas: iPad-Tests PR #26 und #28
-- **Wartet auf Andreas:** iPad-Tests auf der Live-Seite: PR #26 (Schritt 5), PR #28 (Schritt 17)
+- **Nächster Handgriff:** Andreas: Test PR #29 (Schritte 0–14); iPad-Tests PR #26 und #28
+- **Wartet auf Andreas:** Test PR #29 (Stil und Mischpult) mit Ton unter `http://localhost:8086/pentatonik/` (Server
+  läuft, Branch `mischpult`); iPad-Tests auf der Live-Seite: PR #26 (Schritt 5), PR #28 (Schritt 17)
 - **Wo:** BT-1: gemergt (PR #26; Branch `bass` und Ordner `D:\dev\musik-tools-bass` bleiben); BT-2: gemergt (PR #28; Branch
-  `schlagzeug` und Ordner `D:\dev\musik-tools-schlagzeug` bleiben); `pentatonik/`, `werkzeuge/`
+  `schlagzeug` und Ordner `D:\dev\musik-tools-schlagzeug` bleiben); BT-3a: Branch `mischpult`, Ordner
+  `D:\dev\musik-tools-mischpult`; `pentatonik/`, `werkzeuge/`
 - **Nicht gesichert:** –
-- **Auftrag:** (Chat, 30.12.2026, 17:35) Nach dem Merge von PR #28: **BT-3a Stil und Mischpult** (eigener Branch, PR,
-  Testanleitung, Server startet Claude Code). Festgelegt mit Andreas (30.12.2026), Vorbild: übliche Mischpulte (iReal Pro,
-  Band-in-a-Box, Moises, Guitar Pro 8: Lautstärke, M, S je Spur):
-  - **Mischpult:** Knopf „Mischpult“ in der Fußleiste öffnet eine Tafel (im Lied nicht ständig sichtbar). Je Spur eine
-    **Zeile** (passt auch auf das iPad im Hochformat): Name · **M** (stumm) · **S** (solo) · Regler **Lautstärke** ·
-    Regler **Hall**. Spuren: Begleitung (Gitarre bzw. Klavier, je nach Instrument in der Fußleiste), Bass, Schlagzeug;
-    später Streicher (Idee). Metronom bleibt eigenständig
-  - **Schlagzeug einzeln regelbar** (Wunsch Andreas): Die Zeile „Schlagzeug“ lässt sich aufklappen (▸); darunter je
-    Instrument Bassdrum, Snare, Rimclick, Hi-Hat eine vollständige Zeile wie die Spuren: M, S, Lautstärke, Hall
-    (Andreas, 30.12.2026, 17:34: stört nicht, weil normalerweise zugeklappt); Vorbild Guitar Pro 8 („Drum Mixing“ je
-    Element). Die Regler der Schlagzeug-Zeile wirken auf alle vier zusammen, die Einzelzeilen darunter zusätzlich
-  - **Solo:** wie üblich: S lässt nur die gesoloten Spuren hören, mehrere S zugleich möglich; M und S wirken sofort
-    während der Wiedergabe
-  - **Voreinstellung rund 75 %** je Spur, damit nach oben und unten Platz ist (Andreas: leiser drehen ist leichter als
-    lauter stellen); die in BT-2 abgestimmten Verhältnisse bleiben erhalten
-  - **Hall:** ein gemeinsamer Raum für alle Spuren, je Spur der Anteil (0 = trocken); Voreinstellung wenig Hall.
-    Hallerzeugung ohne neue Samples mit fremder Lizenz (eigene Impulsantwort berechnen oder Web-Audio-Mittel)
-  - **Regelung für den Hall selbst** (Frage Andreas, festgelegt Chat 30.12.2026): unten im Mischpult eine eigene Zeile
-    „Hall“ mit M, Lautstärke (wie viel Hall insgesamt zurückkommt) und **Raum** als Auswahl „Zimmer / Studio / Saal“
-    (kurze, mittlere, lange Nachhallzeit); dazu für Feineinstellung ein Regler **Nachhall** in Sekunden (etwa 0,3–4 s),
-    der beim Wählen eines Raums mitgesetzt wird. Weitere Hall-Einstellungen (Vorverzögerung, Höhendämpfung) später
-    vorsehen, nicht bauen. Hall-Einstellungen werden mit der Mischung gespeichert
-  - **Später vorsehen, nicht bauen:** Klangregelung (EQ) je Spur und Panorama. Die Zeile soll so angelegt sein, dass sie
-    dafür z. B. einen Knopf „⋯“ für Einzelheiten bekommen kann. Das Layout der Klangregelung legen wir im Chat fest,
-    wenn sie ansteht (Andreas: Solo wird mit EQ besonders wichtig)
-  - **Speichern:** Die Mischung gehört zum Lied und wird mit ihm gespeichert; dazu „Als Standard speichern“ für neue
-    Lieder und „Zurücksetzen“
-  - **Stil:** Auswahlliste „Stil“ oben im Bereich Begleitung (Vorlagen aus „Entwurf Stile und Grooves“: Pop, Rock,
-    Rock'n'Roll, Blues-Shuffle, Reggae, Funk, Walzer, Country, Ballade). Ein Stil setzt Schlagmuster, Begleitfigur, Bass
-    (Töne und Rhythmus) und Groove zugleich; danach kann man jedes einzeln ändern (die Liste zeigt dann „eigene
-    Auswahl“). Ein Stil ändert die Mischung nicht (anders als bei iReal Pro, wo Nutzer genau das bemängeln)
-  - **Fehlende Vorlagen** für Stile anlegen, wo nötig (z. B. Schlagmuster „Country (Boom-Chick)“ `t - h - t - h -`)
-  - **Testanleitung:** Bedienung des Mischpults (M, S, mehrere S, Regler, Hall, Schlagzeug aufgeklappt, Speichern mit dem
-    Lied, Standard, Zurücksetzen), dann je Stil anhören mit „passt / passt nicht / anders“; dann iPad
+- **Auftrag:**
 - **Entwurf Stile und Grooves** (Chat, 27.12.2026; Antwort auf Frage 1):
   - **Schreibweise Bass:** Einzeltöne, kein Zweiklang. Raster und Zeichen wie bei der Begleitfigur (je Feld eine Stufe,
     `-` Pause, `x` gedämpft, `>` betont). **Ziffern ohne Vorzeichen folgen dem Akkord:** `1` Grundton, `3` Terz des
