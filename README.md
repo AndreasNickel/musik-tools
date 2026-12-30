@@ -501,7 +501,7 @@ aufklappbarer Bereich im Reiter „Akkorde“.
   „Die Töne laufen über 4 Takte; bei jedem Akkordwechsel beginnen sie von vorn.“; beim Abspielen ist der
   laufende Takt markiert, nach einem Akkordwechsel wieder der erste. Die Vorlagen sind Daten
   (`BASS_TOENE`, `BASS_RHYTHMEN`): nach dem Anhören dort ändern; Walking Bass ist vorgesehen (weitere
-  Einträge). Ein Stil (BT-3) setzt später beide Listen zugleich (`Akkordfolge.setzeBass`). Gespeichert mit
+  Einträge). Ein Stil (BT-3a) setzt beide Listen zugleich. Gespeichert mit
   der Folge (`bass`), eigene Töne und Rhythmen im Arbeitsstand (`bassEigen`).
 - **Schlagzeug** (Backing Tracks, Teilstufe BT-2, Auftrag Chat 29.12.2026; Grooves als Entwurf, nach Gehör
   nachbessern): Zeile „Schlagzeug“ unter „Bass“ mit der Liste **„Groove“**: „Ohne“ (erster Eintrag, Standard),
@@ -523,14 +523,47 @@ aufklappbarer Bereich im Reiter „Akkorde“.
   ersten Anhören angehoben): Bassdrum deutlich vor Snare/Rimclick vor Hi-Hat, betont ×1,4, leise ×0,35; `laut`
   einer Vorlage gilt nur für die Vorlage selbst, nicht für eine eigene Kopie. Keine Fills, kein Becken,
   keine Zufallsschwankungen. Die Vorlagen sind Daten (`GROOVES`). Gespeichert mit der Folge (`groove`), eigene
-  Grooves im Arbeitsstand (`grooveEigen`); ein Stil (BT-3) setzt den Groove über `Akkordfolge.setzeGroove`.
-- **Mischpult (Ausgang, Grundlage für BT-3):** Jeder Klang läuft über einen Kanal: `begleitung` (Gitarre,
-  E-Gitarre, Klavier, eigener Klang), `bass`, `schlagzeug` (darin `BD`, `SD`, `RS`, `HH`) und `metronom`, alle in
-  `gesamt`, dann über einen Begrenzer und eine weiche Kappe (bis 0,9 unverändert, höchstens 1) an den Ausgang.
-  Je Kanal zwei Stufen: der feste Abgleich `MISCHPULT_ABGLEICH` (Schlagzeug kurz vor dem Übersteuern, Begleitung,
-  Bass und Metronom 6 dB darunter; gemessen bei voller Besetzung −0,5 dB Spitze am Ausgang) und der Regler
-  `mischpult.pegel` (Start 1 für alle, `setzePegel(name, faktor)`), den das Mischpult in BT-3 verstellt, etwa
-  von 0 bis 2 (+6 dB). Mit allen Reglern auf 2 bleibt der Ausgang unter 1 (gemessen 0,994).
+  Grooves im Arbeitsstand (`grooveEigen`); ein Stil (BT-3a) setzt ihn mit.
+- **Stil** (Backing Tracks, Teilstufe BT-3a, Auftrag Chat 30.12.2026): Liste **„Stil“** oben im Bereich
+  Begleitung (über „Schlagmuster“). Ein Stil setzt Schlagmuster bzw. Begleitfigur, Bass (Töne und Rhythmus) und
+  Groove zugleich und stellt gerade/Shuffle; die Mischung ändert er nicht. Stile nach „Entwurf Stile und Grooves“
+  (`STILE`): Pop (Pop, Bass `1 - 1 - 5u - 1 -`, Groove Pop), Rock (Rock, Grundton in Achteln, Rock), Rock'n'Roll
+  (Begleitfigur Boogie 5–6, Boogie A in Achteln, Groove Rock'n'Roll, gerade), Blues-Shuffle (Boogie 5–6–♭7–6,
+  Boogie B in Achteln, Groove Rock, Shuffle), Reggae (Reggae, `1 - - - 5u - 1 -`, One Drop), Funk (Funk,
+  `1 - - 1 - - 8 -` zweimal in Sechzehnteln, Funk), Walzer (3/4) (Walzer, `1 - 5u - 5u -` im 3/4-Takt, Walzer),
+  Country (neues Schlagmuster „Country“, Boom-Chick `Dt-Dh-Dt-Dh-`, Wechselbass in Halben, Two-Beat), Ballade
+  (Viertel, `1 - - - 5 - - -`, Ballade). Die Bassfiguren der Stile stehen als feste Figuren in der Liste „Töne“
+  (`BASS_TOENE`, Walzer mit `taktart: '3/4'`). Danach lässt sich jedes einzeln ändern: Die Liste zeigt den Stil,
+  solange alles zu ihm passt, sonst „eigene Auswahl“ („– wählen –“, solange nichts gewählt ist); sie wird aus
+  dem Zustand bestimmt und nicht gespeichert, auch gespeicherte Lieder zeigen so ihren Stil.
+- **Mischpult** (BT-3a, Auftrag Chat 30.12.2026; Vorbild übliche Mischpulte: iReal Pro, Band-in-a-Box, Moises,
+  Guitar Pro 8): Knopf **„Mischpult“** in der Fußleiste öffnet eine Tafel über der Fußleiste (höchstens die
+  halbe Bildschirmhöhe, sonst rollen). Je Spur eine Zeile: Name · **M** (stumm) · **S** (solo) · Regler
+  **Lautstärke** · Regler **Hall**; Spuren „Begleitung · Gitarre“ (bzw. E-Gitarre, Klavier, eigener Klang, nach
+  der Fußleiste), „Bass“, „Schlagzeug“. „Schlagzeug“ lässt sich aufklappen (▸/▾): darunter Bassdrum, Snare,
+  Rimclick, Hi-Hat mit vollständigen Zeilen; die Regler der Zeile „Schlagzeug“ wirken auf alle vier, die
+  Einzelzeilen zusätzlich. Unten die Zeile **„Hall“** (M, Lautstärke = wie viel Hall insgesamt zurückkommt,
+  **Raum** Zimmer / Studio / Saal = 0,5 / 1,2 / 2,5 s) und der Regler **Nachhall** (0,3–4 s; ein Raum setzt ihn
+  mit, ein anderer Wert zeigt „eigener Wert“). Darunter „Als Standard speichern“ und „Zurücksetzen“. Das Metronom
+  bleibt eigenständig (nicht im Mischpult). **Solo** wie üblich: nur die gesoloten Spuren sind zu hören, mehrere
+  zugleich möglich; eine gesolote Trommel lässt das Schlagzeug offen und darin nur die gesoloten Trommeln.
+  **M und S wirken sofort, aber nur, solange das Lied spielt** (Entscheidung Claude Code 30.12.2026: sonst blieben
+  nach einem Solo z. B. Skala und Anschlag im Griffbrett stumm); die Lautstärke wirkt überall. **Regler** 0–100 %,
+  Voreinstellung **75 %** = genau der Abgleich aus BT-2 (die Verhältnisse bleiben); 100 % = +6 dB, 50 % = −6 dB,
+  25 % = −12 dB, darunter gerade bis 0 (aus). **Hall:** ein gemeinsamer Raum, Faltung mit einer selbst
+  berechneten Impulsantwort (abklingendes, geglättetes Rauschen in zwei Kanälen, 10 ms Vorverzögerung; keine
+  Aufnahme, keine fremde Lizenz); je Spur ein Abzweig hinter dem Regler (also mit M und S), Voreinstellung wenig
+  Hall (Begleitung 20 %, Bass 5 %, Schlagzeug 15 %, Trommeln einzeln 0 %), Raum „Studio“. Vorverzögerung und
+  Höhendämpfung sind vorgesehen, nicht gebaut. **Speichern:** Die Mischung gehört zum Lied (`mischung` in der
+  Folge und im Arbeitsstand); „Als Standard speichern“ (`mischung-standard-v1`) gilt für neue Lieder und für
+  Lieder ohne gespeicherte Mischung; „Zurücksetzen“ geht auf den eigenen Standard, ohne ihn auf die
+  Grundeinstellung. Ein Stil ändert die Mischung nicht. **Später vorsehen, nicht gebaut:** Klangregelung (EQ) und
+  Panorama je Spur; die Spalten der Zeile stehen in `--mp-spalten`, ein Knopf „⋯“ für Einzelheiten kommt hinten dazu.
+  **Kette (Code):** Jeder Klang läuft über einen Kanal (`begleitung`, `bass`, `schlagzeug` mit `BD`, `SD`, `RS`,
+  `HH`, `metronom`) in `gesamt`, dann über einen Begrenzer und eine weiche Kappe (bis 0,9 unverändert, höchstens
+  1) an den Ausgang; der Hall-Rücklauf geht in `gesamt`. Je Kanal der feste Abgleich `MISCHPULT_ABGLEICH`
+  (Schlagzeug kurz vor dem Übersteuern, Begleitung, Bass und Metronom 6 dB darunter, BT-2) mal der Regler
+  (`reglerFaktor`). Gemessen bei voller Besetzung mit Hall: höchstens 0,94 am Ausgang.
 - **Lied speichern** (Befund 2 zu PR #26: direkt unter dem Feld „Akkorde“, vor Tonart, Taktart und Kapo;
   die Überschrift nennt, was gespeichert wird): Name eingeben, „Speichern“ (gleicher Name: Rückfrage vor dem
   Überschreiben); mit Tonart, Schreibweise, Kapo, Taktart, Tempo, Schlagmuster bzw. Begleitfigur, Bass und Schlagzeug
@@ -576,7 +609,10 @@ aufklappbarer Bereich im Reiter „Akkorde“.
   auch `ohne`, oder `eigen`, mit `name` gespeichert; `taktart`, für die die Texte geschrieben sind); fehlt = ohne Bass;
   die Form aus dem ersten Test von PR #26 (`{ id, text, taktart }`) wird als eigene Töne mit einem Anschlag je Feld gelesen;
   `groove` (wahlweise, seit BT-2): Schlagzeug `{ id, text, taktart, name? }` (`id` eine Vorlage oder `eigen`, mit
-  `name` gespeichert); fehlt = ohne Schlagzeug; eine Vorlage, die es nicht mehr gibt, wird eigene Eingabe. Folgen ohne `deutsch` (von
+  `name` gespeichert); fehlt = ohne Schlagzeug; eine Vorlage, die es nicht mehr gibt, wird eigene Eingabe;
+  `mischung` (wahlweise, seit BT-3a): `{ spuren: { begleitung, bass, schlagzeug, BD, SD, RS, HH: { laut, hall, m, s } },
+  hall: { laut, m, raum, nachhall } }` (Regler 0–1, `raum` `zimmer`, `studio`, `saal` oder `frei`, `nachhall` in
+  Sekunden 0,3–4); fehlt = Standard. Folgen ohne `deutsch` (von
   vor dieser Version) gelten als in der Schreibweise der App und werden beim Laden einmal sauber
   geschrieben. Der Eintrag `akkordfolgen-v1` enthält dazu den Arbeitsstand (`text`, `grundton`,
   `moll`, `deutsch`, `kapo`, `taktart`, `klein`, `muster`, `erster` (erster Akkord, aus dem die Tonart zuletzt bestimmt wurde), `name`,
@@ -1102,3 +1138,18 @@ den Server als Sample, „Klänge und Urheber“ mit VCSL und CC0; Raster bei 39
 behoben. Alte Prüfungen weiter grün: Bass 84 + 15, `abspielen_pruefen.py` 27 von 27 (neu: Folge mit Schlagzeug
 „Pop“, Datei und Server), `hilfe_pruefen.py` 79 lesbar (neu: 6 Beispiele zum Groove), `klang_holen.py --pruefen`
 5 Klangsätze; keine Skriptfehler.
+
+Stil und Mischpult BT-3a (30.12.2026, Edge automatisch, echte Mausklicks, Regler über input/change, 390 und
+1280 px, Datei und Server, 52 Prüfungen): Knopf „Mischpult“, Tafel zu und auf; Zeilen Begleitung (Name nach dem
+Klang), Bass, Schlagzeug, Hall; aufgeklappt Bassdrum, Snare, Rimclick, Hi-Hat mit M, S, Lautstärke, Hall;
+Voreinstellung 75 % überall = Abgleich aus BT-2, Hall 20/5/15 %, Studio 1,2 s; Regler 100/50/25/0 % = +6/−6/−12 dB/aus,
+wirkt sofort; während der Wiedergabe S Bass (gemessen: Begleitung und Schlagzeug still), zwei S, S Bassdrum (nur
+BD im offenen Schlagzeug), M Begleitung, M Hi-Hat, Hall kommt zurück, M Hall; Raum Saal tauscht die Faltung
+(2,5 s), Nachhall 3,3 s zeigt „eigener Wert“, Zimmer 0,5 s; nach dem Stopp ruhen M und S; Lied speichert und lädt
+die Mischung, Zurücksetzen (Grundeinstellung bzw. eigener Standard), Als Standard speichern gilt für Lieder ohne
+Mischung, nach Neuladen alles da; jeder der neun Stile setzt Schlagmuster bzw. Begleitfigur, Bass, Groove und
+gerade/Shuffle (Walzer-Bass im 3/4-Takt), spielt Gitarre, Bass und Schlagzeug, Ausgang mit Hall unter 1
+(höchstens 0,94); Stil ändert die Mischung nicht; geänderter Groove zeigt „eigene Auswahl“, zurück wieder den
+Stil; Schlagmuster „Country“ als Knopf; bei 390 px nichts breiter als das Fenster, Namen ungekürzt. Dazu weiter
+grün: Schlagzeug 57, Bass 84 (Liste „Töne“ mit den neuen festen Figuren) und 15, `abspielen_pruefen.py` 27,
+`hilfe_pruefen.py` 79 lesbar.
