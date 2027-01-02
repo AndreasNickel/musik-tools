@@ -544,7 +544,8 @@ aufklappbarer Bereich im Reiter „Akkorde“.
   Rimclick, Hi-Hat mit vollständigen Zeilen; die Regler der Zeile „Schlagzeug“ wirken auf alle vier, die
   Einzelzeilen zusätzlich. Unten die Zeile **„Hall“** (M, Lautstärke = wie viel Hall insgesamt zurückkommt,
   **Raum** Zimmer / Studio / Saal = 0,5 / 1,2 / 2,5 s) und der Regler **Nachhall** (0,3–4 s; ein Raum setzt ihn
-  mit, ein anderer Wert zeigt „eigener Wert“). Darunter „Als Standard speichern“ und „Zurücksetzen“. Das Metronom
+  mit, ein anderer Wert zeigt „eigener Wert“). Darunter „Als Standard speichern“, „Zurücksetzen“ und klein
+  „Grundeinstellung“. Das Metronom
   bleibt eigenständig (nicht im Mischpult). **Solo** wie üblich: nur die gesoloten Spuren sind zu hören, mehrere
   zugleich möglich; eine gesolote Trommel lässt das Schlagzeug offen und darin nur die gesoloten Trommeln.
   **M und S wirken sofort, aber nur, solange das Lied spielt** (Entscheidung Claude Code 30.12.2026: sonst blieben
@@ -557,7 +558,8 @@ aufklappbarer Bereich im Reiter „Akkorde“.
   Höhendämpfung sind vorgesehen, nicht gebaut. **Speichern:** Die Mischung gehört zum Lied (`mischung` in der
   Folge und im Arbeitsstand); „Als Standard speichern“ (`mischung-standard-v1`) gilt für neue Lieder und für
   Lieder ohne gespeicherte Mischung; „Zurücksetzen“ geht auf den eigenen Standard, ohne ihn auf die
-  Grundeinstellung. Ein Stil ändert die Mischung nicht. **Später vorsehen, nicht gebaut:** Klangregelung (EQ) und
+  Grundeinstellung; „Grundeinstellung“ (Andreas, 30.12.2026) setzt immer alle Spuren auf 75 %, M und S aus, Hall und
+  Raum wie voreingestellt, der eigene Standard bleibt gespeichert. Ein Stil ändert die Mischung nicht. **Später vorsehen, nicht gebaut:** Klangregelung (EQ) und
   Panorama je Spur; die Spalten der Zeile stehen in `--mp-spalten`, ein Knopf „⋯“ für Einzelheiten kommt hinten dazu.
   **Kette (Code):** Jeder Klang läuft über einen Kanal (`begleitung`, `bass`, `schlagzeug` mit `BD`, `SD`, `RS`,
   `HH`, `metronom`) in `gesamt`, dann über einen Begrenzer und eine weiche Kappe (bis 0,9 unverändert, höchstens
@@ -723,7 +725,10 @@ läuft über die Instrumente (siehe „Weichen“). Die Tonhöhe ergibt sich aus
   bei der ersten Berührung irgendwo an, damit schon der erste Ton ein Sample ist. Beim Auspacken
   wird jeder Ton mono, die Stille am Anfang übersprungen, auf höchstens 3,2 s (Klavier 4 s) mit
   Ausklingen gekürzt und auf Spitze 0,9 gebracht (Speicher auf dem iPad: rund 1 MB je Ton statt
-  bis zu 4 MB). Lautstärke gegenüber dem selbst erzeugten Klang je Instrument abgeglichen
+  bis zu 4 MB). Gleiche Spitze ist nicht gleich laut: Für die **E-Gitarre** steht deshalb je Ton ein Ausgleich in dB
+  in den Daten (`ausgleichDb`, Befund 1 zu PR #29; gemessen mit K-Bewertung über die ersten 0,4 s, Werte und
+  Begründung in `werkzeuge/klang_holen.py`). Boogie 5–6 über E, F♯, G, A, H, C, D: vorher −11,6 bis −12,8 dB
+  (D am lautesten), nachher −12,1 bis −12,7 dB. Lautstärke gegenüber dem selbst erzeugten Klang je Instrument abgeglichen
   (`mitSamples`). **Rückfall:** Bis ein Ton geladen ist, wenn die Liste oder ein Ton fehlt (z. B.
   `file://`, ohne Netz beim allerersten Start) spielt der selbst erzeugte Klang.
   **Klangqualität:** Die Daten kennen Stufen; geliefert wird nur „sparsam“ (`KLANG_STUFE`). Ein
@@ -1152,4 +1157,6 @@ gerade/Shuffle (Walzer-Bass im 3/4-Takt), spielt Gitarre, Bass und Schlagzeug, A
 (höchstens 0,94); Stil ändert die Mischung nicht; geänderter Groove zeigt „eigene Auswahl“, zurück wieder den
 Stil; Schlagmuster „Country“ als Knopf; bei 390 px nichts breiter als das Fenster, Namen ungekürzt. Dazu weiter
 grün: Schlagzeug 57, Bass 84 (Liste „Töne“ mit den neuen festen Figuren) und 15, `abspielen_pruefen.py` 27,
-`hilfe_pruefen.py` 79 lesbar.
+`hilfe_pruefen.py` 79 lesbar. Nachtrag 02.01.2027 („Grundeinstellung“, Ausgleich der E-Gitarre): 13 neue Prüfungen
+(390 und 1280 px über den Server, 10 davon über die Datei): mit und ohne eigenen Standard, Standard bleibt, im Lied
+gemerkt, Ausgleich je Ton im Puffer, Klavier unverändert, Rock'n'Roll am Ausgang höchstens 0,94; die übrigen wieder grün.

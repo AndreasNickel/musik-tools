@@ -86,6 +86,8 @@
   .mp-sek { font-size: 14px; font-variant-numeric: tabular-nums; }
   .mp-fuss { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
   .mp-hinweis, .mp-meldung { font-size: 13px; }
+  .mp-grund { font: inherit; font-size: 13px; min-height: 32px; padding: 2px 6px; border: 0; background: none; color: var(--muted);
+              text-decoration: underline; cursor: pointer; touch-action: manipulation; }
   @media (max-width: 560px) { .mischpult { --mp-spalten: minmax(0, 1.7fr) 30px 30px minmax(56px, 1.5fr) minmax(48px, 1fr); }
     .mp-innen { padding: 0 12px; } .mp-zeile { gap: 4px 6px; } .mp-name { font-size: 13px; } }
   .mp-knopf.on { border-color: var(--root); color: var(--root); font-weight: 650; box-shadow: inset 0 0 0 1px var(--root); }
@@ -5467,6 +5469,9 @@ const TEXTE = {
                prozent: x => `${Math.round(x * 100)} %`,
                standard: 'Als Standard speichern', standardTitel: 'Diese Mischung gilt für neue Lieder und für Lieder ohne gespeicherte Mischung',
                zurueck: 'Zurücksetzen', zurueckTitel: 'Zurück auf den Standard (ohne eigenen Standard: Grundeinstellung)',
+               // kleiner Eintrag daneben (Entscheidung Andreas, 30.12.2026): immer die Grundeinstellung, der eigene Standard bleibt
+               grund: 'Grundeinstellung', grundTitel: 'Alle Spuren 75 %, M und S aus, wenig Hall, Raum „Studio“ – der eigene Standard bleibt gespeichert',
+               grundGesetzt: eigen => eigen ? 'Auf die Grundeinstellung gesetzt. Dein Standard bleibt gespeichert.' : 'Auf die Grundeinstellung gesetzt.',
                standardGespeichert: 'Als Standard gespeichert.', zurueckgesetzt: eigen => eigen ? 'Auf den gespeicherten Standard zurückgesetzt.' : 'Auf die Grundeinstellung zurückgesetzt.',
                hinweis: 'Die Mischung gehört zum Lied und wird mit ihm gespeichert. M und S wirken, solange das Lied spielt; die Lautstärke überall.' },
   wissen: { uebersicht: '← Übersicht', stand: 'Stand: ', leer: 'Noch keine Artikel eingebaut.',
@@ -8182,7 +8187,8 @@ function pufferTon(ctx, { buf, rate, ab = 0 }, wann, laut, quelle = 'synth', weg
 // Ton geladen ist und wenn er fehlt (z. B. file://, ohne Netz beim ersten Start), spielt der selbst erzeugte
 // Klang (Rückfall). Die Stufe „hoch“ ist vorgesehen (KLANG_STUFE, Satz mit stufe: 'hoch'), aber nicht geliefert.
 // Speicher: Jeder Ton wird beim Laden auf KLANG_DAUER Sekunden mono gekürzt (mit Ausklingen), auf Spitze
-// 0,9 gebracht und die Stille am Anfang übersprungen.
+// 0,9 gebracht und die Stille am Anfang übersprungen. Gleiche Spitze heißt nicht gleich laut: Hat ein Satz
+// ausgleichDb (MIDI -> dB, gemessen; E-Gitarre, Befund 1 zu PR #29), kommt dieser Ausgleich je Ton dazu.
 // Eigene Aufnahmen (Teilstufe 5c, Werkzeug werkzeuge/eigene_klaenge.py): Sätze mit eigen: true, name (Knopf) und art
 // (gitarre | egitarre | klavier: Anschlag, Versatz, Rückfall-Klang). Ihr instrument heißt eigen-…; beim Laden der
 // Liste bekommen sie einen Eintrag in INSTRUMENTE und einen Knopf in der Fußleiste hinter den mitgelieferten.
@@ -8248,7 +8254,7 @@ function entpacke() {
   Object.entries(rohDaten).forEach(([id, roh]) => Object.keys(roh).forEach(midi => {
     const b = roh[midi]; delete roh[midi];
     const satz = samples.saetze.find(x => x.id === id), fertig = buf => {
-      samples.toene[id][midi] = buf ? kuerzeSample(audioCtx, buf, KLANG_DAUER[satz.art || satz.instrument] || 3) : 'fehlt';
+      samples.toene[id][midi] = buf ? kuerzeSample(audioCtx, buf, KLANG_DAUER[satz.art || satz.instrument] || 3, (satz.ausgleichDb || {})[midi]) : 'fehlt';
       zeigeKlaenge();
     };
     // Safari kennt nur die Form mit Rückruf
@@ -8256,8 +8262,8 @@ function entpacke() {
     catch (e) { fertig(null); }
   }));
 }
-// mono, Stille am Anfang übersprungen (ab), höchstens dauer Sekunden mit Ausklingen, Spitze 0,9
-function kuerzeSample(ctx, buf, dauer) {
+// mono, Stille am Anfang übersprungen (ab), höchstens dauer Sekunden mit Ausklingen, Spitze 0,9 (± ausgleichDb)
+function kuerzeSample(ctx, buf, dauer, ausgleichDb = 0) {
   const sr = buf.sampleRate, kanaele = [];
   for (let k = 0; k < buf.numberOfChannels; k++) kanaele.push(buf.getChannelData(k));
   const n = buf.length;
@@ -8269,7 +8275,8 @@ function kuerzeSample(ctx, buf, dauer) {
   while (a < n && Math.abs(mono(a)) < spitze * 0.03) a++;
   a = Math.max(0, a - Math.floor(sr * 0.003));
   const len = Math.min(n - a, Math.floor(sr * dauer)), y = new Float32Array(len), aus = Math.min(len, Math.floor(sr * 0.6));
-  for (let i = 0; i < len; i++) y[i] = mono(a + i) * 0.9 / spitze * (i >= len - aus ? (len - i) / aus : 1);
+  const pegel = 0.9 / spitze * Math.pow(10, ausgleichDb / 20);
+  for (let i = 0; i < len; i++) y[i] = mono(a + i) * pegel * (i >= len - aus ? (len - i) / aus : 1);
   const neu = ctx.createBuffer(1, len, sr);
   neu.copyToChannel ? neu.copyToChannel(y, 0) : neu.getChannelData(0).set(y);
   return { buf: neu, rate: 1, ab: 0 };
@@ -10802,7 +10809,8 @@ function baueMischpult() {
     <div class="mp-zeile mp-nachhall"><span class="mp-name"><span class="mp-titel">${esc(M.nachhall)}</span></span><span></span><span></span>
       <input type="range" class="mp-nachhall-regler" min="0.3" max="4" step="0.1" aria-label="${esc(M.nachhallAria)}"><output class="mp-sek"></output></div>
     <div class="mp-fuss"><button class="btn mp-standard" title="${esc(M.standardTitel)}">${esc(M.standard)}</button>
-      <button class="btn mp-zurueck" title="${esc(M.zurueckTitel)}">${esc(M.zurueck)}</button><span class="muted mp-meldung" aria-live="polite"></span></div>
+      <button class="btn mp-zurueck" title="${esc(M.zurueckTitel)}">${esc(M.zurueck)}</button>
+      <button class="mp-grund" title="${esc(M.grundTitel)}">${esc(M.grund)}</button><span class="muted mp-meldung" aria-live="polite"></span></div>
     <div class="muted mp-hinweis">${esc(M.hinweis)}</div></div>`;
   const wert = (z, n) => n === 'hall' ? mischung.hall : mischung.spuren[n];
   const geaendert = () => { mischpultMeldung = ''; mischungAnwenden(); Akkordfolge.merkeMischung(mischung); zeigeMischpult(); };
@@ -10820,6 +10828,10 @@ function baueMischpult() {
       const eigen = eigenerStandard();
       setzeMischung(mischungStandard()); Akkordfolge.merkeMischung(mischung);
       mischpultMeldung = M.zurueckgesetzt(eigen); return zeigeMischpult();
+    }
+    if (b.classList.contains('mp-grund')) {                // der gespeicherte Standard bleibt unberührt
+      setzeMischung(mischungGrund()); Akkordfolge.merkeMischung(mischung);
+      mischpultMeldung = M.grundGesetzt(eigenerStandard()); return zeigeMischpult();
     }
   });
   // Ziehen: sofort hören; Loslassen: speichern

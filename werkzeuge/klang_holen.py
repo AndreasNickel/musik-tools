@@ -74,6 +74,11 @@ SAETZE = [
      "herkunftAdresse": "https://theremin.music.uiowa.edu/MIS.html"},
     {"id": "egitarre-sparsam", "instrument": "egitarre", "stufe": "sparsam", "ordner": "egitarre",
      "quelleOrdner": "guitar-electric", "toene": list(range(42, 85, 3)),          # Fis2 … C6
+     # Ausgleich je Ton in dB (Befund 1 zu PR #29, gemessen 02.01.2027): Die App bringt jeden Ton auf gleiche Spitze,
+     # gleich laut sind sie damit nicht (Spanne 6 dB). Lautheit mit K-Bewertung (ITU-R BS.1770) der ersten 0,4 s bei
+     # Spitze 0,9, angeglichen auf -16,3 dB (Mittel der Töne Fis2 … A3, die Begleitung bleibt also gleich laut)
+     "ausgleichDb": {42: 0.3, 45: 0.0, 48: 0.3, 51: -1.1, 54: 1.4, 57: -0.9, 60: -0.4, 63: -2.5, 66: -0.9, 69: -3.6,
+                     72: -1.6, 75: -3.2, 78: 2.2, 81: 2.6, 84: -0.6},
      "herkunft": "Karoryfer Samples (freie Bibliothek; genaue Bibliothek in der Quelle nicht genannt)",
      "herkunftAdresse": "https://shop.karoryfer.com/"},
     {"id": "klavier-sparsam", "instrument": "klavier", "stufe": "sparsam", "ordner": "klavier",
@@ -236,6 +241,7 @@ def main() -> int:
             print(f"Hinweis: {s['ordner']}/ enthält Dateien, die nicht mehr zum Satz gehören: {', '.join(uebrig)}")
         saetze.append({"id": s["id"], "instrument": s["instrument"], "stufe": s["stufe"], "ordner": s["ordner"],
                        "toene": toene, "bytes": groesse,
+                       **({"ausgleichDb": {str(m): db for m, db in s["ausgleichDb"].items()}} if "ausgleichDb" in s else {}),
                        "quelle": {**LIZENZ_QUELLE, "ordner": s["quelleOrdner"], "herkunft": s["herkunft"],
                                   "herkunftAdresse": s["herkunftAdresse"]}})
         print(f"{s['id']}: {len(toene)} Töne ({tonname(s['toene'][0])} … {tonname(s['toene'][-1])}), "
