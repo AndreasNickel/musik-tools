@@ -37,7 +37,7 @@ Abschnitte 5 und 6). Sie kann dasselbe wie vorher.
   Einstieg „Akkord“ in „Einfach“ heißt das Arpeggio „▶ Ton für Ton“; „▶ Folge
   abspielen“ im Lied, „▶ Skala“ in „Griffbrett lernen“), daneben „Wiederholen“ (und im Lied
   „Vorzähler“), der Tempo-Regler mit „Tap“, das Metronom mit Taktart und Schlaganzeige (seit Umbau
-  Stufe 4), „Gitarre | Klavier“ und „Ton an“. Details unter „Töne abspielen“.
+  Stufe 4), der Klang „Akustik | E-Gitarre | Klavier“ und „Ton an“. Details unter „Töne abspielen“.
 - Ein Wechsel des Einstiegs hält Skala, Arpeggio und Anschlag an; eine laufende **Akkordfolge spielt
   weiter** (Block „Folge läuft beim Wechsel des Einstiegs weiter“, 27.12.2026), damit man z. B. in
   „Griffbrett lernen“ die Skala einblenden und dazu spielen kann. Gespeicherte Daten von vorher
@@ -403,7 +403,7 @@ aufklappbarer Bereich im Reiter „Akkorde“.
   in der Box; im Test passte das nicht zum Durchschalten).
 - **„▶ Folge abspielen“** (Fußleiste): von vorn, ein Anschlag je Akkord genau auf seinem Schlag,
   Takt für Takt in seiner Taktart im gemeinsamen Tempo (4/4 bei 100 ♩: ein Akkord je Takt alle
-  2,4 s), Instrument laut „Gitarre | Klavier“. Akkord, Griffbrett und Hervorhebung wechseln mit
+  2,4 s), mit den eingeschalteten Begleitspuren (siehe „Begleitspuren“). Akkord, Griffbrett und Hervorhebung wechseln mit
   (kurz vor dem Schlag). **Vorzähler** (Schalter in der Fußleiste, gespeichert, Standard an; Befund
   D): davor zwei Takte wie beim Einzählen einer Band, in der Taktart des ersten Takts, auch bei
   ausgeschaltetem Metronom: im ersten Takt nur die 1 und die Gruppenanfänge (4/4: 1 und 3; 6/8: 1 und
@@ -424,6 +424,27 @@ aufklappbarer Bereich im Reiter „Akkorde“.
   Töne klingen dazu. „▶ Skala“, „▶ Arpeggio“ und „▶ Anschlag“ halten sie an (eine Wiedergabe
   zugleich). Zurück im Lied steht die Anzeige auf dem Akkord, der gerade klingt, mit dem Griff, den die
   Folge draußen gewählt hat. Im Hintergrund (App verlassen, iPad gesperrt) läuft sie nicht weiter.
+- **Begleitspuren** (Backing Tracks, Teilstufe BT-3b, Auftrag Chat 02.01.2027, in jeder Ansichtsstufe): Unter „Stil“
+  die Zeile **„Begleitung“** mit je einem Knopf für **Akustik, E-Gitarre, Klavier, Streicher** (an/aus, mehrere
+  zugleich möglich), daneben **„Spur bearbeiten“**: Die Liste bestimmt, wessen Muster darunter steht; eine gerade
+  eingeschaltete Spur wird gleich bearbeitet, ausgeschaltete tragen „(aus)“. Voreinstellung wie früher: nur die
+  Akustik. **Gitarren:** je Spur eigenes Schlagmuster bzw. eigene Begleitfigur (die beiden nächsten Punkte).
+  **Klavier:** Begleitarten statt Schlagmuster (`KLAVIERARTEN`, nach Gehör dort ändern): „Gehalten“ (je Akkord ein
+  Anschlag), „Viertel“, „Achtel“ (rechte Hand Akkorde, linke Hand Grundton auf 1 und 3), „Arpeggio“ (Töne auf und ab,
+  sie klingen bis zum Wechsel weiter), „Boogie“ (linke Hand `1 3 5 6 ♭7 6 5 3` in Achteln, rechte Hand kurz auf 2 und
+  4). Raster mit zwei Zeilen, R rechte und L linke Hand. Die rechte Hand spielt in enger Lage ab G3 und wählt die
+  Umkehrung mit den kleinsten Wegen zum vorigen Akkord (`engeLage`), die linke ab C2; Stufen wie beim Bass. Eigene
+  Klaviermuster sind vorgesehen (Wunsch Andreas): Schreibweise `R x - … | L 1 - …` mit `klavierLesen`, die Spur
+  speichert `{ id, text, taktart }`; es fehlt nur das Eingabefeld. **Streicher:** Fläche ohne Einstellungen,
+  Grundton C3 … H3 und enge Lage ab A3, gehalten bis zum Akkordwechsel; gemeinsame Töne klingen durch, die übrigen
+  blenden ineinander (rund 0,3 s); am Ende der Folge blenden sie aus. **Fußleiste** als Schnellschalter: Im Lied
+  spielt nach einem Tipp auf „Akustik“, „E-Gitarre“ oder „Klavier“ nur diese Begleitspur (Bass und Schlagzeug
+  bleiben); hat sie noch kein Muster, übernimmt sie das der bisherigen Gitarre, das Klavier die passende
+  Begleitart. Im Lied sind alle Instrumente hervorgehoben, die spielen. In den anderen Einstiegen wählt der Tipp den
+  Klang für Griffbrett und Akkord; das Lied folgt nur, wenn es bisher genau mit diesem einen Instrument spielte.
+  Auf dem Griffbrett leuchten die Gitarren mit, das Klavier nur, wenn keine Gitarre spielt. **Code:** Liste
+  `BEGLEITSPUREN` (`id`, `art`, `klang`; weitere Spuren derselben Art sind weitere Einträge, die Oberfläche zeigt
+  heute eine feste Auswahl), Zustand in `Akkordfolge` (`spuren`), Spielen über `spurSchlag` und `spurAnschlag`.
 - **Schlagmuster** (Umbau Stufe 5b, Anforderung B-10, in jeder Ansichtsstufe): unter der Folge die
   Vorlagen „Ein Anschlag“ (ohne Muster: ein Anschlag je Akkord auf seinem Schlag, wie bisher;
   Standard), „Viertel“, „Pop“ (`D DU UDU`), „Rock“ (Achtel, Backbeat auf 2 und 4), „Reggae“ (Skank:
@@ -441,9 +462,9 @@ aufklappbarer Bereich im Reiter „Akkorde“.
   Ein Muster gilt für die Taktart, für die es geschrieben ist (Vorlagen 4/4, Walzer 3/4); in einem
   Takt anderer Länge beginnt es in jedem Takt von vorn (mit Hinweis). **Klang:** Abschlag von den
   tiefen zu den hohen Saiten, Aufschlag umgekehrt und nur die oberen vier, leicht versetzt (Gitarre
-  14 ms, E-Gitarre 12 ms, höchstens so viel, dass der Anschlag ins Feld passt; Klavier zugleich);
+  14 ms, E-Gitarre 12 ms, höchstens so viel, dass der Anschlag ins Feld passt);
   betont lauter, Aufschlag leiser; `x` kurz (50 ms) und leise mit einem kurzen Geräusch („tschk“),
-  dazu verstummt alles Klingende (die Greifhand dämpft); ein neuer Anschlag dämpft den alten nur auf
+  dazu verstummt alles Klingende dieser Gitarre (die Greifhand dämpft); ein neuer Anschlag dämpft den alten nur auf
   denselben Saiten (Walzer: der Bass klingt über 2 und 3 weiter). Pendelregel: `x` auf einem „und“
   ist ein Aufschlag. Der Akkord wechselt auf seinem Schlag; liegt dort ein Luftschlag, klingt der
   alte weiter. Eine Änderung des Musters wirkt beim Abspielen ab dem nächsten Takt.
@@ -462,7 +483,7 @@ aufklappbarer Bereich im Reiter „Akkorde“.
   Figur klingt wie die Griffe. **Anzeige:** Die Töne der Figur stehen im Griffbild des aktuellen
   Akkords und auf dem Griffbrett als gestrichelter Ring mit der Stufe (wo der Griff schon einen Ton
   hat, bleibt dessen Punkt) und leuchten beim Abspielen mit; darunter ein Hinweis mit Link auf den
-  Artikel. Klavier: derselbe Zweiklang (linke Hand). Gespeichert wie ein Schlagmuster (`muster.id`
+  Artikel. Sie gehört zu einer Gitarrenspur (das Klavier hat eigene Begleitarten). Gespeichert wie ein Schlagmuster (`muster.id`
   `boogie56`, `boogie5676` oder `eigen`).
 - **Bass** (Backing Tracks, Teilstufe BT-1, in jeder Ansichtsstufe; Änderung 1: **Töne × Rhythmus**): unter
   dem Schlagmuster die Zeile „Bass“ mit zwei Auswahllisten, immer sichtbar (Befund 1 zu PR #26: kein
@@ -535,12 +556,16 @@ aufklappbarer Bereich im Reiter „Akkorde“.
   (Viertel, `1 - - - 5 - - -`, Ballade). Die Bassfiguren der Stile stehen als feste Figuren in der Liste „Töne“
   (`BASS_TOENE`, Walzer mit `taktart: '3/4'`). Danach lässt sich jedes einzeln ändern: Die Liste zeigt den Stil,
   solange alles zu ihm passt, sonst „eigene Auswahl“ („– wählen –“, solange nichts gewählt ist); sie wird aus
-  dem Zustand bestimmt und nicht gespeichert, auch gespeicherte Lieder zeigen so ihren Stil.
+  dem Zustand bestimmt und nicht gespeichert, auch gespeicherte Lieder zeigen so ihren Stil. Seit BT-3b gilt das
+  Muster des Stils für beide Gitarren, dazu kommt die Begleitart des Klaviers (Pop, Walzer, Country Viertel; Rock, Funk
+  Achtel; Rock'n'Roll, Blues-Shuffle Boogie; Reggae gehalten; Ballade Arpeggio). Was spielt, bleibt an (spielt
+  nichts: die Akustik); die Streicher schaltet „Ballade“ ein, jeder andere Stil aus. Ob sie an sind, zählt für
+  den angezeigten Stil nicht.
 - **Mischpult** (BT-3a, Auftrag Chat 30.12.2026; Vorbild übliche Mischpulte: iReal Pro, Band-in-a-Box, Moises,
   Guitar Pro 8): Knopf **„Mischpult“** in der Fußleiste öffnet eine Tafel über der Fußleiste (höchstens die
   halbe Bildschirmhöhe, sonst rollen). Je Spur eine Zeile: Name · **M** (stumm) · **S** (solo) · Regler
-  **Lautstärke** · Regler **Hall**; Spuren „Begleitung · Gitarre“ (bzw. E-Gitarre, Klavier, eigener Klang, nach
-  der Fußleiste), „Bass“, „Schlagzeug“. „Schlagzeug“ lässt sich aufklappen (▸/▾): darunter Bassdrum, Snare,
+  **Lautstärke** · Regler **Hall**; Spuren „Akustik“, „E-Gitarre“, „Klavier“, „Streicher“ (BT-3b; bei
+  einer eigenen Aufnahme mit ihrem Namen), „Bass“, „Schlagzeug“; Spuren, die im Lied nicht mitspielen, stehen blass. „Schlagzeug“ lässt sich aufklappen (▸/▾): darunter Bassdrum, Snare,
   Rimclick, Hi-Hat mit vollständigen Zeilen; die Regler der Zeile „Schlagzeug“ wirken auf alle vier, die
   Einzelzeilen zusätzlich. Unten die Zeile **„Hall“** (M, Lautstärke = wie viel Hall insgesamt zurückkommt,
   **Raum** Zimmer / Studio / Saal = 0,5 / 1,2 / 2,5 s) und der Regler **Nachhall** (0,3–4 s; ein Raum setzt ihn
@@ -554,21 +579,21 @@ aufklappbarer Bereich im Reiter „Akkorde“.
   25 % = −12 dB, darunter gerade bis 0 (aus). **Hall:** ein gemeinsamer Raum, Faltung mit einer selbst
   berechneten Impulsantwort (abklingendes, geglättetes Rauschen in zwei Kanälen, 10 ms Vorverzögerung; keine
   Aufnahme, keine fremde Lizenz); je Spur ein Abzweig hinter dem Regler (also mit M und S), Voreinstellung wenig
-  Hall (Begleitung 20 %, Bass 5 %, Schlagzeug 15 %, Trommeln einzeln 0 %), Raum „Studio“. Vorverzögerung und
+  Hall (Gitarren und Klavier 20 %, Streicher 30 %, Bass 5 %, Schlagzeug 15 %, Trommeln einzeln 0 %), Raum „Studio“. Vorverzögerung und
   Höhendämpfung sind vorgesehen, nicht gebaut. **Speichern:** Die Mischung gehört zum Lied (`mischung` in der
   Folge und im Arbeitsstand); „Als Standard speichern“ (`mischung-standard-v1`) gilt für neue Lieder und für
   Lieder ohne gespeicherte Mischung; „Zurücksetzen“ geht auf den eigenen Standard, ohne ihn auf die
   Grundeinstellung; „Grundeinstellung“ (Andreas, 30.12.2026) setzt immer alle Spuren auf 75 %, M und S aus, Hall und
   Raum wie voreingestellt, der eigene Standard bleibt gespeichert. Ein Stil ändert die Mischung nicht. **Später vorsehen, nicht gebaut:** Klangregelung (EQ) und
   Panorama je Spur; die Spalten der Zeile stehen in `--mp-spalten`, ein Knopf „⋯“ für Einzelheiten kommt hinten dazu.
-  **Kette (Code):** Jeder Klang läuft über einen Kanal (`begleitung`, `bass`, `schlagzeug` mit `BD`, `SD`, `RS`,
+  **Kette (Code):** Jeder Klang läuft über einen Kanal (`akustik`, `egitarre`, `klavier`, `streicher`, `bass`, `schlagzeug` mit `BD`, `SD`, `RS`,
   `HH`, `metronom`) in `gesamt`, dann über einen Begrenzer und eine weiche Kappe (bis 0,9 unverändert, höchstens
   1) an den Ausgang; der Hall-Rücklauf geht in `gesamt`. Je Kanal der feste Abgleich `MISCHPULT_ABGLEICH`
-  (Schlagzeug kurz vor dem Übersteuern, Begleitung, Bass und Metronom 6 dB darunter, BT-2) mal der Regler
+  (Schlagzeug kurz vor dem Übersteuern, Begleitspuren, Bass und Metronom 6 dB darunter, BT-2) mal der Regler
   (`reglerFaktor`). Gemessen bei voller Besetzung mit Hall: höchstens 0,94 am Ausgang.
 - **Lied speichern** (Befund 2 zu PR #26: direkt unter dem Feld „Akkorde“, vor Tonart, Taktart und Kapo;
   die Überschrift nennt, was gespeichert wird): Name eingeben, „Speichern“ (gleicher Name: Rückfrage vor dem
-  Überschreiben); mit Tonart, Schreibweise, Kapo, Taktart, Tempo, Schlagmuster bzw. Begleitfigur, Bass und Schlagzeug
+  Überschreiben); mit Tonart, Schreibweise, Kapo, Taktart, Tempo, Begleitspuren mit ihren Mustern, Bass, Schlagzeug und Mischung
   (als Kopie: eine spätere Wahl ändert das gespeicherte Lied nicht). „Gespeicherte Lieder“ wählt ein Lied:
   „Laden“ (setzt auch das Tempo), „Umbenennen“ (neuer Name ins Feld „Name“), „Löschen“ (mit Rückfrage).
 - **Eigene Schlagmuster speichern** (Auftrag zu Befund 2, PR #26; ab Ansicht „Mehr“, wie das Feld): unter dem
@@ -577,7 +602,7 @@ aufklappbarer Bereich im Reiter „Akkorde“.
   das Muster bleibt als eigene Eingabe gewählt). Das gilt für Schlagmuster und Begleitfiguren. Gespeicherte
   stehen in der Auswahlliste „Gespeichert“ hinter den Vorlagen (Befund 7; die Vorlagen bleiben Knöpfe; „– wählen
   –“, solange kein gespeichertes gewählt ist), Wählen lädt sie. Unabhängig vom Lied im Arbeitsstand (`musterEigen`:
-  `[{ name, text, taktart }]`); ein Lied speichert sein Muster weiterhin selbst (`muster`, mit `name`).
+  `[{ name, text, taktart }]`); ein Lied speichert die Muster seiner Spuren weiterhin selbst (`spuren`, mit `name`).
 - **Datenformat** (für Backing Tracks, Export oder Teilen), getrennt vom übrigen Zustand im
   Speicher des Browsers unter `akkordfolgen-v1`:
 
@@ -588,7 +613,9 @@ aufklappbarer Bereich im Reiter „Akkorde“.
               { "taktart": "3/4", "akkorde": [{ "akkord": "Am", "schlaege": 2 }, { "akkord": "G", "schlaege": 1 }] },
               { "taktart": "4/4", "akkorde": [{ "akkord": "C", "schlaege": 4 }] }],
     "moll": true, "deutsch": true, "kapo": 0, "klein": "moll",
-    "muster": { "id": "walzer", "text": "DtDhDh", "taktart": "3/4" } }
+    "spuren": [{ "id": "akustik", "art": "gitarre", "klang": "gitarre", "an": true,
+                 "muster": { "id": "walzer", "text": "DtDhDh", "taktart": "3/4" } },
+               { "id": "streicher", "art": "streicher", "klang": "streicher", "an": true, "muster": null }] }
   ```
 
   `grundton` 0–11 (C = 0, Tonart der Folge), `taktart` die Taktart des Felds „Taktart“ (gilt bis zum
@@ -603,8 +630,11 @@ aufklappbarer Bereich im Reiter „Akkorde“.
   Schreibweise der Namen (`true`: H, B = B♭, Fis; `false`: B, B♭, F♯), `kapo` Bund des
   Kapodasters (0 = ohne, 1–9; die Akkorde stehen immer klingend; Folgen ohne `kapo`, von vor
   Stufe 3, laden ohne Kapo), `klein` (wahlweise, `"dur"` oder `"moll"`): Antwort auf die Rückfrage,
-  was ein einzelner Kleinbuchstabe heißt; fehlt = noch nicht gefragt (Dur), `muster` (wahlweise, seit
-  Stufe 5b): Schlagmuster der Folge mit Vorlage (`id`: `viertel`, `pop`, `rock`, `reggae`, `funk`,
+  was ein einzelner Kleinbuchstabe heißt; fehlt = noch nicht gefragt (Dur), `spuren` (seit BT-3b):
+  Begleitspuren `{ id, art, klang, an, muster }` (`klang` `gitarre`, `egitarre`, `klavier`, `streicher` oder eine eigene
+  Aufnahme `eigen-…`; `muster` `null` = noch nichts gewählt; beim Klavier `gehalten`, `viertel`, `achtel`, `arpeggio`,
+  `boogie` oder `eigen`; was fehlt, ist aus). Lieder von vorher ohne `spuren` haben ein `muster` und kein Instrument:
+  Es spielt die Spur zum Klang der Fußleiste mit diesem Muster. `muster` einer Gitarre: Vorlage (`id`: `viertel`, `pop`, `rock`, `reggae`, `funk`,
   `walzer`, `shuffle`, die Begleitfiguren `boogie56`, `boogie5676` oder `eigen`), `text` in der Schreibweise der Eingabe und `taktart`, für die es
   geschrieben ist; fehlt = „Ein Anschlag“ (auch bei Folgen von vorher), `bass` (wahlweise, seit BT-1):
   Bass `{ toene: { id, text, name? }, rhythmus: { id, text, name? }, taktart }` (`id` eine Vorlage, bei den Tönen
@@ -612,9 +642,9 @@ aufklappbarer Bereich im Reiter „Akkorde“.
   die Form aus dem ersten Test von PR #26 (`{ id, text, taktart }`) wird als eigene Töne mit einem Anschlag je Feld gelesen;
   `groove` (wahlweise, seit BT-2): Schlagzeug `{ id, text, taktart, name? }` (`id` eine Vorlage oder `eigen`, mit
   `name` gespeichert); fehlt = ohne Schlagzeug; eine Vorlage, die es nicht mehr gibt, wird eigene Eingabe;
-  `mischung` (wahlweise, seit BT-3a): `{ spuren: { begleitung, bass, schlagzeug, BD, SD, RS, HH: { laut, hall, m, s } },
+  `mischung` (wahlweise, seit BT-3a): `{ spuren: { akustik, egitarre, klavier, streicher, bass, schlagzeug, BD, SD, RS, HH: { laut, hall, m, s } },
   hall: { laut, m, raum, nachhall } }` (Regler 0–1, `raum` `zimmer`, `studio`, `saal` oder `frei`, `nachhall` in
-  Sekunden 0,3–4); fehlt = Standard. Folgen ohne `deutsch` (von
+  Sekunden 0,3–4); fehlt = Standard; die frühere gemeinsame Zeile `begleitung` gilt für Gitarren und Klavier. Folgen ohne `deutsch` (von
   vor dieser Version) gelten als in der Schreibweise der App und werden beim Laden einmal sauber
   geschrieben. Der Eintrag `akkordfolgen-v1` enthält dazu den Arbeitsstand (`text`, `grundton`,
   `moll`, `deutsch`, `kapo`, `taktart`, `klein`, `muster`, `erster` (erster Akkord, aus dem die Tonart zuletzt bestimmt wurde), `name`,
@@ -627,8 +657,9 @@ aufklappbarer Bereich im Reiter „Akkorde“.
   Fußleiste; seit Stufe 3 `istGaengig`, `kapoPruefbar`, der Block der Griffbilder `bilder` und
   `zeichneBilder`; seit Stufe 4 `taktart` (Taktart lesen), `taktarten` (Auswahl), `spieleTakte` und
   `stoppeTakte` (Abspielen über den Taktgeber der App); seit Stufe 5b `schlagmuster` (Vorlagen),
-  `musterLesen`, `jeKlickIn`, `zaehlNamen`, `schlage` (ein Feld mit dem aktuellen Griff anschlagen)
-  und `setzeShuffle`; `spieleTakte` nimmt dazu `muster`, `schlag` und `feld`). Vor jedem Zeichnen ruft die App `Akkordfolge.abgleichen()` auf (Schreibweise). Der Akkord der Folge steht in `state.lied`.
+  `musterLesen`, `jeKlickIn`, `zaehlNamen` und `setzeShuffle`; seit BT-3b `begleitspuren`, `klavierarten`,
+  `klavierLesen`, `spurSchlag`, `spurAnschlag`, `spurAus`, und `spieleTakte` nimmt `spuren`: je Spur `muster`, `schlag`
+  und `feld`). Vor jedem Zeichnen ruft die App `Akkordfolge.abgleichen()` auf (Schreibweise). Der Akkord der Folge steht in `state.lied`.
 
 ### Einstieg „Griffbrett lernen“ (früher Reiter „Skalen“)
 
@@ -709,18 +740,18 @@ Urheber“); der früher allein genutzte, selbst erzeugte Klang (gezupfte Saite 
 Klavier per additiver Synthese, Web Audio API, keine Bibliothek) bleibt als **Rückfall**. Alles
 läuft über die Instrumente (siehe „Weichen“). Die Tonhöhe ergibt sich aus Stimmung und Bund.
 
-- **Klang „Gitarre | E-Gitarre | Klavier“:** Umschalter in der Fußleiste (gespeichert); gilt für
-  alles, was klingt (Antippen, Skala, Anschlag, Arpeggio, Folge). Ein Wechsel hält eine laufende
+- **Klang „Akustik | E-Gitarre | Klavier“:** Umschalter in der Fußleiste (gespeichert); gilt für
+  Antippen, Skala, Anschlag und Arpeggio, im Lied als Schnellschalter der Begleitspur (siehe „Begleitspuren“). Ein Wechsel hält eine laufende
   Wiedergabe an. „E-Gitarre“ ist mit Stufe 5a dazugekommen (clean, wie die Gitarre angeschlagen).
   Eigene Aufnahmen (Stufe 5c) erscheinen als weitere Knöpfe dahinter, mit ihrem Namen (z. B.
   „Strat clean“); auf schmalen Bildschirmen bricht die Reihe um. Ist ein gespeicherter eigener Klang
-  nicht mehr in der Liste, nimmt die App wieder „Gitarre“.
+  nicht mehr in der Liste, nimmt die App wieder „Akustik“.
 - **Samples (Stufe 5a, „sparsam“):** ein Ton je kleiner Terz, eine Lautstärkestufe, MP3 (spielen
   iPad-Safari und Edge); andere Töne spielt die App vom nächstgelegenen Sample höher bzw. tiefer ab
   (höchstens 1,5 Halbtöne im Bereich, darüber und darunter vom äußersten Ton). Die Klangsätze
   stehen als Daten in `pentatonik/klang/klangsaetze.json` (Instrument, Stufe, Töne → Datei, Größe,
   Quelle, Lizenz), die Töne in `pentatonik/klang/<Satz>/` (Dateiname mit Prüfsumme des Inhalts).
-  Geladen wird nur der Satz des gewählten Instruments, beim Wechsel der neue. Das Auspacken braucht
+  Geladen werden nur die Sätze des gewählten Instruments und der eingeschalteten Spuren. Das Auspacken braucht
   die Audio-Schnittstelle, die Safari erst nach einer Berührung erlaubt; die App legt sie deshalb
   bei der ersten Berührung irgendwo an, damit schon der erste Ton ein Sample ist. Beim Auspacken
   wird jeder Ton mono, die Stille am Anfang übersprungen, auf höchstens 3,2 s (Klavier 4 s) mit
@@ -741,6 +772,11 @@ läuft über die Instrumente (siehe „Weichen“). Die Tonhöhe ergibt sich aus
   | E-Gitarre | 15, Fis2 … C6 | 1,54 MB | tonejs-instruments | Karoryfer |
   | Klavier | 22, A1 … C7 | 4,38 MB | tonejs-instruments | Versilian Studios (VSCO 2 CE) |
   | Schlagzeug (BT-2) | 5 Klänge: Bassdrum, Rimclick, Snare, Hi-Hat zu und offen | 0,08 MB | VCSL | Versilian Studios |
+  | Streicher (BT-3b) | 11, C3 … G5 | 0,69 MB | VSCO 2 CE | Versilian Studios |
+
+  **Speicher** mit allen sechs Sätzen (ausgepackt, gemessen in Edge am 02.01.2027): zusammen 47,4 MB – Akustik 7,4,
+  E-Gitarre 9,2, Klavier 16,1, Streicher 8,4, Bass 5,0, Schlagzeug 1,3. Der Wert der geladenen Sätze steht unter
+  „Klänge und Urheber“ (`klangSpeicher`), auch zum Ablesen am iPad.
 
 - **Klänge und Urheber** (Einstellungen, aufklappbar): je Instrument Zahl der Töne, Größe, Stand
   des Ladens („geladen“, „wird geladen …“, „noch nicht geladen“, „nicht verfügbar“) und die
@@ -764,6 +800,13 @@ läuft über die Instrumente (siehe „Weichen“). Die Tonhöhe ergibt sich aus
     offen. `klang_holen.py` holt die WAV-Dateien und macht mit **ffmpeg** Mono-MP3 daraus (auf 1,6 s gekürzt,
     am Ende ausgeblendet, Spitze auf −3 dB wie die Bass-Samples, 96 kbit/s); die App spielt sie ohne Tonhöhenänderung (Schlüssel: General-MIDI-Nummern
     36, 37, 38, 42, 46). Bis sie geladen sind bzw. über `file://` spielt ein selbst erzeugter Ersatzklang.
+  - **Streicher** (BT-3b, geprüft am 02.01.2027): **VSCO 2 Community Edition** von Versilian Studios
+    (https://github.com/sgossner/VSCO-2-CE, Commit `52ceb82`), **CC0 1.0** (LICENSE des Repos). Die Readme erlaubt jeden
+    Zweck, auch kommerziell, bittet um Nennung (steht in der App) und darum, die Samples nicht direkt zu verkaufen.
+    Genutzt: „Viola Section“, gehalten mit Vibrato, leise Stufe. `klang_holen.py` nimmt den gehaltenen Teil (ab 1 s, 5,2 s),
+    gleicht den Verlauf aus und macht mit ffmpeg Mono-MP3 daraus; die App baut beim Laden eine Schleife von 4 s mit
+    1 s Überblendung (`schleifenSample`). Lautheit rund 4 dB unter der Akustik mit „Pop“ (`STREICHER_LAUT`). Ohne
+    Samples spielt ein selbst erzeugter Flächenklang.
   - Nicht genutzt: Salamander Grand Piano. Anders als im Block „Umbau Stufe 5“ notiert ist es
     nicht gemeinfrei, sondern steht unter CC BY 3.0 (https://sfzinstruments.github.io/pianos/salamander);
     die Klavier-Samples aus tonejs-instruments genügen für „sparsam“.
@@ -1161,3 +1204,13 @@ grün: Schlagzeug 57, Bass 84 (Liste „Töne“ mit den neuen festen Figuren) u
 `hilfe_pruefen.py` 79 lesbar. Nachtrag 02.01.2027 („Grundeinstellung“, Ausgleich der E-Gitarre): 13 neue Prüfungen
 (390 und 1280 px über den Server, 10 davon über die Datei): mit und ohne eigenen Standard, Standard bleibt, im Lied
 gemerkt, Ausgleich je Ton im Puffer, Klavier unverändert, Rock'n'Roll am Ausgang höchstens 0,94; die übrigen wieder grün.
+
+Begleitspuren BT-3b (02.01.2027, Edge automatisch, echte Mausklicks, 390 und 1280 px über den Server je 39 Prüfungen,
+über die Datei 38): Start nur mit Akustik; Schnellschalter mit Übernahme des Musters; Akustik mit Pop und E-Gitarre mit
+Boogie zugleich; alle sechs Spuren klingen zusammen, Ausgang unter 1; Streicher über C | C | Am (gleicher Akkord klingt
+durch, gemeinsame Töne bleiben), Solo, Ausschalten beim Spielen, Ende der Folge; Klavier-Begleitarten mit Zahl der
+Anschläge je Hand, Boogie in Moll mit kleiner Terz; Mischpult mit sechs Zeilen; Speichern und Laden; altes Lied ohne
+`spuren` und alte Mischung mit `begleitung`; Griffbrett lässt ein mehrspuriges Lied unverändert; Stile. Weiter grün:
+Stil und Mischpult 52, Schlagzeug 57, Bass 84 und 15 (Erwartungen an die neuen Namen angepasst), `abspielen_pruefen.py`
+29 (neu: fünf Begleitarten statt der Schlagmuster beim Klavier), `hilfe_pruefen.py` 79 lesbar,
+`klang_holen.py --pruefen` 6 Klangsätze. Klang nach Gehör und Speicher am iPad: Test durch Andreas.

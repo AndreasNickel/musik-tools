@@ -184,6 +184,49 @@
     "herkunft": "Versilian Studios: Bass Drum 1, Snare Drum Modern 2 (mit Teppich und Cross-Stick), Hi-Hat Cymbal",
     "herkunftAdresse": "https://github.com/sgossner/VCSL"
    }
+  },
+  {
+   "id": "streicher-sparsam",
+   "instrument": "streicher",
+   "stufe": "sparsam",
+   "ordner": "streicher",
+   "toene": {
+    "48": "C3-b67ccad8.mp3",
+    "50": "D3-ea0d790a.mp3",
+    "52": "E3-95281686.mp3",
+    "55": "G3-811ba694.mp3",
+    "59": "B3-316252ec.mp3",
+    "62": "D4-e0c68ad5.mp3",
+    "65": "F4-804b1582.mp3",
+    "69": "A4-7312be2d.mp3",
+    "72": "C5-1a709173.mp3",
+    "76": "E5-908262fa.mp3",
+    "79": "G5-fd60b62f.mp3"
+   },
+   "bytes": 693077,
+   "schleife": true,
+   "quelle": {
+    "name": "VSCO 2 Community Edition, Versilian Studios (Sam Gossner, Simon Dalzell)",
+    "adresse": "https://github.com/sgossner/VSCO-2-CE",
+    "lizenz": "CC0 1.0 (gemeinfrei)",
+    "lizenzAdresse": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "commit": "52ceb8232052f43e60090dbdccc6eff7d0252ac2",
+    "dateien": {
+     "48": "Strings/Viola Section/susvib/ViolaEns_susvib_C2_v1_1.wav",
+     "50": "Strings/Viola Section/susvib/ViolaEns_susvib_D2_v1_1.wav",
+     "52": "Strings/Viola Section/susvib/ViolaEns_susvib_E2_v1_1.wav",
+     "55": "Strings/Viola Section/susvib/ViolaEns_susvib_G2_v1_1.wav",
+     "59": "Strings/Viola Section/susvib/ViolaEns_susvib_B2_v1_1.wav",
+     "62": "Strings/Viola Section/susvib/ViolaEns_susvib_D3_v1_1.wav",
+     "65": "Strings/Viola Section/susvib/ViolaEns_susvib_F3_v1_1.wav",
+     "69": "Strings/Viola Section/susvib/ViolaEns_susvib_A3_v1_1.wav",
+     "72": "Strings/Viola Section/susvib/ViolaEns_susvib_C4_v1_1.wav",
+     "76": "Strings/Viola Section/susvib/ViolaEns_susvib_E4_v1_1.wav",
+     "79": "Strings/Viola Section/susvib/ViolaEns_susvib_G4_v1_1.wav"
+    },
+    "herkunft": "Versilian Studios, VSCO 2 Community Edition: Viola Section (Bratschen-Gruppe, gehalten mit Vibrato)",
+    "herkunftAdresse": "https://vis.versilstudios.net/vsco-community.html"
+   }
   }
  ]
 }
