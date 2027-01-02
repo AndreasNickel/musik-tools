@@ -176,17 +176,17 @@ erledigte Aufgaben in `ARCHIV.md`.
         Umgesetzt (Claude Code, 02.01.2027, PR #29, `b002dc2`): gemessen (K-Bewertung, erste 0,4 s), die D-Figur lag rund
         1 dB über E, F♯ und A; Ausgleich je Ton der E-Gitarre (`ausgleichDb`, −3,6 bis +2,6 dB), Streuung der Figur über
         sieben Akkorde 0,6 statt 1,2 dB. Die Lage (D3) bleibt als weitere Ursache; Nachhören im PR, Schritt 11 i)
-  - [ ] Test PR #29 Teil 2 (Stile anhören, Schritte 11–14) durch Andreas, läuft (02.01.2027); danach
+  - [x] Test PR #29 Teil 2 (Stile anhören, Schritte 11–14) durch Andreas (02.01.2027, 12:45): passt; danach
         Merge und iPad (Schritt 15)
   - [x] **Änderung zu PR #29 „Zurücksetzen“** (entschieden Andreas, 30.12.2026, 23:23): „Zurücksetzen“ geht auf den
         eigenen Standard; dazu ein zweiter, kleinerer Eintrag **„Grundeinstellung“** (alle Spuren 75 %, M und S aus, Hall
         wenig, Raum wie voreingestellt). Der eigene Standard bleibt dabei erhalten.
         Umgesetzt (Claude Code, 02.01.2027, `b002dc2`), Testschritt 10a; Edge 13 neue Prüfungen, dazu 52, 57, 84 und 15,
         `abspielen_pruefen.py` 27/27, `hilfe_pruefen.py` 79 lesbar. Nebenbei Steckbrief in `pentatonik/README.md` repariert
-  - [ ] Test PR #29 Schritte 10a und 11 i) durch Andreas
+  - [x] Test PR #29 Schritte 10a (1–4) und 11 i) durch Andreas (02.01.2027, 12:45): passt. **Merge freigegeben**
   - [ ] BT-3b Teile, Wiederholungen und Stopps – **Entwurf im Chat begonnen (30.12.2026), Entscheidung durch Andreas
         offen**, siehe „Entwurf BT-3b“ unten; Claude Code nicht beginnen
-- **Nächster Handgriff:** Andreas: Test PR #29 Teil 2 zu Ende, dazu 10a und 11 i); danach Merge (Claude Code)
+- **Nächster Handgriff:** Claude Code: PR #29 mergen (Freigabe Andreas 02.01.2027), Server 8086 beenden; dann Andreas: iPad (Schritt 15)
 - **Wartet auf Andreas:** Test PR #29 (Stil und Mischpult) mit Ton unter `http://localhost:8086/pentatonik/` (Server
   läuft, Branch `mischpult`): Schritte 10a und 11–14 (mit 11 i)
 - **Wo:** BT-1: gemergt (PR #26; Branch `bass` und Ordner `D:\dev\musik-tools-bass` bleiben); BT-2: gemergt (PR #28; Branch
@@ -444,13 +444,14 @@ erledigte Aufgaben in `ARCHIV.md`.
   - [x] **Ergänzung Artikel 14** (Wunsch Andreas, 02.01.2027; Chat hat den Artikel geändert): Tabelle der
         ursprünglichen Grundtöne (Finalis) im Abschnitt 1, neuer Begriff „Finalis“ im Wörterbuch; in die App einbetten.
         Eingebettet (Claude Code, 02.01.2027, PR #30, Branch `artikel-finalis`, Ordner `D:\dev\musik-tools-finalis`); Edge 28/28
-  - [ ] Test PR #30 durch Andreas (Schritte 0–3), Merge, iPad (Schritt 4)
+  - [x] Test PR #30 durch Andreas (02.01.2027, 12:47): passt (zuerst versehentlich die Seite von PR #29 auf 8086
+        geöffnet, kein Befund). **Merge freigegeben**
+  - [ ] Merge PR #30 (Claude Code), Server 8087 beenden; dann iPad (Schritt 4) durch Andreas
   - [ ] Probeeinbau später in einem eigenen kleinen PR (Claude Code, nach der Aufnahme), dann Teil 2 der
         Testanleitung (Schritte 5–8)
-- **Nächster Handgriff:** Andreas: Test PR #30 (Schritte 0–3), danach Merge (Claude Code); Probeaufnahme (ohne Eile), danach Probeeinbau (Claude Code, eigener PR). B-10 in `docs/anforderungen.md` erledigt (Chat, 25.12.2026, neuer Abschnitt 7 „Stand der Umsetzung“);
+- **Nächster Handgriff:** Claude Code: PR #30 mergen (Freigabe Andreas 02.01.2027); Probeaufnahme (ohne Eile), danach Probeeinbau (Claude Code, eigener PR). B-10 in `docs/anforderungen.md` erledigt (Chat, 25.12.2026, neuer Abschnitt 7 „Stand der Umsetzung“);
   Block „Begleitfigur Boogie“ als PR #24 umgesetzt (26.12.2026)
-- **Wartet auf Andreas:** Test PR #30 unter `http://localhost:8087/pentatonik/` (Server läuft, Branch `artikel-finalis`);
-  Probeaufnahme (ohne Eile)
+- **Wartet auf Andreas:** nach dem Merge iPad-Test PR #30 (Schritt 4); Probeaufnahme (ohne Eile)
 - **Pause (Andreas, 23.12.2026, 00:10):** Stand zum Wiedereinstieg – 5a, 5b, 5c gemergt (PR #19, #21, #22),
   13 Artikel eingebettet (Codeblöcke jetzt als Block). Offen: (1) iPad-Test PR #22 (Andreas); (2) Probeaufnahme
   E2, E4, E5 und Probeeinbau als eigener PR (Andreas, dann Claude Code); (3) ~~B-10 in
