@@ -90,6 +90,7 @@
               text-decoration: underline; cursor: pointer; touch-action: manipulation; }
   @media (max-width: 560px) { .mischpult { --mp-spalten: minmax(0, 1.7fr) 30px 30px minmax(56px, 1.5fr) minmax(48px, 1fr); }
     .mp-innen { padding: 0 12px; } .mp-zeile { gap: 4px 6px; } .mp-name { font-size: 13px; } }
+  .mp-zeile.mp-aus .mp-titel { color: var(--muted); }
   .mp-knopf.on { border-color: var(--root); color: var(--root); font-weight: 650; box-shadow: inset 0 0 0 1px var(--root); }
   /* Metronom (Umbau Stufe 4): an/aus, Taktart, Schlaganzeige ● ○ ○ ○ (Gruppenanfänge größer, der laufende Klick gefüllt) */
   .metronom { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
@@ -300,6 +301,7 @@
   .folge-steuer { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
   /* Schlagmuster (Umbau Stufe 5b): Raster wie in Artikel 9, je Klick eine Gruppe (bricht nur zwischen Gruppen um) */
   .folge-muster { display: flex; flex-direction: column; gap: 8px; }
+  .spur-teil { display: flex; flex-direction: column; gap: 8px; }
   .muster-kopf { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
   .muster-kopf .titel { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
   .muster-vorlagen { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -311,10 +313,10 @@
   .bass-takt { display: flex; flex-wrap: wrap; gap: 6px 10px; }
   /* Schlagzeug (BT-2): je Schlag ein Block mit allen Spuren untereinander (bricht als Ganzes um, die Spuren bleiben
      übereinander), vorn die Kürzel; Zählzeiten nur unter der untersten Spur */
-  .groove-raster { gap: 8px 10px; }
+  .groove-raster, .klavier-raster { gap: 8px 10px; }
   .groove-namen, .groove-schlag { display: flex; flex-direction: column; gap: 2px; }
   .groove-namen span { height: 40px; display: flex; align-items: flex-end; padding-bottom: 4px; font-size: 12px; font-weight: 650; color: var(--muted); }
-  .groove-raster .muster-zelle b { font-size: 18px; }
+  .groove-raster .muster-zelle b, .klavier-raster .muster-zelle b { font-size: 18px; }
   .muster-zelle.leise b { color: var(--muted); font-weight: 400; }
   .bass-kopf { margin-top: 6px; }
   .muster-kopf .ctl { flex-direction: row; align-items: center; gap: 6px; }
@@ -5396,8 +5398,9 @@ const TEXTE = {
            intervalle: 'Intervalle', namen: 'Namen', deutsch: 'Deutsch (H, B, Fis…)',
            // Klänge und Urheber (Teilstufe 5a): Namensnennung der Samples, Stand des Ladens
            klaenge: 'Klänge und Urheber',
-           klaengeEinleitung: 'Gitarre, E-Gitarre und Klavier klingen nach Aufnahmen echter Instrumente (Samples). Bis sie geladen sind oder wenn sie fehlen, spielt die App einen selbst erzeugten Klang.',
-           instrument: { gitarre: 'Gitarre (Akustik, Stahlsaiten)', egitarre: 'E-Gitarre', klavier: 'Klavier', bass: 'E-Bass (Bassfiguren im Lied)', schlagzeug: 'Schlagzeug (Grooves im Lied)' },
+           klaengeEinleitung: 'Gitarre, E-Gitarre, Klavier und Streicher klingen nach Aufnahmen echter Instrumente (Samples). Bis sie geladen sind oder wenn sie fehlen, spielt die App einen selbst erzeugten Klang.',
+           instrument: { gitarre: 'Gitarre (Akustik, Stahlsaiten)', egitarre: 'E-Gitarre', klavier: 'Klavier', streicher: 'Streicher (Fläche im Lied)', bass: 'E-Bass (Bassfiguren im Lied)', schlagzeug: 'Schlagzeug (Grooves im Lied)' },
+           klangSpeicher: mb => `Geladene Klänge im Arbeitsspeicher: ${String(mb).replace('.', ',')} MB.`,
            klangStand: { geladen: 'geladen', laedt: 'wird geladen …', geholt: 'heruntergeladen, bereit ab der ersten Berührung', aus: 'noch nicht geladen (selbst erzeugter Klang)', fehlt: 'nicht verfügbar (selbst erzeugter Klang)' },
            klangZeile: (toene, mb) => `${toene} Töne, ${mb} MB`,
            klangZeileKlaenge: (n, mb) => `${n} Klänge, ${mb} MB`,
@@ -5471,15 +5474,16 @@ const TEXTE = {
             taktartAria: 'Taktart des Metronoms', taktartPh: 'z. B. 7/8 (2+2+3)', andere: 'andere …',
             taktartSo: 'Taktart bitte so: „7/8“ oder „7/8 (2+2+3)“ (Zähler 2–15, Notenwert 4 oder 8)',
             liedTakt: t => `Taktart ${t} (Lied)`, tempoZahlAria: 'Tempo als Zahl (40–300), Enter übernimmt', schlagAria: 'Schlaganzeige: ein Kreis je Klick, große Kreise beginnen eine Gruppe',
-            klang: 'Klang', gitarre: 'Gitarre', egitarre: 'E-Gitarre', klavier: 'Klavier', eigenTitel: name => `Eigene Aufnahme „${name}“`, ton: 'Ton an',
+            klang: 'Klang', gitarre: 'Akustik', egitarre: 'E-Gitarre', klavier: 'Klavier', eigenTitel: name => `Eigene Aufnahme „${name}“`, ton: 'Ton an',
             gerade: 'gerade', shuffle: 'Shuffle', swingAria: 'Achtel gerade oder Shuffle',
             swingTitel: 'Shuffle: Achtel lang – kurz wie in einer Triole (das „und“ kommt erst auf dem letzten Drittel des Schlags); gilt für Schlagmuster, Skala, Arpeggio und Metronom (bei x/4)',
             tonTitel: 'Töne abspielen: Punkte antippen, Abspielen',
             mischpult: 'Mischpult', mischpultTitel: 'Mischpult öffnen bzw. schließen: Lautstärke, Stumm, Solo und Hall je Spur' },
   // Mischpult (BT-3a, Auftrag Chat 30.12.2026)
   mischpult: { titel: 'Mischpult', laut: 'Lautstärke', hall: 'Hall',
-               namen: { begleitung: 'Begleitung', bass: 'Bass', schlagzeug: 'Schlagzeug', BD: 'Bassdrum', SD: 'Snare',
+               namen: { akustik: 'Akustik', egitarre: 'E-Gitarre', klavier: 'Klavier', streicher: 'Streicher', bass: 'Bass', schlagzeug: 'Schlagzeug', BD: 'Bassdrum', SD: 'Snare',
                         RS: 'Rimclick', HH: 'Hi-Hat', hall: 'Hall' },
+               ausTitel: name => `${name}: spielt in diesem Lied nicht mit`,
                mTitel: 'M: stumm', sTitel: 'S: solo – nur die gesoloten Spuren sind zu hören (mehrere möglich)',
                mHallTitel: 'M: Hall stumm (alle Spuren trocken)',
                aufklappen: 'Bassdrum, Snare, Rimclick und Hi-Hat einzeln zeigen bzw. verbergen',
@@ -5580,6 +5584,23 @@ const TEXTE = {
            taktZeichen: (nr, n, ta, s, punktiert) => `Takt ${nr}: ${n} Zeichen, ${ta} hat ${s} ${s === 1 ? 'Schlag' : 'Schläge'}${punktiert ? ' (punktierte Viertel)' : ''} – je Schlag ein Akkord oder „.“`,
            taktPunktVorn: nr => `Takt ${nr}: beginnt mit „.“ – zuerst ein Akkord, dann ein Punkt je weiterer Schlag`,
            vermerkFalsch: v => `„${v}“ ist keine Taktart (so: [3/4], [6/8], [7/8 (2+2+3)])`,
+           // Begleitspuren (BT-3b, Auftrag Chat 02.01.2027)
+           spuren: 'Begleitung', spurenAria: 'Begleitspuren: welche Instrumente mitspielen (mehrere möglich)',
+           spurNamen: { akustik: 'Akustik', egitarre: 'E-Gitarre', klavier: 'Klavier', streicher: 'Streicher' },
+           spurTitel: n => `${n}: spielt mit bzw. spielt nicht mit (mehrere möglich)`,
+           spurBearbeiten: 'Spur bearbeiten', spurBearbeitenAria: 'Spur, deren Muster hier zu sehen ist und geändert wird',
+           spurIstAus: ' (aus)', spurHinweisAus: n => `${n} spielt gerade nicht mit: oben bei „Begleitung“ einschalten.`,
+           klavier: 'Klavier',
+           klavierArten: { gehalten: ['Gehalten', 'Je Akkord ein Anschlag, der bis zum nächsten klingt'],
+                           viertel: ['Viertel', 'Rechte Hand auf jedem Schlag, linke Hand Grundton auf 1 und 3'],
+                           achtel: ['Achtel', 'Rechte Hand in Achteln, linke Hand Grundton auf 1 und 3'],
+                           arpeggio: ['Arpeggio', 'Die Töne des Akkords nacheinander auf und ab, linke Hand Grundton auf 1'],
+                           boogie: ['Boogie', 'Linke Hand läuft in Achteln 1 3 5 6 ♭7 6 5 3, rechte Hand kurz auf 2 und 4'] },
+           klavierHand: { R: 'rechte Hand', L: 'linke Hand' },
+           klavierGehalten: 'Je Akkord ein Anschlag mit beiden Händen, der bis zum nächsten klingt.',
+           klavierLegende: 'R rechte Hand: ● Akkord, • Akkord kurz, Zahl ein Ton des Akkords von unten gezählt · L linke Hand: 1 Grundton, sonst Stufen wie beim Bass · – Pause · > betont',
+           klavierRasterAria: name => `Begleitart des Klaviers: ${name}`,
+           streicherText: 'Die Streicher halten jeden Akkord bis zum nächsten, in mittlerer Lage und weich überblendet. Einzustellen gibt es hier nichts; Lautstärke und Hall stehen im Mischpult.',
            // Schlagmuster (Umbau Stufe 5b): Vorlagen [Knopf, Titel]
            muster: 'Schlagmuster',
            musterVorlagen: { einzeln: ['Ein Anschlag', 'Ohne Muster: ein Anschlag je Akkord, auf seinem Schlag'],
@@ -5596,7 +5617,7 @@ const TEXTE = {
                              // BT-3a: für den Stil „Country“
                              country: ['Country', 'Boom-Chick: auf 1 und 3 die tiefen Saiten, auf 2 und 4 die hohen'] },
            // Stil (BT-3a): setzt Schlagmuster bzw. Begleitfigur, Bass und Groove zugleich [Name, Titel]
-           stil: 'Stil', stilAria: 'Stil: wählt Schlagmuster, Begleitfigur, Bass und Schlagzeug zusammen (die Mischung bleibt)',
+           stil: 'Stil', stilAria: 'Stil: wählt Schlagmuster bzw. Begleitfigur der Gitarren, Begleitart des Klaviers, Bass und Schlagzeug zusammen (die Mischung bleibt)',
            stilWaehlen: '– wählen –', stilEigen: 'eigene Auswahl',
            stilVorlagen: { pop: ['Pop', 'Schlagmuster Pop, Bass Grundton und Quinte, Groove Pop'],
                            rock: ['Rock', 'Schlagmuster Rock, Bass Grundton in Achteln, Groove Rock'],
@@ -5606,7 +5627,7 @@ const TEXTE = {
                            funk: ['Funk', 'Schlagmuster Funk, Bass in Sechzehnteln mit Oktave, Groove Funk'],
                            walzer: ['Walzer (3/4)', 'Schlagmuster Walzer, Bass Grundton und Quinte im 3/4-Takt, Groove Walzer'],
                            country: ['Country', 'Schlagmuster Country (Boom-Chick), Wechselbass in Halben, Groove Two-Beat'],
-                           ballade: ['Ballade', 'Schlagmuster Viertel, Bass Grundton und Quinte in Halben, Groove Ballade'] },
+                           ballade: ['Ballade', 'Schlagmuster Viertel, Bass Grundton und Quinte in Halben, Groove Ballade, dazu Streicher'] },
            figur: 'Begleitfigur',
            // Bassfiguren (Backing Tracks, Teilstufe BT-1)
            bass: 'Bass',
@@ -5713,8 +5734,8 @@ const TEXTE = {
            musterLeer: 'Bitte mindestens einen Anschlag eingeben (z. B. D DU UDU).',
            tief: 'tief', hoch: 'hoch',
            // Lied speichern (Befund 2 zu PR #26): direkt unter dem Feld „Akkorde“, speichert alles
-           liedSpeichern: 'Lied speichern', liedUmfang: 'Akkorde, Tonart, Taktart, Kapo, Tempo, Schlagmuster, Begleitfigur und Bass',
-           liedSpeichernTitel: 'Gespeichert wird das ganze Lied: Akkorde, Tonart, Taktart, Kapo, Tempo, Schlagmuster, Begleitfigur und Bass',
+           liedSpeichern: 'Lied speichern', liedUmfang: 'Akkorde, Tonart, Taktart, Kapo, Tempo, Begleitspuren mit ihren Mustern, Bass, Schlagzeug und Mischung',
+           liedSpeichernTitel: 'Gespeichert wird das ganze Lied: Akkorde, Tonart, Taktart, Kapo, Tempo, Begleitspuren mit ihren Mustern, Bass, Schlagzeug und Mischung',
            name: 'Name', namePh: 'z. B. Blues in A', nameAria: 'Name des Lieds', speichern: 'Speichern',
            gespeichert: 'Gespeicherte Lieder', listeAria: 'gespeicherte Lieder', keine: '(noch keine)', laden: 'Laden',
            umbenennen: 'Umbenennen', loeschen: 'Löschen', nichtErkannt: 'Nicht erkannt: ', unerkannt: 'Name nicht erkannt',
@@ -8041,7 +8062,7 @@ function klavierPufferFuer(ctx, midi) {
   return (klavierPuffer[midi] = { buf, rate: 1 });
 }
 // ================= Mischpult (Ausgang, BT-3a) =================
-// Jeder Klang läuft über einen Kanal: begleitung (Gitarre, E-Gitarre, Klavier, eigener Klang, Dämpfgeräusch), bass,
+// Jeder Klang läuft über einen Kanal: je Begleitspur einer (akustik, egitarre, klavier, streicher; BT-3b), bass,
 // schlagzeug (darin je Trommel BD, SD, RS, HH; die offene Hi-Hat über HH), metronom (eigenständig, nicht im
 // Mischpult). Alle Kanäle gehen in gesamt, das in einen Begrenzer (kein Übersteuern, wenn viel zusammenfällt), danach
 // eine weiche Kappe (bis 0,9 unverändert, darüber sanft auf höchstens 1: fängt die kurzen Spitzen ab, die der
@@ -8053,25 +8074,42 @@ function klavierPufferFuer(ctx, midi) {
 // Besetzung knapp unter 1; Schlagzeug kurz vor dem Übersteuern, Begleitung, Bass und Metronom 6 dB darunter, Andreas
 // 29.12.2026) und die Mischung (Regler 0–1, Start 0,75 = genau der Abgleich, 1 = +6 dB; Auftrag BT-3a: Platz nach
 // oben und unten). Was dann zu laut wird, fängt der Begrenzer ab.
-const MISCHPULT_KANAELE = { begleitung: 'gesamt', bass: 'gesamt', schlagzeug: 'gesamt', metronom: 'gesamt',
+// Begleitspuren (BT-3b, Auftrag Chat 02.01.2027): die Instrumente, die im Lied nebeneinander spielen können. Als Liste,
+// damit später weitere Spuren derselben Art dazukommen können (z. B. { id: 'egitarre2', art: 'egitarre', … }); heute je
+// Art eine. id: Name der Spur (Kanal im Mischpult, Lied), art: wie gespielt wird (Gitarren: Schlagmuster bzw.
+// Begleitfigur, Klavier: Begleitart, Streicher: Fläche), klang: Eintrag in INSTRUMENTE (Gitarren und Klavier wahlweise
+// eine eigene Aufnahme eigen-…). Der Zustand im Lied (an, Muster) steht in Akkordfolge (z.spuren)
+const BEGLEITSPUREN = [
+  { id: 'akustik', art: 'gitarre', klang: 'gitarre' },
+  { id: 'egitarre', art: 'egitarre', klang: 'egitarre' },
+  { id: 'klavier', art: 'klavier', klang: 'klavier' },
+  { id: 'streicher', art: 'streicher', klang: 'streicher' }
+];
+const SPUR_IDS = BEGLEITSPUREN.map(s => s.id);
+// Kanal für Töne außerhalb des Lieds (Akkord, Skala, Griffbrett): der der Spur gleicher Art
+const wegFuer = art => (BEGLEITSPUREN.find(s => s.art === art) || BEGLEITSPUREN[0]).id;
+const MISCHPULT_KANAELE = { ...Object.fromEntries(SPUR_IDS.map(id => [id, 'gesamt'])), bass: 'gesamt', schlagzeug: 'gesamt', metronom: 'gesamt',
                             BD: 'schlagzeug', SD: 'schlagzeug', RS: 'schlagzeug', HH: 'schlagzeug' };
-const MISCHPULT_SPUREN = ['begleitung', 'bass', 'schlagzeug'];   // Zeilen des Mischpults (später z. B. Streicher)
+const MISCHPULT_SPUREN = [...SPUR_IDS, 'bass', 'schlagzeug'];   // Zeilen des Mischpults
 const MISCHPULT_TROMMELN = ['BD', 'SD', 'RS', 'HH'];             // Zeilen unter „Schlagzeug“ (aufklappbar)
-const MISCHPULT_ABGLEICH = { gesamt: 0.8, begleitung: 0.5, bass: 0.5, metronom: 0.5, schlagzeug: 1, BD: 1, SD: 1, RS: 1, HH: 1, hall: 1 };
+const MISCHPULT_ABGLEICH = { gesamt: 0.8, ...Object.fromEntries(SPUR_IDS.map(id => [id, 0.5])), bass: 0.5, metronom: 0.5, schlagzeug: 1, BD: 1, SD: 1, RS: 1, HH: 1, hall: 1 };
 const HALL_RAEUME = { zimmer: 0.5, studio: 1.2, saal: 2.5 };     // Nachhall in Sekunden
 const REGLER_START = 0.75;
-// Grundeinstellung: alle Regler 0,75; wenig Hall (Begleitung etwas mehr, Bass fast trocken), Raum „Studio“
+// Grundeinstellung: alle Regler 0,75; wenig Hall (Begleitspuren etwas mehr, Streicher am meisten, Bass fast trocken),
+// Raum „Studio“
 function mischungGrund() {
   const zeile = hall => ({ laut: REGLER_START, hall, m: false, s: false });
-  return { spuren: { begleitung: zeile(0.2), bass: zeile(0.05), schlagzeug: zeile(0.15), BD: zeile(0), SD: zeile(0), RS: zeile(0), HH: zeile(0) },
+  return { spuren: { ...Object.fromEntries(SPUR_IDS.map(id => [id, zeile(id === 'streicher' ? 0.3 : 0.2)])), bass: zeile(0.05), schlagzeug: zeile(0.15), BD: zeile(0), SD: zeile(0), RS: zeile(0), HH: zeile(0) },
            hall: { laut: REGLER_START, m: false, raum: 'studio', nachhall: HALL_RAEUME.studio } };
 }
 // Mischung aus dem Speicher bzw. einem Lied: Form prüfen, Fehlendes aus der Grundeinstellung
 function mischungOk(m) {
   const g = mischungGrund(), zahl = (x, rueck, min = 0, max = 1) => typeof x === 'number' && x >= min && x <= max ? x : rueck;
   if (!m || typeof m !== 'object') return g;
+  // Mischungen von vor BT-3b haben eine gemeinsame Zeile „begleitung“: Sie gilt für Gitarren und Klavier
+  const vorher = n => SPUR_IDS.includes(n) && n !== 'streicher' ? m.spuren.begleitung : undefined;
   Object.keys(g.spuren).forEach(n => {
-    const x = m.spuren && m.spuren[n], r = g.spuren[n];
+    const x = m.spuren && (m.spuren[n] || vorher(n)), r = g.spuren[n];
     if (x && typeof x === 'object') g.spuren[n] = { laut: zahl(x.laut, r.laut), hall: zahl(x.hall, r.hall), m: x.m === true, s: x.s === true };
   });
   const h = m.hall;
@@ -8182,19 +8220,21 @@ function liedLaeuftMischung(an) { if (mischpult.liedLaeuft !== an) { mischpult.l
 
 // ================= Instrument (Weiche „Klang“) =================
 // Ein Instrument hat:
-//   spiele(midi, wann, laut, dauer) – einen Ton spielen: wann in Sekunden ab jetzt, laut als Verstärkung (0–1,
+//   spiele(midi, wann, laut, dauer, weg) – weg: Kanal im Mischpult (ohne: der des Instruments); einen Ton spielen: wann in Sekunden ab jetzt, laut als Verstärkung (0–1,
 //     üblich 0,26–0,32), dauer in Sekunden oder null (ausklingen lassen). Liefert einen Ton mit stopp() oder
 //     null (kein Ton möglich). Die heutigen Klänge klingen immer aus und übergehen die Dauer.
 //   anschlag(n) – wie ein Akkord aus n Tönen angeschlagen wird: je Ton { wann, laut }.
-// Ausgewählt nach „Gitarre | E-Gitarre | Klavier“ (state.klang).
+// Ausgewählt nach „Akustik | E-Gitarre | Klavier“ (state.klang), im Lied je Begleitspur (Spur.klang).
 // Ein Ton aus einem Puffer; ab: Startpunkt im Puffer (Sekunden, Stille am Anfang übersprungen). stopp() blendet
 // in wenigen Millisekunden aus (kein Knacken), stopp(wann) erst zu diesem Zeitpunkt (Sekunden ab jetzt wie beim
 // Start; Dämpfen beim Schlagmuster), weich: Zeitkonstante des Ausblendens. quelle: 'sample' oder 'synth' (für Tests)
-function pufferTon(ctx, { buf, rate, ab = 0 }, wann, laut, quelle = 'synth', weg = 'begleitung') {
+// weg: Kanal im Mischpult; weichAn (Streicher): Zeitkonstante des Einblendens, der Puffer läuft dann als Schleife
+function pufferTon(ctx, { buf, rate, ab = 0 }, wann, laut, quelle = 'synth', weg = SPUR_IDS[0], weichAn = 0) {
   const q = ctx.createBufferSource(), g = ctx.createGain();
-  q.buffer = buf; q.playbackRate.value = rate; g.gain.value = laut;
+  q.buffer = buf; q.playbackRate.value = rate; g.gain.value = weichAn ? 0 : laut;
   q.connect(g); g.connect(kanal(ctx, weg));
   const start = ctx.currentTime + 0.02 + wann;
+  if (weichAn) { q.loop = true; g.gain.setValueAtTime(0, start); g.gain.setTargetAtTime(laut, start, weichAn); }
   q.start(start, ab);
   return { quelle, start, stopp(wann = null, weich = 0.012) {
     const t = wann === null ? ctx.currentTime : Math.max(start, ctx.currentTime + 0.02 + wann);
@@ -8218,6 +8258,9 @@ function pufferTon(ctx, { buf, rate, ab = 0 }, wann, laut, quelle = 'synth', weg
 const KLANG_DATEN = 'klang/klangsaetze.json';
 const KLANG_STUFE = 'sparsam';                    // später Einstellung „Klangqualität: sparsam | hoch“
 const KLANG_DAUER = { gitarre: 3.2, egitarre: 3.2, klavier: 4, bass: 2.6, schlagzeug: 1.6 };
+// Sätze mit schleife: true (Streicher, BT-3b): statt auszuklingen läuft der Ton als Schleife, SCHLEIFE Sekunden lang,
+// die letzte Überblendung SCHLEIFE_BLENDE Sekunden; auf gleiche mittlere Lautstärke gebracht statt auf gleiche Spitze
+const SCHLEIFE = 4, SCHLEIFE_BLENDE = 1, SCHLEIFE_RMS = 0.1;
 const samples = { saetze: null, fehler: false, toene: {} };   // toene[satzId][midi] = { buf, rate: 1, ab } | 'laedt' | 'geholt' | 'fehlt'
 async function ladeKlangsaetze() {
   try {
@@ -8229,6 +8272,7 @@ async function ladeKlangsaetze() {
   eigeneKlaenge();
   zeigeKlaenge();
   ladeSatz(state.klang);
+  Akkordfolge.spurenAn().forEach(s => ladeSatz(s.klang));   // eingeschaltete Begleitspuren (BT-3b) gleich mitladen
   if (Akkordfolge.bass()) ladeSatz('bass');      // Bassfigur gewählt: Bass-Töne gleich mitladen
   if (Akkordfolge.groove()) ladeSatz('schlagzeug');   // Groove gewählt (BT-2): Schlagzeug gleich mitladen
 }
@@ -8250,7 +8294,12 @@ function eigeneKlaenge() {
     }
   });
   if (!INSTRUMENTE[state.klang]) state.klang = 'gitarre';
-  syncSeg('klang', state.klang);
+  zeigeKlangwahl();
+}
+// Fußleiste: im Lied die Spuren, die spielen (auch mehrere), sonst der Klang für Griffbrett und Akkord
+function zeigeKlangwahl() {
+  const an = state.tab === 'lied' ? Akkordfolge.spurenAn().map(s => s.klang) : [state.klang];
+  document.querySelectorAll('#klang button').forEach(b => b.classList.toggle('on', an.includes(b.dataset.v)));
 }
 // wie ein mitgeliefertes Instrument gespielt wird (Versatz, Ausklingen): bei eigenen dessen art
 const artVon = klang => (INSTRUMENTE[klang] && INSTRUMENTE[klang].art) || klang;
@@ -8277,7 +8326,7 @@ function entpacke() {
   Object.entries(rohDaten).forEach(([id, roh]) => Object.keys(roh).forEach(midi => {
     const b = roh[midi]; delete roh[midi];
     const satz = samples.saetze.find(x => x.id === id), fertig = buf => {
-      samples.toene[id][midi] = buf ? kuerzeSample(audioCtx, buf, KLANG_DAUER[satz.art || satz.instrument] || 3, (satz.ausgleichDb || {})[midi]) : 'fehlt';
+      samples.toene[id][midi] = buf && satz.schleife ? schleifenSample(audioCtx, buf) : buf ? kuerzeSample(audioCtx, buf, KLANG_DAUER[satz.art || satz.instrument] || 3, (satz.ausgleichDb || {})[midi]) : 'fehlt';
       zeigeKlaenge();
     };
     // Safari kennt nur die Form mit Rückruf
@@ -8304,6 +8353,32 @@ function kuerzeSample(ctx, buf, dauer, ausgleichDb = 0) {
   neu.copyToChannel ? neu.copyToChannel(y, 0) : neu.getChannelData(0).set(y);
   return { buf: neu, rate: 1, ab: 0 };
 }
+// Schleife ohne hörbare Naht: L Sekunden, deren Anfang mit dem überblendet ist, was hinter dem Ende folgt (gleiche
+// Leistung: sin/cos). MP3 stellt am Anfang und Ende etwas Stille bereit; die äußeren 50 ms bleiben darum weg
+function schleifenSample(ctx, buf) {
+  const sr = buf.sampleRate, x = buf.getChannelData(0), rand = Math.floor(sr * 0.05);
+  const B = Math.floor(sr * SCHLEIFE_BLENDE), L = Math.min(Math.floor(sr * SCHLEIFE), x.length - 2 * rand - B);
+  if (L <= B) return 'fehlt';
+  const y = new Float32Array(L);
+  let q = 0;
+  for (let i = 0; i < L; i++) {
+    const w = i / B * Math.PI / 2;
+    y[i] = i < B ? x[rand + i] * Math.sin(w) + x[rand + L + i] * Math.cos(w) : x[rand + i];
+    q += y[i] * y[i];
+  }
+  const f = q > 0 ? SCHLEIFE_RMS / Math.sqrt(q / L) : 0;
+  if (!f) return 'fehlt';
+  for (let i = 0; i < L; i++) y[i] *= f;
+  const neu = ctx.createBuffer(1, L, sr);
+  neu.copyToChannel ? neu.copyToChannel(y, 0) : neu.getChannelData(0).set(y);
+  return { buf: neu, rate: 1, ab: 0 };
+}
+// Speicher der ausgepackten Klänge in MB (32 Bit je Abtastwert), je Satz und zusammen (Messung BT-3b, auch am iPad)
+function klangSpeicher() {
+  const je = {};
+  Object.entries(samples.toene).forEach(([id, t]) => { je[id] = +(Object.values(t).reduce((n, x) => n + (x && x.buf ? x.buf.length * 4 : 0), 0) / 1e6).toFixed(1); });
+  return { je, mb: +Object.values(je).reduce((a, b) => a + b, 0).toFixed(1) };
+}
 // nächstgelegener geladener Ton des Satzes; null, wenn keiner (oder der nächste noch lädt): Rückfall
 function samplePuffer(instr, midi) {
   const satz = satzFuer(instr), t = satz && samples.toene[satz.id];
@@ -8322,7 +8397,7 @@ function zeigeKlaenge() {
   if (samples.fehler) { box.innerHTML = `<p>${esc(E.klaengeEinleitung)}</p><p class="muted">${esc(E.klangOhne)}</p>`; return; }
   const eigene = eigeneSaetze();
   box.innerHTML = `<p>${esc(E.klaengeEinleitung)}${eigene.length ? ' ' + esc(E.klaengeEigen) : ''}</p>`
-    + [...KLAENGE_FEST, 'bass', 'schlagzeug', ...eigene.map(x => x.instrument)].map(instr => {
+    + [...KLAENGE_FEST, 'streicher', 'bass', 'schlagzeug', ...eigene.map(x => x.instrument)].map(instr => {
     const satz = satzFuer(instr);
     if (!satz) return '';
     const t = Object.values(samples.toene[satz.id] || {});
@@ -8338,16 +8413,15 @@ function zeigeKlaenge() {
       + `<li>${esc(E.klangQuelle)}: ${link(q.name, q.adresse)}</li>`
       + `<li>${esc(E.klangHerkunft)}: ${link(q.herkunft, q.herkunftAdresse)}</li>`
       + `<li>${esc(E.klangLizenz)}: ${link(q.lizenz, q.lizenzAdresse)}</li></ul>`;
-  }).join('');
+  }).join('') + (mb => mb ? `<p class="muted klang-speicher">${esc(E.klangSpeicher(mb))}</p>` : '')(klangSpeicher().mb);
 }
 
 // Instrument mit Samples und Rückfall (selbst erzeugter Klang); laut: Ausgleich zwischen Sample und Rückfall
 function mitSamples(instr, rueckfall, lautSample, lautSynth) {
-  return (midi, wann, laut) => {
+  return (midi, wann, laut, dauer = null, weg = instr === 'bass' ? 'bass' : wegFuer(artVon(instr))) => {
     const ctx = audio();
     if (!ctx) return null;
     const s = samplePuffer(instr, midi);
-    const weg = instr === 'bass' ? 'bass' : 'begleitung';
     return s ? pufferTon(ctx, s, wann, laut * lautSample, 'sample', weg) : pufferTon(ctx, rueckfall(ctx, midi), wann, laut * lautSynth, 'synth', weg);
   };
 }
@@ -8372,26 +8446,61 @@ const INSTRUMENTE = {
 // E-Bass (Backing Tracks, Teilstufe BT-1): spielt nur die Bassfiguren der Folge (bassSchlag), kein Knopf in der
 // Fußleiste; Rückfall wie die Gitarre (Saite, selbst erzeugt)
 INSTRUMENTE.bass = { spiele: mitSamples('bass', saitenPuffer, 0.9, 1), anschlag: n => Array.from({ length: n }, () => ({ wann: 0, laut: 0.3 })) };
+// Streicher (BT-3b): gehaltene Fläche, nur im Lied (kein Knopf in der Fußleiste). Der Ton läuft als Schleife, bis er
+// gestoppt wird; weich ein- und ausgeblendet. Rückfall: selbst erzeugter Flächenklang
+INSTRUMENTE.streicher = {
+  art: 'streicher',
+  spiele(midi, wann, laut, dauer = null, weg = 'streicher') {
+    const ctx = audio();
+    if (!ctx) return null;
+    const s = samplePuffer('streicher', midi);
+    return pufferTon(ctx, s || flaechenPuffer(ctx, midi), wann, laut, s ? 'sample' : 'synth', weg, STREICHER_EIN);
+  },
+  anschlag: n => Array.from({ length: n }, () => ({ wann: 0, laut: STREICHER_LAUT / Math.sqrt(n) }))
+};
+const STREICHER_EIN = 0.09, STREICHER_AUS = 0.14;      // Zeitkonstanten: nach rund 0,25 s da, nach rund 0,4 s weg
+const STREICHER_LAUT = 0.55;                           // je Akkord zusammen; gemessen rund 4 dB unter der Akustik (Pop), nach Gehör ändern
+// Fläche ohne Samples: drei leicht verstimmte Stimmen mit abfallenden Teiltönen; alle Frequenzen auf 0,5 Hz gerundet,
+// damit der Puffer von 2 s nahtlos läuft
+const flaechen = {};
+function flaechenPuffer(ctx, midi) {
+  if (flaechen[midi]) return flaechen[midi];
+  const sr = ctx.sampleRate, len = sr * 2, y = new Float32Array(len), f0 = 440 * Math.pow(2, (midi - 69) / 12);
+  for (const d of [-0.003, 0, 0.0035]) for (let n = 1; n <= 10 && n * f0 < 5000; n++) {
+    const w = 2 * Math.PI * Math.round(n * f0 * (1 + d) * 2) / 2 / sr, a = Math.pow(n, -1.4), ph = Math.random() * 6.28;
+    let c = Math.cos(ph), sn = Math.sin(ph);
+    const cw = Math.cos(w), sw = Math.sin(w);
+    for (let i = 0; i < len; i++) { y[i] += a * sn; const c2 = c * cw - sn * sw; sn = sn * cw + c * sw; c = c2; }
+  }
+  let q = 0;
+  for (let i = 0; i < len; i++) q += y[i] * y[i];
+  const f = SCHLEIFE_RMS / Math.sqrt(q / len);
+  for (let i = 0; i < len; i++) y[i] *= f;
+  const buf = ctx.createBuffer(1, len, sr);
+  buf.copyToChannel ? buf.copyToChannel(y, 0) : buf.getChannelData(0).set(y);
+  return (flaechen[midi] = { buf, rate: 1 });
+}
 // eigener Klang (Teilstufe 5c): Samples des eigenen Satzes, sonst wie das Instrument, nach dem er gespielt wird
 const LAUT_SAMPLE = { gitarre: [0.8, 1], egitarre: [0.85, 1], klavier: [0.8, 0.85] };
 function eigenesInstrument(id, art) {
   return { art, spiele: mitSamples(id, art === 'klavier' ? klavierPufferFuer : saitenPuffer, ...LAUT_SAMPLE[art]),
            anschlag: INSTRUMENTE[art].anschlag };
 }
-const instrument = () => INSTRUMENTE[state.klang] || INSTRUMENTE.gitarre;
+// Instrument: im Lied das der Begleitspur, sonst das der Fußleiste
+const instrument = (spur = null) => spur ? INSTRUMENTE[spur.klang] || INSTRUMENTE[spur.art] : INSTRUMENTE[state.klang] || INSTRUMENTE.gitarre;
 
 // Einen Ton zum Zeitpunkt „wann“ (Sekunden ab jetzt) auf dem gewählten Instrument spielen; leuchtet auf dem
 // Griffbrett zur selben Zeit mit. s/f: Saite und Bund des Punkts; fehlen sie, leuchten alle Punkte mit genau
-// dieser Tonhöhe. Während einer Folge merkt sich „wiedergabe“ Ton und Zeitgeber, damit stoppe() alles anhält
-function ton(midi, wann = 0, s = null, f = null, laut = 0.32, dauer = null) {
+// dieser Tonhöhe. spur: Begleitspur des Lieds (ihr Klang und ihr Kanal), leuchtet: auf dem Griffbrett zeigen. Während einer Folge merkt sich „wiedergabe“ Ton und Zeitgeber, damit stoppe() alles anhält
+function ton(midi, wann = 0, s = null, f = null, laut = 0.32, dauer = null, spur = null, leuchtet = true) {
   if (!Number.isFinite(wann)) wann = 0;   // Absicherung: etwas anderes als eine Zahl (z. B. ein Klick-Ereignis) heißt „sofort“
-  const eintrag = { midi, t: +wann.toFixed(3), s, f, klang: state.klang, a: audioCtx ? +(audioCtx.currentTime + 0.02 + wann).toFixed(4) : null };
+  const eintrag = { midi, t: +wann.toFixed(3), s, f, klang: spur ? spur.klang : state.klang, ...(spur ? { spur: spur.id } : {}), a: audioCtx ? +(audioCtx.currentTime + 0.02 + wann).toFixed(4) : null };
   tonProtokoll.push(eintrag);
   if (tonProtokoll.length > 300) tonProtokoll.shift();
-  const klang = instrument().spiele(midi, wann, laut, dauer);
+  const klang = instrument(spur).spiele(midi, wann, laut, dauer, spur ? spur.id : undefined);
   eintrag.quelle = klang ? klang.quelle : null;
   if (klang && dauer) klang.stopp(wann + dauer, 0.01);   // kurz (gedämpfter Anschlag)
-  const timer = setTimeout(() => leuchte(midi, s, f), Math.max(0, wann * 1000));
+  const timer = leuchtet ? setTimeout(() => leuchte(midi, s, f), Math.max(0, wann * 1000)) : 0;
   if (wiedergabe) wiedergabe.timer.push(timer);
   if (klang && wiedergabe) wiedergabe.quellen.push(klang);
   return klang;
@@ -8744,17 +8853,19 @@ const GROOVES = [
 ];
 // Stile (BT-3a): ein Stil wählt Schlagmuster bzw. Begleitfigur, Bass (Töne, Rhythmus) und Groove zugleich und stellt
 // gerade/Shuffle; die Mischung bleibt. rhythmus fehlt bei festen Figuren (der Rhythmus ruht). Danach lässt sich jedes
-// einzeln ändern; die Liste „Stil“ zeigt den Stil, solange alles zu ihm passt, sonst „eigene Auswahl“
+// einzeln ändern; die Liste „Stil“ zeigt den Stil, solange alles zu ihm passt, sonst „eigene Auswahl“.
+// BT-3b: muster gilt für alle Gitarren, klavier ist die Begleitart des Klaviers; eingeschaltet bleibt, was spielt (ist
+// nichts an: die Akustik), die Streicher schaltet der Stil ein (streicher: true) bzw. aus
 const STILE = [
-  { id: 'pop', muster: 'pop', toene: 'pop', groove: 'pop' },
-  { id: 'rock', muster: 'rock', toene: 'grundton', rhythmus: 'achtel', groove: 'rock' },
-  { id: 'rocknroll', muster: 'boogie56', toene: 'boogieA', rhythmus: 'achtel', groove: 'rocknroll' },
-  { id: 'bluesShuffle', muster: 'boogie5676', toene: 'boogieB', rhythmus: 'achtel', groove: 'rock', shuffle: true },
-  { id: 'reggae', muster: 'reggae', toene: 'reggae', groove: 'reggae' },
-  { id: 'funk', muster: 'funk', toene: 'funk', groove: 'funk' },
-  { id: 'walzer', muster: 'walzer', toene: 'walzer', groove: 'walzer' },
-  { id: 'country', muster: 'country', toene: 'wechsel', rhythmus: 'halbe', groove: 'country' },
-  { id: 'ballade', muster: 'viertel', toene: 'ballade', groove: 'ballade' }
+  { id: 'pop', muster: 'pop', toene: 'pop', groove: 'pop', klavier: 'viertel' },
+  { id: 'rock', muster: 'rock', toene: 'grundton', rhythmus: 'achtel', groove: 'rock', klavier: 'achtel' },
+  { id: 'rocknroll', muster: 'boogie56', toene: 'boogieA', rhythmus: 'achtel', groove: 'rocknroll', klavier: 'boogie' },
+  { id: 'bluesShuffle', muster: 'boogie5676', toene: 'boogieB', rhythmus: 'achtel', groove: 'rock', shuffle: true, klavier: 'boogie' },
+  { id: 'reggae', muster: 'reggae', toene: 'reggae', groove: 'reggae', klavier: 'gehalten' },
+  { id: 'funk', muster: 'funk', toene: 'funk', groove: 'funk', klavier: 'achtel' },
+  { id: 'walzer', muster: 'walzer', toene: 'walzer', groove: 'walzer', klavier: 'viertel' },
+  { id: 'country', muster: 'country', toene: 'wechsel', rhythmus: 'halbe', groove: 'country', klavier: 'viertel' },
+  { id: 'ballade', muster: 'viertel', toene: 'ballade', groove: 'ballade', klavier: 'arpeggio', streicher: true }
 ];
 // Text → { zellen: [{ art 'S' (mindestens ein Schlag) | '-', spuren: { HH: { art 'x'|'g'|'o', betont } … } }], jeKlick,
 // felder, taktart, groove: true, spuren: [benutzte Spuren in Rasterfolge] } oder { fehler }
@@ -8855,34 +8966,37 @@ const zellAnteil = (j, k, swing) => !swing || k < 2 ? j / k : Math.floor(j / 2) 
 // Anschlag eines Felds mit dem aktuellen Griff (akkordToene). Abschlag von tief nach hoch, Aufschlag von hoch nach tief
 // (nur die oberen vier Saiten), leicht versetzt (Gitarre), betont lauter, x kurz und leise mit einem Geräusch.
 // Ein neuer Anschlag dämpft auf derselben Saite den alten (klingend: je Saite bzw. Tonhöhe die letzte Quelle);
-// x dämpft alles (die Greifhand liegt auf den Saiten). zd: Dauer eines Felds in Sekunden (begrenzt den Versatz)
+// x dämpft alles auf dieser Gitarre (die Greifhand liegt auf den Saiten). Jede Begleitspur (BT-3b) hat ihre eigenen
+// klingenden Töne: klingend = Spur-id → Map(Saite bzw. Tonhöhe → Quelle). zd: Dauer eines Felds in Sekunden (begrenzt den Versatz)
 const klingend = new Map();
-const schlagProtokoll = [];                       // die letzten Anschläge { art, betont, saiten, t (Audiozeit), midi } (für Tests)
+const klingendVon = spur => { if (!klingend.has(spur.id)) klingend.set(spur.id, new Map()); return klingend.get(spur.id); };
+const AKUSTIK = { ...BEGLEITSPUREN[0] };          // Spur, wenn keine angegeben ist
+const schlagProtokoll = [];                       // die letzten Anschläge { spur, art, betont, saiten, t (Audiozeit), midi } (für Tests)
 const SCHLAG_VERSATZ = { gitarre: 0.014, egitarre: 0.012, klavier: 0 };
-function schlage(zelle, wann = 0, zd = 0.25) {
+function schlage(zelle, wann = 0, zd = 0.25, spur = AKUSTIK) {
   if (!state.ton || !zelle || zelle.art === '-') return;
-  if (zelle.figur) return figurSchlag(zelle, wann, zd);
-  const alle = folgeToene();         // nur die Folge schlägt Muster an
+  if (zelle.figur) return figurSchlag(zelle, wann, zd, spur);
+  const alle = folgeToene(), klingt = klingendVon(spur);   // nur die Folge schlägt Muster an
   if (!alle.length) return;
   const n = alle.length;
   let t = zelle.saiten === 't' ? alle.slice(0, Math.min(3, Math.max(1, n - 3)))
     : zelle.saiten === 'h' ? alle.slice(n - Math.min(3, Math.max(1, n - 1)))
     : zelle.art === 'U' ? alle.slice(Math.max(0, n - 4)) : alle;
   if (zelle.art === 'U' || zelle.richtung === 'U') t = t.slice().reverse();
-  const basis = instrument().anschlag(t.length);
+  const basis = instrument(spur).anschlag(t.length);
   const faktor = (zelle.art === 'U' ? 0.7 : zelle.art === 'x' ? 0.55 : 0.9) * (zelle.betont ? 1.5 : 1);
-  const versatz = Math.min(SCHLAG_VERSATZ[artVon(state.klang)] ?? 0.012, zd * 0.4 / Math.max(1, t.length));
+  const versatz = Math.min(SCHLAG_VERSATZ[artVon(spur.klang)] ?? 0.012, zd * 0.4 / Math.max(1, t.length));
   const ctx = audio();
-  if (zelle.art === 'x') { klingend.forEach(q => q.stopp(wann, 0.006)); klingend.clear(); if (ctx) daempfGeraeusch(ctx, wann, zelle.betont); }
-  schlagProtokoll.push({ art: zelle.art, betont: !!zelle.betont, saiten: zelle.saiten || '', richtung: zelle.art === 'U' || zelle.richtung === 'U' ? 'U' : 'D',
+  if (zelle.art === 'x') { klingt.forEach(q => q.stopp(wann, 0.006)); klingt.clear(); if (ctx) daempfGeraeusch(ctx, wann, zelle.betont, spur.id); }
+  schlagProtokoll.push({ spur: spur.id, art: zelle.art, betont: !!zelle.betont, saiten: zelle.saiten || '', richtung: zelle.art === 'U' || zelle.richtung === 'U' ? 'U' : 'D',
                          t: ctx ? +(ctx.currentTime + 0.02 + wann).toFixed(4) : null, midi: t.map(x => x.midi) });
   if (schlagProtokoll.length > 300) schlagProtokoll.shift();
   t.forEach((x, i) => {
     const w = wann + i * versatz, schluessel = x.s !== null && x.s !== undefined ? 's' + x.s : 'm' + x.midi;
-    const alt = klingend.get(schluessel);
+    const alt = klingt.get(schluessel);
     if (alt) alt.stopp(w, 0.015);
-    const q = ton(x.midi, w, x.s, x.f, basis[i].laut * faktor, zelle.art === 'x' ? 0.05 : null);
-    if (q && zelle.art !== 'x') klingend.set(schluessel, q); else klingend.delete(schluessel);
+    const q = ton(x.midi, w, x.s, x.f, basis[i].laut * faktor, zelle.art === 'x' ? 0.05 : null, spur);
+    if (q && zelle.art !== 'x') klingt.set(schluessel, q); else klingt.delete(schluessel);
   });
 }
 // Lage einer Begleitfigur zum Grundton pc (Block „Begleitfigur Boogie“, Artikel „Der Blues“, Abschnitt 6): Grundton
@@ -8912,28 +9026,28 @@ function figurPunkte(pc) {
 }
 // Ein Feld der Begleitfigur: Zweiklang Grundton + Stufe mit dem Grundton des aktuellen Akkords, abwärts leicht versetzt;
 // betont lauter, x kurz (mit der Handkante gedämpft). Klingt bis zum nächsten Anschlag derselben Saite
-function figurSchlag(zelle, wann, zd) {
-  const d = liedKlang;
+function figurSchlag(zelle, wann, zd, spur) {
+  const d = liedKlang, klingt = klingendVon(spur);
   if (!d || !d.pick) return;
   const open = TUNING[state.tuning].open, k = Akkordfolge.zustand.kapo || 0, l = figurLage(d.pick.root, zelle.ivs || [zelle.iv]);
   const toene = l ? [{ s: l.s, f: l.n + k }, { s: l.s + 1, f: l.bund[zelle.iv] + k }].map(x => ({ ...x, midi: open[x.s] + x.f }))
     : [0, zelle.iv].map(iv => ({ s: null, f: null, midi: 40 + mod12(d.pick.root + k - 40) + iv }));   // ohne passende Lage: klingend wie gegriffen
-  const basis = instrument().anschlag(2), faktor = (zelle.art === 'x' ? 0.6 : 0.95) * (zelle.betont ? 1.5 : 1);
-  const versatz = Math.min(SCHLAG_VERSATZ[artVon(state.klang)] ?? 0.012, zd * 0.2), ctx = audio();
-  schlagProtokoll.push({ art: zelle.art, figur: true, stufe: zelle.stufe, betont: !!zelle.betont, saiten: '', richtung: 'D',
+  const basis = instrument(spur).anschlag(2), faktor = (zelle.art === 'x' ? 0.6 : 0.95) * (zelle.betont ? 1.5 : 1);
+  const versatz = Math.min(SCHLAG_VERSATZ[artVon(spur.klang)] ?? 0.012, zd * 0.2), ctx = audio();
+  schlagProtokoll.push({ spur: spur.id, art: zelle.art, figur: true, stufe: zelle.stufe, betont: !!zelle.betont, saiten: '', richtung: 'D',
                          t: ctx ? +(ctx.currentTime + 0.02 + wann).toFixed(4) : null, midi: toene.map(x => x.midi), s: toene.map(x => x.s), f: toene.map(x => x.f) });
   if (schlagProtokoll.length > 300) schlagProtokoll.shift();
   toene.forEach((x, i) => {
     const w = wann + i * versatz, schluessel = x.s !== null ? 's' + x.s : 'm' + x.midi;
-    const alt = klingend.get(schluessel);
+    const alt = klingt.get(schluessel);
     if (alt) alt.stopp(w, 0.015);
-    const q = ton(x.midi, w, x.s, x.f, basis[i].laut * faktor, zelle.art === 'x' ? Math.min(0.09, zd * 0.6) : null);
-    if (q && zelle.art !== 'x') klingend.set(schluessel, q); else klingend.delete(schluessel);
+    const q = ton(x.midi, w, x.s, x.f, basis[i].laut * faktor, zelle.art === 'x' ? Math.min(0.09, zd * 0.6) : null, spur);
+    if (q && zelle.art !== 'x') klingt.set(schluessel, q); else klingt.delete(schluessel);
   });
 }
 // das „tschk“ des gedämpften Anschlags: kurzes, gefiltertes Rauschen
 let rauschPuffer = null;
-function daempfGeraeusch(ctx, wann, betont) {
+function daempfGeraeusch(ctx, wann, betont, weg) {
   if (!rauschPuffer) {
     const len = Math.floor(ctx.sampleRate * 0.05), y = new Float32Array(len);
     for (let i = 0; i < len; i++) y[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.012));
@@ -8942,11 +9056,156 @@ function daempfGeraeusch(ctx, wann, betont) {
   }
   const q = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
   q.buffer = rauschPuffer; f.type = 'bandpass'; f.frequency.value = 2500; f.Q.value = 0.8; g.gain.value = betont ? 0.22 : 0.14;
-  q.connect(f); f.connect(g); g.connect(kanal(ctx, 'begleitung'));
+  q.connect(f); f.connect(g); g.connect(kanal(ctx, weg));
   q.start(ctx.currentTime + 0.02 + wann);
 }
 // alles Klingende eines Schlagmusters ausblenden (Ende der Folge)
-function daempfeAlle() { klingend.forEach(q => q.stopp(null, 0.05)); klingend.clear(); if (bassKlingt) bassKlingt.stopp(null, 0.05); bassKlingt = null; }
+// ================= Begleitspuren im Lied: Klavier und Streicher (Backing Tracks, Teilstufe BT-3b) =================
+// Klavier: eigene Begleitarten statt Schlagmuster, als Daten wie die Grooves: R rechte Hand, L linke Hand, je Zeichen
+// eine Achtel (mehr Felder: Sechzehntel). R: x Akkord (klingt bis zum nächsten), k Akkord kurz, 1 … 8 ein Ton des
+// Akkords von unten (Arpeggio; über den höchsten hinaus eine Oktave höher), - Pause, > dahinter betont. L: Stufen wie
+// beim Bass (bassStufe). Ohne Text (gehalten): ein Anschlag je Akkord, klingt bis zum nächsten. Nach Gehör hier ändern.
+// Eigene Klaviermuster sind vorgesehen (Wunsch Andreas 02.01.2027): Die Spur speichert { id, text, taktart } wie ein
+// Schlagmuster, klavierLesen liest jeden Text dieser Schreibweise; es fehlt nur das Eingabefeld
+const KLAVIERARTEN = [
+  { id: 'gehalten', text: '' },
+  { id: 'viertel', text: 'R x - x - x - x - | L 1 - - - 1 - - -' },
+  { id: 'achtel', text: 'R x> x x x x> x x x | L 1 - - - 1 - - -' },
+  { id: 'arpeggio', text: 'R 1 2 3 4 5 4 3 2 | L 1 - - - - - - -' },
+  { id: 'boogie', text: 'R - - k - - - k - | L 1 3 5 6 ♭7 6 5 3' }
+];
+// Text → { zellen: [{ art 'K'|'-', rechts: null|'x'|'k'|Zahl, betont, links: null|Stufe (bassStufe) }], jeKlick, felder,
+// taktart, klavier: true } oder { fehler }
+function klavierLesen(text, taktText) {
+  const ta = taktart(taktText) || taktart(TAKTART_RUECKFALL), hand = { R: [], L: [] };
+  let jetzt = null;
+  for (const w of String(text).split(/[\s|]+/).filter(Boolean)) {
+    if (w === 'R' || w === 'L') { jetzt = w; continue; }
+    if (!jetzt) return { fehler: w };
+    if (/^[-–·]$/.test(w)) { hand[jetzt].push(null); continue; }
+    if (jetzt === 'L') { const b = bassStufe(w); if (!b) return { fehler: w }; hand.L.push(b); continue; }
+    const m = w.match(/^([xk]|[1-8])(>?)$/);
+    if (!m) return { fehler: w };
+    hand.R.push({ rechts: /\d/.test(m[1]) ? +m[1] : m[1], betont: !!m[2] });
+  }
+  const zellen = Array.from({ length: Math.max(hand.R.length, hand.L.length) }, (_, i) => {
+    const r = hand.R[i] || null, l = hand.L[i] || null;
+    return { art: r || l ? 'K' : '-', rechts: r ? r.rechts : null, betont: !!r && r.betont, links: l, saiten: '' };
+  });
+  if (!zellen.some(z => z.art === 'K')) return { fehler: '' };
+  const erg = rasterFuellen(zellen, ta, { rechts: null, links: null });
+  return erg.fehler ? erg : { ...erg, klavier: true };
+}
+// Enge Lage des Akkords: höchstens vier verschiedene Töne (bei mehr fällt zuerst die Quinte weg, dann der Grundton,
+// den haben Bass bzw. linke Hand), tiefster Ton zwischen tief und tief + 11. Von den Umkehrungen die, deren Töne dem
+// vorigen Akkord am nächsten liegen (vorher; kleine Wege wie von Hand gespielt), sonst die nächste an der Mitte
+function engeLage(d, k, tief, vorher = null) {
+  const alle = [...new Set(d.pick.tones.map(t => mod12(t.iv)))].sort((a, b) => a - b);
+  let ivs = alle;
+  if (ivs.length > 4) ivs = ivs.filter(iv => iv !== 7);
+  if (ivs.length > 4) ivs = ivs.filter(iv => iv !== 0);
+  ivs = ivs.slice(0, 4).sort((a, b) => a - b);
+  const grund = mod12(d.pick.root + k), mitte = tief + 9;
+  let best = null, kosten = Infinity;
+  ivs.forEach((_, u) => {
+    const unten = tief + mod12(grund + ivs[u] - tief);
+    const lage = ivs.map((__, i) => unten + mod12(ivs[(u + i) % ivs.length] - ivs[u]));
+    const m = lage.reduce((a, b) => a + b, 0) / lage.length;
+    const weg = vorher && vorher.length ? lage.reduce((a, n) => a + Math.min(...vorher.map(v => Math.abs(v - n))), 0) : 0;
+    const x = weg + Math.abs(m - mitte) * (vorher ? 0.3 : 1);
+    if (x < kosten - 1e-9) { kosten = x; best = lage; }
+  });
+  return best || [];
+}
+// je Spur: Akkord und Lage, die zuletzt gespielt wurden { name, lage }
+const spurLage = new Map();
+const spurProtokoll = [];                          // die letzten Anschläge von Klavier und Streichern { spur, hand, midi, t } (für Tests)
+function protokolliere(spur, hand, midi, wann) {
+  spurProtokoll.push({ spur: spur.id, hand, midi, t: audioCtx ? +(audioCtx.currentTime + 0.02 + wann).toFixed(4) : null });
+  if (spurProtokoll.length > 400) spurProtokoll.shift();
+}
+// Auf dem Griffbrett leuchten Klavier und Streicher nur mit, wenn keine Gitarre spielt (sonst zeigt es die Gitarre)
+const spurLeuchtet = spur => !Akkordfolge.spurenAn().some(s => s.art === 'gitarre' || s.art === 'egitarre') && spur.art === 'klavier';
+const KLAVIER_RECHTS = 55, KLAVIER_LINKS = 36;     // tiefste Töne: rechte Hand ab G3, linke ab C2
+// Ein Feld der Begleitart. Kommt ein neuer Akkord, hören die Töne des alten auf; hat das Feld dann keinen Ton für die
+// linke Hand, spielt sie trotzdem den Grundton. Arpeggio: Die Töne klingen bis zum Akkordwechsel weiter (Pedal)
+function klavierSchlag(zelle, wann, zd, spur, muster) {
+  const d = liedKlang;
+  if (!state.ton || !d || !d.pick || zelle.art === '-') return;
+  const k = Akkordfolge.zustand.kapo || 0, klingt = klingendVon(spur), vor = spurLage.get(spur.id), leuchtet = spurLeuchtet(spur);
+  const neu = !vor || vor.name !== d.name, lage = neu ? engeLage(d, k, KLAVIER_RECHTS, vor && vor.lage) : vor.lage;
+  if (neu) { klingt.forEach(q => q.stopp(wann, 0.03)); klingt.clear(); spurLage.set(spur.id, { name: d.name, lage }); }
+  const spiele = (schluessel, midi, laut, dauer) => {
+    const alt = klingt.get(schluessel);
+    if (alt) alt.stopp(wann, 0.03);
+    const q = ton(midi, wann, null, null, laut, dauer, spur, leuchtet);
+    if (q) klingt.set(schluessel, q); else klingt.delete(schluessel);
+  };
+  const links = zelle.links || (neu ? bassStufe('1') : null);
+  if (links) {
+    const ivs = [links, ...(muster ? muster.zellen.map(z => z.links).filter(Boolean) : [])].map(z => bassIv(z, d.pick, d.tiefster));
+    let basis = KLAVIER_LINKS + mod12(d.pick.root + k - KLAVIER_LINKS);
+    while (basis + Math.min(...ivs) < KLAVIER_LINKS) basis += 12;
+    spiele('l', basis + ivs[0], 0.26 * (links.betont ? 1.3 : 1), null);
+    protokolliere(spur, 'L', [basis + ivs[0]], wann);
+  }
+  if (zelle.rechts === null || !lage.length) return;
+  const f = zelle.betont ? 1.3 : 1;
+  if (typeof zelle.rechts === 'number') {
+    const i = zelle.rechts - 1, midi = lage[i % lage.length] + 12 * Math.floor(i / lage.length);
+    spiele('r' + midi, midi, 0.24 * f, null);
+    protokolliere(spur, 'R', [midi], wann);
+    return;
+  }
+  [...klingt.keys()].filter(x => x[0] === 'r').forEach(x => { klingt.get(x).stopp(wann, 0.03); klingt.delete(x); });
+  const laut = instrument(spur).anschlag(lage.length);
+  lage.forEach((midi, i) => spiele('r' + midi, midi, laut[i].laut * 0.9 * f, zelle.rechts === 'k' ? Math.min(0.2, zd * 0.7) : null));
+  protokolliere(spur, 'R', lage.slice(), wann);
+}
+// Streicher: Fläche aus Grundton (C3 … H3) und enger Lage darüber. Gehalten bis zum Akkordwechsel; Töne, die beide
+// Akkorde haben, klingen durch, die übrigen blenden ineinander
+const STREICHER_OBEN = 57;                         // tiefster Ton der engen Lage: ab A3
+function streicherAkkord(wann, spur) {
+  const d = liedKlang;
+  if (!d || !d.pick) return;
+  const k = Akkordfolge.zustand.kapo || 0, klingt = klingendVon(spur), vor = spurLage.get(spur.id);
+  const lage = vor && vor.name === d.name ? vor.lage : engeLage(d, k, STREICHER_OBEN, vor && vor.lage);
+  const bass = d.tiefster !== null && d.tiefster !== undefined ? d.tiefster : d.pick.root;
+  const toene = [...new Set([48 + mod12(bass + k), ...lage])];
+  spurLage.set(spur.id, { name: d.name, lage });
+  const da = !!samplePuffer('streicher', toene[0]);
+  // ein Ersatzklang weicht beim nächsten Akkord dem Sample, sobald es geladen ist
+  klingt.forEach((q, m) => { if (!toene.includes(m) || (da && q.quelle === 'synth')) { q.stopp(wann, STREICHER_AUS); klingt.delete(m); } });
+  const laut = instrument(spur).anschlag(toene.length), leuchtet = spurLeuchtet(spur), neu = toene.filter(m => !klingt.has(m));
+  neu.forEach((m, i) => { const q = ton(m, wann, null, null, laut[i].laut, null, spur, leuchtet); if (q) klingt.set(m, q); });
+  protokolliere(spur, 'S', toene, wann);
+}
+// Ein Anschlag je Akkord, ohne Muster: Gitarre der Griff, Klavier gehalten (beide Hände), Streicher die Fläche
+function spurAnschlag(spur, wann) {
+  if (!state.ton) return;
+  ladeSatz(spur.klang);
+  if (spur.art === 'streicher') return streicherAkkord(wann, spur);
+  if (spur.art === 'klavier') {
+    spurLage.set(spur.id, { name: null, lage: (spurLage.get(spur.id) || {}).lage });   // auch derselbe Akkord wird neu angeschlagen
+    return klavierSchlag({ art: 'K', rechts: 'x', links: bassStufe('1'), betont: false }, wann, 1, spur, null);
+  }
+  const t = folgeToene(), art = instrument(spur).anschlag(t.length), klingt = klingendVon(spur);
+  t.forEach((n, i) => { const q = ton(n.midi, wann + art[i].wann, n.s, n.f, art[i].laut, null, spur); if (q) klingt.set('a' + i, q); });
+}
+// Ein Feld des Musters einer Spur
+function spurSchlag(spur, zelle, wann, zd, muster) {
+  ladeSatz(spur.klang);
+  if (spur.art === 'klavier') klavierSchlag(zelle, wann, zd, spur, muster); else schlage(zelle, wann, zd, spur);
+}
+// Eine Spur ausblenden (ausgeschaltet während der Wiedergabe, Ende der Folge)
+function spurAus(id) {
+  const m = klingend.get(id);
+  if (m) { m.forEach(q => q.stopp(null, id === 'streicher' ? STREICHER_AUS : 0.05)); m.clear(); }
+  spurLage.delete(id);
+}
+// Die Folge ist durchgelaufen: Was von selbst ausklingt, klingt aus; nur die Streicher müssen enden
+function folgeEnde() { spurAus('streicher'); klingend.forEach(m => m.clear()); spurLage.clear(); }
+function daempfeAlle() { [...klingend.keys()].forEach(spurAus); if (bassKlingt) bassKlingt.stopp(null, 0.05); bassKlingt = null; }
 
 // ================= Metronom und Taktgeber =================
 // Klick des Metronoms (Weiche „Instrument“, wie die Klänge oben selbst erzeugt): kurzer Ton mit schnellem Abklingen,
@@ -9243,9 +9502,9 @@ const Akkordfolge = (() => {
   // Rückfall-Taktart (Antwort 4): derselbe Wert wie TAKTART_RUECKFALL der App, hier eigen, weil der Baustein schon
   // vor einbauen() seinen Zustand lädt und die App nur über „app“ kennt (Antwort 3)
   const RUECKFALL = '4/4';
-  // muster: Schlagmuster der Folge (Umbau Stufe 5b): { id (Vorlage oder 'eigen'), text, taktart (für die es geschrieben ist) }
+  // spuren: Begleitspuren der Folge (BT-3b, siehe unten); muster (Umbau Stufe 5b, je Gitarrenspur): { id (Vorlage oder 'eigen'), text, taktart (für die es geschrieben ist) }
   const OHNE_MUSTER = { id: 'einzeln', text: '', taktart: RUECKFALL };
-  const z = { text: '', grundton: 9, moll: false, name: '', wiederholen: true, index: -1, gespeichert: [], kapo: 0, erster: '', taktart: RUECKFALL, klein: null, muster: OHNE_MUSTER };
+  const z = { text: '', grundton: 9, moll: false, name: '', wiederholen: true, index: -1, gespeichert: [], kapo: 0, erster: '', taktart: RUECKFALL, klein: null, spuren: null, bearbeite: 'akustik' };
   try { Object.assign(z, JSON.parse(localStorage.getItem(SPEICHER) || '{}')); } catch (e) {}
   delete z.offen;                  // früher: Bereich auf- bzw. zugeklappt (vor dem eigenen Einstieg)
   if (!Array.isArray(z.gespeichert)) z.gespeichert = [];
@@ -9273,7 +9532,53 @@ const Akkordfolge = (() => {
   // name: unter diesem Namen gespeichert (eigenes Muster, Auftrag zu Befund 2 PR #26)
   const musterOk = m => m && typeof m === 'object' && typeof m.id === 'string' && typeof m.text === 'string' && typeof m.taktart === 'string'
     ? { id: m.id, text: m.text, taktart: m.taktart, ...(m.id === 'eigen' && typeof m.name === 'string' && m.name ? { name: m.name } : {}) } : OHNE_MUSTER;
-  z.muster = musterOk(z.muster);
+  // Begleitspuren (BT-3b, Auftrag Chat 02.01.2027): [{ id, art, klang, an, muster }] in der Reihenfolge der App
+  // (app.begleitspuren). muster: Gitarren { id, text, taktart, name? } wie bisher, Klavier { id, text, taktart } einer
+  // Begleitart (KLAVIERARTEN), Streicher immer null; null = für diese Spur noch nichts gewählt (gespielt wird „Ein
+  // Anschlag“ bzw. „gehalten“). bearbeite: id der Spur, deren Muster die Oberfläche zeigt (gehört nicht zum Lied).
+  // Lieder von vor BT-3b haben ein muster und kein Instrument: Es spielt die Spur zum Klang der Fußleiste mit diesem
+  // Muster (Klavier: mit der passenden Begleitart)
+  const istGitarre = sp => sp.art === 'gitarre' || sp.art === 'egitarre';
+  const klavierMuster = id => (v => v ? { id: v.id, text: v.text, taktart: v.taktart || RUECKFALL } : null)(app.klavierarten.find(v => v.id === id));
+  // Begleitart des Klaviers, die zu einem Schlagmuster bzw. einer Begleitfigur passt
+  const klavierZu = m => klavierMuster(!m || m.id === 'einzeln' ? 'gehalten' : m.id === 'viertel' || m.id === 'walzer' ? 'viertel'
+    : /^boogie/.test(m.id) || /\d/.test(m.text) ? 'boogie' : 'achtel');
+  function spurenOk(roh, altesMuster) {
+    const da = Array.isArray(roh) ? roh : null, klang = app.klang();
+    const liste = app.begleitspuren.map(v => {
+      const x = da && da.find(x => x && typeof x === 'object' && x.id === v.id);
+      const eigen = k => typeof k === 'string' && /^eigen-[a-z0-9-]+$/.test(k);
+      const sp = { id: v.id, art: v.art, klang: v.klang, an: false, muster: null };
+      if (!da) {
+        sp.an = app.artVon(klang) === v.art;
+        if (sp.an) sp.klang = klang;
+        // die übrigen Spuren übernehmen es erst beim Umschalten (nurSpur); spielt das Klavier, behalten es die Gitarren
+        const alt = musterOk(altesMuster), klavier = app.artVon(klang) === 'klavier';
+        if (istGitarre(sp) && (sp.an || (klavier && alt.id !== 'einzeln'))) sp.muster = { ...alt };
+        else if (sp.art === 'klavier' && sp.an) sp.muster = klavierZu(alt);
+      } else if (x) {
+        sp.an = x.an === true;
+        if (eigen(x.klang) && v.art !== 'streicher') sp.klang = x.klang;
+        if (istGitarre(sp)) sp.muster = x.muster ? { ...musterOk(x.muster) } : null;
+        // Klavier: eine bekannte Begleitart, sonst (eigenes Klaviermuster, vorgesehen) der Text, wenn er lesbar ist
+        else if (sp.art === 'klavier' && x.muster) sp.muster = klavierMuster(x.muster.id)
+          || (typeof x.muster.text === 'string' && !app.klavierLesen(x.muster.text, x.muster.taktart).fehler
+            ? { id: 'eigen', text: x.muster.text, taktart: typeof x.muster.taktart === 'string' ? x.muster.taktart : RUECKFALL } : null);
+      }
+      return sp;
+    });
+    // eigene Aufnahme, deren Liste noch nicht geladen ist (Art unbekannt): auf die erste Spur
+    if (!da && !liste.some(sp => sp.an)) { liste[0].an = true; if (/^eigen-/.test(klang)) liste[0].klang = klang; }
+    return liste;
+  }
+  const spuren = () => Array.isArray(z.spuren) ? z.spuren : [];
+  const spurenAn = () => app ? spuren().filter(sp => sp.an) : [];
+  const spurMit = id => spuren().find(sp => sp.id === id);
+  const bearbeitet = () => spurMit(z.bearbeite) || spuren()[0];
+  // Gitarrenspur, deren Schlagmuster die Oberfläche zeigt: die bearbeitete, sonst die erste, die spielt
+  const gitarre = () => istGitarre(bearbeitet()) ? bearbeitet() : spuren().find(sp => sp.an && istGitarre(sp)) || spuren().find(istGitarre);
+  const mu = () => gitarre().muster || OHNE_MUSTER;
+  const setzeMu = m => { gitarre().muster = m; };
   // gespeicherte eigene Schlagmuster bzw. Begleitfiguren [{ name, text, taktart }], unabhängig vom Lied
   z.musterEigen = Array.isArray(z.musterEigen) ? z.musterEigen.filter(x => x && typeof x.name === 'string' && x.name && typeof x.text === 'string' && x.text.trim())
     .map(x => ({ name: x.name, text: x.text, taktart: typeof x.taktart === 'string' ? x.taktart : RUECKFALL })) : [];
@@ -9329,7 +9634,13 @@ const Akkordfolge = (() => {
   let feldJetzt = -1;                                // beim Abspielen: Feld des Musters, das gerade klingt
 
   // Schlagmuster (Umbau Stufe 5b): gelesen mit der App (eine Stelle für die Regeln), null = ohne Muster
-  const musterJetzt = () => z.muster.id === 'einzeln' ? null : (r => r.fehler ? null : r)(app.musterLesen(z.muster.text, z.muster.taktart));
+  // Muster einer Spur, gelesen; null: ein Anschlag je Akkord (Gitarre „Ein Anschlag“, Klavier „gehalten“, Streicher)
+  const spurMuster = sp => !sp.muster || !sp.muster.text || sp.muster.id === 'einzeln' ? null
+    : (r => r.fehler ? null : r)((sp.art === 'klavier' ? app.klavierLesen : app.musterLesen)(sp.muster.text, sp.muster.taktart));
+  const musterJetzt = () => spurMuster(gitarre());
+  // Muster der Gitarre, die zu hören ist (Töne einer Begleitfigur auf Griffbrett und Griffbild): die bearbeitete, wenn
+  // sie spielt, sonst die erste
+  const musterZuHoeren = () => { const g = spurenAn().filter(istGitarre), sp = g.find(x => x.id === z.bearbeite) || g[0]; return sp ? spurMuster(sp) : null; };
   const bassJetzt = () => z.bass.toene.id === 'ohne' || !app ? null
     : (r => r.fehler ? null : r)(app.bassFigur(z.bass.toene.text, z.bass.rhythmus.text, z.bass.taktart));
   const bassVoll = () => !!app && z.bass.toene.id !== 'ohne' && app.bassEingabe(z.bass.toene.text, z.bass.taktart).art === 'voll';
@@ -9624,7 +9935,7 @@ const Akkordfolge = (() => {
     }
   }
   function waehleMuster(v) {
-    z.muster = { id: v.id, text: v.text, taktart: v.taktart || RUECKFALL };   // Vorlagen stehen im 4/4-Takt, wenn nicht anders angegeben
+    setzeMu({ id: v.id, text: v.text, taktart: v.taktart || RUECKFALL });   // Vorlagen stehen im 4/4-Takt, wenn nicht anders angegeben
     musterFehler = ''; musterHinweisText = ''; sichern();
     // neu zeichnen (nicht nur zeige): Griffbild und Griffbrett zeigen die Töne einer Begleitfigur
     if (v.shuffle) app.setzeShuffle(true); else app.neuZeichnen();
@@ -9635,29 +9946,29 @@ const Akkordfolge = (() => {
     const ta = startTaktart(), m = app.musterLesen(text, ta);
     if (m.fehler) { musterFehler = m.fehler; zeige(); return; }
     const v = app.schlagmuster.find(v => v.text === text && (v.taktart || RUECKFALL) === ta);
-    const name = z.muster.name && z.muster.text === text ? { name: z.muster.name } : {};   // unverändert: Name bleibt
-    z.muster = v ? { id: v.id, text, taktart: ta } : { id: 'eigen', text, taktart: ta, ...name };
+    const name = mu().name && mu().text === text ? { name: mu().name } : {};   // unverändert: Name bleibt
+    setzeMu(v ? { id: v.id, text, taktart: ta } : { id: 'eigen', text, taktart: ta, ...name });
     if (v || !name.name) musterHinweisText = '';
     musterFehler = ''; sichern(); app.neuZeichnen();
   }
   // Eigene Schlagmuster bzw. Begleitfiguren speichern, umbenennen, löschen (Auftrag zu Befund 2 PR #26), unabhängig
   // vom Lied; Gespeichertes steht in der Liste „Gespeichert“ hinter den Vorlagen, Wählen lädt es
-  const musterGewaehlt = () => z.muster.id === 'eigen' && z.muster.name ? z.musterEigen.find(x => x.name === z.muster.name) : null;
+  const musterGewaehlt = () => mu().id === 'eigen' && mu().name ? z.musterEigen.find(x => x.name === mu().name) : null;
   function waehleGespeichertesMuster(g) {
-    z.muster = { id: 'eigen', text: g.text, taktart: g.taktart, name: g.name };
+    setzeMu({ id: 'eigen', text: g.text, taktart: g.taktart, name: g.name });
     musterFehler = ''; musterHinweisText = ''; sichern(); app.neuZeichnen();
   }
   function musterSpeichern() {
-    if (d.musterText.value !== z.muster.text) musterEingabe();
+    if (d.musterText.value !== mu().text) musterEingabe();
     if (musterFehler) return;
     const name = d.musterName.value.trim();
-    if (z.muster.id === 'einzeln' || !z.muster.text.trim()) { musterHinweisText = T.musterNichtSpeichern; zeige(); return; }
+    if (mu().id === 'einzeln' || !mu().text.trim()) { musterHinweisText = T.musterNichtSpeichern; zeige(); return; }
     if (!name) { d.musterName.focus(); musterHinweisText = T.musterNameFehlt; zeige(); return; }
     const g = z.musterEigen.find(x => x.name === name);
-    if (g && (g.text !== z.muster.text || g.taktart !== z.muster.taktart) && !confirm(T.musterUeberschreiben(name))) return;
-    if (g) { g.text = z.muster.text; g.taktart = z.muster.taktart; } else z.musterEigen.push({ name, text: z.muster.text, taktart: z.muster.taktart });
+    if (g && (g.text !== mu().text || g.taktart !== mu().taktart) && !confirm(T.musterUeberschreiben(name))) return;
+    if (g) { g.text = mu().text; g.taktart = mu().taktart; } else z.musterEigen.push({ name, text: mu().text, taktart: mu().taktart });
     z.musterEigen.sort((a, b) => a.name.localeCompare(b.name, 'de'));
-    z.muster = { id: 'eigen', text: z.muster.text, taktart: z.muster.taktart, name };
+    setzeMu({ id: 'eigen', text: mu().text, taktart: mu().taktart, name });
     musterHinweisText = T.musterGespeichertMeldung(name);
     sichern(); zeige();
   }
@@ -9666,7 +9977,9 @@ const Akkordfolge = (() => {
     if (!g || !neu || neu === g.name) { d.musterName.focus(); musterHinweisText = T.musterUmbenennenHinweis; zeige(); return; }
     if (z.musterEigen.some(x => x.name === neu)) { musterHinweisText = T.gibtEs(neu); zeige(); return; }
     musterHinweisText = T.heisstJetzt(g.name, neu);
-    g.name = neu; z.muster.name = neu;
+    // auch andere Gitarrenspuren, die dieses Muster spielen, behalten ihren Verweis
+    spuren().forEach(sp => { if (istGitarre(sp) && sp.muster && sp.muster.name === g.name) sp.muster.name = neu; });
+    g.name = neu;
     z.musterEigen.sort((a, b) => a.name.localeCompare(b.name, 'de'));
     sichern(); zeige();
   }
@@ -9675,13 +9988,13 @@ const Akkordfolge = (() => {
     if (!g) { musterHinweisText = T.musterLoeschenHinweis; zeige(); return; }
     if (!confirm(T.musterLoeschenFrage(g.name))) return;
     z.musterEigen = z.musterEigen.filter(x => x !== g);
-    delete z.muster.name;                                  // das Muster bleibt als eigene Eingabe gewählt
+    spuren().forEach(sp => { if (istGitarre(sp) && sp.muster && sp.muster.name === g.name) delete sp.muster.name; });   // das Muster bleibt als eigene Eingabe gewählt
     musterHinweisText = T.geloescht(g.name);
     sichern(); zeige();
   }
   // Raster wie in Artikel 9: über dem Zeichen Betonung bzw. tief/hoch, darunter die Zählzeit; je Klick eine Gruppe
   function zeigeMuster() {
-    [d.musterVorlagen, d.musterFiguren].forEach(g => g.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.id === z.muster.id)));
+    [d.musterVorlagen, d.musterFiguren].forEach(g => g.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.id === mu().id)));
     // gespeicherte eigene Muster in der Liste „Gespeichert“ hinter den Vorlagen (Befund 7 zu PR #26; Titel: der Text)
     const gew = musterGewaehlt();
     d.musterEigene.innerHTML = (gew ? '' : `<option value="">${htmlText(T.musterWaehlen)}</option>`)
@@ -9689,9 +10002,9 @@ const Akkordfolge = (() => {
     d.musterEigene.value = gew ? gew.name : '';
     d.musterEigene.classList.toggle('on', !!gew);
     d.musterEigeneWahl.classList.toggle('hidden', !z.musterEigen.length);
-    if (document.activeElement !== d.musterName) d.musterName.value = z.muster.name || '';
+    if (document.activeElement !== d.musterName) d.musterName.value = mu().name || '';
     d.musterSpeicherHinweis.textContent = musterHinweisText;
-    if (document.activeElement !== d.musterText && !musterFehler) d.musterText.value = z.muster.text;   // Befund 5: Eingabe mit Fehler bleibt
+    if (document.activeElement !== d.musterText && !musterFehler) d.musterText.value = mu().text;   // Befund 5: Eingabe mit Fehler bleibt
     d.musterFehler.textContent = musterFehler;
     d.musterFehler.classList.toggle('hidden', !musterFehler);
     const m = musterJetzt(), ta = app.taktart(startTaktart()) || app.taktart(RUECKFALL);
@@ -9703,7 +10016,7 @@ const Akkordfolge = (() => {
     d.musterFigur.classList.toggle('hidden', !(m && m.figur));
     if (!m) return;
     const k = app.jeKlickIn(m, ta), namen = app.zaehlNamen(ta, k), zeichen = { D: '↓', U: '↑', x: 'x', '-': '–' };
-    d.musterRaster.setAttribute('aria-label', T.musterRasterAria(z.muster.text));
+    d.musterRaster.setAttribute('aria-label', T.musterRasterAria(mu().text));
     let gruppe = null;
     namen.forEach((name, c) => {
       if (c % k === 0) { gruppe = document.createElement('div'); gruppe.className = 'muster-gruppe'; d.musterRaster.appendChild(gruppe); }
@@ -9716,7 +10029,7 @@ const Akkordfolge = (() => {
   }
   function markiereFeld(c) {
     feldJetzt = c;
-    if (d) d.musterRaster.querySelectorAll('.muster-zelle').forEach(e => e.classList.toggle('jetzt', +e.dataset.feld === c));
+    if (d) [d.musterRaster, d.klavierRaster].forEach(x => x.querySelectorAll('.muster-zelle').forEach(e => e.classList.toggle('jetzt', +e.dataset.feld === c)));
   }
 
   // Text der Folge lesen (Umbau Stufe 4). Zeichen: „|“ trennt Takte; „[3/4]“ ist ein Vermerk und ändert die Taktart
@@ -9827,8 +10140,8 @@ const Akkordfolge = (() => {
       return { name, griff: ok ? griffName(name) : name, takt, dauer: schlaege, start, ok }; }));
   const folge = () => ({ format: 'akkordfolge', version: 3, name: z.name.trim(), grundton: z.grundton,
                          taktart: z.taktart, tempo: app.tempo(), takte: takteDaten(), moll: z.moll, deutsch: z.deutsch, kapo: z.kapo,
-                         // Muster und Bass als Kopie: eine spätere Wahl ändert sonst das gespeicherte Lied mit
-                         ...(z.klein ? { klein: z.klein } : {}), ...(z.muster.id !== 'einzeln' ? { muster: { ...z.muster } } : {}),
+                         // Begleitspuren und Bass als Kopie: eine spätere Wahl ändert sonst das gespeicherte Lied mit
+                         ...(z.klein ? { klein: z.klein } : {}), ...(z.spuren ? { spuren: JSON.parse(JSON.stringify(z.spuren)) } : {}),
                          ...(z.bass.toene.id !== 'ohne' ? { bass: JSON.parse(JSON.stringify(z.bass)) } : {}),
                          ...(z.groove.id !== 'ohne' ? { groove: { ...z.groove } } : {}),
                          ...(z.mischung ? { mischung: JSON.parse(JSON.stringify(z.mischung)) } : {}) });
@@ -10005,11 +10318,14 @@ const Akkordfolge = (() => {
     const takte = a.takte.map(t => ({ taktart: t.taktart.text, akkorde: t.akkorde.map(x => (namen.push(x.akkord), { i: i++, start: x.start })) }));
     const ich = app.spieleTakte({
       takte, wiederholen: () => z.wiederholen,
-      akkord: (k, wann, mitMuster) => { if (lauf !== ich) return; bassAkkord = namen[k]; waehle(k); if (!mitMuster) app.anschlag(wann()); },
-      // Schlagmuster: wird bei jedem Takt neu gelesen (eine Änderung wirkt ab dem nächsten Takt)
-      muster: () => musterJetzt(),
-      schlag: (zelle, wann, zd) => { if (lauf === ich) app.schlage(zelle, wann(), zd); },
-      feld: c => { if (lauf === ich) markiereFeld(c); },
+      // jede Begleitspur ohne Muster schlägt den Akkord einmal an
+      akkord: (k, wann) => { if (lauf !== ich) return; bassAkkord = namen[k]; waehle(k);
+        spurenAn().forEach(sp => { if (!spurMuster(sp)) app.spurAnschlag(sp, wann()); }); },
+      // die übrigen spielen ihr Muster; wird bei jedem Klick neu gelesen (eine Änderung wirkt gleich). Angezeigt wird das
+      // Feld der bearbeiteten Spur
+      spuren: () => spurenAn().map(sp => ({ sp, muster: spurMuster(sp) })).filter(x => x.muster).map(({ sp, muster }) => ({ muster,
+        schlag: (zelle, wann, zd) => { if (lauf === ich && sp.an) app.spurSchlag(sp, zelle, wann(), zd, muster); },
+        feld: c => { if (lauf === ich && sp === bearbeitet()) markiereFeld(c); } })),
       // Bass (BT-1): ebenfalls bei jedem Takt neu gelesen
       bass: () => bassJetzt(),
       bassSchlag: (zelle, wann, zd) => { if (lauf === ich) app.bassSchlag(zelle, wann(), zd, bz); },
@@ -10018,7 +10334,7 @@ const Akkordfolge = (() => {
       groove: () => grooveJetzt(),
       grooveSchlag: (zelle, wann, zd) => { if (lauf === ich) app.grooveSchlag(zelle, wann(), zd); },
       grooveFeld: c => { if (lauf === ich) markiereGroove(c); },
-      ende: () => { if (lauf === ich) { lauf = null; feldJetzt = -1; bassFeldJetzt = -1; grooveFeldJetzt = -1; bassStufen = {}; bassTakt = { name: null, n: 0 }; zeige(); app.folgeLeiste(); } }
+      ende: () => { if (lauf === ich) { lauf = null; app.folgeEnde(); feldJetzt = -1; bassFeldJetzt = -1; grooveFeldJetzt = -1; bassStufen = {}; bassTakt = { name: null, n: 0 }; zeige(); app.folgeLeiste(); } }
     });
     lauf = ich;
     zeige();
@@ -10061,7 +10377,9 @@ const Akkordfolge = (() => {
     z.kapo = kapoOk(f.kapo) ? f.kapo : 0;                // Folgen von vorher: ohne Kapo
     z.klein = kleinOk(f.klein); neueFolge();
     z.erster = akkordNamen(z.text)[0] || '';
-    z.muster = musterOk(f.muster);                       // Folgen von vorher: ohne Muster
+    z.spuren = spurenOk(f.spuren, f.muster);             // Folgen von vor BT-3b: ein Muster, Spur nach der Fußleiste
+    delete z.muster;
+    bearbeitePruefen();
     z.bass = bassOk(f.bass); bassVorlagenPruefen();      // Folgen von vorher: ohne Bass
     BASS_TEILE.forEach(art => { bassFehler[art] = ''; bassHinweis[art] = ''; });
     z.groove = grooveOk(f.groove); grooveVorlagenPruefen();   // Folgen von vorher: ohne Schlagzeug
@@ -10104,6 +10422,7 @@ const Akkordfolge = (() => {
   function einbauen(behaelter, a) {
     app = a; T = a.texte;
     bassVorlagenPruefen(); grooveVorlagenPruefen();
+    z.spuren = spurenOk(z.spuren, z.muster); delete z.muster; bearbeitePruefen();
     app.setzeMischung(z.mischung || app.mischungStandard());
     pause = a.tipppause(() => zeige());
     abgleichen();
@@ -10150,6 +10469,10 @@ const Akkordfolge = (() => {
         <div class="folge-muster">
           <div class="muster-kopf stil-kopf"><span class="titel">${e(T.stil)}</span>
             <div class="ctl"><select class="stil-wahl" aria-label="${e(T.stilAria)}" title="${e(T.stilAria)}"></select></div></div>
+          <div class="muster-kopf spuren-kopf"><span class="titel">${e(T.spuren)}</span><div class="muster-vorlagen spur-knoepfe" role="group" aria-label="${e(T.spurenAria)}"></div>
+            <div class="ctl"><span>${e(T.spurBearbeiten)}</span><select class="spur-wahl" aria-label="${e(T.spurBearbeitenAria)}" title="${e(T.spurBearbeitenAria)}"></select></div></div>
+          <div class="muted spur-hinweis hidden" style="font-size:13px;"></div>
+          <div class="spur-teil teil-gitarre">
           <div class="muster-kopf"><span class="titel">${e(T.muster)}</span><div class="muster-vorlagen muster-schlag"></div>
             <span class="titel">${e(T.figur)}</span><div class="muster-vorlagen muster-figuren"></div>
             <div class="ctl muster-eigene-wahl hidden"><span>${e(T.musterGespeichert)}</span><select class="muster-eigene" aria-label="${e(T.musterListeAria)}" title="${e(T.musterListeAria)}"></select></div></div>
@@ -10163,6 +10486,14 @@ const Akkordfolge = (() => {
           <div class="muted muster-speicher-hinweis" data-ab="mehr" style="font-size:13px;"></div>
           <div class="muted muster-hinweis" style="font-size:13px;"></div>
           <div class="muted muster-figur hidden" style="font-size:13px;">${e(T.figurHinweis)}<a href="#" data-datei="der-blues.md">${e(T.figurArtikel)}</a></div>
+          </div>
+          <div class="spur-teil teil-klavier hidden">
+            <div class="muster-kopf"><span class="titel">${e(T.klavier)}</span><div class="muster-vorlagen klavier-arten"></div></div>
+            <div class="muster-raster klavier-raster" role="img"></div>
+            <div class="muted klavier-legende" style="font-size:13px;">${e(T.klavierLegende)}</div>
+            <div class="muted klavier-hinweis" style="font-size:13px;"></div>
+          </div>
+          <div class="spur-teil teil-streicher hidden"><div class="muted" style="font-size:13px;">${e(T.streicherText)}</div></div>
           <div class="muster-kopf bass-kopf"><span class="titel">${e(T.bass)}</span>
             <div class="ctl"><span>${e(T.bassToene)}</span><select class="bass-toene" aria-label="${e(T.bassToeneAria)}" title="${e(T.bassToeneAria)}"></select></div>
             <div class="ctl"><span>${e(T.bassRhythmus)}</span><select class="bass-rhythmus" aria-label="${e(T.bassRhythmusAria)}" title="${e(T.bassRhythmusAria)}"></select></div>
@@ -10203,6 +10534,9 @@ const Akkordfolge = (() => {
           name: q('folge-name'), liste: q('folge-liste'), hinweis: q('folge-hinweis'), meldung: q('folge-meldung'),
           kapo: q('folge-kapo'), vorschlag: q('kapo-vorschlag'), tonartKnopf: q('folge-tonart-knopf'), tonartFix: q('folge-tonart-fix'),
           taktart: q('folge-taktart'), taktartFrei: q('folge-taktart-frei'), taktartTitel: q('folge-taktart-titel'),
+          spurKnoepfe: q('spur-knoepfe'), spurWahl: q('spur-wahl'), spurHinweis: q('spur-hinweis'), teilGitarre: q('teil-gitarre'),
+          teilKlavier: q('teil-klavier'), teilStreicher: q('teil-streicher'), klavierArten: q('klavier-arten'), klavierRaster: q('klavier-raster'),
+          klavierLegende: q('klavier-legende'), klavierHinweis: q('klavier-hinweis'),
           stilWahl: q('stil-wahl'), musterVorlagen: q('muster-schlag'), musterFiguren: q('muster-figuren'), musterFigur: q('muster-figur'), musterRaster: q('muster-raster'), musterText: q('muster-text'),
           musterFehler: q('muster-fehler'), musterHinweis: q('muster-hinweis'), musterLegende: q('muster-legende'),
           musterEigene: q('muster-eigene'), musterEigeneWahl: q('muster-eigene-wahl'), musterName: q('muster-name'), musterSpeicherHinweis: q('muster-speicher-hinweis'),
@@ -10220,6 +10554,12 @@ const Akkordfolge = (() => {
     d.meldung.before(d.km.korrektur, d.km.frage);
     // Hilfe „?“ am Feld (Baustein der App), Bereich unter der Zeile
     if (a.hilfe) { const h = a.hilfe('folge'); d.text.after(h.knopf); q('folge-zeile').after(h.bereich); }
+    // Begleitspuren (BT-3b): je Spur ein Knopf an/aus, Auswahl der bearbeiteten; Begleitarten des Klaviers
+    const knopf = (wo, id, [text, titel], tun) => { const b = document.createElement('button'); b.className = 'btn'; b.dataset.id = id;
+      b.textContent = text; b.title = titel; b.onclick = tun; wo.appendChild(b); };
+    spuren().forEach(sp => knopf(d.spurKnoepfe, sp.id, [T.spurNamen[sp.id], T.spurTitel(T.spurNamen[sp.id])], () => setzeSpurAn(sp.id, !spurMit(sp.id).an)));
+    d.spurWahl.onchange = () => { z.bearbeite = d.spurWahl.value; spurenGeaendert(); };
+    a.klavierarten.forEach(v => knopf(d.klavierArten, v.id, T.klavierArten[v.id], () => waehleKlavier(v.id)));
     // Schlagmuster: Vorlagen, eigene Eingabe (Enter, Verlassen des Felds oder „Übernehmen“), Hilfe „?“
     a.schlagmuster.forEach(v => {
       const b = document.createElement('button'); b.className = 'btn'; b.dataset.id = v.id;
@@ -10423,6 +10763,7 @@ const Akkordfolge = (() => {
     else if (z.gespeichert.some(f => f.name === z.name)) d.liste.value = z.name;
     d.speichern.disabled = !l.length;
     ['folge-laden', 'folge-umbenennen', 'folge-loeschen'].forEach(c => d.inhalt.querySelector('.' + c).disabled = !z.gespeichert.length);
+    zeigeSpuren();
     zeigeMuster();
     zeigeBass();
     zeigeGroove();
@@ -10430,29 +10771,113 @@ const Akkordfolge = (() => {
   }
   // Stil (BT-3a): passt alles zu einem Stil, steht er in der Liste, sonst „eigene Auswahl“ (bzw. „– wählen –“, solange
   // nichts gewählt ist). Die Liste wird jedes Mal neu gefüllt
-  const stilJetzt = () => app.stile.find(s => z.muster.id === s.muster && z.bass.toene.id === s.toene
-    && (!s.rhythmus || z.bass.rhythmus.id === s.rhythmus) && z.groove.id === s.groove) || null;
+  // verglichen werden die Spuren mit Muster, die spielen (keine: die Akustik); ob die Streicher an sind, zählt nicht
+  const stilJetzt = () => {
+    const an = spurenAn().filter(sp => sp.art !== 'streicher'), l = an.length ? an : spuren().slice(0, 1);
+    const id = sp => sp.muster ? sp.muster.id : sp.art === 'klavier' ? 'gehalten' : 'einzeln';
+    return app.stile.find(s => l.every(sp => id(sp) === (sp.art === 'klavier' ? s.klavier : s.muster)) && z.bass.toene.id === s.toene
+      && (!s.rhythmus || z.bass.rhythmus.id === s.rhythmus) && z.groove.id === s.groove) || null;
+  };
   function zeigeStil() {
-    const w = d.stilWahl, st = stilJetzt(), leer = z.muster.id === 'einzeln' && z.bass.toene.id === 'ohne' && z.groove.id === 'ohne';
+    const w = d.stilWahl, st = stilJetzt(), leer = spurenAn().every(sp => !spurMuster(sp)) && z.bass.toene.id === 'ohne' && z.groove.id === 'ohne';
     w.innerHTML = '';
     if (!st) { const o = document.createElement('option'); o.value = ''; o.textContent = leer ? T.stilWaehlen : T.stilEigen; w.appendChild(o); }
     app.stile.forEach(s => { const o = document.createElement('option'), [name, titel] = T.stilVorlagen[s.id];
       o.value = s.id; o.textContent = name; o.title = titel; w.appendChild(o); });
     w.value = st ? st.id : '';
   }
+  // Ein Stil setzt die Muster aller Gitarren und des Klaviers (auch der ausgeschalteten: der Schnellschalter wechselt dann
+  // im selben Stil), Bass, Groove und gerade/Shuffle. Was spielt, bleibt an (nichts: die Akustik); Streicher nach dem Stil
   function waehleStil(id) {
     const s = app.stile.find(s => s.id === id);
     if (!s) return;
     const v = app.schlagmuster.find(v => v.id === s.muster);
-    if (v) waehleMuster(v);
+    spuren().forEach(sp => {
+      if (istGitarre(sp) && v) sp.muster = { id: v.id, text: v.text, taktart: v.taktart || RUECKFALL };
+      else if (sp.art === 'klavier') sp.muster = klavierMuster(s.klavier);
+      else if (sp.art === 'streicher') { if (sp.an && !s.streicher) app.spurAus(sp.id); sp.an = !!s.streicher; }
+    });
+    if (!spurenAn().some(sp => sp.art !== 'streicher')) { spuren()[0].an = true; }
+    bearbeitePruefen();
+    musterFehler = ''; musterHinweisText = '';
     waehleBassTeil('toene', 'v:' + s.toene);
     if (s.rhythmus) waehleBassTeil('rhythmus', 'v:' + s.rhythmus);
     waehleGroove('v:' + s.groove);
+    spurenAn().forEach(app.ladeSpur);
     app.setzeShuffle(!!s.shuffle);                         // gerade bzw. Shuffle wie im Stil (auch nach einem Groove mit Shuffle)
+  }
+  // ---------- Begleitspuren (BT-3b): an/aus, welche bearbeitet wird, Begleitart des Klaviers ----------
+  // Die bearbeitete Spur soll eine sein, die spielt (gibt es keine, bleibt sie)
+  function bearbeitePruefen() {
+    const sp = spurMit(z.bearbeite), an = spurenAn();
+    if (!sp || (!sp.an && an.length)) z.bearbeite = (an[0] || spuren()[0]).id;
+  }
+  const spurenGeaendert = () => { musterFehler = ''; musterHinweisText = ''; sichern(); app.neuZeichnen(); };
+  function setzeSpurAn(id, an) {
+    const sp = spurMit(id);
+    if (!sp) return;
+    sp.an = !!an;
+    if (sp.an) { z.bearbeite = id; app.ladeSpur(sp); } else { app.spurAus(id); bearbeitePruefen(); }
+    spurenGeaendert();
+  }
+  // Schnellschalter in der Fußleiste: nur die Spur zu diesem Klang spielt. Wurde für sie noch nie etwas gewählt, nimmt sie
+  // das Muster der Spur, die bisher spielte (Gitarre → Gitarre gleich, Gitarre → Klavier die passende Begleitart)
+  function nurSpur(klang) {
+    const art = app.artVon(klang), sp = spuren().find(x => x.art === art), vor = spurenAn().find(x => istGitarre(x) && x.muster);
+    if (!sp) return;
+    if (!sp.muster && vor && vor !== sp) sp.muster = sp.art === 'klavier' ? klavierZu(vor.muster) : { ...vor.muster };
+    spuren().forEach(x => { if (x !== sp && x.an) { x.an = false; app.spurAus(x.id); } });
+    sp.an = true; sp.klang = klang; z.bearbeite = sp.id;
+    app.ladeSpur(sp);
+    spurenGeaendert();
+  }
+  // spielt das Lied genau mit diesem einen Klang?
+  const nurKlang = klang => { const an = spurenAn(); return an.length === 1 && an[0].klang === klang; };
+  function waehleKlavier(id) {
+    const sp = bearbeitet().art === 'klavier' ? bearbeitet() : spuren().find(x => x.art === 'klavier');
+    sp.muster = klavierMuster(id);
+    app.spurAus(sp.id);
+    spurenGeaendert();
+  }
+  function zeigeSpuren() {
+    const sp = bearbeitet();
+    d.spurKnoepfe.querySelectorAll('button').forEach(b => { const an = spurMit(b.dataset.id).an; b.classList.toggle('on', an); b.setAttribute('aria-pressed', an); });
+    d.spurWahl.innerHTML = spuren().map(x => `<option value="${x.id}">${htmlText(T.spurNamen[x.id] + (x.an ? '' : T.spurIstAus))}</option>`).join('');
+    d.spurWahl.value = sp.id;
+    d.spurHinweis.textContent = sp.an ? '' : T.spurHinweisAus(T.spurNamen[sp.id]);
+    d.spurHinweis.classList.toggle('hidden', sp.an);
+    d.teilGitarre.classList.toggle('hidden', !istGitarre(sp));
+    d.teilKlavier.classList.toggle('hidden', sp.art !== 'klavier');
+    d.teilStreicher.classList.toggle('hidden', sp.art !== 'streicher');
+    if (sp.art === 'klavier') zeigeKlavier(sp); else d.klavierRaster.innerHTML = '';
+  }
+  // Raster des Klaviers: je Hand eine Zeile (wie die Spuren des Schlagzeugs)
+  function zeigeKlavier(sp) {
+    const id = sp.muster ? sp.muster.id : 'gehalten', m = spurMuster(sp);
+    d.klavierArten.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.id === id));
+    const ta = app.taktart(startTaktart()) || app.taktart(RUECKFALL);
+    d.klavierRaster.innerHTML = '';
+    d.klavierHinweis.textContent = !m ? T.klavierGehalten
+      : m.taktart !== ta.text && m.felder !== ta.einheiten * app.jeKlickIn(m, ta) ? T.musterFremd(m.taktart, ta.text) : '';
+    d.klavierLegende.classList.toggle('hidden', !m);
+    if (!m) return;
+    const k = app.jeKlickIn(m, ta), namen = app.zaehlNamen(ta, k);
+    d.klavierRaster.setAttribute('aria-label', T.klavierRasterAria(T.klavierArten[id] ? T.klavierArten[id][0] : id));
+    let html = `<div class="groove-namen">${['R', 'L'].map(h => `<span title="${htmlText(T.klavierHand[h])}">${h}</span>`).join('')}</div>`;
+    for (let u = 0; u * k < namen.length; u++) html += '<div class="groove-schlag">' + ['R', 'L'].map(h => `<div class="muster-gruppe" data-hand="${h}">`
+      + namen.slice(u * k, (u + 1) * k).map((name, j) => {
+        const c = u * k + j, x = m.zellen[c % m.zellen.length], t = h === 'R' ? (x.rechts === 'x' ? '●' : x.rechts === 'k' ? '•' : x.rechts) : x.links && x.links.stufe;
+        return `<span class="muster-zelle${t ? '' : ' luft'}${h === 'R' && x.betont ? ' betont' : ''}${c === feldJetzt ? ' jetzt' : ''}" data-feld="${c}"><i>${h === 'R' && x.betont ? '>' : ''}</i><b>${t || '–'}</b>${h === 'L' ? `<small>${name}</small>` : ''}</span>`;
+      }).join('') + '</div>').join('') + '</div>';
+    d.klavierRaster.innerHTML = html;
   }
   return { einbauen, zeige, stopp, spiele, setze, uebernimmText, abgleichen, verschiebe, laeuft: () => !!lauf, jetztUndNaechster, folge, akkorde, klingt, zustand: z, VORLAGEN,
            analyse, setzeTaktart, startTaktart, wiederholen: () => z.wiederholen, setzeWiederholen: an => { z.wiederholen = !!an; sichern(); },
-           muster: () => musterJetzt(), bass: () => bassJetzt(), groove: () => grooveJetzt(),
+           // Begleitspuren (BT-3b): alle, die eingeschalteten, an/aus, nur eine (Fußleiste), welche Zeilen des Mischpults mitspielen
+           spuren: () => spuren(), spurenAn: () => spurenAn(), setzeSpurAn, nurSpur, nurKlang, waehleKlavier, spurMuster: id => spurMuster(spurMit(id)),
+           bearbeite: id => { if (spurMit(id)) { z.bearbeite = id; spurenGeaendert(); } },
+           spieltMit: n => n === 'bass' ? z.bass.toene.id !== 'ohne' : spurMit(n) ? spurMit(n).an : z.groove.id !== 'ohne',
+           muster: () => musterZuHoeren(), bass: () => bassJetzt(), groove: () => grooveJetzt(),
            // Schlagzeug (BT-2): Vorlage wählen ('ohne' oder id), alles setzen (Stil, BT-3)
            waehleGroove: id => waehleGroove(id === 'ohne' ? 'ohne' : 'v:' + id),
            setzeGroove: g => { z.groove = grooveOk(g); grooveVorlagenPruefen(); grooveFehler = ''; grooveHinweis = ''; grooveGeaendert(); },
@@ -10650,7 +11075,7 @@ function render() {
   document.body.dataset.tab = state.tab;
   fillDynamic();
   syncSeg('tabs', state.tab); syncSeg('stufe', state.stufe); syncSeg('label', state.label); syncSeg('box', state.box);
-  syncSeg('cBox', state.box); syncSeg('cmode', state.cmode); syncSeg('klang', state.klang); syncSeg('swing', state.shuffle ? 'shuffle' : 'gerade');
+  syncSeg('cBox', state.box); syncSeg('cmode', state.cmode); zeigeKlangwahl(); syncSeg('swing', state.shuffle ? 'shuffle' : 'gerade');
   $('einstellungen').classList.toggle('hidden', !einstellungenOffen);
   $('zahnrad').classList.toggle('on', einstellungenOffen);
   $('zahnrad').setAttribute('aria-expanded', einstellungenOffen);
@@ -10808,7 +11233,12 @@ document.querySelectorAll('#swing button').forEach(b => b.addEventListener('clic
 $('klang').addEventListener('click', e => {        // ein Handler für alle Knöpfe, auch die eigenen (später angelegt)
   const b = e.target.closest('button');
   if (!b || !INSTRUMENTE[b.dataset.v]) return;
-  if (state.klang !== b.dataset.v) { stoppe(); state.klang = b.dataset.v; ladeSatz(state.klang); }
+  // Schnellschalter (BT-3b): Im Lied spielt danach nur diese Begleitspur. Draußen wählt der Knopf den Klang für
+  // Griffbrett und Akkord; das Lied folgt nur, wenn es bisher genau mit diesem einen Instrument spielte (wie vor BT-3b),
+  // ein Lied mit mehreren Spuren oder einem anderen Instrument bleibt, wie es ist
+  const alt = state.klang, neu = b.dataset.v;
+  if (alt !== neu) { stoppe(); state.klang = neu; ladeSatz(neu); }
+  if (state.tab === 'lied' || Akkordfolge.nurKlang(alt)) Akkordfolge.nurSpur(neu);
   render();
 });
 $('sPlay').addEventListener('click', () => spieleFolge('skala', skalenFolge()));
@@ -10887,11 +11317,14 @@ function zeigeMischpult() {
   $('mpKnopf').setAttribute('aria-pressed', mischpultOffen); $('mpKnopf').setAttribute('aria-expanded', mischpultOffen);
   tafel.classList.toggle('hidden', !mischpultOffen);
   if (!mischpultOffen) return;
-  const klangKnopf = $('klang').querySelector(`[data-v="${CSS.escape(state.klang)}"]`);
   tafel.querySelectorAll('.mp-zeile[data-n]').forEach(z => {
     const n = z.dataset.n, w = n === 'hall' ? mischung.hall : mischung.spuren[n];
-    const name = n === 'begleitung' && klangKnopf ? `${M.namen.begleitung} · ${klangKnopf.textContent}` : M.namen[n];
-    z.querySelector('.mp-titel').textContent = name; z.querySelector('.mp-titel').title = name;
+    // eigene Aufnahme auf einer Spur: ihr Name dahinter; Spuren, die im Lied aus sind, blass
+    const spur = Akkordfolge.spuren().find(s => s.id === n), eigen = spur && spur.klang.startsWith('eigen-') ? satzFuer(spur.klang) : null;
+    const name = eigen ? `${M.namen[n]} · ${eigen.name || spur.klang.slice(6)}` : M.namen[n];
+    const aus = n !== 'hall' && !Akkordfolge.spieltMit(n);
+    z.classList.toggle('mp-aus', aus);
+    z.querySelector('.mp-titel').textContent = name; z.querySelector('.mp-titel').title = aus ? M.ausTitel(name) : name;
     if (z.classList.contains('mp-unter')) z.classList.toggle('hidden', !trommelnOffen);
     z.querySelector('.mp-m').setAttribute('aria-pressed', w.m);
     const s = z.querySelector('.mp-s'); if (s) s.setAttribute('aria-pressed', w.s);
@@ -11119,7 +11552,6 @@ Akkordfolge.einbauen($('folge'), {
     render();
   },
   lage: () => liedKlang && liedKlang.voice ? liedKlang.voice.lage : null,
-  anschlag: (wann = 0) => anschlag(wann, folgeToene()),
   folgeLeiste: () => zeigeFolgeLeiste(),
   stoppeAndere: () => stoppe(),
   tempo: () => state.tempo,
@@ -11130,10 +11562,10 @@ Akkordfolge.einbauen($('folge'), {
   taktarten: TAKTARTEN,
   tempoFuer: (alt, neu) => tempoFuer(alt, neu),
   // Folge im Takt abspielen (Taktgeber der App): p.takte = [{ taktart: Text, akkorde: [{ i, start (gezählte Schläge) }] }],
-  // p.akkord(i, wann, mitMuster) kurz vor dem Schlag (wann() = Sekunden bis zum Schlag), p.wiederholen(), p.ende(). Davor auf
+  // p.akkord(i, wann) kurz vor dem Schlag (wann() = Sekunden bis zum Schlag), p.wiederholen(), p.ende(). Davor auf
   // Wunsch (Schalter „Vorzähler“) ein Takt Klick in der Taktart des ersten Takts. Liefert die Kennung für stoppeTakte.
-  // Schlagmuster (Umbau Stufe 5b): p.muster() liefert das gelesene Muster (musterLesen) oder null; dann wählt p.akkord nur
-  // den Griff, und je Feld kommt kurz vorher p.schlag(zelle, wann, felddauer), genau zur Zeit p.feld(c) (Anzeige)
+  // Begleitspuren (BT-3b): p.spuren() liefert je Klick [{ muster, schlag, feld }] für die Spuren mit Muster (gelesen mit
+  // musterLesen bzw. klavierLesen); je Feld kommt kurz vorher schlag(zelle, wann, felddauer), genau zur Zeit feld(c) (Anzeige)
   spieleTakte(p) {
     // Vorzähler (Befund D): zwei Takte wie beim Einzählen einer Band, erster Takt nur auf der 1 und den
     // Gruppenanfängen, zweiter auf jedem Klick; die Schlaganzeige zeigt dazu groß die Zahl des Klicks
@@ -11148,17 +11580,17 @@ Akkordfolge.einbauen($('folge'), {
         : u % ta.jeSchlag === 0 ? u / ta.jeSchlag + 1 : false,
       einheit(n, u, wann, dauer) {
         if (n < vz) return;
-        const tk = p.takte[(n - vz) % zahl], ta = taktart(tk.taktart), m = p.muster ? p.muster() : null;
+        const tk = p.takte[(n - vz) % zahl], ta = taktart(tk.taktart);
         tk.akkorde.forEach(a => {
           const pos = a.start * ta.jeSchlag;
           if (pos < u - 1e-9 || pos >= u + 1 - 1e-9) return;
           const w = wann + (pos - u) * dauer;
-          Uhr.zu(w - 0.1, () => p.akkord(a.i, () => bis(w), !!m));    // Bild kurz vorher (Zeit zum Zeichnen), Anschlag genau auf dem Schlag
+          Uhr.zu(w - 0.1, () => p.akkord(a.i, () => bis(w)));    // Bild kurz vorher (Zeit zum Zeichnen), Anschlag genau auf dem Schlag
         });
-        // Schlagmuster bzw. Begleitfigur der Gitarre und Bassfigur (BT-1) im selben Raster: je Feld kurz vorher
+        // Muster der Begleitspuren und Bassfigur (BT-1) im selben Raster: je Feld kurz vorher
         // anschlagen, genau zur Zeit die Anzeige
         const mb = p.bass ? p.bass() : null, mg = p.groove ? p.groove() : null;   // Schlagzeug (BT-2) ebenso
-        [[m, p.schlag, p.feld], [mb, p.bassSchlag, p.bassFeld], [mg, p.grooveSchlag, p.grooveFeld]].forEach(([mu, schlag, feld]) => {
+        [...p.spuren().map(x => [x.muster, x.schlag, x.feld]), [mb, p.bassSchlag, p.bassFeld], [mg, p.grooveSchlag, p.grooveFeld]].forEach(([mu, schlag, feld]) => {
           if (!mu) return;
           const k = jeKlickIn(mu, ta), sw = swingAn(ta);
           for (let j = 0; j < k; j++) {
@@ -11181,7 +11613,17 @@ Akkordfolge.einbauen($('folge'), {
   musterLesen: (text, ta) => musterLesen(text, ta),
   jeKlickIn: (m, ta) => jeKlickIn(m, ta),
   zaehlNamen: (ta, k) => zaehlNamen(ta, k),
-  schlage: (zelle, wann, zd) => schlage(zelle, wann, zd),
+  // Begleitspuren (BT-3b): Vorlage der Liste, Begleitarten des Klaviers, ein Feld bzw. ein Akkord einer Spur, ausblenden
+  begleitspuren: BEGLEITSPUREN,
+  klavierarten: KLAVIERARTEN,
+  klavierLesen: (text, ta) => klavierLesen(text, ta),
+  spurSchlag: (spur, zelle, wann, zd, muster) => spurSchlag(spur, zelle, wann, zd, muster),
+  spurAnschlag: (spur, wann) => spurAnschlag(spur, wann),
+  spurAus: id => spurAus(id),
+  ladeSpur: spur => ladeSatz(spur.klang),
+  folgeEnde: () => folgeEnde(),
+  klang: () => state.klang,
+  artVon: klang => artVon(klang),
   // Bass (BT-1, Änderung 1): Vorlagen Töne und Rhythmus, Eingabe lesen, Figur aus beiden, ein Feld spielen, Töne laden
   bassToene: BASS_TOENE,
   bassRhythmen: BASS_RHYTHMEN,

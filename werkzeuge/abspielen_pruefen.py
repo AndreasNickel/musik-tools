@@ -132,33 +132,47 @@ def main():
                     ergebnis.append((klang, '12-Takt-Blues', ['Vorlage nicht gefunden']))
                 else:
                     time.sleep(0.2)
-                    klick(ws, '.muster-vorlagen button[data-id="einzeln"]')
-                    ergebnis.append((klang, *pruefe_knopf(ws, '▶ Folge abspielen', '#lPlay', 1.5, 3, klang, danach_stopp=True)))
-                    # Schlagmuster „Pop“ (D DU UDU): Ab- und Aufschläge
-                    if not klick(ws, '.muster-vorlagen button[data-id="pop"]'):
-                        ergebnis.append((klang, 'Folge mit Muster „Pop“', ['Knopf „Pop“ nicht gefunden']))
+                    # Klavier (BT-3b): Begleitarten statt Schlagmuster; Boogie über A7 mit der linken Hand A2 C♯3 E3 F♯3 G3
+                    if auswerten(ws, f"artVon({klang!r})") == 'klavier':
+                        for art, mindestens in (('gehalten', 3), ('viertel', 4), ('achtel', 6), ('arpeggio', 4), ('boogie', 4)):
+                            if not klick(ws, f'.klavier-arten button[data-id="{art}"]'):
+                                ergebnis.append((klang, f'Folge, Klavier „{art}“', ['Knopf nicht gefunden']))
+                                continue
+                            auswerten(ws, "spurProtokoll.length = 0; 1")
+                            name, probleme = pruefe_knopf(ws, f'Folge, Klavier „{art}“', '#lPlay', 1.7, mindestens, klang, danach_stopp=True)
+                            links = auswerten(ws, "spurProtokoll.filter(s => s.hand === 'L').map(s => s.midi[0])")
+                            if art == 'boogie' and links[:5] != [45, 49, 52, 54, 55]:
+                                probleme.append(f'linke Hand {links[:5]} statt A2 C♯3 E3 F♯3 G3')
+                            ergebnis.append((klang, name, probleme))
+                        klick(ws, '.klavier-arten button[data-id="gehalten"]')
                     else:
-                        auswerten(ws, "schlagProtokoll.length = 0; 1")
-                        name, probleme = pruefe_knopf(ws, 'Folge mit Muster „Pop“', '#lPlay', 1.5, 3, klang, danach_stopp=True)
-                        arten = auswerten(ws, "schlagProtokoll.map(s => s.art).join('')")
-                        if 'D' not in arten or 'U' not in arten:
-                            probleme.append(f'Anschläge „{arten}“ statt Ab- und Aufschlägen')
-                        ergebnis.append((klang, name, probleme))
-                    # Begleitfigur „Boogie 5–6–♭7–6“: Zweiklang Grundton + Stufe, A7 auf der leeren A-Saite
-                    if not klick(ws, '.muster-vorlagen button[data-id="boogie5676"]'):
-                        ergebnis.append((klang, 'Folge mit „Boogie 5–6–♭7–6“', ['Knopf „Boogie 5–6–♭7–6“ nicht gefunden']))
-                    else:
-                        auswerten(ws, "schlagProtokoll.length = 0; 1")
-                        name, probleme = pruefe_knopf(ws, 'Folge mit „Boogie 5–6–♭7–6“', '#lPlay', 1.5, 4, klang, danach_stopp=True)
-                        fig = auswerten(ws, "schlagProtokoll.filter(s => s.figur).map(s => ({ stufe: s.stufe, midi: s.midi }))")
-                        if not fig or any(len(x['midi']) != 2 for x in fig):
-                            probleme.append('keine Zweiklänge der Figur im Protokoll')
-                        elif [x['stufe'] for x in fig[:5]] != ['5', '5', '6', '6', '♭7'] or fig[0]['midi'] != [45, 52]:
-                            probleme.append(f"Figur {[x['stufe'] for x in fig[:5]]}, erster Zweiklang {fig[0]['midi']} statt A + E")
-                        if not auswerten(ws, "document.querySelectorAll('#lBilder circle.figur').length"):
-                            probleme.append('Töne der Figur fehlen im Griffbild')
-                        ergebnis.append((klang, name, probleme))
-                    klick(ws, '.muster-vorlagen button[data-id="einzeln"]')
+                        klick(ws, '.muster-vorlagen button[data-id="einzeln"]')
+                        ergebnis.append((klang, *pruefe_knopf(ws, '▶ Folge abspielen', '#lPlay', 1.5, 3, klang, danach_stopp=True)))
+                        # Schlagmuster „Pop“ (D DU UDU): Ab- und Aufschläge
+                        if not klick(ws, '.muster-vorlagen button[data-id="pop"]'):
+                            ergebnis.append((klang, 'Folge mit Muster „Pop“', ['Knopf „Pop“ nicht gefunden']))
+                        else:
+                            auswerten(ws, "schlagProtokoll.length = 0; 1")
+                            name, probleme = pruefe_knopf(ws, 'Folge mit Muster „Pop“', '#lPlay', 1.5, 3, klang, danach_stopp=True)
+                            arten = auswerten(ws, "schlagProtokoll.map(s => s.art).join('')")
+                            if 'D' not in arten or 'U' not in arten:
+                                probleme.append(f'Anschläge „{arten}“ statt Ab- und Aufschlägen')
+                            ergebnis.append((klang, name, probleme))
+                        # Begleitfigur „Boogie 5–6–♭7–6“: Zweiklang Grundton + Stufe, A7 auf der leeren A-Saite
+                        if not klick(ws, '.muster-vorlagen button[data-id="boogie5676"]'):
+                            ergebnis.append((klang, 'Folge mit „Boogie 5–6–♭7–6“', ['Knopf „Boogie 5–6–♭7–6“ nicht gefunden']))
+                        else:
+                            auswerten(ws, "schlagProtokoll.length = 0; 1")
+                            name, probleme = pruefe_knopf(ws, 'Folge mit „Boogie 5–6–♭7–6“', '#lPlay', 1.5, 4, klang, danach_stopp=True)
+                            fig = auswerten(ws, "schlagProtokoll.filter(s => s.figur).map(s => ({ stufe: s.stufe, midi: s.midi }))")
+                            if not fig or any(len(x['midi']) != 2 for x in fig):
+                                probleme.append('keine Zweiklänge der Figur im Protokoll')
+                            elif [x['stufe'] for x in fig[:5]] != ['5', '5', '6', '6', '♭7'] or fig[0]['midi'] != [45, 52]:
+                                probleme.append(f"Figur {[x['stufe'] for x in fig[:5]]}, erster Zweiklang {fig[0]['midi']} statt A + E")
+                            if not auswerten(ws, "document.querySelectorAll('#lBilder circle.figur').length"):
+                                probleme.append('Töne der Figur fehlen im Griffbild')
+                            ergebnis.append((klang, name, probleme))
+                        klick(ws, '.muster-vorlagen button[data-id="einzeln"]')
                     # Bass „Boogie A · Achtel“ (Backing Tracks BT-1, Töne × Rhythmus): Einzeltöne vom E-Bass, über A7
                     # A1 C♯2 E2 F♯2 A2; über einen Server als Sample (nach dem Laden), über die Datei als Rückfall.
                     # Listen „Töne“ und „Rhythmus“ stehen sichtbar in der Zeile „Bass“; wie bei einer Wahl setzen

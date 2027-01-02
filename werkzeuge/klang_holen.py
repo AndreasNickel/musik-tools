@@ -28,6 +28,12 @@ Je Klang eine WAV-Datei (SCHLAGZEUG): ffmpeg macht daraus Mono-MP3, auf SCHLAGZE
 ausgeblendet (ffmpeg muss dafür installiert sein; schon geholte Dateien werden nicht neu erzeugt). Schlüssel sind die
 General-MIDI-Nummern des Schlagzeugs: 36 Bassdrum, 37 Rimclick, 38 Snare, 42 Hi-Hat zu, 46 Hi-Hat offen.
 
+Streicher (Backing Tracks, Teilstufe BT-3b, Auftrag Chat 02.01.2027): dritte Quelle, VSCO 2 Community Edition von
+Versilian Studios, https://github.com/sgossner/VSCO-2-CE, fest auf einen Commit (VSCO_COMMIT), Lizenz CC0 1.0 (LICENSE);
+die Readme erlaubt jeden Zweck, auch kommerziell, bittet um Nennung und darum, die Samples nicht direkt zu verkaufen.
+Je Ton der gehaltene Teil der Bratschen-Gruppe (STREICHER_AB, STREICHER_DAUER), im Verlauf ausgeglichen; die App macht
+daraus beim Laden eine nahtlose Schleife (schleife: true).
+
 Weitere Stufen („hoch“) kommen als weitere Einträge in SAETZE. Eigene Aufnahmen (Teilstufe 5c) trägt
 werkzeuge/eigene_klaenge.py in dieselbe JSON-Datei ein; dieses Werkzeug lässt Sätze, die nicht in SAETZE stehen,
 unverändert stehen (hinter den mitgelieferten).
@@ -173,6 +179,79 @@ def schlagzeug(alt: dict):
                        "herkunft": s["herkunft"], "herkunftAdresse": s["herkunftAdresse"]}}
 
 
+# Streicher (BT-3b): Bratschen-Gruppe (mehrere Spieler, gestrichen mit Vibrato, leise Stufe), die mittlere Lage C3 … G4
+# und höher bis G5. Die Dateinamen der Quelle zählen die Oktaven eins tiefer (C2 klingt als C3, MIDI 48; nachgemessen).
+VSCO_REPO = "https://github.com/sgossner/VSCO-2-CE"
+VSCO_COMMIT = "52ceb8232052f43e60090dbdccc6eff7d0252ac2"   # master, Version 1.1.0
+VSCO_ROH = f"https://raw.githubusercontent.com/sgossner/VSCO-2-CE/{VSCO_COMMIT}/"
+LIZENZ_VSCO = {
+    "name": "VSCO 2 Community Edition, Versilian Studios (Sam Gossner, Simon Dalzell)",
+    "adresse": VSCO_REPO,
+    "lizenz": "CC0 1.0 (gemeinfrei)",
+    "lizenzAdresse": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "commit": VSCO_COMMIT,
+}
+STREICHER_AB = 1.0                                 # Sekunden: hinter dem langsamen Anstrich
+STREICHER_DAUER = 5.2                              # Schleife der App: 4 s, dazu 1 s Überblendung und Reserve
+STREICHER_RMS = -20.0                              # dB, mittlere Lautstärke je Datei
+STREICHER = {
+    "id": "streicher-sparsam", "instrument": "streicher", "stufe": "sparsam", "ordner": "streicher",
+    "dateien": {midi: (tonname(midi), f"Strings/Viola Section/susvib/ViolaEns_susvib_{tonname(midi - 12)}_v1_1.wav")
+                for midi in (48, 50, 52, 55, 59, 62, 65, 69, 72, 76, 79)},
+    "herkunft": "Versilian Studios, VSCO 2 Community Edition: Viola Section (Bratschen-Gruppe, gehalten mit Vibrato)",
+    "herkunftAdresse": "https://vis.versilstudios.net/vsco-community.html",
+}
+
+
+def streicher_mp3(wav: bytes) -> bytes:
+    """WAV -> Mono-MP3 des gehaltenen Teils: Verlauf ausgeglichen (dynaudnorm), im Mittel STREICHER_RMS, ohne Metadaten."""
+    ffmpeg = shutil.which("ffmpeg")
+    if not ffmpeg:
+        raise RuntimeError("ffmpeg fehlt (nötig für die Streicher)")
+    with tempfile.TemporaryDirectory() as tmp:
+        ein, glatt, aus = (pathlib.Path(tmp) / n for n in ("ein.wav", "glatt.wav", "aus.mp3"))
+        ein.write_bytes(wav)
+        subprocess.run([ffmpeg, "-v", "error", "-y", "-i", str(ein), "-ac", "1", "-af",
+                        f"highpass=f=90,dynaudnorm=f=250:g=7:p=0.5:r=0.1:m=30,atrim={STREICHER_AB}:{STREICHER_AB + STREICHER_DAUER},asetpts=N/SR/TB",
+                        str(glatt)], check=True)
+        messung = subprocess.run([ffmpeg, "-hide_banner", "-nostats", "-i", str(glatt), "-af", "volumedetect", "-f", "null", "-"],
+                                 check=True, capture_output=True, text=True).stderr
+        rms = float(re.search(r"mean_volume: (-?[0-9.]+) dB", messung).group(1))
+        subprocess.run([ffmpeg, "-v", "error", "-y", "-i", str(glatt), "-af", f"volume={STREICHER_RMS - rms:.2f}dB",
+                        "-map_metadata", "-1", "-id3v2_version", "0", "-write_xing", "0", "-fflags", "+bitexact",
+                        "-flags:a", "+bitexact", "-b:a", "96k", str(aus)], check=True)
+        return aus.read_bytes()
+
+
+def streicher(alt: dict):
+    """Satz Streicher aus VSCO 2 CE; schon vorhandene Dateien bleiben (kein neues Umwandeln)."""
+    s = STREICHER
+    ordner = KLANG / s["ordner"]
+    ordner.mkdir(parents=True, exist_ok=True)
+    vorher, toene, groesse = alt.get(s["id"], {}).get("toene", {}), {}, 0
+    for midi, (name, pfad) in s["dateien"].items():
+        datei = vorher.get(str(midi))
+        if datei and (ordner / datei).exists():
+            b = (ordner / datei).read_bytes()
+        else:
+            b = streicher_mp3(hole(VSCO_ROH + urllib.parse.quote(pfad)))
+            if not ist_mp3(b):
+                print(f"Fehler: {pfad} ergab keine MP3-Datei")
+                return None
+            datei = f"{name}-{hashlib.sha256(b).hexdigest()[:8]}.mp3"
+            (ordner / datei).write_bytes(b)
+        toene[str(midi)] = datei
+        groesse += len(b)
+    uebrig = sorted(p.name for p in ordner.glob("*.mp3") if p.name not in toene.values())
+    if uebrig:
+        print(f"Hinweis: {s['ordner']}/ enthält Dateien, die nicht mehr zum Satz gehören: {', '.join(uebrig)}")
+    print(f"{s['id']}: {len(toene)} Töne, {groesse / 1e6:.2f} MB")
+    return {"id": s["id"], "instrument": s["instrument"], "stufe": s["stufe"], "ordner": s["ordner"],
+            "toene": toene, "bytes": groesse, "schleife": True,
+            "quelle": {**LIZENZ_VSCO, "dateien": {str(m): p for m, (_, p) in s["dateien"].items()},
+                       "herkunft": s["herkunft"], "herkunftAdresse": s["herkunftAdresse"]}}
+
+
 def ist_mp3(daten: bytes) -> bool:
     return daten[:3] == b"ID3" or (len(daten) > 1 and daten[0] == 0xFF and daten[1] & 0xE0 == 0xE0)
 
@@ -194,7 +273,7 @@ def pruefen() -> int:
         print("Fehler: pentatonik/klang/klangsaetze.json fehlt")
         return 1
     ids = [s["id"] for s in daten.get("saetze", [])]
-    for soll in SAETZE + [SCHLAGZEUG]:
+    for soll in SAETZE + [SCHLAGZEUG, STREICHER]:
         if soll["id"] not in ids:
             fehler.append(f"Klangsatz {soll['id']} fehlt in klangsaetze.json")
     for satz in daten.get("saetze", []):
@@ -250,8 +329,12 @@ def main() -> int:
     if not sz:
         return 1
     saetze.append(sz)
+    st = streicher(alt)
+    if not st:
+        return 1
+    saetze.append(st)
     # Sätze aus anderen Werkzeugen (eigene Aufnahmen) unverändert behalten
-    eigene = [s for sid, s in alt.items() if sid not in {x["id"] for x in SAETZE + [SCHLAGZEUG]}]
+    eigene = [s for sid, s in alt.items() if sid not in {x["id"] for x in SAETZE + [SCHLAGZEUG, STREICHER]}]
     for s in eigene:
         print(f"{s['id']}: behalten (nicht aus dieser Quelle)")
     saetze += eigene
