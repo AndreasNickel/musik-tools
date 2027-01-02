@@ -1,6 +1,6 @@
 # Kleines Wörterbuch
 
-*Nachschlagewerk Musiktheorie · Artikel 13 · Stand: 28.12.2026 · mit Quellen*
+*Nachschlagewerk Musiktheorie · Artikel 13 · Stand: 02.01.2027 · mit Quellen*
 
 Die wichtigsten Fachwörter aus dem Nachschlagewerk, kurz und in Alltagssprache erklärt – wo es
 geht, mit Bezug zur Gitarre. Die rechte Spalte nennt den Artikel, in dem das Wort ausführlich vorkommt.
@@ -19,6 +19,7 @@ geht, mit Bezug zur Gitarre. Die rechte Spalte nennt den Artikel, in dem das Wor
 | **Cent** | Maß für sehr kleine Tonabstände: ein Halbton (ein Bund) hat 100 Cent. Das Stimmgerät zeigt Abweichungen in Cent. | [Stimmung und Klang](stimmung-und-klang.md) |
 | **Dominante** | Der Akkord auf der 5. Stufe der Tonleiter (in C-Dur G bzw. G7). Er klingt nach Spannung und will zurück zur Tonika. | [Wie Akkorde zusammenspielen](wie-akkorde-zusammenspielen.md) |
 | **Dur und Moll** | Die zwei Tongeschlechter. Dur klingt meist hell, Moll weicher und dunkler. Der Unterschied liegt in der Terz: groß bei Dur, klein bei Moll. | [Tonleitern und Tonarten](tonleitern-und-tonarten.md) |
+| **Finalis** | Der Schlusston eines Modus im Mittelalter, auf dem die Melodien endeten – praktisch sein Grundton. Dorisch hatte D, Phrygisch E, Lydisch F, Mixolydisch G. | [Kirchentonarten in der Praxis](kirchentonarten-in-der-praxis.md) |
 | **Flageolett** | Ein Oberton, den man auf der Gitarre hört, wenn man die Saite nur leicht berührt (z. B. über dem 12. Bund) statt sie zu drücken. | [Stimmung und Klang](stimmung-und-klang.md) |
 | **Frequenz** | Wie oft eine Saite pro Sekunde schwingt, gemessen in Hertz (Hz). Höhere Frequenz = höherer Ton. | [Stimmung und Klang](stimmung-und-klang.md) |
 | **Ganzton / Halbton** | Ein Halbton ist der kleinste Schritt (auf der Gitarre ein Bund), ein Ganzton zwei Halbtöne (zwei Bünde). | [Intervalle](intervalle.md) |
