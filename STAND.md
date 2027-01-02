@@ -1,6 +1,6 @@
 # Stand musik-tools
 
-Stand: 27.12.2026
+Stand: 02.01.2027
 
 Arbeitsstand des Repos: was fertig ist, was als Nächstes kommt, was zurückgestellt ist.
 Aufbau und Regeln wie in `cad_tools` (siehe `cad_tools/docs/sitzungsende.md`). Ideen, die noch
@@ -11,7 +11,7 @@ erledigte Aufgaben in `ARCHIV.md`.
 
 | Tool | Status | Nächster Schritt | Wo |
 |---|---|---|---|
-| Skalen & Akkorde – Griffbrett | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz; Akkordname und Griffliste gemergt (PR #1), iPad getestet; Erklär-Knöpfe gemergt (PR #2, 07.12.2026); Positionen-Text und Funktionstexte gemergt (PR #3, 09.12.2026); Skala erklärt gemergt (PR #4, 09.12.2026), iPad getestet; Töne abspielen gemergt (PR #5, 09.12.2026), iPad getestet; Skala über Akkord nach Position gemergt (PR #6, 14.12.2026), iPad getestet; Doppel- und Zwischendominanten gemergt (PR #7, 14.12.2026), iPad getestet; Dur-Dominante in Moll und Moll-Skalennamen gemergt (PR #8, 14.12.2026), iPad getestet; Klavierklang und gemeinsames Tempo gemergt (PR #9, 14.12.2026), iPad getestet; Umbau Stufe 1 „Neuer Rahmen“ mit Akkordfolge, Tonart/Transponieren und Moll-Blues gemergt (PR #11, enthält PR #10, 15.12.2026), Laptop und iPad getestet; Nacharbeit Stufe 1 und Umbau Stufe 2 „Akkord Einfach“ (gängige Akkorde, senkrechtes Griffbild, Fingersatz, Ansichtsstufen) gemergt (PR #12, #13, 15.12.2026), Laptop und iPad getestet; Umbau Stufe 3 „Lied“ (Griffbilder, Kapo, Zieltöne, Tonart korrigieren) gemergt (PR #14, 17.12.2026), Laptop und iPad getestet; Umbau Stufe 4 „Metronom und Taktarten“ gemergt (PR #15, 17.12.2026), Laptop und iPad getestet; Eingabe der Folge (Vereinheitlichen, Kleinbuchstaben, Hilfe „?“, Rücksprung aus Artikeln) gemergt (PR #16, 17.12.2026), Laptop und iPad getestet (21.12.2026); Antworten 1, 3–6 der Durchsicht (Tonartnamen, Rückfall-Taktart, Tempo-Grenze, Prüfwerkzeug Hilfe) mit Befunden 1–3 (Folge im Feld „Akkordname“, Tonartnamen als Akkord, Auswertung beim Tippen) und Artikel 8 gemergt (PR #17, 22.12.2026), Laptop und iPad getestet; Artikel ohne interne Verweise, Prüfung im Einbau-Werkzeug gemergt (PR #18, 22.12.2026), Laptop und iPad getestet; Umbau Stufe 5a „Samples“ als PR #19 (22.12.2026); 5a–5c gemergt (PR #19–#22); Begleitfigur Boogie gemergt (PR #24, 27.12.2026), Laptop und iPad getestet; Folge läuft beim Wechsel des Einstiegs weiter gemergt (PR #25, 27.12.2026), Laptop und iPad getestet; Kleines Wörterbuch als Tabelle gemergt (PR #23, 27.12.2026), Laptop und iPad getestet; Bass BT-1 gemergt (PR #26, 29.12.2026), Laptop getestet; Artikel 14 gemergt (PR #27, 29.12.2026), Laptop getestet; Schlagzeug BT-2 gemergt (PR #28, 30.12.2026), Laptop getestet | Andreas: Test PR #29 (Schritte 10a, 11–14; :8086) und PR #30 (Artikel 14; :8087); Probeaufnahme (ohne Eile) | `pentatonik/` |
+| Skalen & Akkorde – Griffbrett | veröffentlicht (GitHub Pages), auf iPad als Home-Bildschirm-App im Einsatz; Akkordname und Griffliste gemergt (PR #1), iPad getestet; Erklär-Knöpfe gemergt (PR #2, 07.12.2026); Positionen-Text und Funktionstexte gemergt (PR #3, 09.12.2026); Skala erklärt gemergt (PR #4, 09.12.2026), iPad getestet; Töne abspielen gemergt (PR #5, 09.12.2026), iPad getestet; Skala über Akkord nach Position gemergt (PR #6, 14.12.2026), iPad getestet; Doppel- und Zwischendominanten gemergt (PR #7, 14.12.2026), iPad getestet; Dur-Dominante in Moll und Moll-Skalennamen gemergt (PR #8, 14.12.2026), iPad getestet; Klavierklang und gemeinsames Tempo gemergt (PR #9, 14.12.2026), iPad getestet; Umbau Stufe 1 „Neuer Rahmen“ mit Akkordfolge, Tonart/Transponieren und Moll-Blues gemergt (PR #11, enthält PR #10, 15.12.2026), Laptop und iPad getestet; Nacharbeit Stufe 1 und Umbau Stufe 2 „Akkord Einfach“ (gängige Akkorde, senkrechtes Griffbild, Fingersatz, Ansichtsstufen) gemergt (PR #12, #13, 15.12.2026), Laptop und iPad getestet; Umbau Stufe 3 „Lied“ (Griffbilder, Kapo, Zieltöne, Tonart korrigieren) gemergt (PR #14, 17.12.2026), Laptop und iPad getestet; Umbau Stufe 4 „Metronom und Taktarten“ gemergt (PR #15, 17.12.2026), Laptop und iPad getestet; Eingabe der Folge (Vereinheitlichen, Kleinbuchstaben, Hilfe „?“, Rücksprung aus Artikeln) gemergt (PR #16, 17.12.2026), Laptop und iPad getestet (21.12.2026); Antworten 1, 3–6 der Durchsicht (Tonartnamen, Rückfall-Taktart, Tempo-Grenze, Prüfwerkzeug Hilfe) mit Befunden 1–3 (Folge im Feld „Akkordname“, Tonartnamen als Akkord, Auswertung beim Tippen) und Artikel 8 gemergt (PR #17, 22.12.2026), Laptop und iPad getestet; Artikel ohne interne Verweise, Prüfung im Einbau-Werkzeug gemergt (PR #18, 22.12.2026), Laptop und iPad getestet; Umbau Stufe 5a „Samples“ als PR #19 (22.12.2026); 5a–5c gemergt (PR #19–#22); Begleitfigur Boogie gemergt (PR #24, 27.12.2026), Laptop und iPad getestet; Folge läuft beim Wechsel des Einstiegs weiter gemergt (PR #25, 27.12.2026), Laptop und iPad getestet; Kleines Wörterbuch als Tabelle gemergt (PR #23, 27.12.2026), Laptop und iPad getestet; Bass BT-1 gemergt (PR #26, 29.12.2026), Laptop getestet; Artikel 14 gemergt (PR #27, 29.12.2026), Laptop getestet; Schlagzeug BT-2 gemergt (PR #28, 30.12.2026), Laptop getestet; Stil und Mischpult BT-3a (PR #29) und Finalis in Artikel 13 und 14 (PR #30) gemergt (02.01.2027), Laptop getestet; Begleitspuren und Streicher BT-3b als PR #31 | Andreas: Test PR #31 (Schritte 0–11; :8088); iPad PR #29 (Schritt 15) und PR #30 (Schritt 4); Probeaufnahme (ohne Eile) | `pentatonik/` |
 
 ## Geplant
 
@@ -185,49 +185,35 @@ erledigte Aufgaben in `ARCHIV.md`.
         Umgesetzt (Claude Code, 02.01.2027, `b002dc2`), Testschritt 10a; Edge 13 neue Prüfungen, dazu 52, 57, 84 und 15,
         `abspielen_pruefen.py` 27/27, `hilfe_pruefen.py` 79 lesbar. Nebenbei Steckbrief in `pentatonik/README.md` repariert
   - [x] Test PR #29 Schritte 10a (1–4) und 11 i) durch Andreas (02.01.2027, 12:45): passt. **Merge freigegeben**
-  - [ ] **BT-3b Begleitspuren und Streicher** umsetzen (Claude Code, nach dem Merge von PR #29), Test, mergen –
-        festgelegt 02.01.2027, siehe Auftrag
+  - [x] Merge PR #29 (Claude Code, 02.01.2027, `6637f6a`), Server 8086 beendet, Live-Seite geprüft
+  - [ ] iPad-Test PR #29 auf der Live-Seite (Schritt 15) durch Andreas
+  - [x] BT-3b Begleitspuren und Streicher umgesetzt (Auftrag Chat 02.01.2027, 13:00; Claude Code, 02.01.2027, PR #31,
+        Branch `begleitspuren`): Spuren Akustik, E-Gitarre, Klavier, Streicher als Liste (`BEGLEITSPUREN`, im Lied
+        `spuren`), Zeile „Begleitung“ mit Knopf je Spur und „Spur bearbeiten“, je Gitarre eigenes Muster; Klavier
+        Gehalten, Viertel, Achtel, Arpeggio, Boogie (eigene Muster im Format vorgesehen); Streicher-Fläche aus VSCO 2
+        Community Edition (Viola Section, CC0 1.0, geprüft; 0,69 MB); Mischpult sechs Zeilen; Stile setzen auch das
+        Klavier, Streicher nur bei Ballade; alte Lieder und Mischungen werden umgestellt. Edge 39/39 (390/1280, Server),
+        38/38 (Datei), Stil und Mischpult 52, Schlagzeug 57, Bass 84 + 15, `abspielen_pruefen.py` 29,
+        `hilfe_pruefen.py` 79 lesbar.
+        Entscheidungen Claude Code: Fußleiste bleibt als Schnellschalter (im Lied: nur diese Spur spielt; auf Griffbrett und
+        Akkord nur der Klang, ein mehrspuriges Lied bleibt); „Gitarre“ heißt dort jetzt „Akustik“; gemeinsame Töne
+        zweier Akkorde halten die Streicher durch; Streicher an/aus zählt nicht für den angezeigten Stil
+  - [x] Speicher mit allen sechs Klangsätzen gemessen (Laptop, Edge, 02.01.2027): 47,4 MB (Akustik 7,4, E-Gitarre 9,2,
+        Klavier 16,1, Streicher 8,4, Bass 5,0, Schlagzeug 1,3); der Wert steht in der App unter „Klänge und Urheber“
+  - [ ] Test PR #31 durch Andreas am Laptop (Schritte 0–11), dann Merge (Claude Code)
+  - [ ] iPad-Test PR #31 nach dem Merge (Schritte 12–13, mit Speicherwert) durch Andreas
   - [ ] **BT-3c Teile, Ablauf und Stopps** – festgelegt 02.01.2027 (siehe „Festlegung BT-3c“ unten); Claude Code erst
         nach BT-3b
-- **Nächster Handgriff:** Claude Code: PR #29 mergen (Freigabe Andreas 02.01.2027), Server 8086 beenden; dann Andreas: iPad (Schritt 15)
-- **Wartet auf Andreas:** Test PR #29 (Stil und Mischpult) mit Ton unter `http://localhost:8086/pentatonik/` (Server
-  läuft, Branch `mischpult`): Schritte 10a und 11–14 (mit 11 i)
+- **Nächster Handgriff:** Andreas: Test PR #31 (Begleitspuren und Streicher); danach Merge (Claude Code). Im Chat
+  inzwischen die Bedienung der Teile für BT-3c abstimmen
+- **Wartet auf Andreas:** Test PR #31 mit Ton unter `http://localhost:8088/pentatonik/` (Server läuft, Branch
+  `begleitspuren`), Schritte 0–11; iPad auf der Live-Seite: PR #29 Schritt 15
 - **Wo:** BT-1: gemergt (PR #26; Branch `bass` und Ordner `D:\dev\musik-tools-bass` bleiben); BT-2: gemergt (PR #28; Branch
-  `schlagzeug` und Ordner `D:\dev\musik-tools-schlagzeug` bleiben); BT-3a: Branch `mischpult`, Ordner
-  `D:\dev\musik-tools-mischpult`; `pentatonik/`, `werkzeuge/`
-- **Pause (Andreas, 30.12.2026, 19:17):** Stand zum Wiedereinstieg – BT-1 (PR #26) und BT-2 (PR #28) gemergt; BT-3a
-  (PR #29, Branch `mischpult`, Server 8086) umgesetzt, Bedienung von Andreas getestet (Schritte 1–10 passen). Offen:
-  (1) Teil 2 von PR #29, Stile anhören (Andreas, später); (2) Entscheidung „Zurücksetzen“ (geht heute auf den
-  eigenen Standard, die Grundeinstellung 75 % ist danach nur von Hand zu erreichen) – im Chat klären;
-  (3) Merge PR #29 und iPad (Schritt 15); (4) iPad-Tests PR #26 (Schritt 5) und PR #28 (Schritt 17);
-  (5) danach BT-3b (Inhalt vorher im Chat). Server 8086 darf laufen bleiben oder beim Wiedereinstieg neu starten
+  `schlagzeug` und Ordner `D:\dev\musik-tools-schlagzeug` bleiben); BT-3a: gemergt (PR #29; Branch `mischpult` und
+  Ordner `D:\dev\musik-tools-mischpult` bleiben); BT-3b: PR #31, Branch `begleitspuren`, Ordner
+  `D:\dev\musik-tools-begleitspuren`; `pentatonik/`, `werkzeuge/`
 - **Nicht gesichert:** –
-- **Auftrag:** (Chat, 02.01.2027, 13:00) Nach dem Merge von PR #29: **BT-3b Begleitspuren und Streicher** (eigener
-  Branch, PR, Testanleitung, Server startet Claude Code). Festgelegt mit Andreas (02.01.2027):
-  - **Warum:** Andreas will ganze Lieder in eigener Fassung nachbauen (Strophe 1 nur Klavier, Strophe 2 voll usw.).
-    Dafür müssen die Begleitinstrumente gleichzeitig und getrennt spielen können; das ist die Grundlage für BT-3c
-  - **Spuren:** Akustik, E-Gitarre, Klavier, **Streicher** (neu), Bass, Schlagzeug – je eine Zeile im Mischpult
-    (M, S, Lautstärke, Hall). Heute eine Spur „Begleitung“ mit Instrument-Auswahl; künftig je Instrument eine Spur.
-    Die Auswahl Gitarre/E-Gitarre/Klavier in der Fußleiste entfällt oder wird zum Schnellschalter „welche Begleitspur
-    spielt“ (Claude Code schlägt vor, was einfacher ist)
-  - **Voreinstellung wie heute:** eine Begleitspur spielt (Akustik), die anderen sind aus; wer nur schnell übt, merkt
-    keinen Unterschied. Alte gespeicherte Lieder laden weiter richtig (Instrument → entsprechende Spur an)
-  - **Datenmodell:** Spuren als Liste anlegen, damit später weitere Spuren derselben Art möglich sind (Andreas: im
-    Moment reicht eine E-Gitarre, weitere später); jetzt in der Oberfläche eine feste Auswahl
-  - **Gitarren:** je Spur eigenes Schlagmuster bzw. eigene Begleitfigur (die bisherigen Bereiche gelten für die Spur,
-    die man zum Bearbeiten wählt, z. B. Reiter oder Auswahl „Spur bearbeiten: Akustik ▾“)
-  - **Klavier:** eigene Begleitarten statt Schlagmuster (Ab-/Aufschläge passen nicht): gehalten, Viertel, Achtel,
-    Arpeggio, Boogie mit der linken Hand. Eigene Klaviermuster später (Wunsch Andreas, nur vorsehen)
-  - **Streicher** (vorgezogen, Wunsch Andreas 02.01.2027: schon beim Üben und früh im Mischpult): Fläche (Pad) – je
-    Akkord ein gehaltener Akkord bis zum Wechsel, weich ein- und ausgeblendet, in mittlerer Lage. Samples aus freier
-    Quelle, die kommerziell genutzt werden darf (z. B. VSCO 2 Community Edition prüfen); Lizenz vor dem Einbau prüfen
-    und in „Klänge und Urheber“. Ohne passende Quelle als Frage an den Chat; ein selbst erzeugter Flächenklang ohne
-    Samples wäre die Rückfallebene
-  - **Stile** (BT-3a) setzen weiter alles zusammen; welche Spuren ein Stil einschaltet, zunächst: wie heute die
-    Begleitspur; Streicher bei Ballade an, sonst aus
-  - **Speicher auf dem iPad** messen, wenn alle Klangsätze geladen sind (Ergebnis in den Block)
-  - **Testanleitung:** mehrere Begleitspuren zugleich, je Spur eigenes Muster, Klavier-Begleitarten, Streicher über
-    eine Folge mit Akkordwechseln, Mischpult-Zeilen, altes gespeichertes Lied laden; dann iPad
+- **Auftrag:**
 - **Festlegung BT-3c Teile, Ablauf und Stopps** (Andreas mit Chat, 30.12.2026 und 02.01.2027; Umsetzung nach BT-3b):
   - Entschieden: Teile mit `Name:` je Zeile (`Strophe 1: A | D | A | E`); **beliebig viele** Teile, frei benannt;
     **Ablauf** als eigene Zeile (`Intro Strophe 1 Refrain Strophe 2 Refrain Solo 4x Refrain Schluss`), leer = alle
@@ -470,12 +456,13 @@ erledigte Aufgaben in `ARCHIV.md`.
         Eingebettet (Claude Code, 02.01.2027, PR #30, Branch `artikel-finalis`, Ordner `D:\dev\musik-tools-finalis`); Edge 28/28
   - [x] Test PR #30 durch Andreas (02.01.2027, 12:47): passt (zuerst versehentlich die Seite von PR #29 auf 8086
         geöffnet, kein Befund). **Merge freigegeben**
-  - [ ] Merge PR #30 (Claude Code), Server 8087 beenden; dann iPad (Schritt 4) durch Andreas
+  - [x] Merge PR #30 (Claude Code, 02.01.2027, `6635267`), Server 8087 beendet, Live-Seite geprüft
+  - [ ] iPad-Test PR #30 auf der Live-Seite (Schritt 4) durch Andreas
   - [ ] Probeeinbau später in einem eigenen kleinen PR (Claude Code, nach der Aufnahme), dann Teil 2 der
         Testanleitung (Schritte 5–8)
-- **Nächster Handgriff:** Claude Code: PR #30 mergen (Freigabe Andreas 02.01.2027); Probeaufnahme (ohne Eile), danach Probeeinbau (Claude Code, eigener PR). B-10 in `docs/anforderungen.md` erledigt (Chat, 25.12.2026, neuer Abschnitt 7 „Stand der Umsetzung“);
+- **Nächster Handgriff:** Andreas: iPad-Test PR #30 (Schritt 4); Probeaufnahme (ohne Eile), danach Probeeinbau (Claude Code, eigener PR). B-10 in `docs/anforderungen.md` erledigt (Chat, 25.12.2026, neuer Abschnitt 7 „Stand der Umsetzung“);
   Block „Begleitfigur Boogie“ als PR #24 umgesetzt (26.12.2026)
-- **Wartet auf Andreas:** nach dem Merge iPad-Test PR #30 (Schritt 4); Probeaufnahme (ohne Eile)
+- **Wartet auf Andreas:** iPad-Test PR #30 auf der Live-Seite (Schritt 4); Probeaufnahme (ohne Eile)
 - **Pause (Andreas, 23.12.2026, 00:10):** Stand zum Wiedereinstieg – 5a, 5b, 5c gemergt (PR #19, #21, #22),
   13 Artikel eingebettet (Codeblöcke jetzt als Block). Offen: (1) iPad-Test PR #22 (Andreas); (2) Probeaufnahme
   E2, E4, E5 und Probeeinbau als eigener PR (Andreas, dann Claude Code); (3) ~~B-10 in
