@@ -1126,7 +1126,8 @@ Artikel 14 „Kirchentonarten in der Praxis“ (28.12.2026, Edge automatisch, ec
 Zellen je Zeile, kein rohes Markdown, Kästen; keine toten Links in allen Artikeln, kein „(geplant)“ mehr;
 Wörterbuch mit den drei neuen Begriffen in alphabetischer Reihenfolge; Artikel 14 → Wörterbuch →
 Artikel 14 und zweimal zurück, Sprung aus Artikel 4 und 7 und zurück; `hilfe_pruefen.py` alle
-Beispiele lesbar.
+Beispiele lesbar. Ergänzung „Finalis“ (02.01.2027): Tabelle der ursprünglichen Grundtöne (7 Modi) und
+Wörterbuch-Zeile „Finalis“ alphabetisch an ihrem Platz; 28 Prüfungen bei 390 und 1280 px.
 
 Schlagzeug BT-2 (29.12.2026, Edge automatisch, echte Mausklicks und echtes Tippen, 390 und 1280 px, Datei und
 Server, 57 Prüfungen): Liste „Groove“ mit „Ohne“ voreingestellt (kein Raster, kein Schlag) und den acht Vorlagen;
