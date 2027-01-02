@@ -1,6 +1,6 @@
 # Kirchentonarten in der Praxis
 
-*Nachschlagewerk Musiktheorie · Artikel 14 · Stand: 28.12.2026 · mit Quellen*
+*Nachschlagewerk Musiktheorie · Artikel 14 · Stand: 02.01.2027 · mit Quellen*
 
 **Fachwörter** erklärt das [Kleine Wörterbuch](kleines-woerterbuch.md).
 **Vorher hilfreich:** [Tonleitern und Tonarten](tonleitern-und-tonarten.md) (Dur, Moll, Pentatonik),
@@ -55,6 +55,26 @@ Beispielen aus der Musik der letzten Jahrzehnte.
 > **Gut zu wissen:** Im Mittelalter war ein Modus mehr als eine Tonleiter – dazu gehörten auch
 > Schlusston, Tonumfang und typische Melodiewendungen. Wenn heute ein Gitarrist „Dorisch“ sagt, meint
 > er nur die Tonleiter.
+
+**Die ursprünglichen Grundtöne.** Jeder Modus hatte einen festen Ton, auf dem er zu Hause war. Im Mittelalter
+hieß er **Finalis** (Schlusston), weil die Melodien auf ihm endeten. Für die vier alten Modi waren das die Töne
+d, e, f und g; zu jedem gehörte noch eine tiefere Spielart mit der Vorsilbe „Hypo-“ (griechisch „unter“), etwa
+Hypodorisch, mit demselben Schlusston, aber tieferem Tonumfang. Nimmt man die weißen Tasten des Klaviers, ergibt
+sich für alle sieben Modi dieses Bild:
+
+| Modus | ursprünglicher Grundton | weiße Tasten von … bis … | seit |
+|---|---|---|---|
+| Dorisch | D | D bis D | Mittelalter |
+| Phrygisch | E | E bis E | Mittelalter |
+| Lydisch | F | F bis F | Mittelalter |
+| Mixolydisch | G | G bis G | Mittelalter |
+| Äolisch (Moll) | A | A bis A | Glarean 1547 |
+| Ionisch (Dur) | C | C bis C | Glarean 1547 |
+| Lokrisch | H | H bis H | erst später benannt |
+
+Heute ist das nur noch die **Herkunft**: Jeder Modus lässt sich auf jeden Grundton verschieben. A-Dorisch etwa hat
+dieselbe Bauart wie D-Dorisch, nur eine Quinte höher. Wer sich die Tabelle merkt, hat aber eine einfache Eselsbrücke:
+D-Dorisch besteht genau aus den Tönen von C-Dur, G-Mixolydisch ebenso – also aus den weißen Tasten.
 
 ---
 
@@ -329,7 +349,8 @@ Wer unsicher ist: Die Pentatonik passt fast immer. Der Kennton ist das Gewürz, 
 - Wikipedia (deutsch): Kirchentonart – Ordnung vom frühen Mittelalter bis ins 16. Jahrhundert, acht
   Modi im gregorianischen Gesang (ältestes Zeugnis kurz vor 800), griechische Namen mit anderer
   Bedeutung, Ionisch und Äolisch durch Glarean, Lokrisch weder benannt noch gebraucht, Dorisch als
-  Grundskala im Jazz, Modi bei Satriani und Vai. https://de.wikipedia.org/wiki/Kirchentonart
+  Grundskala im Jazz, Modi bei Satriani und Vai; Finales d, e, f, g der alten Kirchentöne, authentische und
+  plagale (Hypo-)Modi mit gemeinsamer Finalis. https://de.wikipedia.org/wiki/Kirchentonart
 - Wikipedia (englisch): Phrygian mode – die griechische „phrygische“ Tonleiter entspricht dem
   heutigen Dorisch, Verwechslung seit der Renaissance. https://en.wikipedia.org/wiki/Phrygian_mode
 - Wikipedia (englisch): Heinrich Glarean – Dodekachordon, Basel 1547; Ionisch nach Glarean der
@@ -382,7 +403,8 @@ Wer unsicher ist: Die Pentatonik passt fast immer. Der Kennton ist das Gewürz, 
   Wall, Wherever I May Roam (Phrygisch).
 - Seymour Duncan Blog: Locrian – viele angebliche Lokrisch-Beispiele (Enter Sandman u. a.) sind es nicht.
 
-Nicht eigens belegt: der „Kennton“ als Lernhilfe und die Sicht „Dur oder Moll mit einem anderen Ton“,
+Nicht eigens belegt: die Grundtöne A, C und H für Äolisch, Ionisch und Lokrisch in der Tabelle von Abschnitt 1
+(Lage auf den weißen Tasten; Lehrbuchwissen), der „Kennton“ als Lernhilfe und die Sicht „Dur oder Moll mit einem anderen Ton“,
 die Reihenfolge hell – dunkel, die Pentatonik-Ergänzungen, die Mitspiel-Folgen (`Am G F G`,
 `D C G D`, `F G`, `D E`, `Em F`, `Hm7♭5 C`, `D A G D`), die Akkorde F – G bei „Dreams“, die kurzen
 Klangbeschreibungen der Lieder in den Tabellen und das Vorgehen in Abschnitt 11 – allgemeines
