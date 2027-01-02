@@ -105,7 +105,7 @@ Die beiden Ideen vom 06.12.2026 sind seit 07.12.2026 eine Aufgabe in `STAND.md`
   „Eingabe der Folge“). Laut Andreas auch ein interessantes Merkmal für eine mögliche
   kommerzielle Version.
 
-- **27.12.2026 – Streicher als Flächenklang.** Wunsch Andreas: ein Streicher-Sound, der einfach über die Akkorde
+- **27.12.2026 – Streicher als Flächenklang.** *(Vorgezogen am 02.01.2027 in den Block „Backing Tracks“, BT-3b.)* Wunsch Andreas: ein Streicher-Sound, der einfach über die Akkorde
   gehalten wird (Fläche, englisch „Pad“), zu einer Akkordfolge oder später zum Backing Track. Skizze: eigene Spur
   „Streicher“ neben Gitarre, Bass und Schlagzeug, je Akkord ein gehaltener Akkord bis zum Wechsel, weich ein- und
   ausgeblendet; im Mischpult (BT-3) laut, leise oder stumm. Streicher-Samples aus freier Quelle, Lizenz prüfen.

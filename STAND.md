@@ -56,9 +56,10 @@ erledigte Aufgaben in `ARCHIV.md`.
     - **BT-2 Schlagzeug:** ein Groove je Stil, passend zu den Schlagmuster-Vorlagen (Pop, Rock mit
       Backbeat, Shuffle, Reggae One Drop, Funk, Walzer; siehe Artikel 9); Bassdrum, Snare, Hi-Hat;
       Schlagzeug-Samples aus freier Quelle, Lizenz prüfen
-    - **BT-3 geteilt (Andreas, 30.12.2026):** **BT-3a Stil und Mischpult** – ein Stil wählt Schlagmuster,
-      Begleitfigur, Bass und Schlagzeug zusammen; Mischpult siehe Auftrag. **BT-3b Teile, Wiederholungen und
-      Stopps** in der Folge (Rest von A-05), danach
+    - **BT-3 geteilt (Andreas, 30.12.2026; ergänzt 02.01.2027):** **BT-3a Stil und Mischpult** – ein Stil wählt
+      Schlagmuster, Begleitfigur, Bass und Schlagzeug zusammen. **BT-3b Begleitspuren und Streicher** – Akustik,
+      E-Gitarre, Klavier als eigene Spuren, dazu Streicher (vorgezogen). **BT-3c Teile, Ablauf und Stopps** in der
+      Folge (Rest von A-05), danach
   - Läuft mit Metronom-Tempo, Taktart, Vorzähler, gerade/Shuffle, Kapo und Transponieren; Griffbild und
     Zieltöne wechseln mit; offline; README ergänzt
 - **Grenzen:** klingt wie eine Begleitautomatik, nicht wie eine Band; keine Fills und Variationen außer
@@ -184,8 +185,10 @@ erledigte Aufgaben in `ARCHIV.md`.
         Umgesetzt (Claude Code, 02.01.2027, `b002dc2`), Testschritt 10a; Edge 13 neue Prüfungen, dazu 52, 57, 84 und 15,
         `abspielen_pruefen.py` 27/27, `hilfe_pruefen.py` 79 lesbar. Nebenbei Steckbrief in `pentatonik/README.md` repariert
   - [x] Test PR #29 Schritte 10a (1–4) und 11 i) durch Andreas (02.01.2027, 12:45): passt. **Merge freigegeben**
-  - [ ] BT-3b Teile, Wiederholungen und Stopps – **Entwurf im Chat begonnen (30.12.2026), Entscheidung durch Andreas
-        offen**, siehe „Entwurf BT-3b“ unten; Claude Code nicht beginnen
+  - [ ] **BT-3b Begleitspuren und Streicher** umsetzen (Claude Code, nach dem Merge von PR #29), Test, mergen –
+        festgelegt 02.01.2027, siehe Auftrag
+  - [ ] **BT-3c Teile, Ablauf und Stopps** – festgelegt 02.01.2027 (siehe „Festlegung BT-3c“ unten); Claude Code erst
+        nach BT-3b
 - **Nächster Handgriff:** Claude Code: PR #29 mergen (Freigabe Andreas 02.01.2027), Server 8086 beenden; dann Andreas: iPad (Schritt 15)
 - **Wartet auf Andreas:** Test PR #29 (Stil und Mischpult) mit Ton unter `http://localhost:8086/pentatonik/` (Server
   läuft, Branch `mischpult`): Schritte 10a und 11–14 (mit 11 i)
@@ -199,22 +202,43 @@ erledigte Aufgaben in `ARCHIV.md`.
   (3) Merge PR #29 und iPad (Schritt 15); (4) iPad-Tests PR #26 (Schritt 5) und PR #28 (Schritt 17);
   (5) danach BT-3b (Inhalt vorher im Chat). Server 8086 darf laufen bleiben oder beim Wiedereinstieg neu starten
 - **Nicht gesichert:** –
-- **Auftrag:**
-- **Entwurf BT-3b** (Chat, 30.12.2026; offen, Andreas denkt am 31.12. darüber nach). Blick auf den Markt: iReal Pro
-  arbeitet mit Wiederholungszeichen, Klammern 1./2., Coda und D.S.; im Forum klagen Nutzer über Fehler und darüber,
-  dass man bei vielen Wiederholungen im Kopf mitzählen muss. Band-in-a-Box setzt Teilmarken (a, b …), die zwischen
-  Varianten eines Stils umschalten. Vorschlag: einfacher als Notenschrift, eher wie eine Setlist der Teile:
-  1. **Teile benennen** in der Akkordeingabe, je Zeile: `Strophe: A | D | A | E` (Schreibweise mit Doppelpunkt, weil
-     eckige Klammern schon für die Taktart stehen; Claude Code prüft auf Überschneidungen)
-  2. **Ablauf** als eigene Zeile: `Intro Strophe Refrain Strophe Refrain Solo 4x Refrain Schluss`; leer = alle Teile
-     der Reihe nach
-  3. **Wiederholen:** ganzer Ablauf in der Schleife wie heute; dazu **einen Teil zum Üben in Schleife** (Teil antippen)
-  4. **Stopps:** `A!` = Band spielt nur die Eins, danach Stille bis zum nächsten Akkord; `N.C.` = Takt ohne Band
-  5. **Schluss:** ohne Wiederholen endet die Folge auf dem letzten Akkord, gehalten und ausklingend
-  6. **Anzeige:** Teile als Überschriften im Akkordstreifen, der laufende Teil hervorgehoben
-  - Fragen an Andreas: (a) Schreibweise `Strophe:` passt? (b) Ablauf als eigene Zeile oder lieber Wiederholungszeichen?
-    (c) Welche Stopps braucht er? (d) Soll ein Teil einen eigenen Stil oder Groove haben können (Strophe ruhiger,
-    Refrain voller, wie bei Band-in-a-Box)? (e) Teil in Schleife üben ja? (f) Schlussakkord ausklingend ja?
+- **Auftrag:** (Chat, 02.01.2027, 13:00) Nach dem Merge von PR #29: **BT-3b Begleitspuren und Streicher** (eigener
+  Branch, PR, Testanleitung, Server startet Claude Code). Festgelegt mit Andreas (02.01.2027):
+  - **Warum:** Andreas will ganze Lieder in eigener Fassung nachbauen (Strophe 1 nur Klavier, Strophe 2 voll usw.).
+    Dafür müssen die Begleitinstrumente gleichzeitig und getrennt spielen können; das ist die Grundlage für BT-3c
+  - **Spuren:** Akustik, E-Gitarre, Klavier, **Streicher** (neu), Bass, Schlagzeug – je eine Zeile im Mischpult
+    (M, S, Lautstärke, Hall). Heute eine Spur „Begleitung“ mit Instrument-Auswahl; künftig je Instrument eine Spur.
+    Die Auswahl Gitarre/E-Gitarre/Klavier in der Fußleiste entfällt oder wird zum Schnellschalter „welche Begleitspur
+    spielt“ (Claude Code schlägt vor, was einfacher ist)
+  - **Voreinstellung wie heute:** eine Begleitspur spielt (Akustik), die anderen sind aus; wer nur schnell übt, merkt
+    keinen Unterschied. Alte gespeicherte Lieder laden weiter richtig (Instrument → entsprechende Spur an)
+  - **Datenmodell:** Spuren als Liste anlegen, damit später weitere Spuren derselben Art möglich sind (Andreas: im
+    Moment reicht eine E-Gitarre, weitere später); jetzt in der Oberfläche eine feste Auswahl
+  - **Gitarren:** je Spur eigenes Schlagmuster bzw. eigene Begleitfigur (die bisherigen Bereiche gelten für die Spur,
+    die man zum Bearbeiten wählt, z. B. Reiter oder Auswahl „Spur bearbeiten: Akustik ▾“)
+  - **Klavier:** eigene Begleitarten statt Schlagmuster (Ab-/Aufschläge passen nicht): gehalten, Viertel, Achtel,
+    Arpeggio, Boogie mit der linken Hand. Eigene Klaviermuster später (Wunsch Andreas, nur vorsehen)
+  - **Streicher** (vorgezogen, Wunsch Andreas 02.01.2027: schon beim Üben und früh im Mischpult): Fläche (Pad) – je
+    Akkord ein gehaltener Akkord bis zum Wechsel, weich ein- und ausgeblendet, in mittlerer Lage. Samples aus freier
+    Quelle, die kommerziell genutzt werden darf (z. B. VSCO 2 Community Edition prüfen); Lizenz vor dem Einbau prüfen
+    und in „Klänge und Urheber“. Ohne passende Quelle als Frage an den Chat; ein selbst erzeugter Flächenklang ohne
+    Samples wäre die Rückfallebene
+  - **Stile** (BT-3a) setzen weiter alles zusammen; welche Spuren ein Stil einschaltet, zunächst: wie heute die
+    Begleitspur; Streicher bei Ballade an, sonst aus
+  - **Speicher auf dem iPad** messen, wenn alle Klangsätze geladen sind (Ergebnis in den Block)
+  - **Testanleitung:** mehrere Begleitspuren zugleich, je Spur eigenes Muster, Klavier-Begleitarten, Streicher über
+    eine Folge mit Akkordwechseln, Mischpult-Zeilen, altes gespeichertes Lied laden; dann iPad
+- **Festlegung BT-3c Teile, Ablauf und Stopps** (Andreas mit Chat, 30.12.2026 und 02.01.2027; Umsetzung nach BT-3b):
+  - Entschieden: Teile mit `Name:` je Zeile (`Strophe 1: A | D | A | E`); **beliebig viele** Teile, frei benannt;
+    **Ablauf** als eigene Zeile (`Intro Strophe 1 Refrain Strophe 2 Refrain Solo 4x Refrain Schluss`), leer = alle
+    Teile der Reihe nach; ein Teil kann **eigenen Groove** (Muster je Spur, Spuren an/aus) **und eigene Mischung**
+    haben; **einen Teil in Schleife üben** (Teil antippen); **Schlussakkord klingt aus**, wenn Wiederholen aus ist
+  - Vorschlag des Chats, von Andreas nicht widersprochen: Jeder Teil übernimmt die Einstellungen des Lieds und
+    speichert nur seine Abweichungen; wählt man einen Teil, zeigen Begleitung, Bass, Schlagzeug und Mischpult die Werte
+    dieses Teils; Knopf „wie das Lied“ nimmt die Abweichungen zurück
+  - Stopps: zunächst `A!` (Band spielt nur die Eins) und `N.C.` (Takt ohne Band); weitere, wenn Andreas sie braucht
+  - Anzeige: Teile als Überschriften im Akkordstreifen, der laufende Teil hervorgehoben
+  - Vor dem Start von BT-3c: Bedienung der Teile (Auswahl, Abweichungen sichtbar machen) im Chat kurz abstimmen
 - **Entwurf Stile und Grooves** (Chat, 27.12.2026; Antwort auf Frage 1):
   - **Schreibweise Bass:** Einzeltöne, kein Zweiklang. Raster und Zeichen wie bei der Begleitfigur (je Feld eine Stufe,
     `-` Pause, `x` gedämpft, `>` betont). **Ziffern ohne Vorzeichen folgen dem Akkord:** `1` Grundton, `3` Terz des
