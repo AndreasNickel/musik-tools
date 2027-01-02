@@ -66,6 +66,31 @@
   .leiste-innen { max-width: 1500px; margin: 0 auto; padding: 0 20px; display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: center; }
   .leiste .nav.play:empty { display: none; }
   .leiste .titel { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  /* Mischpult (BT-3a): Tafel über der Fußleiste, je Spur eine Zeile: Name · M · S · Lautstärke · Hall. Die Spalten
+     stehen in --mp-spalten; eine spätere Spalte (z. B. Knopf „⋯“ für Klangregelung und Panorama) kommt hinten dazu */
+  .mischpult { --mp-spalten: minmax(92px, 1.3fr) 34px 34px minmax(80px, 2fr) minmax(72px, 1.5fr);
+               border-bottom: 1px solid var(--line); max-height: 50vh; overflow-y: auto; padding: 2px 0 10px; margin-bottom: 8px; }
+  .mp-innen { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+  .mp-zeile { display: grid; grid-template-columns: var(--mp-spalten); gap: 4px 8px; align-items: center; padding: 3px 0; }
+  .mp-zeile.mp-unter .mp-name { padding-left: 22px; }
+  .mp-zeile.mp-hallzeile { border-top: 1px solid var(--line); margin-top: 4px; padding-top: 7px; }
+  .mp-name { display: flex; align-items: center; gap: 2px; min-width: 0; font-size: 14px; }
+  .mp-titel { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .mp-auf { border: 0; background: none; color: var(--ink); cursor: pointer; padding: 2px 6px 2px 0; font: inherit; font-size: 18px; line-height: 1; }
+  .mp-m, .mp-s { font: inherit; font-weight: 650; min-height: 32px; padding: 0; border-radius: 6px; border: 1px solid var(--line);
+                 background: var(--bg); color: var(--ink); cursor: pointer; touch-action: manipulation; }
+  .mp-m[aria-pressed="true"] { background: var(--root); border-color: var(--root); color: #fff; }
+  .mp-s[aria-pressed="true"] { background: var(--klingt); border-color: var(--klingt); color: #1f1d1a; }
+  .mp-zeile input[type=range] { width: 100%; min-width: 0; margin: 0; accent-color: var(--root); }
+  .mp-zeile select { min-width: 0; font: inherit; }
+  .mp-sek { font-size: 14px; font-variant-numeric: tabular-nums; }
+  .mp-fuss { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
+  .mp-hinweis, .mp-meldung { font-size: 13px; }
+  .mp-grund { font: inherit; font-size: 13px; min-height: 32px; padding: 2px 6px; border: 0; background: none; color: var(--muted);
+              text-decoration: underline; cursor: pointer; touch-action: manipulation; }
+  @media (max-width: 560px) { .mischpult { --mp-spalten: minmax(0, 1.7fr) 30px 30px minmax(56px, 1.5fr) minmax(48px, 1fr); }
+    .mp-innen { padding: 0 12px; } .mp-zeile { gap: 4px 6px; } .mp-name { font-size: 13px; } }
+  .mp-knopf.on { border-color: var(--root); color: var(--root); font-weight: 650; box-shadow: inset 0 0 0 1px var(--root); }
   /* Metronom (Umbau Stufe 4): an/aus, Taktart, Schlaganzeige ● ○ ○ ○ (Gruppenanfänge größer, der laufende Klick gefüllt) */
   .metronom { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
   .metronom-knopf { min-height: 40px; touch-action: manipulation; }
@@ -578,6 +603,7 @@
 <div class="vorzahl hidden" id="vorzahl" aria-live="off"></div>
 <!-- Fußleiste: Abspielen (je Einstieg) mit Wiederholen und Vorzähler, Tempo mit Tap, Metronom, Klang, Ton -->
 <footer class="leiste bedienung" id="leiste">
+  <div class="mischpult hidden" id="mischpult" role="region" data-t-aria="mischpult.titel"></div>
   <div class="leiste-innen">
     <div class="nav play" id="abspielen">
       <button id="sPlay" data-t-title="leiste.skalaTitel"></button><button id="cStrum" data-t="leiste.anschlag" data-t-title="leiste.anschlagTitel"></button><button id="cArp" data-t-title="leiste.arpTitel"></button><button id="lPlay" data-t-title="leiste.folgeTitel"></button><span class="folge-jetzt hidden" id="lJetzt" data-t-title="leiste.folgeJetztTitel"></span>
@@ -595,6 +621,7 @@
     </div>
     <div class="seg klang" id="swing" role="group" data-t-aria="leiste.swingAria" data-t-title="leiste.swingTitel"><button data-v="gerade" data-t="leiste.gerade"></button><button data-v="shuffle" data-t="leiste.shuffle"></button></div>
     <div class="seg klang" id="klang" role="group" data-t-aria="leiste.klang"><button data-v="gitarre" data-t="leiste.gitarre"></button><button data-v="egitarre" data-t="leiste.egitarre"></button><button data-v="klavier" data-t="leiste.klavier"></button></div>
+    <button class="btn mp-knopf" id="mpKnopf" data-t="leiste.mischpult" data-t-title="leiste.mischpultTitel" aria-pressed="false" aria-expanded="false" aria-controls="mischpult"></button>
     <label class="chk" data-t-title="leiste.tonTitel"><input type="checkbox" id="ton"> <span data-t="leiste.ton"></span></label>
   </div>
 </footer>
@@ -5424,7 +5451,29 @@ const TEXTE = {
             klang: 'Klang', gitarre: 'Gitarre', egitarre: 'E-Gitarre', klavier: 'Klavier', eigenTitel: name => `Eigene Aufnahme „${name}“`, ton: 'Ton an',
             gerade: 'gerade', shuffle: 'Shuffle', swingAria: 'Achtel gerade oder Shuffle',
             swingTitel: 'Shuffle: Achtel lang – kurz wie in einer Triole (das „und“ kommt erst auf dem letzten Drittel des Schlags); gilt für Schlagmuster, Skala, Arpeggio und Metronom (bei x/4)',
-            tonTitel: 'Töne abspielen: Punkte antippen, Abspielen' },
+            tonTitel: 'Töne abspielen: Punkte antippen, Abspielen',
+            mischpult: 'Mischpult', mischpultTitel: 'Mischpult öffnen bzw. schließen: Lautstärke, Stumm, Solo und Hall je Spur' },
+  // Mischpult (BT-3a, Auftrag Chat 30.12.2026)
+  mischpult: { titel: 'Mischpult', laut: 'Lautstärke', hall: 'Hall',
+               namen: { begleitung: 'Begleitung', bass: 'Bass', schlagzeug: 'Schlagzeug', BD: 'Bassdrum', SD: 'Snare',
+                        RS: 'Rimclick', HH: 'Hi-Hat', hall: 'Hall' },
+               mTitel: 'M: stumm', sTitel: 'S: solo – nur die gesoloten Spuren sind zu hören (mehrere möglich)',
+               mHallTitel: 'M: Hall stumm (alle Spuren trocken)',
+               aufklappen: 'Bassdrum, Snare, Rimclick und Hi-Hat einzeln zeigen bzw. verbergen',
+               lautAria: name => `${name}: Lautstärke`, hallAria: name => `${name}: Anteil Hall (0 = trocken)`,
+               hallLautAria: 'Hall: wie viel Hall insgesamt zurückkommt',
+               raum: 'Raum', raumAria: 'Raum des Halls: Zimmer (kurz), Studio (mittel), Saal (lang)',
+               raeume: { zimmer: 'Zimmer', studio: 'Studio', saal: 'Saal', frei: 'eigener Wert' },
+               nachhall: 'Nachhall', nachhallAria: 'Nachhall in Sekunden (0,3 bis 4)',
+               sek: x => `${String(x.toFixed(1)).replace('.', ',')} s`,
+               prozent: x => `${Math.round(x * 100)} %`,
+               standard: 'Als Standard speichern', standardTitel: 'Diese Mischung gilt für neue Lieder und für Lieder ohne gespeicherte Mischung',
+               zurueck: 'Zurücksetzen', zurueckTitel: 'Zurück auf den Standard (ohne eigenen Standard: Grundeinstellung)',
+               // kleiner Eintrag daneben (Entscheidung Andreas, 30.12.2026): immer die Grundeinstellung, der eigene Standard bleibt
+               grund: 'Grundeinstellung', grundTitel: 'Alle Spuren 75 %, M und S aus, wenig Hall, Raum „Studio“ – der eigene Standard bleibt gespeichert',
+               grundGesetzt: eigen => eigen ? 'Auf die Grundeinstellung gesetzt. Dein Standard bleibt gespeichert.' : 'Auf die Grundeinstellung gesetzt.',
+               standardGespeichert: 'Als Standard gespeichert.', zurueckgesetzt: eigen => eigen ? 'Auf den gespeicherten Standard zurückgesetzt.' : 'Auf die Grundeinstellung zurückgesetzt.',
+               hinweis: 'Die Mischung gehört zum Lied und wird mit ihm gespeichert. M und S wirken, solange das Lied spielt; die Lautstärke überall.' },
   wissen: { uebersicht: '← Übersicht', stand: 'Stand: ', leer: 'Noch keine Artikel eingebaut.',
             zurueckZu: einstieg => `← zurück zu ${einstieg}`, zurueckZuArtikel: titel => `← zurück zu „${titel}“` },
   // Hilfe „?“ an einem Bedienelement (Baustein hilfeBaustein): Knopf, Überschrift, Zeilen [Beispiel, Erklärung],
@@ -5520,7 +5569,21 @@ const TEXTE = {
                              shuffle: ['Shuffle', 'Achtel lang – kurz; schaltet in der Fußleiste „Shuffle“ ein'],
                              // Begleitfiguren (Block „Begleitfigur Boogie“)
                              boogie56: ['Boogie 5–6', 'Grundton liegt, darüber Quinte und Sexte im Wechsel – Blues und Rock\'n\'Roll'],
-                             boogie5676: ['Boogie 5–6–♭7–6', 'Mit kleiner Septime: Quinte – Sexte – Septime – Sexte'] },
+                             boogie5676: ['Boogie 5–6–♭7–6', 'Mit kleiner Septime: Quinte – Sexte – Septime – Sexte'],
+                             // BT-3a: für den Stil „Country“
+                             country: ['Country', 'Boom-Chick: auf 1 und 3 die tiefen Saiten, auf 2 und 4 die hohen'] },
+           // Stil (BT-3a): setzt Schlagmuster bzw. Begleitfigur, Bass und Groove zugleich [Name, Titel]
+           stil: 'Stil', stilAria: 'Stil: wählt Schlagmuster, Begleitfigur, Bass und Schlagzeug zusammen (die Mischung bleibt)',
+           stilWaehlen: '– wählen –', stilEigen: 'eigene Auswahl',
+           stilVorlagen: { pop: ['Pop', 'Schlagmuster Pop, Bass Grundton und Quinte, Groove Pop'],
+                           rock: ['Rock', 'Schlagmuster Rock, Bass Grundton in Achteln, Groove Rock'],
+                           rocknroll: ["Rock'n'Roll", 'Begleitfigur Boogie 5–6, Bass Boogie A in Achteln, Groove Rock\'n\'Roll, gerade'],
+                           bluesShuffle: ['Blues-Shuffle', 'Begleitfigur Boogie 5–6–♭7–6, Bass Boogie B in Achteln, Groove Rock, Shuffle'],
+                           reggae: ['Reggae', 'Schlagmuster Reggae, Bass Grundton und Quinte, Groove One Drop'],
+                           funk: ['Funk', 'Schlagmuster Funk, Bass in Sechzehnteln mit Oktave, Groove Funk'],
+                           walzer: ['Walzer (3/4)', 'Schlagmuster Walzer, Bass Grundton und Quinte im 3/4-Takt, Groove Walzer'],
+                           country: ['Country', 'Schlagmuster Country (Boom-Chick), Wechselbass in Halben, Groove Two-Beat'],
+                           ballade: ['Ballade', 'Schlagmuster Viertel, Bass Grundton und Quinte in Halben, Groove Ballade'] },
            figur: 'Begleitfigur',
            // Bassfiguren (Backing Tracks, Teilstufe BT-1)
            bass: 'Bass',
@@ -5537,7 +5600,13 @@ const TEXTE = {
                                 boogieA: ['Boogie A', 'Boogie über die Oktave: 1 3 5 6 8 6 5 3'],
                                 boogieB: ['Boogie B', 'Boogie bis zur Septime und zurück: 1 3 5 6 ♭7 6 5 3'],
                                 // feste Figuren (Befund 4 zu PR #26): Töne und Rhythmus zusammen
-                                grundQuinte4: ['Grundton, Quinte auf 4', 'Grundton auf 1, 2+ und 3, Quinte darunter auf 4: 1 - - 1 1 - 5u -'] },
+                                grundQuinte4: ['Grundton, Quinte auf 4', 'Grundton auf 1, 2+ und 3, Quinte darunter auf 4: 1 - - 1 1 - 5u -'],
+                                // BT-3a: für die Stile
+                                pop: ['Pop', 'Grundton auf 1 und 2, Quinte darunter auf 3, Grundton auf 4: 1 - 1 - 5u - 1 -'],
+                                reggae: ['Reggae', 'Grundton auf 1, Quinte darunter auf 3, Grundton auf 4: 1 - - - 5u - 1 -'],
+                                funk: ['Funk', 'Sechzehntel mit Oktave, zweimal je Takt: 1 - - 1 - - 8 -'],
+                                walzer: ['Walzer (3/4)', 'Grundton auf 1, Quinte darunter auf 2 und 3: 1 - 5u - 5u -'],
+                                ballade: ['Ballade', 'Grundton auf 1, Quinte auf 3: 1 - - - 5 - - -'] },
            bassFest: 'Feste Figuren',
            bassRhythmen: { ganze: ['Ganze', 'Ein Ton je Takt, auf 1'],
                            halbe: ['Halbe', 'Auf 1 und 3'],
@@ -7948,21 +8017,89 @@ function klavierPufferFuer(ctx, midi) {
   buf.copyToChannel ? buf.copyToChannel(y, 0) : buf.getChannelData(0).set(y);
   return (klavierPuffer[midi] = { buf, rate: 1 });
 }
-// ================= Mischpult (Ausgang; Grundlage für BT-3) =================
+// ================= Mischpult (Ausgang, BT-3a) =================
 // Jeder Klang läuft über einen Kanal: begleitung (Gitarre, E-Gitarre, Klavier, eigener Klang, Dämpfgeräusch), bass,
-// schlagzeug (darin je Spur BD, SD, RS, HH; die offene Hi-Hat über HH), metronom. Alle Kanäle gehen in gesamt, das in
-// einen Begrenzer (kein Übersteuern, wenn viel zusammenfällt), danach eine weiche Kappe (bis 0,9 unverändert, darüber
-// sanft auf höchstens 1: fängt die kurzen Spitzen ab, die der Begrenzer durchlässt) und dann an den Ausgang.
-// Zwei Stufen je Kanal: der feste Abgleich (MISCHPULT_ABGLEICH, die Instrumente gegeneinander und der Ausgang knapp
-// unter 1 bei voller Besetzung: Begleitung, Bass, Schlagzeug) und der Regler (mischpult.pegel, Start 1 für alle,
-// später im Mischpult von BT-3 verstellbar, etwa 0 bis 2, also bis +6 dB; was dann zu laut wird, fängt der
-// Begrenzer ab). Abgleich nach Andreas 29.12.2026: das Schlagzeug kurz vor dem Übersteuern, Begleitung, Bass und
-// Metronom 6 dB darunter. Regler ändern: setzePegel(name, faktor).
+// schlagzeug (darin je Trommel BD, SD, RS, HH; die offene Hi-Hat über HH), metronom (eigenständig, nicht im
+// Mischpult). Alle Kanäle gehen in gesamt, das in einen Begrenzer (kein Übersteuern, wenn viel zusammenfällt), danach
+// eine weiche Kappe (bis 0,9 unverändert, darüber sanft auf höchstens 1: fängt die kurzen Spitzen ab, die der
+// Begrenzer durchlässt) und dann an den Ausgang.
+// Hall: ein gemeinsamer Raum (Faltung mit einer selbst berechneten Impulsantwort, keine Aufnahme). Je Spur ein Anteil
+// (Abzweig hinter dem Regler, also mit Stumm und Solo); die Trommeln zweigen zusätzlich einzeln ab, gemeinsam hinter
+// dem Regler „Schlagzeug“. Der Rücklauf (Zeile „Hall“: Lautstärke, M) geht in gesamt.
+// Je Kanal zwei Stufen: der feste Abgleich (MISCHPULT_ABGLEICH: die Instrumente gegeneinander, der Ausgang bei voller
+// Besetzung knapp unter 1; Schlagzeug kurz vor dem Übersteuern, Begleitung, Bass und Metronom 6 dB darunter, Andreas
+// 29.12.2026) und die Mischung (Regler 0–1, Start 0,75 = genau der Abgleich, 1 = +6 dB; Auftrag BT-3a: Platz nach
+// oben und unten). Was dann zu laut wird, fängt der Begrenzer ab.
 const MISCHPULT_KANAELE = { begleitung: 'gesamt', bass: 'gesamt', schlagzeug: 'gesamt', metronom: 'gesamt',
                             BD: 'schlagzeug', SD: 'schlagzeug', RS: 'schlagzeug', HH: 'schlagzeug' };
-const MISCHPULT_ABGLEICH = { gesamt: 0.8, begleitung: 0.5, bass: 0.5, metronom: 0.5, schlagzeug: 1, BD: 1, SD: 1, RS: 1, HH: 1 };
-const mischpult = { pegel: Object.fromEntries(Object.keys(MISCHPULT_ABGLEICH).map(n => [n, 1])), ctx: null, knoten: null };
-const kanalVerstaerkung = n => MISCHPULT_ABGLEICH[n] * mischpult.pegel[n];
+const MISCHPULT_SPUREN = ['begleitung', 'bass', 'schlagzeug'];   // Zeilen des Mischpults (später z. B. Streicher)
+const MISCHPULT_TROMMELN = ['BD', 'SD', 'RS', 'HH'];             // Zeilen unter „Schlagzeug“ (aufklappbar)
+const MISCHPULT_ABGLEICH = { gesamt: 0.8, begleitung: 0.5, bass: 0.5, metronom: 0.5, schlagzeug: 1, BD: 1, SD: 1, RS: 1, HH: 1, hall: 1 };
+const HALL_RAEUME = { zimmer: 0.5, studio: 1.2, saal: 2.5 };     // Nachhall in Sekunden
+const REGLER_START = 0.75;
+// Grundeinstellung: alle Regler 0,75; wenig Hall (Begleitung etwas mehr, Bass fast trocken), Raum „Studio“
+function mischungGrund() {
+  const zeile = hall => ({ laut: REGLER_START, hall, m: false, s: false });
+  return { spuren: { begleitung: zeile(0.2), bass: zeile(0.05), schlagzeug: zeile(0.15), BD: zeile(0), SD: zeile(0), RS: zeile(0), HH: zeile(0) },
+           hall: { laut: REGLER_START, m: false, raum: 'studio', nachhall: HALL_RAEUME.studio } };
+}
+// Mischung aus dem Speicher bzw. einem Lied: Form prüfen, Fehlendes aus der Grundeinstellung
+function mischungOk(m) {
+  const g = mischungGrund(), zahl = (x, rueck, min = 0, max = 1) => typeof x === 'number' && x >= min && x <= max ? x : rueck;
+  if (!m || typeof m !== 'object') return g;
+  Object.keys(g.spuren).forEach(n => {
+    const x = m.spuren && m.spuren[n], r = g.spuren[n];
+    if (x && typeof x === 'object') g.spuren[n] = { laut: zahl(x.laut, r.laut), hall: zahl(x.hall, r.hall), m: x.m === true, s: x.s === true };
+  });
+  const h = m.hall;
+  if (h && typeof h === 'object') g.hall = { laut: zahl(h.laut, g.hall.laut), m: h.m === true,
+    raum: h.raum in HALL_RAEUME || h.raum === 'frei' ? h.raum : g.hall.raum, nachhall: zahl(h.nachhall, g.hall.nachhall, 0.3, 4) };
+  return g;
+}
+const MISCHUNG_STANDARD = 'mischung-standard-v1';                 // „Als Standard speichern“
+function mischungStandard() {
+  try { const m = localStorage.getItem(MISCHUNG_STANDARD); if (m) return mischungOk(JSON.parse(m)); } catch (e) {}
+  return mischungGrund();
+}
+const eigenerStandard = () => { try { return !!localStorage.getItem(MISCHUNG_STANDARD); } catch (e) { return false; } };
+let mischung = mischungStandard();
+const mischpult = { ctx: null, knoten: null, liedLaeuft: false, hallTimer: null };
+// Regler 0–1 → Faktor: 0,75 = 1; darüber und darunter 24 dB je ganzen Weg (1 = +6 dB, 0,5 = −6 dB, 0,25 = −12 dB),
+// unter 0,25 gerade bis 0 (aus)
+const reglerFaktor = v => v <= 0 ? 0 : v < 0.25 ? Math.pow(10, -12 / 20) * v / 0.25 : Math.pow(10, (v - REGLER_START) * 24 / 20);
+// zu hören? M und S wirken nur, solange das Lied spielt (sonst blieben z. B. Skala und Akkord auf dem Griffbrett stumm).
+// Solo: nur die gesoloten Spuren; eine gesolote Trommel lässt das Schlagzeug offen und darin nur die gesoloten Trommeln
+function hoerbar(n) {
+  const sp = mischung.spuren;
+  if (!mischpult.liedLaeuft || !sp[n]) return true;
+  if (sp[n].m) return false;
+  const solo = x => sp[x].s, trommelSolo = MISCHPULT_TROMMELN.some(solo);
+  if (!trommelSolo && !MISCHPULT_SPUREN.some(solo)) return true;
+  if (MISCHPULT_TROMMELN.includes(n)) return solo(n) || (!trommelSolo && solo('schlagzeug'));
+  if (n === 'schlagzeug') return solo(n) || trommelSolo;
+  return solo(n);
+}
+const kanalVerstaerkung = n => {
+  if (n === 'hall') return mischung.hall.m ? 0 : MISCHPULT_ABGLEICH.hall * reglerFaktor(mischung.hall.laut);
+  const sp = mischung.spuren[n];
+  return MISCHPULT_ABGLEICH[n] * (sp ? reglerFaktor(sp.laut) * (hoerbar(n) ? 1 : 0) : 1);
+};
+// Impulsantwort des Halls: Rauschen, um 60 dB abklingend in der Nachhallzeit, sanft geglättet (lange Räume dunkler),
+// zwei Kanäle (Raumeindruck), 10 ms Vorverzögerung
+function hallImpuls(ctx, sek) {
+  const sr = ctx.sampleRate, len = Math.floor(sr * Math.min(5, sek * 1.2 + 0.06)), vor = Math.floor(sr * 0.01);
+  const buf = ctx.createBuffer(2, len, sr), glatt = Math.min(0.8, 0.3 + sek * 0.12);
+  for (let c = 0; c < 2; c++) {
+    const y = buf.getChannelData(c);
+    let lp = 0;
+    for (let i = vor; i < len; i++) {
+      const t = (i - vor) / sr;
+      lp = lp * glatt + (Math.random() * 2 - 1) * (1 - glatt);
+      y[i] = lp * Math.exp(-6.91 * t / sek) * (t < 0.004 ? t / 0.004 : 1);
+    }
+  }
+  return buf;
+}
 function kanal(ctx, name) {
   if (mischpult.ctx !== ctx) {
     const k = {}, b = ctx.createDynamicsCompressor();
@@ -7979,17 +8116,47 @@ function kanal(ctx, name) {
     Object.entries(MISCHPULT_KANAELE).forEach(([n, ziel]) => {
       k[n] = ctx.createGain(); k[n].gain.value = kanalVerstaerkung(n); k[n].connect(k[ziel]);
     });
+    // Hall: Abzweige → hallEin → Faltung → Rücklauf → gesamt
+    k.hallEin = ctx.createGain();
+    k.faltung = ctx.createConvolver(); k.faltung.normalize = true; k.faltung.buffer = hallImpuls(ctx, mischung.hall.nachhall);
+    k.hallSek = mischung.hall.nachhall;
+    k.hall = ctx.createGain(); k.hall.gain.value = kanalVerstaerkung('hall');
+    k.hallEin.connect(k.faltung); k.faltung.connect(k.hall); k.hall.connect(k.gesamt);
+    k.trommelHall = ctx.createGain(); k.trommelHall.gain.value = kanalVerstaerkung('schlagzeug') ? 1 : 0; k.trommelHall.connect(k.hallEin);
+    k.abzweig = {};
+    [...MISCHPULT_SPUREN, ...MISCHPULT_TROMMELN].forEach(n => {
+      const a = ctx.createGain(); a.gain.value = mischung.spuren[n].hall;
+      k[n].connect(a); a.connect(MISCHPULT_TROMMELN.includes(n) ? k.trommelHall : k.hallEin);
+      k.abzweig[n] = a;
+    });
     mischpult.ctx = ctx; mischpult.knoten = k;
   }
   return mischpult.knoten[name] || mischpult.knoten.gesamt;
 }
-function setzePegel(name, faktor) {
-  if (!(name in MISCHPULT_ABGLEICH) || !(faktor >= 0)) return false;
-  mischpult.pegel[name] = faktor;
-  const k = mischpult.knoten && mischpult.knoten[name];
-  if (k) k.gain.setTargetAtTime(kanalVerstaerkung(name), mischpult.ctx.currentTime, 0.02);
-  return true;
+// Mischung auf die Knoten übertragen (sofort, auch während der Wiedergabe; ohne Knacken in ~15 ms)
+function mischungAnwenden() {
+  const k = mischpult.knoten;
+  if (!k) return;
+  const ctx = mischpult.ctx, t = ctx.currentTime, setze = (g, v) => { g.gain.cancelScheduledValues(t); g.gain.setTargetAtTime(v, t, 0.015); };
+  Object.keys(MISCHPULT_KANAELE).forEach(n => setze(k[n], kanalVerstaerkung(n)));
+  setze(k.hall, kanalVerstaerkung('hall'));
+  setze(k.trommelHall, kanalVerstaerkung('schlagzeug') ? 1 : 0);
+  Object.entries(k.abzweig).forEach(([n, a]) => setze(a, mischung.spuren[n].hall));
+  if (k.hallSek !== mischung.hall.nachhall) {          // neue Nachhallzeit: Faltung tauschen (kurz verzögert beim Ziehen)
+    clearTimeout(mischpult.hallTimer);
+    mischpult.hallTimer = setTimeout(() => {
+      const sek = mischung.hall.nachhall, neu = ctx.createConvolver();
+      neu.normalize = true; neu.buffer = hallImpuls(ctx, sek);
+      k.hallEin.disconnect(k.faltung); k.faltung.disconnect();
+      k.hallEin.connect(neu); neu.connect(k.hall);
+      k.faltung = neu; k.hallSek = sek;
+    }, 120);
+  }
 }
+function setzeMischung(m) { mischung = mischungOk(m); mischungAnwenden(); zeigeMischpult(); }
+// Wiedergabe des Lieds an/aus (M und S wirken nur dann)
+function liedLaeuftMischung(an) { if (mischpult.liedLaeuft !== an) { mischpult.liedLaeuft = an; mischungAnwenden(); } }
+
 // ================= Instrument (Weiche „Klang“) =================
 // Ein Instrument hat:
 //   spiele(midi, wann, laut, dauer) – einen Ton spielen: wann in Sekunden ab jetzt, laut als Verstärkung (0–1,
@@ -8020,7 +8187,8 @@ function pufferTon(ctx, { buf, rate, ab = 0 }, wann, laut, quelle = 'synth', weg
 // Ton geladen ist und wenn er fehlt (z. B. file://, ohne Netz beim ersten Start), spielt der selbst erzeugte
 // Klang (Rückfall). Die Stufe „hoch“ ist vorgesehen (KLANG_STUFE, Satz mit stufe: 'hoch'), aber nicht geliefert.
 // Speicher: Jeder Ton wird beim Laden auf KLANG_DAUER Sekunden mono gekürzt (mit Ausklingen), auf Spitze
-// 0,9 gebracht und die Stille am Anfang übersprungen.
+// 0,9 gebracht und die Stille am Anfang übersprungen. Gleiche Spitze heißt nicht gleich laut: Hat ein Satz
+// ausgleichDb (MIDI -> dB, gemessen; E-Gitarre, Befund 1 zu PR #29), kommt dieser Ausgleich je Ton dazu.
 // Eigene Aufnahmen (Teilstufe 5c, Werkzeug werkzeuge/eigene_klaenge.py): Sätze mit eigen: true, name (Knopf) und art
 // (gitarre | egitarre | klavier: Anschlag, Versatz, Rückfall-Klang). Ihr instrument heißt eigen-…; beim Laden der
 // Liste bekommen sie einen Eintrag in INSTRUMENTE und einen Knopf in der Fußleiste hinter den mitgelieferten.
@@ -8086,7 +8254,7 @@ function entpacke() {
   Object.entries(rohDaten).forEach(([id, roh]) => Object.keys(roh).forEach(midi => {
     const b = roh[midi]; delete roh[midi];
     const satz = samples.saetze.find(x => x.id === id), fertig = buf => {
-      samples.toene[id][midi] = buf ? kuerzeSample(audioCtx, buf, KLANG_DAUER[satz.art || satz.instrument] || 3) : 'fehlt';
+      samples.toene[id][midi] = buf ? kuerzeSample(audioCtx, buf, KLANG_DAUER[satz.art || satz.instrument] || 3, (satz.ausgleichDb || {})[midi]) : 'fehlt';
       zeigeKlaenge();
     };
     // Safari kennt nur die Form mit Rückruf
@@ -8094,8 +8262,8 @@ function entpacke() {
     catch (e) { fertig(null); }
   }));
 }
-// mono, Stille am Anfang übersprungen (ab), höchstens dauer Sekunden mit Ausklingen, Spitze 0,9
-function kuerzeSample(ctx, buf, dauer) {
+// mono, Stille am Anfang übersprungen (ab), höchstens dauer Sekunden mit Ausklingen, Spitze 0,9 (± ausgleichDb)
+function kuerzeSample(ctx, buf, dauer, ausgleichDb = 0) {
   const sr = buf.sampleRate, kanaele = [];
   for (let k = 0; k < buf.numberOfChannels; k++) kanaele.push(buf.getChannelData(k));
   const n = buf.length;
@@ -8107,7 +8275,8 @@ function kuerzeSample(ctx, buf, dauer) {
   while (a < n && Math.abs(mono(a)) < spitze * 0.03) a++;
   a = Math.max(0, a - Math.floor(sr * 0.003));
   const len = Math.min(n - a, Math.floor(sr * dauer)), y = new Float32Array(len), aus = Math.min(len, Math.floor(sr * 0.6));
-  for (let i = 0; i < len; i++) y[i] = mono(a + i) * 0.9 / spitze * (i >= len - aus ? (len - i) / aus : 1);
+  const pegel = 0.9 / spitze * Math.pow(10, ausgleichDb / 20);
+  for (let i = 0; i < len; i++) y[i] = mono(a + i) * pegel * (i >= len - aus ? (len - i) / aus : 1);
   const neu = ctx.createBuffer(1, len, sr);
   neu.copyToChannel ? neu.copyToChannel(y, 0) : neu.getChannelData(0).set(y);
   return { buf: neu, rate: 1, ab: 0 };
@@ -8330,6 +8499,8 @@ const SCHLAGMUSTER = [
   { id: 'funk', text: 'D>xxU|xxD>x|xUxx|D>xxx' },
   { id: 'walzer', text: 'DtDhDh', taktart: '3/4' },
   { id: 'shuffle', text: 'DUDUDUDU', shuffle: true },
+  // BT-3a (für den Stil „Country“): Boom-Chick, tiefe Saiten auf 1 und 3, hohe auf 2 und 4
+  { id: 'country', text: 'Dt-Dh-Dt-Dh-' },
   // Begleitfiguren (Block „Begleitfigur Boogie“): je Feld eine Stufe über dem Grundton des Akkords (figurLesen)
   { id: 'boogie56', text: '5 5 6 6 5 5 6 6', figur: true },
   { id: 'boogie5676', text: '5 5 6 6 ♭7 ♭7 6 6', figur: true }
@@ -8406,7 +8577,13 @@ const BASS_TOENE = [
   { id: 'boogieB', text: '1 3 5 6 ♭7 6 5 3' },
   // feste Figuren (Befund 4 zu PR #26): volle Schreibweise, Töne an fester Stelle im Takt; stehen in der Liste
   // „Töne“ unter „Feste Figuren“, der Rhythmus ruht. Weitere nach Gehör hier ergänzen
-  { id: 'grundQuinte4', text: '1 - - 1 1 - 5u -', fest: true }
+  { id: 'grundQuinte4', text: '1 - - 1 1 - 5u -', fest: true },
+  // BT-3a: feste Figuren für die Stile (Entwurf Stile und Grooves, Chat 27.12.2026); taktart: wenn nicht 4/4
+  { id: 'pop', text: '1 - 1 - 5u - 1 -', fest: true },
+  { id: 'reggae', text: '1 - - - 5u - 1 -', fest: true },
+  { id: 'funk', text: '1 - - 1 - - 8 - 1 - - 1 - - 8 -', fest: true },
+  { id: 'walzer', text: '1 - 5u - 5u -', fest: true, taktart: '3/4' },
+  { id: 'ballade', text: '1 - - - 5 - - -', fest: true }
 ];
 const BASS_RHYTHMEN = [
   { id: 'ganze', text: 'x - - - - - - -' },
@@ -8541,6 +8718,20 @@ const GROOVES = [
   { id: 'walzer', text: 'HH - - x - x - | BD x - - - - -', taktart: '3/4' },
   { id: 'country', text: 'HH x x x x x x x x | SD - - x - - - x - | BD x - - - x - - -', laut: { SD: 0.6 } },
   { id: 'ballade', text: 'HH x x x x x x x x | RS - - - - x - - - | BD x - - - - - - -', laut: { HH: 0.55 } }
+];
+// Stile (BT-3a): ein Stil wählt Schlagmuster bzw. Begleitfigur, Bass (Töne, Rhythmus) und Groove zugleich und stellt
+// gerade/Shuffle; die Mischung bleibt. rhythmus fehlt bei festen Figuren (der Rhythmus ruht). Danach lässt sich jedes
+// einzeln ändern; die Liste „Stil“ zeigt den Stil, solange alles zu ihm passt, sonst „eigene Auswahl“
+const STILE = [
+  { id: 'pop', muster: 'pop', toene: 'pop', groove: 'pop' },
+  { id: 'rock', muster: 'rock', toene: 'grundton', rhythmus: 'achtel', groove: 'rock' },
+  { id: 'rocknroll', muster: 'boogie56', toene: 'boogieA', rhythmus: 'achtel', groove: 'rocknroll' },
+  { id: 'bluesShuffle', muster: 'boogie5676', toene: 'boogieB', rhythmus: 'achtel', groove: 'rock', shuffle: true },
+  { id: 'reggae', muster: 'reggae', toene: 'reggae', groove: 'reggae' },
+  { id: 'funk', muster: 'funk', toene: 'funk', groove: 'funk' },
+  { id: 'walzer', muster: 'walzer', toene: 'walzer', groove: 'walzer' },
+  { id: 'country', muster: 'country', toene: 'wechsel', rhythmus: 'halbe', groove: 'country' },
+  { id: 'ballade', muster: 'viertel', toene: 'ballade', groove: 'ballade' }
 ];
 // Text → { zellen: [{ art 'S' (mindestens ein Schlag) | '-', spuren: { HH: { art 'x'|'g'|'o', betont } … } }], jeKlick,
 // felder, taktart, groove: true, spuren: [benutzte Spuren in Rasterfolge] } oder { fehler }
@@ -9097,6 +9288,9 @@ const Akkordfolge = (() => {
   z.grooveEigen = Array.isArray(z.grooveEigen) ? z.grooveEigen.filter(x => x && typeof x.name === 'string' && x.name && typeof x.text === 'string' && x.text.trim())
     .map(x => ({ name: x.name, text: x.text, taktart: typeof x.taktart === 'string' ? x.taktart : RUECKFALL })) : [];
   let grooveFeldJetzt = -1, grooveFehler = '', grooveHinweis = '';
+  // Mischung (BT-3a): gehört zum Lied; die App prüft und hält sie (setzeMischung), hier nur gemerkt und gespeichert.
+  // Fehlt sie (erster Start, Lied von vorher), gilt der Standard der App
+  if (!z.mischung || typeof z.mischung !== 'object') z.mischung = null;
   // beim Abspielen: Feld des Basses (Takt im Raster × Felder je Takt + Feld) und gespielte Stufen je Feld; bassTakt
   // { name, n }: Akkord am Anfang des laufenden Takts und dessen Nummer seit dem letzten Akkordwechsel
   let bassFeldJetzt = -1, bassStufen = {}, bassTakt = { name: null, n: 0 }, bassAkkord = null;
@@ -9224,7 +9418,7 @@ const Akkordfolge = (() => {
       const v = bassListe(art).find(v => v.id === wert.slice(2));
       if (!v) return;
       z.bass[art] = { id: v.id, text: v.text };
-      z.bass.taktart = RUECKFALL;                          // Vorlagen stehen im 4/4-Takt
+      z.bass.taktart = v.taktart || RUECKFALL;             // Vorlagen stehen im 4/4-Takt, wenn nicht anders angegeben
     } else if (wert.startsWith('g:')) {
       const g = z.bassEigen[art].find(x => x.name === wert.slice(2));
       if (!g) return;
@@ -9613,7 +9807,8 @@ const Akkordfolge = (() => {
                          // Muster und Bass als Kopie: eine spätere Wahl ändert sonst das gespeicherte Lied mit
                          ...(z.klein ? { klein: z.klein } : {}), ...(z.muster.id !== 'einzeln' ? { muster: { ...z.muster } } : {}),
                          ...(z.bass.toene.id !== 'ohne' ? { bass: JSON.parse(JSON.stringify(z.bass)) } : {}),
-                         ...(z.groove.id !== 'ohne' ? { groove: { ...z.groove } } : {}) });
+                         ...(z.groove.id !== 'ohne' ? { groove: { ...z.groove } } : {}),
+                         ...(z.mischung ? { mischung: JSON.parse(JSON.stringify(z.mischung)) } : {}) });
   // klingender Akkord zu einem gegriffenen (für den großen Namen „C (klingt D)“)
   const klingt = griff => { const a = akkorde().find(a => a.griff === griff); return a ? a.name : null; };
 
@@ -9804,6 +9999,7 @@ const Akkordfolge = (() => {
     });
     lauf = ich;
     zeige();
+    app.folgeLeiste();                                     // Mischpult: M und S wirken ab jetzt
   }
   function vorlage(v) {
     stopp();
@@ -9847,6 +10043,8 @@ const Akkordfolge = (() => {
     BASS_TEILE.forEach(art => { bassFehler[art] = ''; bassHinweis[art] = ''; });
     z.groove = grooveOk(f.groove); grooveVorlagenPruefen();   // Folgen von vorher: ohne Schlagzeug
     grooveFehler = ''; grooveHinweis = '';
+    z.mischung = f.mischung && typeof f.mischung === 'object' ? JSON.parse(JSON.stringify(f.mischung)) : app.mischungStandard();
+    app.setzeMischung(z.mischung);                       // Lieder von vorher: Standard
     musterFehler = '';
     sichern();
     if (d) { d.text.value = z.text; d.name.value = z.name; d.hinweis.textContent = ''; d.meldung.textContent = ''; }
@@ -9883,6 +10081,7 @@ const Akkordfolge = (() => {
   function einbauen(behaelter, a) {
     app = a; T = a.texte;
     bassVorlagenPruefen(); grooveVorlagenPruefen();
+    app.setzeMischung(z.mischung || app.mischungStandard());
     pause = a.tipppause(() => zeige());
     abgleichen();
     tonartBestimmen();
@@ -9926,6 +10125,8 @@ const Akkordfolge = (() => {
           <span class="muted folge-tempo"></span>
         </div>
         <div class="folge-muster">
+          <div class="muster-kopf stil-kopf"><span class="titel">${e(T.stil)}</span>
+            <div class="ctl"><select class="stil-wahl" aria-label="${e(T.stilAria)}" title="${e(T.stilAria)}"></select></div></div>
           <div class="muster-kopf"><span class="titel">${e(T.muster)}</span><div class="muster-vorlagen muster-schlag"></div>
             <span class="titel">${e(T.figur)}</span><div class="muster-vorlagen muster-figuren"></div>
             <div class="ctl muster-eigene-wahl hidden"><span>${e(T.musterGespeichert)}</span><select class="muster-eigene" aria-label="${e(T.musterListeAria)}" title="${e(T.musterListeAria)}"></select></div></div>
@@ -9979,7 +10180,7 @@ const Akkordfolge = (() => {
           name: q('folge-name'), liste: q('folge-liste'), hinweis: q('folge-hinweis'), meldung: q('folge-meldung'),
           kapo: q('folge-kapo'), vorschlag: q('kapo-vorschlag'), tonartKnopf: q('folge-tonart-knopf'), tonartFix: q('folge-tonart-fix'),
           taktart: q('folge-taktart'), taktartFrei: q('folge-taktart-frei'), taktartTitel: q('folge-taktart-titel'),
-          musterVorlagen: q('muster-schlag'), musterFiguren: q('muster-figuren'), musterFigur: q('muster-figur'), musterRaster: q('muster-raster'), musterText: q('muster-text'),
+          stilWahl: q('stil-wahl'), musterVorlagen: q('muster-schlag'), musterFiguren: q('muster-figuren'), musterFigur: q('muster-figur'), musterRaster: q('muster-raster'), musterText: q('muster-text'),
           musterFehler: q('muster-fehler'), musterHinweis: q('muster-hinweis'), musterLegende: q('muster-legende'),
           musterEigene: q('muster-eigene'), musterEigeneWahl: q('muster-eigene-wahl'), musterName: q('muster-name'), musterSpeicherHinweis: q('muster-speicher-hinweis'),
           bassRaster: q('bass-raster'), bassLegende: q('bass-legende'), bassTakteHinweis: q('bass-takte-hinweis'),
@@ -10023,6 +10224,7 @@ const Akkordfolge = (() => {
     if (a.hilfe) { const h = a.hilfe('bass'); d.bassWahl.rhythmus.closest('.ctl').after(h.knopf); q('bass-kopf').after(h.bereich); }
     // Schlagzeug (BT-2): Liste „Groove“, eigene Eingabe wie beim Bass, Hilfe „?“
     d.grooveWahl.onchange = () => waehleGroove(d.grooveWahl.value);
+    d.stilWahl.onchange = () => { waehleStil(d.stilWahl.value); zeige(); };
     d.grooveText.addEventListener('change', grooveUebernehmen);
     d.grooveText.addEventListener('keydown', ev => { if (ev.key === 'Enter' && !ev.isComposing) { ev.preventDefault(); grooveUebernehmen(); } });
     q('groove-uebernehmen').onclick = grooveUebernehmen;
@@ -10201,6 +10403,29 @@ const Akkordfolge = (() => {
     zeigeMuster();
     zeigeBass();
     zeigeGroove();
+    zeigeStil();
+  }
+  // Stil (BT-3a): passt alles zu einem Stil, steht er in der Liste, sonst „eigene Auswahl“ (bzw. „– wählen –“, solange
+  // nichts gewählt ist). Die Liste wird jedes Mal neu gefüllt
+  const stilJetzt = () => app.stile.find(s => z.muster.id === s.muster && z.bass.toene.id === s.toene
+    && (!s.rhythmus || z.bass.rhythmus.id === s.rhythmus) && z.groove.id === s.groove) || null;
+  function zeigeStil() {
+    const w = d.stilWahl, st = stilJetzt(), leer = z.muster.id === 'einzeln' && z.bass.toene.id === 'ohne' && z.groove.id === 'ohne';
+    w.innerHTML = '';
+    if (!st) { const o = document.createElement('option'); o.value = ''; o.textContent = leer ? T.stilWaehlen : T.stilEigen; w.appendChild(o); }
+    app.stile.forEach(s => { const o = document.createElement('option'), [name, titel] = T.stilVorlagen[s.id];
+      o.value = s.id; o.textContent = name; o.title = titel; w.appendChild(o); });
+    w.value = st ? st.id : '';
+  }
+  function waehleStil(id) {
+    const s = app.stile.find(s => s.id === id);
+    if (!s) return;
+    const v = app.schlagmuster.find(v => v.id === s.muster);
+    if (v) waehleMuster(v);
+    waehleBassTeil('toene', 'v:' + s.toene);
+    if (s.rhythmus) waehleBassTeil('rhythmus', 'v:' + s.rhythmus);
+    waehleGroove('v:' + s.groove);
+    app.setzeShuffle(!!s.shuffle);                         // gerade bzw. Shuffle wie im Stil (auch nach einem Groove mit Shuffle)
   }
   return { einbauen, zeige, stopp, spiele, setze, uebernimmText, abgleichen, verschiebe, laeuft: () => !!lauf, jetztUndNaechster, folge, akkorde, klingt, zustand: z, VORLAGEN,
            analyse, setzeTaktart, startTaktart, wiederholen: () => z.wiederholen, setzeWiederholen: an => { z.wiederholen = !!an; sichern(); },
@@ -10210,6 +10435,9 @@ const Akkordfolge = (() => {
            setzeGroove: g => { z.groove = grooveOk(g); grooveVorlagenPruefen(); grooveFehler = ''; grooveHinweis = ''; grooveGeaendert(); },
            // Bass: Vorlagen wählen (Töne, Rhythmus; je null = bleibt), alles auf einmal setzen (Stil, BT-3)
            waehleBass: (toene, rhythmus) => { if (toene) waehleBassTeil('toene', toene === 'ohne' ? 'ohne' : 'v:' + toene); if (rhythmus) waehleBassTeil('rhythmus', 'v:' + rhythmus); },
+           // Stil und Mischung (BT-3a)
+           stil: () => (stilJetzt() || {}).id || null, waehleStil: id => waehleStil(id),
+           merkeMischung: m => { z.mischung = JSON.parse(JSON.stringify(m)); sichern(); },
            setzeBass: b => { z.bass = bassOk(b); bassVorlagenPruefen(); BASS_TEILE.forEach(art => { bassFehler[art] = ''; bassHinweis[art] = ''; }); bassGeaendert(); }, waehleMuster: id => { const v = app.schlagmuster.find(v => v.id === id); if (v) waehleMuster(v); } };
 })();
 
@@ -10470,6 +10698,7 @@ function render() {
   $('cStrum').classList.toggle('hidden', !(ak || li));
   $('cArp').classList.toggle('hidden', !(ak || li));
   zeigeFolgeLeiste();
+  zeigeMischpult();
   $('sPlay').disabled = !state.ton;
   $('cStrum').disabled = $('cArp').disabled = !state.ton || !akkordDa;
   // Wiederholen neben dem Abspielknopf: im Lied für die Folge, in „Griffbrett lernen“ für die Skala, im Einstieg
@@ -10498,6 +10727,7 @@ function render() {
 // klingende und der nächste Akkord (Text und Zustand des Knopfs setzt Akkordfolge.zeige)
 function zeigeFolgeLeiste() {
   const li = state.tab === 'lied', laeuft = Akkordfolge.laeuft(), info = !li && laeuft ? Akkordfolge.jetztUndNaechster() : null;
+  liedLaeuftMischung(laeuft);                            // M und S des Mischpults wirken nur, solange das Lied spielt
   $('lPlay').classList.toggle('hidden', !li && !laeuft);
   $('lJetzt').classList.toggle('hidden', !info);
   $('lJetzt').textContent = info ? T('leiste.folgeJetzt')(info.jetzt, info.naechster) : '';
@@ -10559,6 +10789,103 @@ $('klang').addEventListener('click', e => {        // ein Handler für alle Knö
   render();
 });
 $('sPlay').addEventListener('click', () => spieleFolge('skala', skalenFolge()));
+// ================= Mischpult: Tafel (BT-3a) =================
+// Knopf „Mischpult“ in der Fußleiste öffnet die Tafel. Je Spur eine Zeile: Name · M · S · Lautstärke · Hall; unter
+// „Schlagzeug“ (aufklappbar ▸) je Trommel eine Zeile wie die Spuren; unten die Zeile „Hall“ (M, Lautstärke, Raum) und
+// der Nachhall. Ziehen wirkt sofort, gespeichert (mit dem Lied) wird beim Loslassen
+let mischpultOffen = false, trommelnOffen = false, mischpultMeldung = '';
+function baueMischpult() {
+  const M = TEXTE.mischpult, tafel = $('mischpult'), knopf = (k, t) => `<button class="${k}" aria-pressed="false" title="${esc(t)}">${k === 'mp-m' ? 'M' : 'S'}</button>`;
+  const regler = k => `<input type="range" class="${k}" min="0" max="100" step="1">`;
+  const zeile = (n, unter) => `<div class="mp-zeile${unter ? ' mp-unter hidden' : ''}" data-n="${n}">
+      <span class="mp-name">${n === 'schlagzeug' ? `<button class="mp-auf" aria-expanded="false" title="${esc(M.aufklappen)}" aria-label="${esc(M.aufklappen)}">▸</button>` : ''}<span class="mp-titel"></span></span>
+      ${knopf('mp-m', M.mTitel)}${knopf('mp-s', M.sTitel)}${regler('mp-laut')}${regler('mp-hall')}</div>`;
+  tafel.innerHTML = `<div class="mp-innen">
+    <div class="mp-zeile mp-kopf"><span class="titel">${esc(M.titel)}</span><span></span><span></span><span class="titel">${esc(M.laut)}</span><span class="titel">${esc(M.hall)}</span></div>
+    ${MISCHPULT_SPUREN.map(n => zeile(n)).join('')}${MISCHPULT_TROMMELN.map(n => zeile(n, true)).join('')}
+    <div class="mp-zeile mp-hallzeile" data-n="hall"><span class="mp-name"><span class="mp-titel">${esc(M.namen.hall)}</span></span>
+      ${knopf('mp-m', M.mHallTitel)}<span></span>${regler('mp-laut')}
+      <select class="mp-raum" aria-label="${esc(M.raumAria)}" title="${esc(M.raumAria)}">${['zimmer', 'studio', 'saal', 'frei'].map(r => `<option value="${r}">${esc(M.raeume[r])}</option>`).join('')}</select></div>
+    <div class="mp-zeile mp-nachhall"><span class="mp-name"><span class="mp-titel">${esc(M.nachhall)}</span></span><span></span><span></span>
+      <input type="range" class="mp-nachhall-regler" min="0.3" max="4" step="0.1" aria-label="${esc(M.nachhallAria)}"><output class="mp-sek"></output></div>
+    <div class="mp-fuss"><button class="btn mp-standard" title="${esc(M.standardTitel)}">${esc(M.standard)}</button>
+      <button class="btn mp-zurueck" title="${esc(M.zurueckTitel)}">${esc(M.zurueck)}</button>
+      <button class="mp-grund" title="${esc(M.grundTitel)}">${esc(M.grund)}</button><span class="muted mp-meldung" aria-live="polite"></span></div>
+    <div class="muted mp-hinweis">${esc(M.hinweis)}</div></div>`;
+  const wert = (z, n) => n === 'hall' ? mischung.hall : mischung.spuren[n];
+  const geaendert = () => { mischpultMeldung = ''; mischungAnwenden(); Akkordfolge.merkeMischung(mischung); zeigeMischpult(); };
+  tafel.addEventListener('click', e => {
+    const b = e.target.closest('button'), z = b && b.closest('.mp-zeile'), n = z && z.dataset.n;
+    if (!b) return;
+    if (b.classList.contains('mp-auf')) { trommelnOffen = !trommelnOffen; return zeigeMischpult(); }
+    if (b.classList.contains('mp-m')) { wert(z, n).m = !wert(z, n).m; return geaendert(); }
+    if (b.classList.contains('mp-s')) { wert(z, n).s = !wert(z, n).s; return geaendert(); }
+    if (b.classList.contains('mp-standard')) {
+      try { localStorage.setItem(MISCHUNG_STANDARD, JSON.stringify(mischung)); } catch (e) {}
+      mischpultMeldung = M.standardGespeichert; return zeigeMischpult();
+    }
+    if (b.classList.contains('mp-zurueck')) {
+      const eigen = eigenerStandard();
+      setzeMischung(mischungStandard()); Akkordfolge.merkeMischung(mischung);
+      mischpultMeldung = M.zurueckgesetzt(eigen); return zeigeMischpult();
+    }
+    if (b.classList.contains('mp-grund')) {                // der gespeicherte Standard bleibt unberührt
+      setzeMischung(mischungGrund()); Akkordfolge.merkeMischung(mischung);
+      mischpultMeldung = M.grundGesetzt(eigenerStandard()); return zeigeMischpult();
+    }
+  });
+  // Ziehen: sofort hören; Loslassen: speichern
+  tafel.addEventListener('input', e => {
+    const r = e.target, z = r.closest('.mp-zeile'), n = z && z.dataset.n;
+    if (r.classList.contains('mp-laut')) wert(z, n).laut = +r.value / 100;
+    else if (r.classList.contains('mp-hall')) wert(z, n).hall = +r.value / 100;
+    else if (r.classList.contains('mp-nachhall-regler')) {
+      const sek = Math.round(+r.value * 10) / 10;
+      mischung.hall.nachhall = sek;
+      mischung.hall.raum = Object.keys(HALL_RAEUME).find(k => HALL_RAEUME[k] === sek) || 'frei';
+      tafel.querySelector('.mp-sek').textContent = M.sek(sek);
+      tafel.querySelector('.mp-raum').value = mischung.hall.raum;
+    } else return;
+    mischungAnwenden();
+  });
+  tafel.addEventListener('change', e => {
+    const r = e.target;
+    if (r.classList.contains('mp-raum')) {
+      mischung.hall.raum = r.value;
+      if (HALL_RAEUME[r.value]) mischung.hall.nachhall = HALL_RAEUME[r.value];   // ein Raum setzt den Nachhall mit
+    } else if (r.type !== 'range') return;
+    geaendert();
+  });
+}
+function zeigeMischpult() {
+  const tafel = $('mischpult'), M = TEXTE.mischpult;
+  if (!tafel.firstChild) baueMischpult();
+  $('mpKnopf').classList.toggle('on', mischpultOffen);
+  $('mpKnopf').setAttribute('aria-pressed', mischpultOffen); $('mpKnopf').setAttribute('aria-expanded', mischpultOffen);
+  tafel.classList.toggle('hidden', !mischpultOffen);
+  if (!mischpultOffen) return;
+  const klangKnopf = $('klang').querySelector(`[data-v="${CSS.escape(state.klang)}"]`);
+  tafel.querySelectorAll('.mp-zeile[data-n]').forEach(z => {
+    const n = z.dataset.n, w = n === 'hall' ? mischung.hall : mischung.spuren[n];
+    const name = n === 'begleitung' && klangKnopf ? `${M.namen.begleitung} · ${klangKnopf.textContent}` : M.namen[n];
+    z.querySelector('.mp-titel').textContent = name; z.querySelector('.mp-titel').title = name;
+    if (z.classList.contains('mp-unter')) z.classList.toggle('hidden', !trommelnOffen);
+    z.querySelector('.mp-m').setAttribute('aria-pressed', w.m);
+    const s = z.querySelector('.mp-s'); if (s) s.setAttribute('aria-pressed', w.s);
+    const laut = z.querySelector('.mp-laut');
+    laut.value = Math.round(w.laut * 100); laut.setAttribute('aria-label', n === 'hall' ? M.hallLautAria : M.lautAria(name));
+    laut.setAttribute('aria-valuetext', M.prozent(w.laut)); laut.title = `${M.laut} ${M.prozent(w.laut)}`;
+    const hall = z.querySelector('.mp-hall');
+    if (hall) { hall.value = Math.round(w.hall * 100); hall.setAttribute('aria-label', M.hallAria(name)); hall.title = `${M.hall} ${M.prozent(w.hall)}`; hall.setAttribute('aria-valuetext', M.prozent(w.hall)); }
+  });
+  const auf = tafel.querySelector('.mp-auf');
+  auf.textContent = trommelnOffen ? '▾' : '▸'; auf.setAttribute('aria-expanded', trommelnOffen);
+  tafel.querySelector('.mp-raum').value = mischung.hall.raum;
+  tafel.querySelector('.mp-nachhall-regler').value = mischung.hall.nachhall;
+  tafel.querySelector('.mp-sek').textContent = M.sek(mischung.hall.nachhall);
+  tafel.querySelector('.mp-meldung').textContent = mischpultMeldung;
+}
+$('mpKnopf').addEventListener('click', () => { mischpultOffen = !mischpultOffen; mischpultMeldung = ''; zeigeMischpult(); });
 // nicht direkt: der Klick käme sonst als Zeit „wann“ an; hält eine laufende Folge an (eine Wiedergabe zugleich)
 $('cStrum').addEventListener('click', () => { Akkordfolge.stopp(); anschlag(); });
 $('cArp').addEventListener('click', arpeggio);
@@ -10844,7 +11171,10 @@ Akkordfolge.einbauen($('folge'), {
   grooveLesen: (text, ta) => grooveLesen(text, ta),
   grooveSchlag: (zelle, wann, zd) => grooveSchlag(zelle, wann, zd, Akkordfolge.groove()),
   ladeSchlagzeug: () => ladeSatz('schlagzeug'),
-  mischpult, setzePegel,
+  // Stil und Mischung (BT-3a)
+  stile: STILE,
+  mischungStandard: () => mischungStandard(),
+  setzeMischung: m => setzeMischung(m),
   setzeShuffle: an => { state.shuffle = !!an; render(); },
   tonAn: () => state.ton,
   aktuellerName: () => state.lied.cName,
